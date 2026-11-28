@@ -41,9 +41,11 @@ export 'invite.pbenum.dart';
 /// limit is refused as FAILED_PRECONDITION with metadata {"reason": "household_full"}.
 ///
 /// Whether a RESIDENT invite with no address is a home key or a household invite (see the
-/// file header) is decided by who creates it, never asked for: a home key when the caller
-/// holds ROLE_PROPERTY_OWNER or ROLE_GATEWAY_ADMIN, whether or not they live in the home; a
-/// household invite when the caller creates it as a household admin of the home.
+/// file header) is decided by who creates it, never asked for: a household invite when the
+/// caller is a household admin of the home, whatever other role they hold, so it follows
+/// their residency and does not end with their administration; otherwise a home key when the
+/// caller holds ROLE_PROPERTY_OWNER or ROLE_GATEWAY_ADMIN, whether or not they live in the
+/// home.
 ///
 /// A gateway holds at most 5000 invites whose secrets it reports
 /// (reporting.v1.ReportInviteRoutesRequest), used ones included until their secrets
