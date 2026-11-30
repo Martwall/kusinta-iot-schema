@@ -42,13 +42,18 @@ option optimize_for = SPEED;
 //     (INVITE_ADMISSION_ON_EMAIL_MATCH), never a home key or anything else its bearer can
 //     redeem, since whoever it files governs the home. Deprecated (CreateInvite).
 //
-// A home key, and an email-bound RESIDENT invite created by a property owner or an
-// administrator, file the person at once only into a home with no resident, and whoever they
-// file so becomes the home's household admin (household.proto, FIRST RESIDENT). Redeemed into
-// a home someone lives in, either makes a join request instead, answered by that home's
-// household (HOUSEHOLD-ANSWERED REQUESTS), and the redeem answers
+// A staff RESIDENT invite is a RESIDENT invite whose creator held ROLE_PROPERTY_OWNER or
+// ROLE_GATEWAY_ADMIN and was not a household admin of the home when they created it: a home
+// key, or one bound to an address. A RESIDENT invite created by a household admin of the home
+// is the household's own, whatever other role they hold, and none of what follows applies to
+// it: an email-bound one files at once on a match, into a home someone lives in too.
+//
+// A staff RESIDENT invite files the person at once only into a home with no resident, and
+// whoever it files so becomes the home's household admin (household.proto, FIRST RESIDENT).
+// Redeemed into a home someone lives in, it makes a join request instead, answered by that
+// home's household (HOUSEHOLD-ANSWERED REQUESTS), and the redeem answers
 // signaling.v1.REDEEM_OUTCOME_PENDING_APPROVAL; an email-bound one only once the address
-// matches. Invite.admission tells what redeeming would do now: such an invite is told
+// matches. Invite.admission tells what redeeming would do now: a staff RESIDENT invite is told
 // INVITE_ADMISSION_ON_APPROVAL from the moment someone lives in the home, and is never told
 // otherwise again.
 //
@@ -59,15 +64,17 @@ option optimize_for = SPEED;
 // someone lives in it makes a join request that household answers; and the property owner or
 // administrator who created it can end the residency it made (RemoveUserFromSpace).
 //
-// HOUSEHOLD-ANSWERED REQUESTS. A join request made by a RESIDENT invite that a property owner
-// or an administrator created is the household's to approve, never staff's. Who may approve it
+// HOUSEHOLD-ANSWERED REQUESTS. A join request made by a staff RESIDENT invite is the
+// household's to approve, never staff's. Who may approve it
 // is decided when it is answered, from the home as it is then:
 //   * the home's household admins, other than the invite's creator;
 //   * where there are none, its other residents: those who hold no staff role on the gateway
 //     (access.v1.Role, STAFF), or all of them where every one holds one;
-//   * where there are none, the invite's creator, then the home's only resident.
+//   * where there are none, the invite's creator, who is then the home's only resident.
 // A property owner or an administrator who reaches the space may also deny one, which withdraws
-// it, but approves it only when the list above names them. Besides its expiry and the home's
+// it, but approves it only when the list above names them. One the list leaves out, the
+// invite's creator among them, is listed it as ListSpaceInvites says for someone who may not
+// approve it. Besides its expiry and the home's
 // wipe, such a request ends when the home's last residency ends (household.proto, VACANCY):
 // nobody is left to answer it.
 //
@@ -207,9 +214,8 @@ message ListSpaceInvites {
 //
 // Who may approve is the gateway's decision, by the kind of invite the request came from
 // (see the file header): for a household invite, a household admin of that home alone, and
-// not a property owner or an administrator who does not live there; for a RESIDENT invite a
-// property owner or an administrator created, the home's household (HOUSEHOLD-ANSWERED
-// REQUESTS); for a SERVICE invite with no address, whoever may put people on that space.
+// not a property owner or an administrator who does not live there; for a staff RESIDENT
+// invite, the home's household (HOUSEHOLD-ANSWERED REQUESTS); for a SERVICE invite with no address, whoever may put people on that space.
 // Anyone else is refused as NOT_ENTITLED.
 message ApproveJoinRequest {
   string request_id = 1;
@@ -272,8 +278,8 @@ message Invite {
   google.protobuf.Timestamp access_until = 10;
 
   // What redeeming it would do now, as the gateway decided when it was created, save that a
-  // home key or an email-bound RESIDENT invite of a property owner or an administrator is told
-  // INVITE_ADMISSION_ON_APPROVAL once someone lives in the home (see the file header). The
+  // staff RESIDENT invite is told INVITE_ADMISSION_ON_APPROVAL once someone lives in the home
+  // (see the file header). The
   // gateway MUST set it on every invite it lists or issues.
   InviteAdmission admission = 11;
 }
@@ -332,8 +338,9 @@ message JoinRequest {
 // always carries the whole of both lists for its space, as ListSpaceInvites would list
 // them to that session: a household invite and its join requests reach only the sessions
 // of that home's household admins. Since who may approve a household-answered request
-// follows the home's household, a residency starting or ending in the home, or a household
-// admin made or demoted there, pushes its space anew.
+// follows the home's household, a residency starting or ending in the home, a household
+// admin made or demoted there, or a staff role of one of its residents given or taken, pushes
+// its space anew.
 message SpaceInvites {
   kusinta.iot.identity.v1.SpaceId space_id = 1;
   repeated Invite invites = 2;

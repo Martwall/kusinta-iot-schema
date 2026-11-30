@@ -37,9 +37,8 @@ class RedeemOutcome extends $pb.ProtobufEnum {
 
   /// A join request was made (webrtc.v1.JoinRequest); the user becomes a member
   /// once it is approved. Also the answer for a user who already has one on that
-  /// space, and for a home key or an email-bound RESIDENT invite of a property
-  /// owner or an administrator redeemed into a home someone lives in (webrtc.v1
-  /// invite.proto, HOUSEHOLD-ANSWERED REQUESTS).
+  /// space, and for a staff RESIDENT invite redeemed into a home someone lives in
+  /// (webrtc.v1 invite.proto, HOUSEHOLD-ANSWERED REQUESTS).
   static const RedeemOutcome REDEEM_OUTCOME_PENDING_APPROVAL = RedeemOutcome._(
       2, _omitEnumNames ? '' : 'REDEEM_OUTCOME_PENDING_APPROVAL');
 

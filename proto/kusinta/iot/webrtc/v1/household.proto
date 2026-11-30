@@ -96,8 +96,9 @@ option optimize_for = SPEED;
 //
 // Neither way appoints the staff member asking, or anyone who holds a staff role on the
 // gateway (access.v1.Role, STAFF): a staff member does not make themselves or a colleague the
-// governor of someone's home. FIRST RESIDENT is not bound by this: a home with no resident has
-// no household of its own to govern.
+// governor of someone's home. FIRST RESIDENT is not bound by this: it gives a home its first
+// household admin from those who move in, never from anyone outside the home, and a home it
+// makes one in has no household admin already to govern it.
 //   * An appointment invite redeemed by its creator, or by anyone holding a staff role,
 //     answers signaling.v1.REDEEM_OUTCOME_NOT_ELIGIBLE and stays pending.
 //   * A promotion naming the caller's own residency is refused as FAILED_PRECONDITION with

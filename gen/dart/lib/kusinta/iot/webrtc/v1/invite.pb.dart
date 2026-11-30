@@ -441,9 +441,8 @@ class ListSpaceInvites extends $pb.GeneratedMessage {
 ///
 /// Who may approve is the gateway's decision, by the kind of invite the request came from
 /// (see the file header): for a household invite, a household admin of that home alone, and
-/// not a property owner or an administrator who does not live there; for a RESIDENT invite a
-/// property owner or an administrator created, the home's household (HOUSEHOLD-ANSWERED
-/// REQUESTS); for a SERVICE invite with no address, whoever may put people on that space.
+/// not a property owner or an administrator who does not live there; for a staff RESIDENT
+/// invite, the home's household (HOUSEHOLD-ANSWERED REQUESTS); for a SERVICE invite with no address, whoever may put people on that space.
 /// Anyone else is refused as NOT_ENTITLED.
 class ApproveJoinRequest extends $pb.GeneratedMessage {
   factory ApproveJoinRequest({
@@ -768,8 +767,8 @@ class Invite extends $pb.GeneratedMessage {
   $1.Timestamp ensureAccessUntil() => $_ensure(9);
 
   /// What redeeming it would do now, as the gateway decided when it was created, save that a
-  /// home key or an email-bound RESIDENT invite of a property owner or an administrator is told
-  /// INVITE_ADMISSION_ON_APPROVAL once someone lives in the home (see the file header). The
+  /// staff RESIDENT invite is told INVITE_ADMISSION_ON_APPROVAL once someone lives in the home
+  /// (see the file header). The
   /// gateway MUST set it on every invite it lists or issues.
   @$pb.TagNumber(11)
   InviteAdmission get admission => $_getN(10);
@@ -1078,8 +1077,9 @@ class JoinRequest extends $pb.GeneratedMessage {
 /// always carries the whole of both lists for its space, as ListSpaceInvites would list
 /// them to that session: a household invite and its join requests reach only the sessions
 /// of that home's household admins. Since who may approve a household-answered request
-/// follows the home's household, a residency starting or ending in the home, or a household
-/// admin made or demoted there, pushes its space anew.
+/// follows the home's household, a residency starting or ending in the home, a household
+/// admin made or demoted there, or a staff role of one of its residents given or taken, pushes
+/// its space anew.
 class SpaceInvites extends $pb.GeneratedMessage {
   factory SpaceInvites({
     $0.SpaceId? spaceId,
