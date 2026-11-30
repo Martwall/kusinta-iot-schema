@@ -190,7 +190,8 @@ class StaffAppointment extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   $0.UserId ensureAppointee() => $_ensure(0);
 
-  /// The staff member who appointed them, and the name they gave their account
+  /// The staff member who appointed them, for FIRST_RESIDENT whoever's act filed them, the
+  /// appointee themselves included; and the name they gave their account
   /// (AppTokenClaims.name) as the gateway last learnt it; empty when none is learnt. Both are
   /// cleared once that account is deleted or removed from the gateway, when the record stays
   /// without them. Self-chosen, as MemberDetail.name is.
@@ -214,7 +215,7 @@ class StaffAppointment extends $pb.GeneratedMessage {
   @$pb.TagNumber(3)
   void clearAppointedByName() => $_clearField(3);
 
-  /// When the appointment took effect: the redeem, or the acceptance.
+  /// When the appointment took effect: the redeem, the acceptance, or the move-in.
   @$pb.TagNumber(4)
   $1.Timestamp get at => $_getN(3);
   @$pb.TagNumber(4)

@@ -30,14 +30,21 @@ class StaffAppointmentKind extends $pb.ProtobufEnum {
       StaffAppointmentKind._(
           2, _omitEnumNames ? '' : 'STAFF_APPOINTMENT_KIND_PROMOTION');
 
+  /// A residency started in a home with no resident, or a space with residents made an
+  /// apartment (FIRST RESIDENT).
+  static const StaffAppointmentKind STAFF_APPOINTMENT_KIND_FIRST_RESIDENT =
+      StaffAppointmentKind._(
+          3, _omitEnumNames ? '' : 'STAFF_APPOINTMENT_KIND_FIRST_RESIDENT');
+
   static const $core.List<StaffAppointmentKind> values = <StaffAppointmentKind>[
     STAFF_APPOINTMENT_KIND_UNSPECIFIED,
     STAFF_APPOINTMENT_KIND_INVITE,
     STAFF_APPOINTMENT_KIND_PROMOTION,
+    STAFF_APPOINTMENT_KIND_FIRST_RESIDENT,
   ];
 
   static final $core.List<StaffAppointmentKind?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 2);
+      $pb.ProtobufEnum.$_initByValueList(values, 3);
   static StaffAppointmentKind? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

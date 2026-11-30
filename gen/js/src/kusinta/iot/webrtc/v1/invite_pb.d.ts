@@ -22,7 +22,11 @@ export declare const file_kusinta_iot_webrtc_v1_invite: GenFile;
  * a staff appointment, from a caller holding ROLE_PROPERTY_OWNER or ROLE_GATEWAY_ADMIN, on an
  * empty home only, and refused as household.proto (STAFF APPOINTMENT) says; it never takes
  * access_until. It must be bound to an address: one with no email is refused as
- * INVALID_REQUEST with metadata {"reason": "email_required"}, and is never made a home key. No invite ever makes anyone a gateway administrator or a property owner:
+ * INVALID_REQUEST with metadata {"reason": "email_required"}, and is never made a home key.
+ * HOUSEHOLD_ADMIN is deprecated: whoever moves into an empty home first becomes its household
+ * admin (household.proto, FIRST RESIDENT), so an email-bound RESIDENT invite does what it did.
+ * A client SHOULD no longer offer it, and a gateway MAY refuse it as INVALID_REQUEST. No
+ * invite ever makes anyone a gateway administrator or a property owner:
  * those come only by promotion of someone already a member, and any other relation is refused
  * as INVALID_REQUEST.
  *
@@ -167,6 +171,14 @@ export declare const MarkInviteEmailSentSchema: GenMessage<MarkInviteEmailSent>;
  * of that home, a property owner or an administrator included only if they live there:
  * otherwise Invite.created_by and JoinRequest.invited_by would say where its maker lives.
  *
+ * A household-answered request (see the file header) is listed in full to whoever may approve
+ * it. A resident of a home with no household admin who may approve one is listed that home's
+ * household-answered requests and nothing else of the space, no Invite among it, rather than
+ * refused. A property owner or an administrator who reaches the space but may not approve it
+ * is listed it with the requester withheld: JoinRequest.user_id unset, display_name and email
+ * empty, as a resident is told to staff only by residency id (access.v1.MembershipRelation,
+ * RESIDENCY IDS).
+ *
  * @generated from message kusinta.iot.webrtc.v1.ListSpaceInvites
  */
 export declare type ListSpaceInvites = Message<"kusinta.iot.webrtc.v1.ListSpaceInvites"> & {
@@ -188,8 +200,9 @@ export declare const ListSpaceInvitesSchema: GenMessage<ListSpaceInvites>;
  *
  * Who may approve is the gateway's decision, by the kind of invite the request came from
  * (see the file header): for a household invite, a household admin of that home alone, and
- * not a property owner or an administrator who does not live there; for a SERVICE invite with no
- * address, whoever may put people on that space. Anyone else is refused as NOT_ENTITLED.
+ * not a property owner or an administrator who does not live there; for a staff RESIDENT
+ * invite, the home's household (HOUSEHOLD-ANSWERED REQUESTS); for a SERVICE invite with no address, whoever may put people on that space.
+ * Anyone else is refused as NOT_ENTITLED.
  *
  * @generated from message kusinta.iot.webrtc.v1.ApproveJoinRequest
  */
@@ -208,7 +221,9 @@ export declare const ApproveJoinRequestSchema: GenMessage<ApproveJoinRequest>;
 
 /**
  * Drops a join request. The person is told nothing beyond never being let in. Answered
- * with ManagementAck. Who may deny is who may approve (ApproveJoinRequest).
+ * with ManagementAck. Who may deny is who may approve (ApproveJoinRequest), and for a
+ * household-answered request also a property owner or an administrator who reaches the space
+ * (HOUSEHOLD-ANSWERED REQUESTS).
  *
  * @generated from message kusinta.iot.webrtc.v1.DenyJoinRequest
  */
@@ -297,8 +312,10 @@ export declare type Invite = Message<"kusinta.iot.webrtc.v1.Invite"> & {
   accessUntil?: Timestamp | undefined;
 
   /**
-   * What redeeming it does, as the gateway decided when it was created. The gateway MUST
-   * set it on every invite it lists or issues.
+   * What redeeming it would do now, as the gateway decided when it was created, save that a
+   * staff RESIDENT invite is told INVITE_ADMISSION_ON_APPROVAL once someone lives in the home
+   * (see the file header). The
+   * gateway MUST set it on every invite it lists or issues.
    *
    * @generated from field: kusinta.iot.webrtc.v1.InviteAdmission admission = 11;
    */
@@ -365,7 +382,9 @@ export declare type JoinRequest = Message<"kusinta.iot.webrtc.v1.JoinRequest"> &
   relation: MembershipRelation;
 
   /**
-   * Who is asking to join, and the display name their account gave when they redeemed.
+   * Who is asking to join, and the display name their account gave when they redeemed. Unset
+   * and empty when told to someone who may not approve a household-answered request
+   * (ListSpaceInvites).
    *
    * @generated from field: kusinta.iot.identity.v1.UserId user_id = 4;
    */
@@ -398,7 +417,8 @@ export declare type JoinRequest = Message<"kusinta.iot.webrtc.v1.JoinRequest"> &
   /**
    * The verified email address of the account asking (signaling.v1.RedeemInvite), shown to
    * whoever may approve the request (ApproveJoinRequest): the household for a household
-   * invite, and otherwise those who may put people on the space. A display name is
+   * invite or a household-answered request, and otherwise those who may put people on the
+   * space; empty to anyone else. A display name is
    * whatever the person chose; this is what lets an approver tell who is really asking. The
    * app tells a person redeeming that their address will be shown so. Kept only while the
    * request is pending.
@@ -431,7 +451,10 @@ export declare const JoinRequestSchema: GenMessage<JoinRequest>;
  * every session that may list it, so the app shows the change without reloading. A push
  * always carries the whole of both lists for its space, as ListSpaceInvites would list
  * them to that session: a household invite and its join requests reach only the sessions
- * of that home's household admins.
+ * of that home's household admins. Since who may approve a household-answered request
+ * follows the home's household, a residency starting or ending in the home, a household
+ * admin made or demoted there, or a staff role of one of its residents given or taken, pushes
+ * its space anew.
  *
  * @generated from message kusinta.iot.webrtc.v1.SpaceInvites
  */
@@ -482,7 +505,8 @@ export enum InviteAdmission {
   ON_EMAIL_MATCH = 1,
 
   /**
-   * A home key: files whoever redeems it on the home at once, with no join request.
+   * A home key: files whoever redeems it on the home at once, with no join request, while
+   * nobody lives in the home (see the file header).
    *
    * @generated from enum value: INVITE_ADMISSION_ON_REDEEM = 2;
    */

@@ -125,11 +125,12 @@ def test_the_disclosure_names_the_staff_member_behind_each_appointment():
     assert (appointment.appointed_by.value, appointment.kind) == ("board", h.STAFF_APPOINTMENT_KIND_INVITE)
 
 
-def test_an_appointment_is_made_by_invite_or_by_promotion():
+def test_an_appointment_is_made_by_invite_by_promotion_or_as_first_resident():
     assert _enum_names(h.StaffAppointmentKind.DESCRIPTOR) == [
         "STAFF_APPOINTMENT_KIND_UNSPECIFIED",
         "STAFF_APPOINTMENT_KIND_INVITE",
         "STAFF_APPOINTMENT_KIND_PROMOTION",
+        "STAFF_APPOINTMENT_KIND_FIRST_RESIDENT",
     ]
 
 
