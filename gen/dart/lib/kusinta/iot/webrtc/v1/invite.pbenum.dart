@@ -28,7 +28,8 @@ class InviteAdmission extends $pb.ProtobufEnum {
       InviteAdmission._(
           1, _omitEnumNames ? '' : 'INVITE_ADMISSION_ON_EMAIL_MATCH');
 
-  /// A home key: files whoever redeems it on the home at once, with no join request.
+  /// A home key: files whoever redeems it on the home at once, with no join request, while
+  /// nobody lives in the home (see the file header).
   static const InviteAdmission INVITE_ADMISSION_ON_REDEEM =
       InviteAdmission._(2, _omitEnumNames ? '' : 'INVITE_ADMISSION_ON_REDEEM');
 

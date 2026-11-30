@@ -19,6 +19,7 @@ class StaffAppointmentKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     STAFF_APPOINTMENT_KIND_UNSPECIFIED: _ClassVar[StaffAppointmentKind]
     STAFF_APPOINTMENT_KIND_INVITE: _ClassVar[StaffAppointmentKind]
     STAFF_APPOINTMENT_KIND_PROMOTION: _ClassVar[StaffAppointmentKind]
+    STAFF_APPOINTMENT_KIND_FIRST_RESIDENT: _ClassVar[StaffAppointmentKind]
 
 class HouseholdHandoverState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -29,6 +30,7 @@ class HouseholdHandoverState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
 STAFF_APPOINTMENT_KIND_UNSPECIFIED: StaffAppointmentKind
 STAFF_APPOINTMENT_KIND_INVITE: StaffAppointmentKind
 STAFF_APPOINTMENT_KIND_PROMOTION: StaffAppointmentKind
+STAFF_APPOINTMENT_KIND_FIRST_RESIDENT: StaffAppointmentKind
 HOUSEHOLD_HANDOVER_STATE_UNSPECIFIED: HouseholdHandoverState
 HOUSEHOLD_HANDOVER_STATE_PENDING: HouseholdHandoverState
 HOUSEHOLD_HANDOVER_STATE_CANCELLED: HouseholdHandoverState

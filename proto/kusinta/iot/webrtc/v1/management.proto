@@ -208,11 +208,20 @@ message DeleteSpace {
 // Assigning a user who is already a member changes their relation to the space.
 // RESIDENT is refused on a room; see access.v1.MembershipRelation.
 //
-// Nobody is made a household admin through it: HOUSEHOLD_ADMIN is refused as
-// INVALID_REQUEST, since that comes only by promotion or appointment (household.proto). A
-// HOUSEHOLD_ADMIN membership is never changed through it either: assigning onto one is refused
-// as FAILED_PRECONDITION with metadata {"reason": "household_admin"}; DemoteHouseholdAdmin and
-// RemoveUserFromSpace are how it ends.
+// HOUSEHOLD_ADMIN cannot be asked for through it: it is refused as INVALID_REQUEST, since that
+// comes only by promotion or appointment (household.proto). A RESIDENT assignment into a home
+// with no resident still makes its assignee the household admin, as the home's first resident
+// (household.proto, FIRST RESIDENT). A HOUSEHOLD_ADMIN membership is never changed through it:
+// assigning onto one is refused as FAILED_PRECONDITION with metadata {"reason":
+// "household_admin"}; DemoteHouseholdAdmin and RemoveUserFromSpace are how it ends.
+//
+// A home's household approves who joins it. A property owner or an administrator who is not a
+// household admin of the home, assigning RESIDENT on an apartment someone lives in to someone
+// not already its resident, a change from another relation included, is refused as
+// FAILED_PRECONDITION with metadata {"reason": "household_approval"}: staff invite them
+// instead, and the household answers the join request (invite.proto, HOUSEHOLD-ANSWERED
+// REQUESTS). It is checked after "household_admin" and the refusals that tell a caller nothing
+// new.
 //
 // Who may change who belongs to a home is restricted by the gateway; a caller not allowed is
 // refused as NOT_ENTITLED. Residents see who is filed on their home in Space.members.

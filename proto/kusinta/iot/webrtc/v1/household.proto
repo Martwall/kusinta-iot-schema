@@ -52,7 +52,9 @@ option optimize_for = SPEED;
 //
 // ADMIN-LESS HOME. A home with residents and none of them a household admin is admin-less:
 // its residents keep everything a resident may do, and what the list above reserves to a
-// household admin nobody may do there until one is appointed (STAFF APPOINTMENT). A client
+// household admin nobody may do there until one is appointed (STAFF APPOINTMENT), save that
+// its residents answer the household-answered join requests made into it (invite.proto,
+// HOUSEHOLD-ANSWERED REQUESTS). A client
 // knows a home is admin-less from its members (space.v1.Space.members), none of whom is
 // HOUSEHOLD_ADMIN.
 //
@@ -73,7 +75,8 @@ option optimize_for = SPEED;
 //
 // STAFF APPOINTMENT. The property owner and the gateway's administrators (ROLE_PROPERTY_OWNER,
 // ROLE_GATEWAY_ADMIN) do not govern a home, but may give a home with no household admin its
-// first one, in one of two ways and in no other:
+// first one, besides filing its first resident (FIRST RESIDENT), in one of two ways and in no
+// other:
 //   * an empty home (EMPTY HOME) by an invite with relation HOUSEHOLD_ADMIN
 //     (CreateInvite): the one invite that makes anyone more than a resident or a technician.
 //     It is always bound to an address (CreateInvite.email; "email_required" otherwise) and
@@ -81,7 +84,9 @@ option optimize_for = SPEED;
 //     and it does so at once, never by a join request. Refused on a home with a resident as
 //     FAILED_PRECONDITION with metadata {"reason": "home_not_empty"}. A pending one ends when
 //     anyone becomes a resident of the home, so it never makes an outsider the governor of a
-//     household that has moved in;
+//     household that has moved in. Deprecated: FIRST RESIDENT makes whoever moves in first the
+//     household admin, so an email-bound RESIDENT invite does the same, and a gateway MAY
+//     refuse new ones (CreateInvite);
 //   * an admin-less home by asking one of its residents (RequestPromotion with home_id),
 //     named by residency id to a caller who does not live there; never by inviting someone
 //     from outside.
@@ -89,9 +94,10 @@ option optimize_for = SPEED;
 // metadata {"reason": "has_household_admin"}. Technicians and residents asking either are
 // refused as NOT_ENTITLED.
 //
-// Nobody is appointed who is the staff member asking, or who holds a staff role on the
+// Neither way appoints the staff member asking, or anyone who holds a staff role on the
 // gateway (access.v1.Role, STAFF): a staff member does not make themselves or a colleague the
-// governor of someone's home.
+// governor of someone's home. FIRST RESIDENT is not bound by this: a home with no resident has
+// no household of its own to govern.
 //   * An appointment invite redeemed by its creator, or by anyone holding a staff role,
 //     answers signaling.v1.REDEEM_OUTCOME_NOT_ELIGIBLE and stays pending.
 //   * A promotion naming the caller's own residency is refused as FAILED_PRECONDITION with
@@ -106,6 +112,17 @@ option optimize_for = SPEED;
 //
 // Every staff appointment is recorded, naming the staff member who made it, and told to the
 // home's residents in their privacy disclosure (PrivacyDisclosure.staff_appointments).
+//
+// FIRST RESIDENT. Whoever's residency starts in a home with no resident becomes its household
+// admin, however it starts (MOVE-IN), a member of staff included, and so does a member of the
+// departing household filed back while a vacated handover is pending. It is recorded as a
+// staff appointment of kind STAFF_APPOINTMENT_KIND_FIRST_RESIDENT naming whoever's act filed
+// them, themselves included: the creator of the invite they redeemed, or the caller who
+// assigned them; and told as every staff appointment is. When a space with residents becomes
+// an apartment (UpdateSpace), each of them becomes its household admin, each recorded so,
+// naming whoever changed the space. An approved join request never files a home's first
+// resident, since whoever approves it lives there. An appointment invite redeemed is recorded
+// as STAFF_APPOINTMENT_KIND_INVITE alone, never twice.
 //
 // HANDOVER. When a household leaves — a house sold, a lease ended — the home is handed over:
 // every membership in it ends and what the household leaves behind is wiped, so the next
@@ -185,8 +202,8 @@ option optimize_for = SPEED;
 //     refused as FAILED_PRECONDITION with metadata {"reason": "turnover_too_soon",
 //     "earliest_at": the first moment it would be accepted, as an RFC 3339 UTC timestamp}.
 // Every other check on the request is made before these, so one refused for any reason leaves
-// the handover pending; and HOUSEHOLD_ADMIN is refused through AssignUserToSpace as ever, so a
-// new household's first admin comes by STAFF APPOINTMENT once it has moved in. The departing
+// the handover pending; and HOUSEHOLD_ADMIN is refused through AssignUserToSpace as ever, but
+// the newcomer, the home's first resident, becomes its household admin (FIRST RESIDENT). The departing
 // household is told at once: the handover is pushed DONE to them with
 // HouseholdHandover.ended_by_move_in set and ended_at saying when, and the early end is
 // recorded as an act of staff on the home (WIPE). Nothing else ends the notice early, and a
@@ -220,7 +237,8 @@ option optimize_for = SPEED;
 //     (ConfigureRoomClimate), and make, change and remove links between its devices
 //     (CreateDeviceLink). Technicians stay refused, empty or not, so no answer tells service
 //     whether a home is empty;
-//   * they may give it its first household admin by an appointment invite (STAFF APPOINTMENT);
+//   * they may give it its first household admin by filing its first resident (FIRST RESIDENT),
+//     or by an appointment invite (STAFF APPOINTMENT, deprecated);
 //   * they answer and end commissioning grants on it (commissioning.v1, GRANTS);
 //   * they are given its floor zones — not its plants, circuits or comfort loads — and may
 //     change which of its rooms a stored zone heats and its control room (heating.v1;
@@ -239,10 +257,10 @@ option optimize_for = SPEED;
 //
 // MOVE-IN. An empty home gains a resident when a residency starts in it
 // (access.v1.MembershipRelation), however it starts: someone assigned RESIDENT on its apartment
-// (AssignUserToSpace), a member recorded with no relation included; an invite redeemed or a
-// join request approved (invite.proto); an appointment invite redeemed, which files its
-// redeemer as HOUSEHOLD_ADMIN (STAFF APPOINTMENT); or its space becoming an apartment with
-// RESIDENT or HOUSEHOLD_ADMIN members. In the same step as that residency starts, what EMPTY
+// (AssignUserToSpace); an invite redeemed (invite.proto); an appointment invite redeemed, which
+// files its redeemer as HOUSEHOLD_ADMIN (STAFF APPOINTMENT); or its space becoming an apartment
+// with RESIDENT or HOUSEHOLD_ADMIN members. Whoever moves in so becomes its household admin
+// (FIRST RESIDENT). In the same step as that residency starts, what EMPTY
 // HOME lets staff set ends as that section says; the vacancy setback ends; and each room whose
 // outer limits have a move-in target (climate.v1.OuterRoomLimits.move_in_target) takes it as
 // its target, with RoomClimate.target_change.move_in set; the outputs the outer limits bind are
@@ -363,6 +381,9 @@ enum StaffAppointmentKind {
   STAFF_APPOINTMENT_KIND_INVITE = 1;
   // A promotion request to a resident of an admin-less home, accepted.
   STAFF_APPOINTMENT_KIND_PROMOTION = 2;
+  // A residency started in a home with no resident, or a space with residents made an
+  // apartment (FIRST RESIDENT).
+  STAFF_APPOINTMENT_KIND_FIRST_RESIDENT = 3;
 }
 
 // One staff appointment of a household admin of a home, as its residents are told it.
@@ -370,14 +391,15 @@ message StaffAppointment {
   // The resident appointed.
   kusinta.iot.identity.v1.UserId appointee = 1;
 
-  // The staff member who appointed them, and the name they gave their account
+  // The staff member who appointed them, for FIRST_RESIDENT whoever's act filed them, the
+  // appointee themselves included; and the name they gave their account
   // (AppTokenClaims.name) as the gateway last learnt it; empty when none is learnt. Both are
   // cleared once that account is deleted or removed from the gateway, when the record stays
   // without them. Self-chosen, as MemberDetail.name is.
   kusinta.iot.identity.v1.UserId appointed_by = 2;
   string appointed_by_name = 3;
 
-  // When the appointment took effect: the redeem, or the acceptance.
+  // When the appointment took effect: the redeem, the acceptance, or the move-in.
   google.protobuf.Timestamp at = 4;
 
   StaffAppointmentKind kind = 5;

@@ -21,6 +21,7 @@ const StaffAppointmentKind$json = {
     {'1': 'STAFF_APPOINTMENT_KIND_UNSPECIFIED', '2': 0},
     {'1': 'STAFF_APPOINTMENT_KIND_INVITE', '2': 1},
     {'1': 'STAFF_APPOINTMENT_KIND_PROMOTION', '2': 2},
+    {'1': 'STAFF_APPOINTMENT_KIND_FIRST_RESIDENT', '2': 3},
   ],
 };
 
@@ -28,7 +29,8 @@ const StaffAppointmentKind$json = {
 final $typed_data.Uint8List staffAppointmentKindDescriptor = $convert.base64Decode(
     'ChRTdGFmZkFwcG9pbnRtZW50S2luZBImCiJTVEFGRl9BUFBPSU5UTUVOVF9LSU5EX1VOU1BFQ0'
     'lGSUVEEAASIQodU1RBRkZfQVBQT0lOVE1FTlRfS0lORF9JTlZJVEUQARIkCiBTVEFGRl9BUFBP'
-    'SU5UTUVOVF9LSU5EX1BST01PVElPThAC');
+    'SU5UTUVOVF9LSU5EX1BST01PVElPThACEikKJVNUQUZGX0FQUE9JTlRNRU5UX0tJTkRfRklSU1'
+    'RfUkVTSURFTlQQAw==');
 
 @$core.Deprecated('Use householdHandoverStateDescriptor instead')
 const HouseholdHandoverState$json = {

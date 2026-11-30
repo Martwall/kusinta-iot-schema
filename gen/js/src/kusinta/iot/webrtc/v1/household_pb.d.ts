@@ -61,7 +61,8 @@ export declare type StaffAppointment = Message<"kusinta.iot.webrtc.v1.StaffAppoi
   appointee?: UserId | undefined;
 
   /**
-   * The staff member who appointed them, and the name they gave their account
+   * The staff member who appointed them, for FIRST_RESIDENT whoever's act filed them, the
+   * appointee themselves included; and the name they gave their account
    * (AppTokenClaims.name) as the gateway last learnt it; empty when none is learnt. Both are
    * cleared once that account is deleted or removed from the gateway, when the record stays
    * without them. Self-chosen, as MemberDetail.name is.
@@ -76,7 +77,7 @@ export declare type StaffAppointment = Message<"kusinta.iot.webrtc.v1.StaffAppoi
   appointedByName: string;
 
   /**
-   * When the appointment took effect: the redeem, or the acceptance.
+   * When the appointment took effect: the redeem, the acceptance, or the move-in.
    *
    * @generated from field: google.protobuf.Timestamp at = 4;
    */
@@ -585,6 +586,14 @@ export enum StaffAppointmentKind {
    * @generated from enum value: STAFF_APPOINTMENT_KIND_PROMOTION = 2;
    */
   PROMOTION = 2,
+
+  /**
+   * A residency started in a home with no resident, or a space with residents made an
+   * apartment (FIRST RESIDENT).
+   *
+   * @generated from enum value: STAFF_APPOINTMENT_KIND_FIRST_RESIDENT = 3;
+   */
+  FIRST_RESIDENT = 3,
 }
 
 /**
