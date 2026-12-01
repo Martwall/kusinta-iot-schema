@@ -1565,7 +1565,8 @@ class ClimateExplanation extends $pb.GeneratedMessage {
   /// When the cause began holding, as the gateway saw it. Set on every explanation the gateway
   /// sends; unset only from a gateway that predates this field. A cause that ends and starts
   /// again begins anew. A TIME_SHARE explanation gives when the zone was first heated by share
-  /// without a break, not the current cycle's start.
+  /// without a break, not the current cycle's start: a cycle under another kind breaks it. A
+  /// gateway restart begins any cause anew, unless the gateway kept when it started.
   @$pb.TagNumber(4)
   $0.Timestamp get startedAt => $_getN(3);
   @$pb.TagNumber(4)
@@ -2047,9 +2048,11 @@ class RoomHistorySample extends $pb.GeneratedMessage {
 
   /// A quarter hour: the kind among the FLOOR_ZONE-subject explanations held in the room that
   /// held for the most of the quarter hour's seconds, across every floor zone heating the room,
-  /// HEATING_BELOW_TARGET and OFF_AT_TARGET included. A tie goes to the more significant, as
-  /// RoomClimate.explanations orders them. UNSPECIFIED where none held, or no floor zone heats
-  /// the room. A zone's kinds are counted only where its explanations are sent in this room
+  /// HEATING_BELOW_TARGET and OFF_AT_TARGET included. Seconds are wall-clock: a kind's seconds
+  /// are the union of the seconds it held on any of the room's floor zones, so at most 900 in a
+  /// quarter hour, and a room heated by two zones never counts a second twice. On a tie, the
+  /// kind with the lower enum value. UNSPECIFIED where none held, or no floor zone heats the
+  /// room. A zone's kinds are counted only where its explanations are sent in this room
   /// (CLIMATE_EXPLANATION_SUBJECT_FLOOR_ZONE).
   @$pb.TagNumber(9)
   ClimateExplanationKind get dominantFloorZoneReason => $_getN(8);
@@ -2072,28 +2075,39 @@ class RoomHistorySample extends $pb.GeneratedMessage {
   @$pb.TagNumber(10)
   void clearDominantRoomReason() => $_clearField(10);
 
-  /// An hour: the exception kinds of its quarter hours, as ReasonTally counts them, each kind
-  /// once, in no particular order. Empty in a quarter hour, and in an hour where no quarter hour
-  /// had one.
+  /// An hour: the exception kinds that held in it, as ReasonTally counts them, each kind once,
+  /// in no particular order. Empty in a quarter hour, and in an hour where none held.
   @$pb.TagNumber(11)
   $pb.PbList<ReasonTally> get reasons => $_getList(10);
 }
 
-/// How often, and for how long, one exception kind held the room's heating over a bucket or a
-/// period. Counted from the quarter hours' dominant kinds (RoomHistorySample
-/// .dominant_floor_zone_reason and .dominant_room_reason): a quarter hour is of a kind when
-/// either is that kind. Exception kinds only: HEATING_BELOW_TARGET and OFF_AT_TARGET, the quiet
-/// working of on/off control, are never tallied. UNSPECIFIED is never tallied either.
+/// How often, and for how long, one exception kind held one room's heating over a bucket
+/// (RoomHistorySample, an hour) or a period (RoomReasonPeriod). Exception kinds only:
+/// HEATING_BELOW_TARGET and OFF_AT_TARGET, the quiet working of on/off control, are never
+/// tallied, nor is UNSPECIFIED.
+///
+/// A kind is tallied in every quarter hour in which it held at all, on the room itself or on a
+/// floor zone whose explanations are sent in the room, whether or not it was that quarter hour's
+/// dominant kind. An occurrence is a run of consecutive quarter hours in which the kind held at
+/// some moment: spells within one run are one occurrence, so a window aired for 7 minutes
+/// across the turn of a quarter hour, and so in two quarter hours, counts once, with about 14
+/// minutes.
+///
+/// ACROSS BUCKETS. A run reaching across the boundary between two buckets or periods is counted
+/// in each it reaches into, and marked continued in every one but the first. Summing adjacent
+/// buckets is then exact: the occurrences over them are sum(count) - sum(continued).
 class ReasonTally extends $pb.GeneratedMessage {
   factory ReasonTally({
     ClimateExplanationKind? kind,
     $core.int? count,
     $core.int? seconds,
+    $core.int? continued,
   }) {
     final result = create();
     if (kind != null) result.kind = kind;
     if (count != null) result.count = count;
     if (seconds != null) result.seconds = seconds;
+    if (continued != null) result.continued = continued;
     return result;
   }
 
@@ -2119,6 +2133,7 @@ class ReasonTally extends $pb.GeneratedMessage {
         enumValues: ClimateExplanationKind.values)
     ..a<$core.int>(2, _omitFieldNames ? '' : 'count', $pb.PbFieldType.OU3)
     ..a<$core.int>(3, _omitFieldNames ? '' : 'seconds', $pb.PbFieldType.OU3)
+    ..a<$core.int>(4, _omitFieldNames ? '' : 'continued', $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2150,9 +2165,8 @@ class ReasonTally extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   void clearKind() => $_clearField(1);
 
-  /// The occurrences: runs of consecutive quarter hours of the kind, each counted once. A run
-  /// reaching across the start or end of the bucket or period counts once in each it reaches
-  /// into, so a tally is never given with seconds and no count.
+  /// The occurrences that held within the bucket or period, including those continued from
+  /// the one before. At least 1 in every tally given.
   @$pb.TagNumber(2)
   $core.int get count => $_getIZ(1);
   @$pb.TagNumber(2)
@@ -2162,8 +2176,9 @@ class ReasonTally extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   void clearCount() => $_clearField(2);
 
-  /// The seconds the kind held within the quarter hours of it that fall within the bucket or
-  /// period.
+  /// The seconds the kind held within the bucket or period. Wall-clock: the union of the
+  /// seconds it held on the room and on any floor zone heating it, so at most the bucket's or
+  /// period's length, and a room heated by two zones never counts a second twice.
   @$pb.TagNumber(3)
   $core.int get seconds => $_getIZ(2);
   @$pb.TagNumber(3)
@@ -2172,6 +2187,242 @@ class ReasonTally extends $pb.GeneratedMessage {
   $core.bool hasSeconds() => $_has(2);
   @$pb.TagNumber(3)
   void clearSeconds() => $_clearField(3);
+
+  /// Of count, the occurrences that began in the bucket or period before this one, of the same
+  /// length, whether or not that one is in the same answer. Only where the recipient may read
+  /// that one: a run that began where they may not — before their residency, before the room
+  /// joined their home — counts as beginning in this one, so continued tells nothing of a time
+  /// they may not read.
+  @$pb.TagNumber(4)
+  $core.int get continued => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set continued($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasContinued() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearContinued() => $_clearField(4);
+}
+
+/// One period of a room's reason summary (RoomReasonSummary).
+class RoomReasonPeriod extends $pb.GeneratedMessage {
+  factory RoomReasonPeriod({
+    $0.Timestamp? startsAt,
+    $0.Timestamp? endsAt,
+    $0.Timestamp? countedTo,
+    $core.Iterable<ReasonTally>? reasons,
+  }) {
+    final result = create();
+    if (startsAt != null) result.startsAt = startsAt;
+    if (endsAt != null) result.endsAt = endsAt;
+    if (countedTo != null) result.countedTo = countedTo;
+    if (reasons != null) result.reasons.addAll(reasons);
+    return result;
+  }
+
+  RoomReasonPeriod._();
+
+  factory RoomReasonPeriod.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory RoomReasonPeriod.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RoomReasonPeriod',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.climate.v1'),
+      createEmptyInstance: create)
+    ..aOM<$0.Timestamp>(1, _omitFieldNames ? '' : 'startsAt',
+        subBuilder: $0.Timestamp.create)
+    ..aOM<$0.Timestamp>(2, _omitFieldNames ? '' : 'endsAt',
+        subBuilder: $0.Timestamp.create)
+    ..aOM<$0.Timestamp>(3, _omitFieldNames ? '' : 'countedTo',
+        subBuilder: $0.Timestamp.create)
+    ..pc<ReasonTally>(4, _omitFieldNames ? '' : 'reasons', $pb.PbFieldType.PM,
+        subBuilder: ReasonTally.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RoomReasonPeriod clone() => RoomReasonPeriod()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RoomReasonPeriod copyWith(void Function(RoomReasonPeriod) updates) =>
+      super.copyWith((message) => updates(message as RoomReasonPeriod))
+          as RoomReasonPeriod;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static RoomReasonPeriod create() => RoomReasonPeriod._();
+  @$core.override
+  RoomReasonPeriod createEmptyInstance() => create();
+  static $pb.PbList<RoomReasonPeriod> createRepeated() =>
+      $pb.PbList<RoomReasonPeriod>();
+  @$core.pragma('dart2js:noInline')
+  static RoomReasonPeriod getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RoomReasonPeriod>(create);
+  static RoomReasonPeriod? _defaultInstance;
+
+  /// The period, half-open: starts_at <= t < ends_at.
+  @$pb.TagNumber(1)
+  $0.Timestamp get startsAt => $_getN(0);
+  @$pb.TagNumber(1)
+  set startsAt($0.Timestamp value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasStartsAt() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearStartsAt() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.Timestamp ensureStartsAt() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $0.Timestamp get endsAt => $_getN(1);
+  @$pb.TagNumber(2)
+  set endsAt($0.Timestamp value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasEndsAt() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearEndsAt() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $0.Timestamp ensureEndsAt() => $_ensure(1);
+
+  /// How far the tallies reach: the end of the last quarter hour counted. Equal to ends_at for a
+  /// period that has closed; earlier for the period running now, which is given as far as the
+  /// quarter hours made so far.
+  @$pb.TagNumber(3)
+  $0.Timestamp get countedTo => $_getN(2);
+  @$pb.TagNumber(3)
+  set countedTo($0.Timestamp value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCountedTo() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCountedTo() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $0.Timestamp ensureCountedTo() => $_ensure(2);
+
+  /// The exception kinds that held in the period, each kind once, in no particular order. Empty
+  /// where none held.
+  @$pb.TagNumber(4)
+  $pb.PbList<ReasonTally> get reasons => $_getList(3);
+}
+
+/// REASON SUMMARIES (webrtc.v1.GetRoomReasonSummary). One room's exception reasons as tallies
+/// over local days, weeks or months, cut as ClimateSummaryPeriod says, in the building's time
+/// zone. Made from the room's quarter hours while it was in the home, and part of the room's
+/// history (webrtc.v1 household.proto, CLIMATE HISTORY), erased with it.
+///
+/// Kept, as tallies after the room's quarter hours and hours are gone: days and weeks for 25
+/// months, months for 60 months.
+///
+/// WHO SEES THEM: the residents of the home the room is in, only. Never under a commissioning
+/// grant, never service, never a party outside the home, and not made for a room outside homes.
+///
+/// A room's reason summary at one period length, in reply to webrtc.v1.GetRoomReasonSummary.
+class RoomReasonSummary extends $pb.GeneratedMessage {
+  factory RoomReasonSummary({
+    $1.SpaceId? roomId,
+    ClimateSummaryPeriod? period,
+    $0.Timestamp? keptFrom,
+    $core.Iterable<RoomReasonPeriod>? periods,
+  }) {
+    final result = create();
+    if (roomId != null) result.roomId = roomId;
+    if (period != null) result.period = period;
+    if (keptFrom != null) result.keptFrom = keptFrom;
+    if (periods != null) result.periods.addAll(periods);
+    return result;
+  }
+
+  RoomReasonSummary._();
+
+  factory RoomReasonSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory RoomReasonSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RoomReasonSummary',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.climate.v1'),
+      createEmptyInstance: create)
+    ..aOM<$1.SpaceId>(1, _omitFieldNames ? '' : 'roomId',
+        subBuilder: $1.SpaceId.create)
+    ..e<ClimateSummaryPeriod>(
+        2, _omitFieldNames ? '' : 'period', $pb.PbFieldType.OE,
+        defaultOrMaker: ClimateSummaryPeriod.CLIMATE_SUMMARY_PERIOD_UNSPECIFIED,
+        valueOf: ClimateSummaryPeriod.valueOf,
+        enumValues: ClimateSummaryPeriod.values)
+    ..aOM<$0.Timestamp>(3, _omitFieldNames ? '' : 'keptFrom',
+        subBuilder: $0.Timestamp.create)
+    ..pc<RoomReasonPeriod>(
+        4, _omitFieldNames ? '' : 'periods', $pb.PbFieldType.PM,
+        subBuilder: RoomReasonPeriod.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RoomReasonSummary clone() => RoomReasonSummary()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RoomReasonSummary copyWith(void Function(RoomReasonSummary) updates) =>
+      super.copyWith((message) => updates(message as RoomReasonSummary))
+          as RoomReasonSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static RoomReasonSummary create() => RoomReasonSummary._();
+  @$core.override
+  RoomReasonSummary createEmptyInstance() => create();
+  static $pb.PbList<RoomReasonSummary> createRepeated() =>
+      $pb.PbList<RoomReasonSummary>();
+  @$core.pragma('dart2js:noInline')
+  static RoomReasonSummary getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RoomReasonSummary>(create);
+  static RoomReasonSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $1.SpaceId get roomId => $_getN(0);
+  @$pb.TagNumber(1)
+  set roomId($1.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRoomId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRoomId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $1.SpaceId ensureRoomId() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  ClimateSummaryPeriod get period => $_getN(1);
+  @$pb.TagNumber(2)
+  set period(ClimateSummaryPeriod value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPeriod() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPeriod() => $_clearField(2);
+
+  /// The start of the earliest period the gateway still holds for the room at this length that
+  /// the recipient may read: no period that began before the start of their current residency,
+  /// nor before the room last joined their home, is given. Always set: where none is held, it
+  /// is the start of the period running now.
+  @$pb.TagNumber(3)
+  $0.Timestamp get keptFrom => $_getN(2);
+  @$pb.TagNumber(3)
+  set keptFrom($0.Timestamp value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasKeptFrom() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearKeptFrom() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $0.Timestamp ensureKeptFrom() => $_ensure(2);
+
+  /// The periods within the requested range, in order of starts_at, the period running now
+  /// last where it is within it. A period within the range not among them is one the gateway
+  /// holds nothing for: no quarter hour of it was counted.
+  @$pb.TagNumber(4)
+  $pb.PbList<RoomReasonPeriod> get periods => $_getList(3);
 }
 
 /// A room's history at one resolution, in reply to GetRoomHistory.
@@ -2823,7 +3074,6 @@ class ClimatePeriodMean extends $pb.GeneratedMessage {
     $core.int? targetCoveragePermille,
     $core.int? roomsMeasured,
     $core.int? rooms,
-    $core.Iterable<ReasonTally>? reasons,
   }) {
     final result = create();
     if (startsAt != null) result.startsAt = startsAt;
@@ -2838,7 +3088,6 @@ class ClimatePeriodMean extends $pb.GeneratedMessage {
       result.targetCoveragePermille = targetCoveragePermille;
     if (roomsMeasured != null) result.roomsMeasured = roomsMeasured;
     if (rooms != null) result.rooms = rooms;
-    if (reasons != null) result.reasons.addAll(reasons);
     return result;
   }
 
@@ -2871,8 +3120,6 @@ class ClimatePeriodMean extends $pb.GeneratedMessage {
     ..a<$core.int>(
         7, _omitFieldNames ? '' : 'roomsMeasured', $pb.PbFieldType.OU3)
     ..a<$core.int>(8, _omitFieldNames ? '' : 'rooms', $pb.PbFieldType.OU3)
-    ..pc<ReasonTally>(9, _omitFieldNames ? '' : 'reasons', $pb.PbFieldType.PM,
-        subBuilder: ReasonTally.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2987,15 +3234,6 @@ class ClimatePeriodMean extends $pb.GeneratedMessage {
   $core.bool hasRooms() => $_has(7);
   @$pb.TagNumber(8)
   void clearRooms() => $_clearField(8);
-
-  /// The exception kinds that held the apartment's heating over the period, each kind once, in
-  /// no particular order (ReasonTally): summed over its rooms, each room's from its own quarter
-  /// hours while it was in the apartment, so a floor zone heating two rooms counts in each.
-  /// Given to the apartment's residents only, and only over periods they may read; empty for
-  /// anyone else — never under a commissioning grant, never to service — and where nothing was
-  /// tallied.
-  @$pb.TagNumber(9)
-  $pb.PbList<ReasonTally> get reasons => $_getList(8);
 }
 
 /// An apartment's climate as means over whole periods, in reply to

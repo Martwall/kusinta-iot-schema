@@ -248,14 +248,15 @@ class RoomPlanning extends $pb.ProtobufEnum {
 /// VISIBILITY. The gateway filters before it sends, and an app drops on arrival any kind its
 /// role may not receive, never storing it to hide later:
 ///   * a home's residents receive every kind, for the rooms of their home;
-///   * a recipient holding a commissioning grant on the home (commissioning.v1
-///     CommissioningGrant) receives only ZONE_TEST, TIME_SHARE, ON_OFF_NO_MODEL,
+///   * a recipient who is not a resident of the home and holds a commissioning grant on it
+///     (commissioning.v1 CommissioningGrant) receives only ZONE_TEST, TIME_SHARE, ON_OFF_NO_MODEL,
 ///     AT_REST_NOT_DRIVEN, KEPT_ON_FOR_PUMP and NO_READING, each with the FLOOR_ZONE subject
 ///     alone: how the zones it commissions are driven, never why the household's rooms are
 ///     where they are;
 ///   * service roles receive none (RoomClimate.state_withheld).
-/// Outside homes, a room's explanations go to whoever is sent its climate. A kind added later is given to a recipient holding a commissioning grant only where its
-/// comment says so.
+/// Outside homes, a room's explanations go to whoever is sent its climate. A kind added
+/// later is given to a recipient holding a commissioning grant only where its comment says
+/// so.
 class ClimateExplanationKind extends $pb.ProtobufEnum {
   /// Sender did not set a kind, or sent one this client's schema does not know. An app
   /// shows nothing for it rather than guessing.

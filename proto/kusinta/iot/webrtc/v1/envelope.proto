@@ -241,6 +241,8 @@ message ManagementResult {
     ProvisionedDevices provisioned_devices = 37; // list_provisioned_devices
     // get_building_room_limits, set_building_room_limits
     BuildingRoomLimits building_room_limits = 38;
+    // get_room_reason_summary
+    kusinta.iot.climate.v1.RoomReasonSummary room_reason_summary = 39;
   }
 }
 

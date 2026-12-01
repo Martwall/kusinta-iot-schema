@@ -789,7 +789,8 @@ export declare type ClimateExplanation = Message<"kusinta.iot.climate.v1.Climate
    * When the cause began holding, as the gateway saw it. Set on every explanation the gateway
    * sends; unset only from a gateway that predates this field. A cause that ends and starts
    * again begins anew. A TIME_SHARE explanation gives when the zone was first heated by share
-   * without a break, not the current cycle's start.
+   * without a break, not the current cycle's start: a cycle under another kind breaks it. A
+   * gateway restart begins any cause anew, unless the gateway kept when it started.
    *
    * @generated from field: google.protobuf.Timestamp started_at = 4;
    */
@@ -1009,9 +1010,11 @@ export declare type RoomHistorySample = Message<"kusinta.iot.climate.v1.RoomHist
   /**
    * A quarter hour: the kind among the FLOOR_ZONE-subject explanations held in the room that
    * held for the most of the quarter hour's seconds, across every floor zone heating the room,
-   * HEATING_BELOW_TARGET and OFF_AT_TARGET included. A tie goes to the more significant, as
-   * RoomClimate.explanations orders them. UNSPECIFIED where none held, or no floor zone heats
-   * the room. A zone's kinds are counted only where its explanations are sent in this room
+   * HEATING_BELOW_TARGET and OFF_AT_TARGET included. Seconds are wall-clock: a kind's seconds
+   * are the union of the seconds it held on any of the room's floor zones, so at most 900 in a
+   * quarter hour, and a room heated by two zones never counts a second twice. On a tie, the
+   * kind with the lower enum value. UNSPECIFIED where none held, or no floor zone heats the
+   * room. A zone's kinds are counted only where its explanations are sent in this room
    * (CLIMATE_EXPLANATION_SUBJECT_FLOOR_ZONE).
    *
    * @generated from field: kusinta.iot.climate.v1.ClimateExplanationKind dominant_floor_zone_reason = 9;
@@ -1027,9 +1030,8 @@ export declare type RoomHistorySample = Message<"kusinta.iot.climate.v1.RoomHist
   dominantRoomReason: ClimateExplanationKind;
 
   /**
-   * An hour: the exception kinds of its quarter hours, as ReasonTally counts them, each kind
-   * once, in no particular order. Empty in a quarter hour, and in an hour where no quarter hour
-   * had one.
+   * An hour: the exception kinds that held in it, as ReasonTally counts them, each kind once,
+   * in no particular order. Empty in a quarter hour, and in an hour where none held.
    *
    * @generated from field: repeated kusinta.iot.climate.v1.ReasonTally reasons = 11;
    */
@@ -1043,11 +1045,21 @@ export declare type RoomHistorySample = Message<"kusinta.iot.climate.v1.RoomHist
 export declare const RoomHistorySampleSchema: GenMessage<RoomHistorySample>;
 
 /**
- * How often, and for how long, one exception kind held the room's heating over a bucket or a
- * period. Counted from the quarter hours' dominant kinds (RoomHistorySample
- * .dominant_floor_zone_reason and .dominant_room_reason): a quarter hour is of a kind when
- * either is that kind. Exception kinds only: HEATING_BELOW_TARGET and OFF_AT_TARGET, the quiet
- * working of on/off control, are never tallied. UNSPECIFIED is never tallied either.
+ * How often, and for how long, one exception kind held one room's heating over a bucket
+ * (RoomHistorySample, an hour) or a period (RoomReasonPeriod). Exception kinds only:
+ * HEATING_BELOW_TARGET and OFF_AT_TARGET, the quiet working of on/off control, are never
+ * tallied, nor is UNSPECIFIED.
+ *
+ * A kind is tallied in every quarter hour in which it held at all, on the room itself or on a
+ * floor zone whose explanations are sent in the room, whether or not it was that quarter hour's
+ * dominant kind. An occurrence is a run of consecutive quarter hours in which the kind held at
+ * some moment: spells within one run are one occurrence, so a window aired for 7 minutes
+ * across the turn of a quarter hour, and so in two quarter hours, counts once, with about 14
+ * minutes.
+ *
+ * ACROSS BUCKETS. A run reaching across the boundary between two buckets or periods is counted
+ * in each it reaches into, and marked continued in every one but the first. Summing adjacent
+ * buckets is then exact: the occurrences over them are sum(count) - sum(continued).
  *
  * @generated from message kusinta.iot.climate.v1.ReasonTally
  */
@@ -1058,21 +1070,32 @@ export declare type ReasonTally = Message<"kusinta.iot.climate.v1.ReasonTally"> 
   kind: ClimateExplanationKind;
 
   /**
-   * The occurrences: runs of consecutive quarter hours of the kind, each counted once. A run
-   * reaching across the start or end of the bucket or period counts once in each it reaches
-   * into, so a tally is never given with seconds and no count.
+   * The occurrences that held within the bucket or period, including those continued from
+   * the one before. At least 1 in every tally given.
    *
    * @generated from field: uint32 count = 2;
    */
   count: number;
 
   /**
-   * The seconds the kind held within the quarter hours of it that fall within the bucket or
-   * period.
+   * The seconds the kind held within the bucket or period. Wall-clock: the union of the
+   * seconds it held on the room and on any floor zone heating it, so at most the bucket's or
+   * period's length, and a room heated by two zones never counts a second twice.
    *
    * @generated from field: uint32 seconds = 3;
    */
   seconds: number;
+
+  /**
+   * Of count, the occurrences that began in the bucket or period before this one, of the same
+   * length, whether or not that one is in the same answer. Only where the recipient may read
+   * that one: a run that began where they may not — before their residency, before the room
+   * joined their home — counts as beginning in this one, so continued tells nothing of a time
+   * they may not read.
+   *
+   * @generated from field: uint32 continued = 4;
+   */
+  continued: number;
 };
 
 /**
@@ -1080,6 +1103,101 @@ export declare type ReasonTally = Message<"kusinta.iot.climate.v1.ReasonTally"> 
  * Use `create(ReasonTallySchema)` to create a new message.
  */
 export declare const ReasonTallySchema: GenMessage<ReasonTally>;
+
+/**
+ * One period of a room's reason summary (RoomReasonSummary).
+ *
+ * @generated from message kusinta.iot.climate.v1.RoomReasonPeriod
+ */
+export declare type RoomReasonPeriod = Message<"kusinta.iot.climate.v1.RoomReasonPeriod"> & {
+  /**
+   * The period, half-open: starts_at <= t < ends_at.
+   *
+   * @generated from field: google.protobuf.Timestamp starts_at = 1;
+   */
+  startsAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp ends_at = 2;
+   */
+  endsAt?: Timestamp | undefined;
+
+  /**
+   * How far the tallies reach: the end of the last quarter hour counted. Equal to ends_at for a
+   * period that has closed; earlier for the period running now, which is given as far as the
+   * quarter hours made so far.
+   *
+   * @generated from field: google.protobuf.Timestamp counted_to = 3;
+   */
+  countedTo?: Timestamp | undefined;
+
+  /**
+   * The exception kinds that held in the period, each kind once, in no particular order. Empty
+   * where none held.
+   *
+   * @generated from field: repeated kusinta.iot.climate.v1.ReasonTally reasons = 4;
+   */
+  reasons: ReasonTally[];
+};
+
+/**
+ * Describes the message kusinta.iot.climate.v1.RoomReasonPeriod.
+ * Use `create(RoomReasonPeriodSchema)` to create a new message.
+ */
+export declare const RoomReasonPeriodSchema: GenMessage<RoomReasonPeriod>;
+
+/**
+ * REASON SUMMARIES (webrtc.v1.GetRoomReasonSummary). One room's exception reasons as tallies
+ * over local days, weeks or months, cut as ClimateSummaryPeriod says, in the building's time
+ * zone. Made from the room's quarter hours while it was in the home, and part of the room's
+ * history (webrtc.v1 household.proto, CLIMATE HISTORY), erased with it.
+ *
+ * Kept, as tallies after the room's quarter hours and hours are gone: days and weeks for 25
+ * months, months for 60 months.
+ *
+ * WHO SEES THEM: the residents of the home the room is in, only. Never under a commissioning
+ * grant, never service, never a party outside the home, and not made for a room outside homes.
+ *
+ * A room's reason summary at one period length, in reply to webrtc.v1.GetRoomReasonSummary.
+ *
+ * @generated from message kusinta.iot.climate.v1.RoomReasonSummary
+ */
+export declare type RoomReasonSummary = Message<"kusinta.iot.climate.v1.RoomReasonSummary"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId room_id = 1;
+   */
+  roomId?: SpaceId | undefined;
+
+  /**
+   * @generated from field: kusinta.iot.climate.v1.ClimateSummaryPeriod period = 2;
+   */
+  period: ClimateSummaryPeriod;
+
+  /**
+   * The start of the earliest period the gateway still holds for the room at this length that
+   * the recipient may read: no period that began before the start of their current residency,
+   * nor before the room last joined their home, is given. Always set: where none is held, it
+   * is the start of the period running now.
+   *
+   * @generated from field: google.protobuf.Timestamp kept_from = 3;
+   */
+  keptFrom?: Timestamp | undefined;
+
+  /**
+   * The periods within the requested range, in order of starts_at, the period running now
+   * last where it is within it. A period within the range not among them is one the gateway
+   * holds nothing for: no quarter hour of it was counted.
+   *
+   * @generated from field: repeated kusinta.iot.climate.v1.RoomReasonPeriod periods = 4;
+   */
+  periods: RoomReasonPeriod[];
+};
+
+/**
+ * Describes the message kusinta.iot.climate.v1.RoomReasonSummary.
+ * Use `create(RoomReasonSummarySchema)` to create a new message.
+ */
+export declare const RoomReasonSummarySchema: GenMessage<RoomReasonSummary>;
 
 /**
  * A room's history at one resolution, in reply to GetRoomHistory.
@@ -1432,18 +1550,6 @@ export declare type ClimatePeriodMean = Message<"kusinta.iot.climate.v1.ClimateP
    * @generated from field: uint32 rooms = 8;
    */
   rooms: number;
-
-  /**
-   * The exception kinds that held the apartment's heating over the period, each kind once, in
-   * no particular order (ReasonTally): summed over its rooms, each room's from its own quarter
-   * hours while it was in the apartment, so a floor zone heating two rooms counts in each.
-   * Given to the apartment's residents only, and only over periods they may read; empty for
-   * anyone else — never under a commissioning grant, never to service — and where nothing was
-   * tallied.
-   *
-   * @generated from field: repeated kusinta.iot.climate.v1.ReasonTally reasons = 9;
-   */
-  reasons: ReasonTally[];
 };
 
 /**
@@ -1768,14 +1874,15 @@ export declare const RoomPlanningSchema: GenEnum<RoomPlanning>;
  * VISIBILITY. The gateway filters before it sends, and an app drops on arrival any kind its
  * role may not receive, never storing it to hide later:
  *   * a home's residents receive every kind, for the rooms of their home;
- *   * a recipient holding a commissioning grant on the home (commissioning.v1
- *     CommissioningGrant) receives only ZONE_TEST, TIME_SHARE, ON_OFF_NO_MODEL,
+ *   * a recipient who is not a resident of the home and holds a commissioning grant on it
+ *     (commissioning.v1 CommissioningGrant) receives only ZONE_TEST, TIME_SHARE, ON_OFF_NO_MODEL,
  *     AT_REST_NOT_DRIVEN, KEPT_ON_FOR_PUMP and NO_READING, each with the FLOOR_ZONE subject
  *     alone: how the zones it commissions are driven, never why the household's rooms are
  *     where they are;
  *   * service roles receive none (RoomClimate.state_withheld).
- * Outside homes, a room's explanations go to whoever is sent its climate. A kind added later is given to a recipient holding a commissioning grant only where its
- * comment says so.
+ * Outside homes, a room's explanations go to whoever is sent its climate. A kind added
+ * later is given to a recipient holding a commissioning grant only where its comment says
+ * so.
  *
  * @generated from enum kusinta.iot.climate.v1.ClimateExplanationKind
  */

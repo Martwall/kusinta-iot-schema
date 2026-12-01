@@ -482,6 +482,15 @@ const HouseholdExport$json = {
       '9': 0,
       '10': 'energyPriceAdder'
     },
+    {
+      '1': 'room_reasons',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.climate.v1.RoomReasonSummary',
+      '9': 0,
+      '10': 'roomReasons'
+    },
     {'1': 'next_part_token', '3': 7, '4': 1, '5': 9, '10': 'nextPartToken'},
   ],
   '8': [
@@ -502,5 +511,6 @@ final $typed_data.Uint8List householdExportDescriptor = $convert.base64Decode(
     'dC5oZWF0aW5nLnYxLkhlYXRpbmdMYXlvdXRIAFIHaGVhdGluZxJLCgtoZWF0X2Jsb2NrcxgIIA'
     'EoCzIoLmt1c2ludGEuaW90LmhlYXRpbmcudjEuSGVhdEJsb2NrSGlzdG9yeUgAUgpoZWF0Qmxv'
     'Y2tzElgKEmVuZXJneV9wcmljZV9hZGRlchgJIAEoCzIoLmt1c2ludGEuaW90LmhlYXRpbmcudj'
-    'EuRW5lcmd5UHJpY2VBZGRlckgAUhBlbmVyZ3lQcmljZUFkZGVyEiYKD25leHRfcGFydF90b2tl'
-    'bhgHIAEoCVINbmV4dFBhcnRUb2tlbkIGCgRwYXJ0');
+    'EuRW5lcmd5UHJpY2VBZGRlckgAUhBlbmVyZ3lQcmljZUFkZGVyEk4KDHJvb21fcmVhc29ucxgK'
+    'IAEoCzIpLmt1c2ludGEuaW90LmNsaW1hdGUudjEuUm9vbVJlYXNvblN1bW1hcnlIAFILcm9vbV'
+    'JlYXNvbnMSJgoPbmV4dF9wYXJ0X3Rva2VuGAcgASgJUg1uZXh0UGFydFRva2VuQgYKBHBhcnQ=');

@@ -273,7 +273,9 @@ option optimize_for = SPEED;
 //   * the history of each room while it was in the home, at every resolution
 //     (climate.v1.RoomHistory): an hour partly recorded in the home included, and a room that
 //     has since left the home included. Its floor-zone duty
-//     (RoomHistorySample.floor_heating_seconds) is part of it, as the room's heating record;
+//     (RoomHistorySample.floor_heating_seconds) is part of it, as the room's heating record,
+//     and so are the reasons its heating was where it was (RoomHistorySample REASONS), with
+//     their tallies over days, weeks and months (climate.v1.RoomReasonSummary);
 //   * the apartment's climate summaries, every period of every length
 //     (climate.v1.ApartmentClimateSummary);
 //   * the home's device events (device.v1.DeviceEvent): setpoint changes, window and door
@@ -630,6 +632,10 @@ message HouseholdExport {
 
     // The home's energy price adder (GetEnergyPriceAdder), whether stated or the default.
     kusinta.iot.heating.v1.EnergyPriceAdder energy_price_adder = 9;
+
+    // One room's reason summary over one period length (GetRoomReasonSummary): one part for
+    // each of DAY, WEEK and MONTH of each room, the period running now included.
+    kusinta.iot.climate.v1.RoomReasonSummary room_reasons = 10;
   }
 
   // The token to ask for the next part with; empty on the last.

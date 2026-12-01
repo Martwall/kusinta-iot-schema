@@ -1169,6 +1169,7 @@ enum HouseholdExport_Part {
   heating,
   heatBlocks,
   energyPriceAdder,
+  roomReasons,
   notSet
 }
 
@@ -1186,6 +1187,7 @@ class HouseholdExport extends $pb.GeneratedMessage {
     $core.String? nextPartToken,
     $4.HeatBlockHistory? heatBlocks,
     $4.EnergyPriceAdder? energyPriceAdder,
+    $2.RoomReasonSummary? roomReasons,
   }) {
     final result = create();
     if (homeId != null) result.homeId = homeId;
@@ -1197,6 +1199,7 @@ class HouseholdExport extends $pb.GeneratedMessage {
     if (nextPartToken != null) result.nextPartToken = nextPartToken;
     if (heatBlocks != null) result.heatBlocks = heatBlocks;
     if (energyPriceAdder != null) result.energyPriceAdder = energyPriceAdder;
+    if (roomReasons != null) result.roomReasons = roomReasons;
     return result;
   }
 
@@ -1218,6 +1221,7 @@ class HouseholdExport extends $pb.GeneratedMessage {
     6: HouseholdExport_Part.heating,
     8: HouseholdExport_Part.heatBlocks,
     9: HouseholdExport_Part.energyPriceAdder,
+    10: HouseholdExport_Part.roomReasons,
     0: HouseholdExport_Part.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -1225,7 +1229,7 @@ class HouseholdExport extends $pb.GeneratedMessage {
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
       createEmptyInstance: create)
-    ..oo(0, [2, 3, 4, 5, 6, 8, 9])
+    ..oo(0, [2, 3, 4, 5, 6, 8, 9, 10])
     ..aOM<$0.SpaceId>(1, _omitFieldNames ? '' : 'homeId',
         subBuilder: $0.SpaceId.create)
     ..aOM<$2.RoomClimateList>(2, _omitFieldNames ? '' : 'roomClimates',
@@ -1244,6 +1248,8 @@ class HouseholdExport extends $pb.GeneratedMessage {
         subBuilder: $4.HeatBlockHistory.create)
     ..aOM<$4.EnergyPriceAdder>(9, _omitFieldNames ? '' : 'energyPriceAdder',
         subBuilder: $4.EnergyPriceAdder.create)
+    ..aOM<$2.RoomReasonSummary>(10, _omitFieldNames ? '' : 'roomReasons',
+        subBuilder: $2.RoomReasonSummary.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1381,6 +1387,19 @@ class HouseholdExport extends $pb.GeneratedMessage {
   void clearEnergyPriceAdder() => $_clearField(9);
   @$pb.TagNumber(9)
   $4.EnergyPriceAdder ensureEnergyPriceAdder() => $_ensure(8);
+
+  /// One room's reason summary over one period length (GetRoomReasonSummary): one part for
+  /// each of DAY, WEEK and MONTH of each room, the period running now included.
+  @$pb.TagNumber(10)
+  $2.RoomReasonSummary get roomReasons => $_getN(9);
+  @$pb.TagNumber(10)
+  set roomReasons($2.RoomReasonSummary value) => $_setField(10, value);
+  @$pb.TagNumber(10)
+  $core.bool hasRoomReasons() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearRoomReasons() => $_clearField(10);
+  @$pb.TagNumber(10)
+  $2.RoomReasonSummary ensureRoomReasons() => $_ensure(9);
 }
 
 const $core.bool _omitFieldNames =

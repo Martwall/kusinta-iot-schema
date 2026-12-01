@@ -3228,6 +3228,129 @@ class GetRoomHistory extends $pb.GeneratedMessage {
   void clearResolution() => $_clearField(4);
 }
 
+/// Reads a room's exception reasons as tallies over local days, weeks or months, answered with a
+/// climate.v1.RoomReasonSummary (REASON SUMMARIES there). Needs READ on the room. Refused while
+/// the building's time zone (Space.time_zone) is unknown, since periods are cut at its midnights.
+///
+/// The range is half-open over the periods' starts: a period is returned when from_time <=
+/// starts_at < to_time. Unset from_time means kept_from; unset to_time means now, so the period
+/// running now is included. Both are clamped to [kept_from, now]. Every period in the range is
+/// given in one answer: none is capped.
+///
+/// A room in a home only, read by its residents only, and only for periods that began in their
+/// current residency. Anyone else — a caller who reaches the room as service, or under a
+/// commissioning grant without being one of its residents — is refused as NOT_ENTITLED, as is a
+/// room outside homes, with the same metadata as a room that does not exist.
+class GetRoomReasonSummary extends $pb.GeneratedMessage {
+  factory GetRoomReasonSummary({
+    $0.SpaceId? roomId,
+    $5.ClimateSummaryPeriod? period,
+    $2.Timestamp? fromTime,
+    $2.Timestamp? toTime,
+  }) {
+    final result = create();
+    if (roomId != null) result.roomId = roomId;
+    if (period != null) result.period = period;
+    if (fromTime != null) result.fromTime = fromTime;
+    if (toTime != null) result.toTime = toTime;
+    return result;
+  }
+
+  GetRoomReasonSummary._();
+
+  factory GetRoomReasonSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory GetRoomReasonSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetRoomReasonSummary',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOM<$0.SpaceId>(1, _omitFieldNames ? '' : 'roomId',
+        subBuilder: $0.SpaceId.create)
+    ..e<$5.ClimateSummaryPeriod>(
+        2, _omitFieldNames ? '' : 'period', $pb.PbFieldType.OE,
+        defaultOrMaker:
+            $5.ClimateSummaryPeriod.CLIMATE_SUMMARY_PERIOD_UNSPECIFIED,
+        valueOf: $5.ClimateSummaryPeriod.valueOf,
+        enumValues: $5.ClimateSummaryPeriod.values)
+    ..aOM<$2.Timestamp>(3, _omitFieldNames ? '' : 'fromTime',
+        subBuilder: $2.Timestamp.create)
+    ..aOM<$2.Timestamp>(4, _omitFieldNames ? '' : 'toTime',
+        subBuilder: $2.Timestamp.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetRoomReasonSummary clone() =>
+      GetRoomReasonSummary()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetRoomReasonSummary copyWith(void Function(GetRoomReasonSummary) updates) =>
+      super.copyWith((message) => updates(message as GetRoomReasonSummary))
+          as GetRoomReasonSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static GetRoomReasonSummary create() => GetRoomReasonSummary._();
+  @$core.override
+  GetRoomReasonSummary createEmptyInstance() => create();
+  static $pb.PbList<GetRoomReasonSummary> createRepeated() =>
+      $pb.PbList<GetRoomReasonSummary>();
+  @$core.pragma('dart2js:noInline')
+  static GetRoomReasonSummary getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetRoomReasonSummary>(create);
+  static GetRoomReasonSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.SpaceId get roomId => $_getN(0);
+  @$pb.TagNumber(1)
+  set roomId($0.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRoomId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRoomId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.SpaceId ensureRoomId() => $_ensure(0);
+
+  /// DAY, WEEK or MONTH; unset, or one the gateway does not give, is refused as
+  /// INVALID_REQUEST.
+  @$pb.TagNumber(2)
+  $5.ClimateSummaryPeriod get period => $_getN(1);
+  @$pb.TagNumber(2)
+  set period($5.ClimateSummaryPeriod value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPeriod() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPeriod() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $2.Timestamp get fromTime => $_getN(2);
+  @$pb.TagNumber(3)
+  set fromTime($2.Timestamp value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasFromTime() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearFromTime() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $2.Timestamp ensureFromTime() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  $2.Timestamp get toTime => $_getN(3);
+  @$pb.TagNumber(4)
+  set toTime($2.Timestamp value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasToTime() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearToTime() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $2.Timestamp ensureToTime() => $_ensure(3);
+}
+
 /// Reads a heat source's history at one resolution, answered with a climate.v1.PlantHistory, as
 /// GetRoomHistory reads a room's: the same range, clamping, paging and choice of resolution.
 /// Whose buckets the caller is given is as climate.v1.PlantHistory says: a home's plant to its
@@ -8290,6 +8413,7 @@ enum ManagementRequest_Request {
   setHeatCurveUpdateMode,
   getBuildingRoomLimits,
   setBuildingRoomLimits,
+  getRoomReasonSummary,
   notSet
 }
 
@@ -8390,6 +8514,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
     SetHeatCurveUpdateMode? setHeatCurveUpdateMode,
     GetBuildingRoomLimits? getBuildingRoomLimits,
     SetBuildingRoomLimits? setBuildingRoomLimits,
+    GetRoomReasonSummary? getRoomReasonSummary,
   }) {
     final result = create();
     if (createSpace != null) result.createSpace = createSpace;
@@ -8529,6 +8654,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
       result.getBuildingRoomLimits = getBuildingRoomLimits;
     if (setBuildingRoomLimits != null)
       result.setBuildingRoomLimits = setBuildingRoomLimits;
+    if (getRoomReasonSummary != null)
+      result.getRoomReasonSummary = getRoomReasonSummary;
     return result;
   }
 
@@ -8637,6 +8764,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
     92: ManagementRequest_Request.setHeatCurveUpdateMode,
     93: ManagementRequest_Request.getBuildingRoomLimits,
     94: ManagementRequest_Request.setBuildingRoomLimits,
+    95: ManagementRequest_Request.getRoomReasonSummary,
     0: ManagementRequest_Request.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -8738,7 +8866,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
       91,
       92,
       93,
-      94
+      94,
+      95
     ])
     ..aOM<CreateSpace>(1, _omitFieldNames ? '' : 'createSpace',
         subBuilder: CreateSpace.create)
@@ -8960,6 +9089,9 @@ class ManagementRequest extends $pb.GeneratedMessage {
     ..aOM<SetBuildingRoomLimits>(
         94, _omitFieldNames ? '' : 'setBuildingRoomLimits',
         subBuilder: SetBuildingRoomLimits.create)
+    ..aOM<GetRoomReasonSummary>(
+        95, _omitFieldNames ? '' : 'getRoomReasonSummary',
+        subBuilder: GetRoomReasonSummary.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -10071,6 +10203,18 @@ class ManagementRequest extends $pb.GeneratedMessage {
   void clearSetBuildingRoomLimits() => $_clearField(94);
   @$pb.TagNumber(94)
   SetBuildingRoomLimits ensureSetBuildingRoomLimits() => $_ensure(93);
+
+  /// A room's reasons over days, weeks or months; see GetRoomReasonSummary.
+  @$pb.TagNumber(95)
+  GetRoomReasonSummary get getRoomReasonSummary => $_getN(94);
+  @$pb.TagNumber(95)
+  set getRoomReasonSummary(GetRoomReasonSummary value) => $_setField(95, value);
+  @$pb.TagNumber(95)
+  $core.bool hasGetRoomReasonSummary() => $_has(94);
+  @$pb.TagNumber(95)
+  void clearGetRoomReasonSummary() => $_clearField(95);
+  @$pb.TagNumber(95)
+  GetRoomReasonSummary ensureGetRoomReasonSummary() => $_ensure(94);
 }
 
 const $core.bool _omitFieldNames =

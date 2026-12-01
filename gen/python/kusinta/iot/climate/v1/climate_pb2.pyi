@@ -368,14 +368,40 @@ class RoomHistorySample(_message.Message):
     def __init__(self, at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., measured_centidegrees: _Optional[int] = ..., target_centidegrees: _Optional[int] = ..., effective_target_centidegrees: _Optional[int] = ..., valve_open_permille: _Optional[int] = ..., valve_open_seconds: _Optional[int] = ..., floor_heating_seconds: _Optional[int] = ..., valve_probe_centidegrees: _Optional[int] = ..., dominant_floor_zone_reason: _Optional[_Union[ClimateExplanationKind, str]] = ..., dominant_room_reason: _Optional[_Union[ClimateExplanationKind, str]] = ..., reasons: _Optional[_Iterable[_Union[ReasonTally, _Mapping]]] = ...) -> None: ...
 
 class ReasonTally(_message.Message):
-    __slots__ = ("kind", "count", "seconds")
+    __slots__ = ("kind", "count", "seconds", "continued")
     KIND_FIELD_NUMBER: _ClassVar[int]
     COUNT_FIELD_NUMBER: _ClassVar[int]
     SECONDS_FIELD_NUMBER: _ClassVar[int]
+    CONTINUED_FIELD_NUMBER: _ClassVar[int]
     kind: ClimateExplanationKind
     count: int
     seconds: int
-    def __init__(self, kind: _Optional[_Union[ClimateExplanationKind, str]] = ..., count: _Optional[int] = ..., seconds: _Optional[int] = ...) -> None: ...
+    continued: int
+    def __init__(self, kind: _Optional[_Union[ClimateExplanationKind, str]] = ..., count: _Optional[int] = ..., seconds: _Optional[int] = ..., continued: _Optional[int] = ...) -> None: ...
+
+class RoomReasonPeriod(_message.Message):
+    __slots__ = ("starts_at", "ends_at", "counted_to", "reasons")
+    STARTS_AT_FIELD_NUMBER: _ClassVar[int]
+    ENDS_AT_FIELD_NUMBER: _ClassVar[int]
+    COUNTED_TO_FIELD_NUMBER: _ClassVar[int]
+    REASONS_FIELD_NUMBER: _ClassVar[int]
+    starts_at: _timestamp_pb2.Timestamp
+    ends_at: _timestamp_pb2.Timestamp
+    counted_to: _timestamp_pb2.Timestamp
+    reasons: _containers.RepeatedCompositeFieldContainer[ReasonTally]
+    def __init__(self, starts_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., counted_to: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., reasons: _Optional[_Iterable[_Union[ReasonTally, _Mapping]]] = ...) -> None: ...
+
+class RoomReasonSummary(_message.Message):
+    __slots__ = ("room_id", "period", "kept_from", "periods")
+    ROOM_ID_FIELD_NUMBER: _ClassVar[int]
+    PERIOD_FIELD_NUMBER: _ClassVar[int]
+    KEPT_FROM_FIELD_NUMBER: _ClassVar[int]
+    PERIODS_FIELD_NUMBER: _ClassVar[int]
+    room_id: _identity_pb2.SpaceId
+    period: ClimateSummaryPeriod
+    kept_from: _timestamp_pb2.Timestamp
+    periods: _containers.RepeatedCompositeFieldContainer[RoomReasonPeriod]
+    def __init__(self, room_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., period: _Optional[_Union[ClimateSummaryPeriod, str]] = ..., kept_from: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., periods: _Optional[_Iterable[_Union[RoomReasonPeriod, _Mapping]]] = ...) -> None: ...
 
 class RoomHistory(_message.Message):
     __slots__ = ("room_id", "kept_from", "samples", "resolution", "covered_from", "covered_to")
@@ -450,7 +476,7 @@ class PlantHistory(_message.Message):
     def __init__(self, plant_id: _Optional[str] = ..., kept_from: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., samples: _Optional[_Iterable[_Union[PlantHistorySample, _Mapping]]] = ..., resolution: _Optional[_Union[RoomHistoryResolution, str]] = ..., covered_from: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., covered_to: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class ClimatePeriodMean(_message.Message):
-    __slots__ = ("starts_at", "ends_at", "measured_centidegrees", "target_centidegrees", "measured_coverage_permille", "target_coverage_permille", "rooms_measured", "rooms", "reasons")
+    __slots__ = ("starts_at", "ends_at", "measured_centidegrees", "target_centidegrees", "measured_coverage_permille", "target_coverage_permille", "rooms_measured", "rooms")
     STARTS_AT_FIELD_NUMBER: _ClassVar[int]
     ENDS_AT_FIELD_NUMBER: _ClassVar[int]
     MEASURED_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
@@ -459,7 +485,6 @@ class ClimatePeriodMean(_message.Message):
     TARGET_COVERAGE_PERMILLE_FIELD_NUMBER: _ClassVar[int]
     ROOMS_MEASURED_FIELD_NUMBER: _ClassVar[int]
     ROOMS_FIELD_NUMBER: _ClassVar[int]
-    REASONS_FIELD_NUMBER: _ClassVar[int]
     starts_at: _timestamp_pb2.Timestamp
     ends_at: _timestamp_pb2.Timestamp
     measured_centidegrees: int
@@ -468,8 +493,7 @@ class ClimatePeriodMean(_message.Message):
     target_coverage_permille: int
     rooms_measured: int
     rooms: int
-    reasons: _containers.RepeatedCompositeFieldContainer[ReasonTally]
-    def __init__(self, starts_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., measured_centidegrees: _Optional[int] = ..., target_centidegrees: _Optional[int] = ..., measured_coverage_permille: _Optional[int] = ..., target_coverage_permille: _Optional[int] = ..., rooms_measured: _Optional[int] = ..., rooms: _Optional[int] = ..., reasons: _Optional[_Iterable[_Union[ReasonTally, _Mapping]]] = ...) -> None: ...
+    def __init__(self, starts_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., measured_centidegrees: _Optional[int] = ..., target_centidegrees: _Optional[int] = ..., measured_coverage_permille: _Optional[int] = ..., target_coverage_permille: _Optional[int] = ..., rooms_measured: _Optional[int] = ..., rooms: _Optional[int] = ...) -> None: ...
 
 class ApartmentClimateSummary(_message.Message):
     __slots__ = ("apartment_id", "period", "weighting", "kept_from", "periods")
