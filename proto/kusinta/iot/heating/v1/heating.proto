@@ -2169,6 +2169,31 @@ message HeatCurveApplied {
 
   // What was found otherwise, where MISMATCH: each setting once.
   repeated HeatCurveMismatch mismatches = 10;
+
+  // How the gateway will confirm this change (APPLYING), set when it is applied, so that a
+  // client can say so before the verification ends. UNSPECIFIED only from a gateway that
+  // predates this field.
+  HeatCurveConfirmBy confirms_by = 11;
+}
+
+// How the gateway will confirm an applied curve (HeatCurveApplied.confirms_by): what it expects
+// to verify it by, where HeatCurveVerifiedBy says what it was verified by. A closed list that
+// grows only by a release of this schema.
+enum HeatCurveConfirmBy {
+  // Not stated, or a value this client's schema does not know: a client says nothing of how
+  // the change will be confirmed.
+  HEAT_CURVE_CONFIRM_BY_UNSPECIFIED = 0;
+
+  // From the heat source's curve settings, read back where it reports them.
+  HEAT_CURVE_CONFIRM_BY_READ_BACK = 1;
+
+  // From the supply temperature against the curve applied, at the outdoor temperatures seen
+  // since: calculated where the heat source reports it, else measured.
+  HEAT_CURVE_CONFIRM_BY_SUPPLY = 2;
+
+  // It cannot be confirmed: neither read back nor measurable (HeatCurveVerification
+  // UNVERIFIABLE). The person checks the heat source's own display.
+  HEAT_CURVE_CONFIRM_BY_NONE = 3;
 }
 
 // ROOM TARGETS (HeatCurveView.room_target_suggestions). Where the zone that limits a band does so

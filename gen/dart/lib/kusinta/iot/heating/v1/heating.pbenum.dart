@@ -980,5 +980,47 @@ class HeatCurveMismatchKind extends $pb.ProtobufEnum {
   const HeatCurveMismatchKind._(super.value, super.name);
 }
 
+/// How the gateway will confirm an applied curve (HeatCurveApplied.confirms_by): what it expects
+/// to verify it by, where HeatCurveVerifiedBy says what it was verified by. A closed list that
+/// grows only by a release of this schema.
+class HeatCurveConfirmBy extends $pb.ProtobufEnum {
+  /// Not stated, or a value this client's schema does not know: a client says nothing of how
+  /// the change will be confirmed.
+  static const HeatCurveConfirmBy HEAT_CURVE_CONFIRM_BY_UNSPECIFIED =
+      HeatCurveConfirmBy._(
+          0, _omitEnumNames ? '' : 'HEAT_CURVE_CONFIRM_BY_UNSPECIFIED');
+
+  /// From the heat source's curve settings, read back where it reports them.
+  static const HeatCurveConfirmBy HEAT_CURVE_CONFIRM_BY_READ_BACK =
+      HeatCurveConfirmBy._(
+          1, _omitEnumNames ? '' : 'HEAT_CURVE_CONFIRM_BY_READ_BACK');
+
+  /// From the supply temperature against the curve applied, at the outdoor temperatures seen
+  /// since: calculated where the heat source reports it, else measured.
+  static const HeatCurveConfirmBy HEAT_CURVE_CONFIRM_BY_SUPPLY =
+      HeatCurveConfirmBy._(
+          2, _omitEnumNames ? '' : 'HEAT_CURVE_CONFIRM_BY_SUPPLY');
+
+  /// It cannot be confirmed: neither read back nor measurable (HeatCurveVerification
+  /// UNVERIFIABLE). The person checks the heat source's own display.
+  static const HeatCurveConfirmBy HEAT_CURVE_CONFIRM_BY_NONE =
+      HeatCurveConfirmBy._(
+          3, _omitEnumNames ? '' : 'HEAT_CURVE_CONFIRM_BY_NONE');
+
+  static const $core.List<HeatCurveConfirmBy> values = <HeatCurveConfirmBy>[
+    HEAT_CURVE_CONFIRM_BY_UNSPECIFIED,
+    HEAT_CURVE_CONFIRM_BY_READ_BACK,
+    HEAT_CURVE_CONFIRM_BY_SUPPLY,
+    HEAT_CURVE_CONFIRM_BY_NONE,
+  ];
+
+  static final $core.List<HeatCurveConfirmBy?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 3);
+  static HeatCurveConfirmBy? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const HeatCurveConfirmBy._(super.value, super.name);
+}
+
 const $core.bool _omitEnumNames =
     $core.bool.fromEnvironment('protobuf.omit_enum_names');

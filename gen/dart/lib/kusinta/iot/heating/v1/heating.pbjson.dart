@@ -393,6 +393,23 @@ final $typed_data.Uint8List heatCurveMismatchKindDescriptor = $convert.base64Dec
     'VBVF9DVVJWRV9NSVNNQVRDSF9LSU5EX0JFTkRfTk9UX05FVVRSQUwQBhIrCidIRUFUX0NVUlZF'
     'X01JU01BVENIX0tJTkRfTlVNQkVSRURfQ1VSVkUQBw==');
 
+@$core.Deprecated('Use heatCurveConfirmByDescriptor instead')
+const HeatCurveConfirmBy$json = {
+  '1': 'HeatCurveConfirmBy',
+  '2': [
+    {'1': 'HEAT_CURVE_CONFIRM_BY_UNSPECIFIED', '2': 0},
+    {'1': 'HEAT_CURVE_CONFIRM_BY_READ_BACK', '2': 1},
+    {'1': 'HEAT_CURVE_CONFIRM_BY_SUPPLY', '2': 2},
+    {'1': 'HEAT_CURVE_CONFIRM_BY_NONE', '2': 3},
+  ],
+};
+
+/// Descriptor for `HeatCurveConfirmBy`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List heatCurveConfirmByDescriptor = $convert.base64Decode(
+    'ChJIZWF0Q3VydmVDb25maXJtQnkSJQohSEVBVF9DVVJWRV9DT05GSVJNX0JZX1VOU1BFQ0lGSU'
+    'VEEAASIwofSEVBVF9DVVJWRV9DT05GSVJNX0JZX1JFQURfQkFDSxABEiAKHEhFQVRfQ1VSVkVf'
+    'Q09ORklSTV9CWV9TVVBQTFkQAhIeChpIRUFUX0NVUlZFX0NPTkZJUk1fQllfTk9ORRAD');
+
 @$core.Deprecated('Use deviceAttributeDescriptor instead')
 const DeviceAttribute$json = {
   '1': 'DeviceAttribute',
@@ -2796,6 +2813,14 @@ const HeatCurveApplied$json = {
       '6': '.kusinta.iot.heating.v1.HeatCurveMismatch',
       '10': 'mismatches'
     },
+    {
+      '1': 'confirms_by',
+      '3': 11,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.heating.v1.HeatCurveConfirmBy',
+      '10': 'confirmsBy'
+    },
   ],
 };
 
@@ -2812,7 +2837,9 @@ final $typed_data.Uint8List heatCurveAppliedDescriptor = $convert.base64Decode(
     'dmVyaWZpZWRfYnkYCCABKA4yKy5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkhlYXRDdXJ2ZVZlcm'
     'lmaWVkQnlSCnZlcmlmaWVkQnkSOwoLdmVyaWZpZWRfYXQYCSABKAsyGi5nb29nbGUucHJvdG9i'
     'dWYuVGltZXN0YW1wUgp2ZXJpZmllZEF0EkkKCm1pc21hdGNoZXMYCiADKAsyKS5rdXNpbnRhLm'
-    'lvdC5oZWF0aW5nLnYxLkhlYXRDdXJ2ZU1pc21hdGNoUgptaXNtYXRjaGVz');
+    'lvdC5oZWF0aW5nLnYxLkhlYXRDdXJ2ZU1pc21hdGNoUgptaXNtYXRjaGVzEksKC2NvbmZpcm1z'
+    'X2J5GAsgASgOMioua3VzaW50YS5pb3QuaGVhdGluZy52MS5IZWF0Q3VydmVDb25maXJtQnlSCm'
+    'NvbmZpcm1zQnk=');
 
 @$core.Deprecated('Use heatCurveRoomTargetSuggestionDescriptor instead')
 const HeatCurveRoomTargetSuggestion$json = {

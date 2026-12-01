@@ -252,7 +252,8 @@ export declare type RoomClimate = Message<"kusinta.iot.climate.v1.RoomClimate"> 
    * ends_at. Empty: nothing beyond the target and condition needs explaining.
    *
    * A window, a lost sensor and the rest of RoomClimateCondition are told by condition and
-   * never repeated here; a target a person set is told by target_change and
+   * never repeated here — CLIMATE_EXPLANATION_KIND_WINDOW_OPEN tells what heating does about
+   * an open window, not that it is open; a target a person set is told by target_change and
    * target_held_until; whether the room is planned for at all is told by planning — one
    * fact, one place.
    *
@@ -756,6 +757,9 @@ export declare const OuterLimitClampSchema: GenMessage<OuterLimitClamp>;
  */
 export declare type ClimateExplanation = Message<"kusinta.iot.climate.v1.ClimateExplanation"> & {
   /**
+   * An app shows nothing for a kind it does not know, rather than guessing: a kind added
+   * later reaches an older app as nothing.
+   *
    * @generated from field: kusinta.iot.climate.v1.ClimateExplanationKind kind = 1;
    */
   kind: ClimateExplanationKind;
@@ -780,6 +784,25 @@ export declare type ClimateExplanation = Message<"kusinta.iot.climate.v1.Climate
    * @generated from field: google.protobuf.Timestamp ends_at = 3;
    */
   endsAt?: Timestamp | undefined;
+
+  /**
+   * When the cause began holding, as the gateway saw it. Set on every explanation the gateway
+   * sends; unset only from a gateway that predates this field. A cause that ends and starts
+   * again begins anew. A TIME_SHARE explanation gives when the zone was first heated by share
+   * without a break, not the current cycle's start.
+   *
+   * @generated from field: google.protobuf.Timestamp started_at = 4;
+   */
+  startedAt?: Timestamp | undefined;
+
+  /**
+   * The share of the control cycle the zone is heated, in thousandths, 0 to 1000. Meaningful
+   * only for CLIMATE_EXPLANATION_KIND_TIME_SHARE; 0 for every other kind, and read as nothing
+   * there.
+   *
+   * @generated from field: uint32 share_permille = 5;
+   */
+  sharePermille: number;
 };
 
 /**
@@ -982,6 +1005,35 @@ export declare type RoomHistorySample = Message<"kusinta.iot.climate.v1.RoomHist
    * @generated from field: optional sint32 valve_probe_centidegrees = 8;
    */
   valveProbeCentidegrees?: number | undefined;
+
+  /**
+   * A quarter hour: the kind among the FLOOR_ZONE-subject explanations held in the room that
+   * held for the most of the quarter hour's seconds, across every floor zone heating the room,
+   * HEATING_BELOW_TARGET and OFF_AT_TARGET included. A tie goes to the more significant, as
+   * RoomClimate.explanations orders them. UNSPECIFIED where none held, or no floor zone heats
+   * the room. A zone's kinds are counted only where its explanations are sent in this room
+   * (CLIMATE_EXPLANATION_SUBJECT_FLOOR_ZONE).
+   *
+   * @generated from field: kusinta.iot.climate.v1.ClimateExplanationKind dominant_floor_zone_reason = 9;
+   */
+  dominantFloorZoneReason: ClimateExplanationKind;
+
+  /**
+   * A quarter hour: likewise, among the room's ROOM-subject explanations. UNSPECIFIED where
+   * none held.
+   *
+   * @generated from field: kusinta.iot.climate.v1.ClimateExplanationKind dominant_room_reason = 10;
+   */
+  dominantRoomReason: ClimateExplanationKind;
+
+  /**
+   * An hour: the exception kinds of its quarter hours, as ReasonTally counts them, each kind
+   * once, in no particular order. Empty in a quarter hour, and in an hour where no quarter hour
+   * had one.
+   *
+   * @generated from field: repeated kusinta.iot.climate.v1.ReasonTally reasons = 11;
+   */
+  reasons: ReasonTally[];
 };
 
 /**
@@ -989,6 +1041,45 @@ export declare type RoomHistorySample = Message<"kusinta.iot.climate.v1.RoomHist
  * Use `create(RoomHistorySampleSchema)` to create a new message.
  */
 export declare const RoomHistorySampleSchema: GenMessage<RoomHistorySample>;
+
+/**
+ * How often, and for how long, one exception kind held the room's heating over a bucket or a
+ * period. Counted from the quarter hours' dominant kinds (RoomHistorySample
+ * .dominant_floor_zone_reason and .dominant_room_reason): a quarter hour is of a kind when
+ * either is that kind. Exception kinds only: HEATING_BELOW_TARGET and OFF_AT_TARGET, the quiet
+ * working of on/off control, are never tallied. UNSPECIFIED is never tallied either.
+ *
+ * @generated from message kusinta.iot.climate.v1.ReasonTally
+ */
+export declare type ReasonTally = Message<"kusinta.iot.climate.v1.ReasonTally"> & {
+  /**
+   * @generated from field: kusinta.iot.climate.v1.ClimateExplanationKind kind = 1;
+   */
+  kind: ClimateExplanationKind;
+
+  /**
+   * The occurrences: runs of consecutive quarter hours of the kind, each counted once. A run
+   * reaching across the start or end of the bucket or period counts once in each it reaches
+   * into, so a tally is never given with seconds and no count.
+   *
+   * @generated from field: uint32 count = 2;
+   */
+  count: number;
+
+  /**
+   * The seconds the kind held within the quarter hours of it that fall within the bucket or
+   * period.
+   *
+   * @generated from field: uint32 seconds = 3;
+   */
+  seconds: number;
+};
+
+/**
+ * Describes the message kusinta.iot.climate.v1.ReasonTally.
+ * Use `create(ReasonTallySchema)` to create a new message.
+ */
+export declare const ReasonTallySchema: GenMessage<ReasonTally>;
 
 /**
  * A room's history at one resolution, in reply to GetRoomHistory.
@@ -1341,6 +1432,18 @@ export declare type ClimatePeriodMean = Message<"kusinta.iot.climate.v1.ClimateP
    * @generated from field: uint32 rooms = 8;
    */
   rooms: number;
+
+  /**
+   * The exception kinds that held the apartment's heating over the period, each kind once, in
+   * no particular order (ReasonTally): summed over its rooms, each room's from its own quarter
+   * hours while it was in the apartment, so a floor zone heating two rooms counts in each.
+   * Given to the apartment's residents only, and only over periods they may read; empty for
+   * anyone else — never under a commissioning grant, never to service — and where nothing was
+   * tallied.
+   *
+   * @generated from field: repeated kusinta.iot.climate.v1.ReasonTally reasons = 9;
+   */
+  reasons: ReasonTally[];
 };
 
 /**
@@ -1659,6 +1762,21 @@ export declare const RoomPlanningSchema: GenEnum<RoomPlanning>;
  * Below that, its onset and end would track another home's use as it happens, and the
  * room carries no explanation for it.
  *
+ * Each kind says whether it carries ClimateExplanation.ends_at. Unset: it holds while the
+ * room's latest RoomClimate carries it.
+ *
+ * VISIBILITY. The gateway filters before it sends, and an app drops on arrival any kind its
+ * role may not receive, never storing it to hide later:
+ *   * a home's residents receive every kind, for the rooms of their home;
+ *   * a recipient holding a commissioning grant on the home (commissioning.v1
+ *     CommissioningGrant) receives only ZONE_TEST, TIME_SHARE, ON_OFF_NO_MODEL,
+ *     AT_REST_NOT_DRIVEN, KEPT_ON_FOR_PUMP and NO_READING, each with the FLOOR_ZONE subject
+ *     alone: how the zones it commissions are driven, never why the household's rooms are
+ *     where they are;
+ *   * service roles receive none (RoomClimate.state_withheld).
+ * Outside homes, a room's explanations go to whoever is sent its climate. A kind added later is given to a recipient holding a commissioning grant only where its
+ * comment says so.
+ *
  * @generated from enum kusinta.iot.climate.v1.ClimateExplanationKind
  */
 export enum ClimateExplanationKind {
@@ -1751,6 +1869,82 @@ export enum ClimateExplanationKind {
    * @generated from enum value: CLIMATE_EXPLANATION_KIND_OUTSIDE_WINDOW = 10;
    */
   OUTSIDE_WINDOW = 10,
+
+  /**
+   * The zone is under on/off control and heating, because the room that steers it is below
+   * its target. Subjects: FLOOR_ZONE only. ends_at: unset.
+   *
+   * @generated from enum value: CLIMATE_EXPLANATION_KIND_HEATING_BELOW_TARGET = 11;
+   */
+  HEATING_BELOW_TARGET = 11,
+
+  /**
+   * The zone is under on/off control and off, because the room that steers it is at or
+   * above its target. Subjects: FLOOR_ZONE only. ends_at: unset.
+   *
+   * @generated from enum value: CLIMATE_EXPLANATION_KIND_OFF_AT_TARGET = 12;
+   */
+  OFF_AT_TARGET = 12,
+
+  /**
+   * The zone is heated for a share of each control cycle, worked out from a model of the
+   * zone, rather than switched on and off by its room's reading
+   * (ClimateExplanation.share_permille). Subjects: FLOOR_ZONE only. ends_at: the end of the
+   * current cycle; the next cycle's share replaces it.
+   *
+   * @generated from enum value: CLIMATE_EXPLANATION_KIND_TIME_SHARE = 13;
+   */
+  TIME_SHARE = 13,
+
+  /**
+   * The zone is held off for the whole control cycle, because the room that steers it is a
+   * margin above its target. Subjects: FLOOR_ZONE only. ends_at: unset.
+   *
+   * @generated from enum value: CLIMATE_EXPLANATION_KIND_HELD_OFF_ABOVE_TARGET = 14;
+   */
+  HELD_OFF_ABOVE_TARGET = 14,
+
+  /**
+   * The zone is under on/off control because no model of it is trusted yet; once one is,
+   * it may be heated by share (TIME_SHARE). Subjects: FLOOR_ZONE only. ends_at: unset.
+   *
+   * @generated from enum value: CLIMATE_EXPLANATION_KIND_ON_OFF_NO_MODEL = 15;
+   */
+  ON_OFF_NO_MODEL = 15,
+
+  /**
+   * A commissioning test holds the zone (commissioning.v1 CommissioningTest), whatever its
+   * room needs. Subjects: FLOOR_ZONE only. ends_at: when the test ends.
+   *
+   * @generated from enum value: CLIMATE_EXPLANATION_KIND_ZONE_TEST = 16;
+   */
+  ZONE_TEST = 16,
+
+  /**
+   * The zone is kept heating, though its room does not need it, because the circuit's pump
+   * must not run with every zone on it closed (commissioning.v1
+   * "floor.pump_tolerates_all_zones_off"). Subjects: FLOOR_ZONE only. ends_at: unset.
+   *
+   * @generated from enum value: CLIMATE_EXPLANATION_KIND_KEPT_ON_FOR_PUMP = 17;
+   */
+  KEPT_ON_FOR_PUMP = 17,
+
+  /**
+   * The gateway cannot drive the zone's output, so the output is at its rest value, and
+   * that value heats. Subjects: FLOOR_ZONE only. ends_at: unset.
+   *
+   * @generated from enum value: CLIMATE_EXPLANATION_KIND_AT_REST_NOT_DRIVEN = 18;
+   */
+  AT_REST_NOT_DRIVEN = 18,
+
+  /**
+   * Heating is paused because a window or a door is open. RoomClimate.condition tells that
+   * it is open; this tells that heating paused for it. Subjects: FLOOR_ZONE, ROOM. ends_at:
+   * unset.
+   *
+   * @generated from enum value: CLIMATE_EXPLANATION_KIND_WINDOW_OPEN = 19;
+   */
+  WINDOW_OPEN = 19,
 }
 
 /**

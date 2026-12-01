@@ -555,7 +555,8 @@ class RoomClimate extends $pb.GeneratedMessage {
   /// ends_at. Empty: nothing beyond the target and condition needs explaining.
   ///
   /// A window, a lost sensor and the rest of RoomClimateCondition are told by condition and
-  /// never repeated here; a target a person set is told by target_change and
+  /// never repeated here — CLIMATE_EXPLANATION_KIND_WINDOW_OPEN tells what heating does about
+  /// an open window, not that it is open; a target a person set is told by target_change and
   /// target_held_until; whether the room is planned for at all is told by planning — one
   /// fact, one place.
   ///
@@ -1454,11 +1455,15 @@ class ClimateExplanation extends $pb.GeneratedMessage {
     ClimateExplanationKind? kind,
     ClimateExplanationSubject? subject,
     $0.Timestamp? endsAt,
+    $0.Timestamp? startedAt,
+    $core.int? sharePermille,
   }) {
     final result = create();
     if (kind != null) result.kind = kind;
     if (subject != null) result.subject = subject;
     if (endsAt != null) result.endsAt = endsAt;
+    if (startedAt != null) result.startedAt = startedAt;
+    if (sharePermille != null) result.sharePermille = sharePermille;
     return result;
   }
 
@@ -1490,6 +1495,10 @@ class ClimateExplanation extends $pb.GeneratedMessage {
         enumValues: ClimateExplanationSubject.values)
     ..aOM<$0.Timestamp>(3, _omitFieldNames ? '' : 'endsAt',
         subBuilder: $0.Timestamp.create)
+    ..aOM<$0.Timestamp>(4, _omitFieldNames ? '' : 'startedAt',
+        subBuilder: $0.Timestamp.create)
+    ..a<$core.int>(
+        5, _omitFieldNames ? '' : 'sharePermille', $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1513,6 +1522,8 @@ class ClimateExplanation extends $pb.GeneratedMessage {
       $pb.GeneratedMessage.$_defaultFor<ClimateExplanation>(create);
   static ClimateExplanation? _defaultInstance;
 
+  /// An app shows nothing for a kind it does not know, rather than guessing: a kind added
+  /// later reaches an older app as nothing.
   @$pb.TagNumber(1)
   ClimateExplanationKind get kind => $_getN(0);
   @$pb.TagNumber(1)
@@ -1550,6 +1561,33 @@ class ClimateExplanation extends $pb.GeneratedMessage {
   void clearEndsAt() => $_clearField(3);
   @$pb.TagNumber(3)
   $0.Timestamp ensureEndsAt() => $_ensure(2);
+
+  /// When the cause began holding, as the gateway saw it. Set on every explanation the gateway
+  /// sends; unset only from a gateway that predates this field. A cause that ends and starts
+  /// again begins anew. A TIME_SHARE explanation gives when the zone was first heated by share
+  /// without a break, not the current cycle's start.
+  @$pb.TagNumber(4)
+  $0.Timestamp get startedAt => $_getN(3);
+  @$pb.TagNumber(4)
+  set startedAt($0.Timestamp value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasStartedAt() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearStartedAt() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $0.Timestamp ensureStartedAt() => $_ensure(3);
+
+  /// The share of the control cycle the zone is heated, in thousandths, 0 to 1000. Meaningful
+  /// only for CLIMATE_EXPLANATION_KIND_TIME_SHARE; 0 for every other kind, and read as nothing
+  /// there.
+  @$pb.TagNumber(5)
+  $core.int get sharePermille => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set sharePermille($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSharePermille() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSharePermille() => $_clearField(5);
 }
 
 /// A mode on a home ends when whoever switched it on stops being one of its residents: a new
@@ -1810,6 +1848,9 @@ class RoomHistorySample extends $pb.GeneratedMessage {
     $core.int? valveOpenSeconds,
     $core.int? floorHeatingSeconds,
     $core.int? valveProbeCentidegrees,
+    ClimateExplanationKind? dominantFloorZoneReason,
+    ClimateExplanationKind? dominantRoomReason,
+    $core.Iterable<ReasonTally>? reasons,
   }) {
     final result = create();
     if (at != null) result.at = at;
@@ -1825,6 +1866,11 @@ class RoomHistorySample extends $pb.GeneratedMessage {
       result.floorHeatingSeconds = floorHeatingSeconds;
     if (valveProbeCentidegrees != null)
       result.valveProbeCentidegrees = valveProbeCentidegrees;
+    if (dominantFloorZoneReason != null)
+      result.dominantFloorZoneReason = dominantFloorZoneReason;
+    if (dominantRoomReason != null)
+      result.dominantRoomReason = dominantRoomReason;
+    if (reasons != null) result.reasons.addAll(reasons);
     return result;
   }
 
@@ -1858,6 +1904,20 @@ class RoomHistorySample extends $pb.GeneratedMessage {
         7, _omitFieldNames ? '' : 'floorHeatingSeconds', $pb.PbFieldType.OU3)
     ..a<$core.int>(
         8, _omitFieldNames ? '' : 'valveProbeCentidegrees', $pb.PbFieldType.OS3)
+    ..e<ClimateExplanationKind>(
+        9, _omitFieldNames ? '' : 'dominantFloorZoneReason', $pb.PbFieldType.OE,
+        defaultOrMaker:
+            ClimateExplanationKind.CLIMATE_EXPLANATION_KIND_UNSPECIFIED,
+        valueOf: ClimateExplanationKind.valueOf,
+        enumValues: ClimateExplanationKind.values)
+    ..e<ClimateExplanationKind>(
+        10, _omitFieldNames ? '' : 'dominantRoomReason', $pb.PbFieldType.OE,
+        defaultOrMaker:
+            ClimateExplanationKind.CLIMATE_EXPLANATION_KIND_UNSPECIFIED,
+        valueOf: ClimateExplanationKind.valueOf,
+        enumValues: ClimateExplanationKind.values)
+    ..pc<ReasonTally>(11, _omitFieldNames ? '' : 'reasons', $pb.PbFieldType.PM,
+        subBuilder: ReasonTally.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1984,6 +2044,134 @@ class RoomHistorySample extends $pb.GeneratedMessage {
   $core.bool hasValveProbeCentidegrees() => $_has(7);
   @$pb.TagNumber(8)
   void clearValveProbeCentidegrees() => $_clearField(8);
+
+  /// A quarter hour: the kind among the FLOOR_ZONE-subject explanations held in the room that
+  /// held for the most of the quarter hour's seconds, across every floor zone heating the room,
+  /// HEATING_BELOW_TARGET and OFF_AT_TARGET included. A tie goes to the more significant, as
+  /// RoomClimate.explanations orders them. UNSPECIFIED where none held, or no floor zone heats
+  /// the room. A zone's kinds are counted only where its explanations are sent in this room
+  /// (CLIMATE_EXPLANATION_SUBJECT_FLOOR_ZONE).
+  @$pb.TagNumber(9)
+  ClimateExplanationKind get dominantFloorZoneReason => $_getN(8);
+  @$pb.TagNumber(9)
+  set dominantFloorZoneReason(ClimateExplanationKind value) =>
+      $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasDominantFloorZoneReason() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearDominantFloorZoneReason() => $_clearField(9);
+
+  /// A quarter hour: likewise, among the room's ROOM-subject explanations. UNSPECIFIED where
+  /// none held.
+  @$pb.TagNumber(10)
+  ClimateExplanationKind get dominantRoomReason => $_getN(9);
+  @$pb.TagNumber(10)
+  set dominantRoomReason(ClimateExplanationKind value) => $_setField(10, value);
+  @$pb.TagNumber(10)
+  $core.bool hasDominantRoomReason() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearDominantRoomReason() => $_clearField(10);
+
+  /// An hour: the exception kinds of its quarter hours, as ReasonTally counts them, each kind
+  /// once, in no particular order. Empty in a quarter hour, and in an hour where no quarter hour
+  /// had one.
+  @$pb.TagNumber(11)
+  $pb.PbList<ReasonTally> get reasons => $_getList(10);
+}
+
+/// How often, and for how long, one exception kind held the room's heating over a bucket or a
+/// period. Counted from the quarter hours' dominant kinds (RoomHistorySample
+/// .dominant_floor_zone_reason and .dominant_room_reason): a quarter hour is of a kind when
+/// either is that kind. Exception kinds only: HEATING_BELOW_TARGET and OFF_AT_TARGET, the quiet
+/// working of on/off control, are never tallied. UNSPECIFIED is never tallied either.
+class ReasonTally extends $pb.GeneratedMessage {
+  factory ReasonTally({
+    ClimateExplanationKind? kind,
+    $core.int? count,
+    $core.int? seconds,
+  }) {
+    final result = create();
+    if (kind != null) result.kind = kind;
+    if (count != null) result.count = count;
+    if (seconds != null) result.seconds = seconds;
+    return result;
+  }
+
+  ReasonTally._();
+
+  factory ReasonTally.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ReasonTally.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReasonTally',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.climate.v1'),
+      createEmptyInstance: create)
+    ..e<ClimateExplanationKind>(
+        1, _omitFieldNames ? '' : 'kind', $pb.PbFieldType.OE,
+        defaultOrMaker:
+            ClimateExplanationKind.CLIMATE_EXPLANATION_KIND_UNSPECIFIED,
+        valueOf: ClimateExplanationKind.valueOf,
+        enumValues: ClimateExplanationKind.values)
+    ..a<$core.int>(2, _omitFieldNames ? '' : 'count', $pb.PbFieldType.OU3)
+    ..a<$core.int>(3, _omitFieldNames ? '' : 'seconds', $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReasonTally clone() => ReasonTally()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReasonTally copyWith(void Function(ReasonTally) updates) =>
+      super.copyWith((message) => updates(message as ReasonTally))
+          as ReasonTally;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ReasonTally create() => ReasonTally._();
+  @$core.override
+  ReasonTally createEmptyInstance() => create();
+  static $pb.PbList<ReasonTally> createRepeated() => $pb.PbList<ReasonTally>();
+  @$core.pragma('dart2js:noInline')
+  static ReasonTally getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReasonTally>(create);
+  static ReasonTally? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  ClimateExplanationKind get kind => $_getN(0);
+  @$pb.TagNumber(1)
+  set kind(ClimateExplanationKind value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasKind() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearKind() => $_clearField(1);
+
+  /// The occurrences: runs of consecutive quarter hours of the kind, each counted once. A run
+  /// reaching across the start or end of the bucket or period counts once in each it reaches
+  /// into, so a tally is never given with seconds and no count.
+  @$pb.TagNumber(2)
+  $core.int get count => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set count($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCount() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCount() => $_clearField(2);
+
+  /// The seconds the kind held within the quarter hours of it that fall within the bucket or
+  /// period.
+  @$pb.TagNumber(3)
+  $core.int get seconds => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set seconds($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSeconds() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSeconds() => $_clearField(3);
 }
 
 /// A room's history at one resolution, in reply to GetRoomHistory.
@@ -2635,6 +2823,7 @@ class ClimatePeriodMean extends $pb.GeneratedMessage {
     $core.int? targetCoveragePermille,
     $core.int? roomsMeasured,
     $core.int? rooms,
+    $core.Iterable<ReasonTally>? reasons,
   }) {
     final result = create();
     if (startsAt != null) result.startsAt = startsAt;
@@ -2649,6 +2838,7 @@ class ClimatePeriodMean extends $pb.GeneratedMessage {
       result.targetCoveragePermille = targetCoveragePermille;
     if (roomsMeasured != null) result.roomsMeasured = roomsMeasured;
     if (rooms != null) result.rooms = rooms;
+    if (reasons != null) result.reasons.addAll(reasons);
     return result;
   }
 
@@ -2681,6 +2871,8 @@ class ClimatePeriodMean extends $pb.GeneratedMessage {
     ..a<$core.int>(
         7, _omitFieldNames ? '' : 'roomsMeasured', $pb.PbFieldType.OU3)
     ..a<$core.int>(8, _omitFieldNames ? '' : 'rooms', $pb.PbFieldType.OU3)
+    ..pc<ReasonTally>(9, _omitFieldNames ? '' : 'reasons', $pb.PbFieldType.PM,
+        subBuilder: ReasonTally.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2795,6 +2987,15 @@ class ClimatePeriodMean extends $pb.GeneratedMessage {
   $core.bool hasRooms() => $_has(7);
   @$pb.TagNumber(8)
   void clearRooms() => $_clearField(8);
+
+  /// The exception kinds that held the apartment's heating over the period, each kind once, in
+  /// no particular order (ReasonTally): summed over its rooms, each room's from its own quarter
+  /// hours while it was in the apartment, so a floor zone heating two rooms counts in each.
+  /// Given to the apartment's residents only, and only over periods they may read; empty for
+  /// anyone else — never under a commissioning grant, never to service — and where nothing was
+  /// tallied.
+  @$pb.TagNumber(9)
+  $pb.PbList<ReasonTally> get reasons => $_getList(8);
 }
 
 /// An apartment's climate as means over whole periods, in reply to
