@@ -1096,6 +1096,53 @@ final $typed_data.Uint8List getRoomHistoryDescriptor = $convert.base64Decode(
     'YuVGltZXN0YW1wUgZ0b1RpbWUSTQoKcmVzb2x1dGlvbhgEIAEoDjItLmt1c2ludGEuaW90LmNs'
     'aW1hdGUudjEuUm9vbUhpc3RvcnlSZXNvbHV0aW9uUgpyZXNvbHV0aW9u');
 
+@$core.Deprecated('Use getRoomReasonSummaryDescriptor instead')
+const GetRoomReasonSummary$json = {
+  '1': 'GetRoomReasonSummary',
+  '2': [
+    {
+      '1': 'room_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'roomId'
+    },
+    {
+      '1': 'period',
+      '3': 2,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.climate.v1.ClimateSummaryPeriod',
+      '10': 'period'
+    },
+    {
+      '1': 'from_time',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'fromTime'
+    },
+    {
+      '1': 'to_time',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'toTime'
+    },
+  ],
+};
+
+/// Descriptor for `GetRoomReasonSummary`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getRoomReasonSummaryDescriptor = $convert.base64Decode(
+    'ChRHZXRSb29tUmVhc29uU3VtbWFyeRI5Cgdyb29tX2lkGAEgASgLMiAua3VzaW50YS5pb3QuaW'
+    'RlbnRpdHkudjEuU3BhY2VJZFIGcm9vbUlkEkQKBnBlcmlvZBgCIAEoDjIsLmt1c2ludGEuaW90'
+    'LmNsaW1hdGUudjEuQ2xpbWF0ZVN1bW1hcnlQZXJpb2RSBnBlcmlvZBI3Cglmcm9tX3RpbWUYAy'
+    'ABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUghmcm9tVGltZRIzCgd0b190aW1lGAQg'
+    'ASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcFIGdG9UaW1l');
+
 @$core.Deprecated('Use getPlantHistoryDescriptor instead')
 const GetPlantHistory$json = {
   '1': 'GetPlantHistory',
@@ -3411,6 +3458,15 @@ const ManagementRequest$json = {
       '9': 0,
       '10': 'setBuildingRoomLimits'
     },
+    {
+      '1': 'get_room_reason_summary',
+      '3': 95,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.GetRoomReasonSummary',
+      '9': 0,
+      '10': 'getRoomReasonSummary'
+    },
   ],
   '8': [
     {'1': 'request'},
@@ -3577,4 +3633,6 @@ final $typed_data.Uint8List managementRequestDescriptor = $convert.base64Decode(
     'hdIAEoCzIsLmt1c2ludGEuaW90LndlYnJ0Yy52MS5HZXRCdWlsZGluZ1Jvb21MaW1pdHNIAFIV'
     'Z2V0QnVpbGRpbmdSb29tTGltaXRzEmcKGHNldF9idWlsZGluZ19yb29tX2xpbWl0cxheIAEoCz'
     'IsLmt1c2ludGEuaW90LndlYnJ0Yy52MS5TZXRCdWlsZGluZ1Jvb21MaW1pdHNIAFIVc2V0QnVp'
-    'bGRpbmdSb29tTGltaXRzQgkKB3JlcXVlc3Q=');
+    'bGRpbmdSb29tTGltaXRzEmQKF2dldF9yb29tX3JlYXNvbl9zdW1tYXJ5GF8gASgLMisua3VzaW'
+    '50YS5pb3Qud2VicnRjLnYxLkdldFJvb21SZWFzb25TdW1tYXJ5SABSFGdldFJvb21SZWFzb25T'
+    'dW1tYXJ5QgkKB3JlcXVlc3Q=');

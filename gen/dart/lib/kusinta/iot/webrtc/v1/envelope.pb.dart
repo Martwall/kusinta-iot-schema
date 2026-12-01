@@ -753,6 +753,7 @@ enum ManagementResult_Result {
   heatCurveViews,
   provisionedDevices,
   buildingRoomLimits,
+  roomReasonSummary,
   notSet
 }
 
@@ -805,6 +806,7 @@ class ManagementResult extends $pb.GeneratedMessage {
     $8.HeatCurveViews? heatCurveViews,
     $3.ProvisionedDevices? provisionedDevices,
     $3.BuildingRoomLimits? buildingRoomLimits,
+    $5.RoomReasonSummary? roomReasonSummary,
   }) {
     final result = create();
     if (inReplyTo != null) result.inReplyTo = inReplyTo;
@@ -853,6 +855,7 @@ class ManagementResult extends $pb.GeneratedMessage {
       result.provisionedDevices = provisionedDevices;
     if (buildingRoomLimits != null)
       result.buildingRoomLimits = buildingRoomLimits;
+    if (roomReasonSummary != null) result.roomReasonSummary = roomReasonSummary;
     return result;
   }
 
@@ -904,6 +907,7 @@ class ManagementResult extends $pb.GeneratedMessage {
     36: ManagementResult_Result.heatCurveViews,
     37: ManagementResult_Result.provisionedDevices,
     38: ManagementResult_Result.buildingRoomLimits,
+    39: ManagementResult_Result.roomReasonSummary,
     0: ManagementResult_Result.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -948,7 +952,8 @@ class ManagementResult extends $pb.GeneratedMessage {
       35,
       36,
       37,
-      38
+      38,
+      39
     ])
     ..aOS(1, _omitFieldNames ? '' : 'inReplyTo')
     ..aOM<GatewayError>(2, _omitFieldNames ? '' : 'error',
@@ -1033,6 +1038,8 @@ class ManagementResult extends $pb.GeneratedMessage {
     ..aOM<$3.BuildingRoomLimits>(
         38, _omitFieldNames ? '' : 'buildingRoomLimits',
         subBuilder: $3.BuildingRoomLimits.create)
+    ..aOM<$5.RoomReasonSummary>(39, _omitFieldNames ? '' : 'roomReasonSummary',
+        subBuilder: $5.RoomReasonSummary.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1493,6 +1500,18 @@ class ManagementResult extends $pb.GeneratedMessage {
   void clearBuildingRoomLimits() => $_clearField(38);
   @$pb.TagNumber(38)
   $3.BuildingRoomLimits ensureBuildingRoomLimits() => $_ensure(37);
+
+  /// get_room_reason_summary
+  @$pb.TagNumber(39)
+  $5.RoomReasonSummary get roomReasonSummary => $_getN(38);
+  @$pb.TagNumber(39)
+  set roomReasonSummary($5.RoomReasonSummary value) => $_setField(39, value);
+  @$pb.TagNumber(39)
+  $core.bool hasRoomReasonSummary() => $_has(38);
+  @$pb.TagNumber(39)
+  void clearRoomReasonSummary() => $_clearField(39);
+  @$pb.TagNumber(39)
+  $5.RoomReasonSummary ensureRoomReasonSummary() => $_ensure(38);
 }
 
 /// Asks the gateway to put a connector into pairing mode, so a device joined during the

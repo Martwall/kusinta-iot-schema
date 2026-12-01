@@ -411,6 +411,7 @@ describe('household export', () => {
       'heating',
       'heat_blocks',
       'energy_price_adder',
+      'room_reasons',
     ])
   })
 

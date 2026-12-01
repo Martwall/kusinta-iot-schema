@@ -291,6 +291,17 @@ option optimize_for = SPEED;
 //       one on a heating circuit is not. An electric floor, the other comfort load, is
 //       "room.heating" "floor_electric". COMFORT_LOADS; FOR_FEATURE COMFORT_LOADS; STATED,
 //       PHOTO, DRAWING, INSPECTED.
+//   "room.open_to"  list of string; a room. The rooms it is open to, with no door between, by
+//       their space ids (space.v1.Space): an open plan, an archway. Within one home, or among
+//       rooms that are all outside homes (a common area's open plan); never across a home's
+//       boundary: a room on the other side of it, or a space that is not a room, is refused.
+//       Read symmetrically: a room open to another is open to it, whether or not that room's
+//       answer names it back. Transitive for grouping: the rooms joined by open_to form one
+//       connected group. Empty: it is open to no other room. Unknown or unanswered: the room
+//       is open only to the rooms whose own answers name it. The rooms of a group share their
+//       air, so their heating models are fitted jointly, and a floor zone heating one of them
+//       may be steered by the reading of another. ROOMS; FOR_FEATURE PLANNING; STATED,
+//       INSPECTED.
 //   "plant.heat_pump_brand"  string; a plant. The brand on the heat pump's nameplate, from:
 //       "nibe", "thermia", "ivt", "ctc", "bosch", "daikin", "mitsubishi_electric",
 //       "panasonic", "toshiba", "fujitsu", "lg", "samsung", "vaillant", "viessmann",

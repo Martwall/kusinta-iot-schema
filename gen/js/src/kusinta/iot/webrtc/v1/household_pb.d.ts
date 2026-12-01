@@ -6,7 +6,7 @@ import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2"
 import type { Message } from "@bufbuild/protobuf";
 import type { SpaceId, UserId } from "../../identity/v1/identity_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import type { ApartmentClimateSummary, RoomClimateList, RoomHistory } from "../../climate/v1/climate_pb.js";
+import type { ApartmentClimateSummary, RoomClimateList, RoomHistory, RoomReasonSummary } from "../../climate/v1/climate_pb.js";
 import type { CommissioningProfile } from "../../commissioning/v1/commissioning_pb.js";
 import type { EnergyPriceAdder, HeatBlockHistory, HeatingLayout } from "../../heating/v1/heating_pb.js";
 
@@ -546,6 +546,15 @@ export declare type HouseholdExport = Message<"kusinta.iot.webrtc.v1.HouseholdEx
      */
     value: EnergyPriceAdder;
     case: "energyPriceAdder";
+  } | {
+    /**
+     * One room's reason summary over one period length (GetRoomReasonSummary): one part for
+     * each of DAY, WEEK and MONTH of each room, the period running now included.
+     *
+     * @generated from field: kusinta.iot.climate.v1.RoomReasonSummary room_reasons = 10;
+     */
+    value: RoomReasonSummary;
+    case: "roomReasons";
   } | { case: undefined; value?: undefined };
 
   /**

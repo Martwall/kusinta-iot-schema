@@ -302,6 +302,7 @@ def test_an_export_has_no_part_for_models():
         "heating",
         "heat_blocks",
         "energy_price_adder",
+        "room_reasons",
     ]
 
 

@@ -9,7 +9,7 @@ import type { AttributeRef } from "../../access/v1/acl_pb.js";
 import type { Space } from "../../space/v1/space_pb.js";
 import type { BuildingPlanning, BuildingRoomLimits, DayAheadPrices, ManagementAck, ManagementRequest, PrivacyDisclosure, ProvisionedDevices, SpaceAddress, SpaceTree } from "./management_pb.js";
 import type { DeviceLink, DeviceLinkList } from "../../link/v1/link_pb.js";
-import type { ApartmentClimateSummary, ClimateMode, PlantHistory, RoomClimate, RoomClimateList, RoomHistory } from "../../climate/v1/climate_pb.js";
+import type { ApartmentClimateSummary, ClimateMode, PlantHistory, RoomClimate, RoomClimateList, RoomHistory, RoomReasonSummary } from "../../climate/v1/climate_pb.js";
 import type { IssuedInvite, SpaceInvites } from "./invite_pb.js";
 import type { GatewayMembers, PromotionRequests } from "./members_pb.js";
 import type { EnergyPriceAdder, HeatBlockHistory, HeatBlockStatus, HeatBlockStatuses, HeatCurveViews, HeatingLayout, HeatingRecord, ShadowSummary } from "../../heating/v1/heating_pb.js";
@@ -606,6 +606,14 @@ export declare type ManagementResult = Message<"kusinta.iot.webrtc.v1.Management
      */
     value: BuildingRoomLimits;
     case: "buildingRoomLimits";
+  } | {
+    /**
+     * get_room_reason_summary
+     *
+     * @generated from field: kusinta.iot.climate.v1.RoomReasonSummary room_reason_summary = 39;
+     */
+    value: RoomReasonSummary;
+    case: "roomReasonSummary";
   } | { case: undefined; value?: undefined };
 };
 

@@ -1464,6 +1464,54 @@ export declare type GetRoomHistory = Message<"kusinta.iot.webrtc.v1.GetRoomHisto
 export declare const GetRoomHistorySchema: GenMessage<GetRoomHistory>;
 
 /**
+ * Reads a room's exception reasons as tallies over local days, weeks or months, answered with a
+ * climate.v1.RoomReasonSummary (REASON SUMMARIES there). Needs READ on the room. Refused while
+ * the building's time zone (Space.time_zone) is unknown, since periods are cut at its midnights.
+ *
+ * The range is half-open over the periods' starts: a period is returned when from_time <=
+ * starts_at < to_time. Unset from_time means kept_from; unset to_time means now, so the period
+ * running now is included. Both are clamped to [kept_from, now]. Every period in the range is
+ * given in one answer: none is capped.
+ *
+ * A room in a home only, read by its residents only, and only for periods that began in their
+ * current residency. Anyone else — a caller who reaches the room as service, or under a
+ * commissioning grant without being one of its residents — is refused as NOT_ENTITLED, as is a
+ * room outside homes, with the same metadata as a room that does not exist.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.GetRoomReasonSummary
+ */
+export declare type GetRoomReasonSummary = Message<"kusinta.iot.webrtc.v1.GetRoomReasonSummary"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId room_id = 1;
+   */
+  roomId?: SpaceId | undefined;
+
+  /**
+   * DAY, WEEK or MONTH; unset, or one the gateway does not give, is refused as
+   * INVALID_REQUEST.
+   *
+   * @generated from field: kusinta.iot.climate.v1.ClimateSummaryPeriod period = 2;
+   */
+  period: ClimateSummaryPeriod;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp from_time = 3;
+   */
+  fromTime?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp to_time = 4;
+   */
+  toTime?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.GetRoomReasonSummary.
+ * Use `create(GetRoomReasonSummarySchema)` to create a new message.
+ */
+export declare const GetRoomReasonSummarySchema: GenMessage<GetRoomReasonSummary>;
+
+/**
  * Reads a heat source's history at one resolution, answered with a climate.v1.PlantHistory, as
  * GetRoomHistory reads a room's: the same range, clamping, paging and choice of resolution.
  * Whose buckets the caller is given is as climate.v1.PlantHistory says: a home's plant to its
@@ -4163,6 +4211,14 @@ export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.Managemen
      */
     value: SetBuildingRoomLimits;
     case: "setBuildingRoomLimits";
+  } | {
+    /**
+     * A room's reasons over days, weeks or months; see GetRoomReasonSummary.
+     *
+     * @generated from field: kusinta.iot.webrtc.v1.GetRoomReasonSummary get_room_reason_summary = 95;
+     */
+    value: GetRoomReasonSummary;
+    case: "getRoomReasonSummary";
   } | { case: undefined; value?: undefined };
 };
 

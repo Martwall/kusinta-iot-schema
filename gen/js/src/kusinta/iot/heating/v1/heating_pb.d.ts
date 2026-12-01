@@ -2637,6 +2637,15 @@ export declare type HeatCurveApplied = Message<"kusinta.iot.heating.v1.HeatCurve
    * @generated from field: repeated kusinta.iot.heating.v1.HeatCurveMismatch mismatches = 10;
    */
   mismatches: HeatCurveMismatch[];
+
+  /**
+   * How the gateway will confirm this change (APPLYING), set when it is applied, so that a
+   * client can say so before the verification ends. UNSPECIFIED only from a gateway that
+   * predates this field.
+   *
+   * @generated from field: kusinta.iot.heating.v1.HeatCurveConfirmBy confirms_by = 11;
+   */
+  confirmsBy: HeatCurveConfirmBy;
 };
 
 /**
@@ -3751,4 +3760,49 @@ export enum HeatCurveMismatchKind {
  * Describes the enum kusinta.iot.heating.v1.HeatCurveMismatchKind.
  */
 export declare const HeatCurveMismatchKindSchema: GenEnum<HeatCurveMismatchKind>;
+
+/**
+ * How the gateway will confirm an applied curve (HeatCurveApplied.confirms_by): what it expects
+ * to verify it by, where HeatCurveVerifiedBy says what it was verified by. A closed list that
+ * grows only by a release of this schema.
+ *
+ * @generated from enum kusinta.iot.heating.v1.HeatCurveConfirmBy
+ */
+export enum HeatCurveConfirmBy {
+  /**
+   * Not stated, or a value this client's schema does not know: a client says nothing of how
+   * the change will be confirmed.
+   *
+   * @generated from enum value: HEAT_CURVE_CONFIRM_BY_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * From the heat source's curve settings, read back where it reports them.
+   *
+   * @generated from enum value: HEAT_CURVE_CONFIRM_BY_READ_BACK = 1;
+   */
+  READ_BACK = 1,
+
+  /**
+   * From the supply temperature against the curve applied, at the outdoor temperatures seen
+   * since: calculated where the heat source reports it, else measured.
+   *
+   * @generated from enum value: HEAT_CURVE_CONFIRM_BY_SUPPLY = 2;
+   */
+  SUPPLY = 2,
+
+  /**
+   * It cannot be confirmed: neither read back nor measurable (HeatCurveVerification
+   * UNVERIFIABLE). The person checks the heat source's own display.
+   *
+   * @generated from enum value: HEAT_CURVE_CONFIRM_BY_NONE = 3;
+   */
+  NONE = 3,
+}
+
+/**
+ * Describes the enum kusinta.iot.heating.v1.HeatCurveConfirmBy.
+ */
+export declare const HeatCurveConfirmBySchema: GenEnum<HeatCurveConfirmBy>;
 

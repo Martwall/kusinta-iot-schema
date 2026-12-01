@@ -171,6 +171,13 @@ class HeatCurveMismatchKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     HEAT_CURVE_MISMATCH_KIND_SUPPLY: _ClassVar[HeatCurveMismatchKind]
     HEAT_CURVE_MISMATCH_KIND_BEND_NOT_NEUTRAL: _ClassVar[HeatCurveMismatchKind]
     HEAT_CURVE_MISMATCH_KIND_NUMBERED_CURVE: _ClassVar[HeatCurveMismatchKind]
+
+class HeatCurveConfirmBy(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    HEAT_CURVE_CONFIRM_BY_UNSPECIFIED: _ClassVar[HeatCurveConfirmBy]
+    HEAT_CURVE_CONFIRM_BY_READ_BACK: _ClassVar[HeatCurveConfirmBy]
+    HEAT_CURVE_CONFIRM_BY_SUPPLY: _ClassVar[HeatCurveConfirmBy]
+    HEAT_CURVE_CONFIRM_BY_NONE: _ClassVar[HeatCurveConfirmBy]
 HEAT_SOURCE_KIND_UNSPECIFIED: HeatSourceKind
 HEAT_SOURCE_KIND_EXHAUST_AIR_HEAT_PUMP: HeatSourceKind
 HEAT_SOURCE_KIND_GROUND_SOURCE_HEAT_PUMP: HeatSourceKind
@@ -266,6 +273,10 @@ HEAT_CURVE_MISMATCH_KIND_SHIFT: HeatCurveMismatchKind
 HEAT_CURVE_MISMATCH_KIND_SUPPLY: HeatCurveMismatchKind
 HEAT_CURVE_MISMATCH_KIND_BEND_NOT_NEUTRAL: HeatCurveMismatchKind
 HEAT_CURVE_MISMATCH_KIND_NUMBERED_CURVE: HeatCurveMismatchKind
+HEAT_CURVE_CONFIRM_BY_UNSPECIFIED: HeatCurveConfirmBy
+HEAT_CURVE_CONFIRM_BY_READ_BACK: HeatCurveConfirmBy
+HEAT_CURVE_CONFIRM_BY_SUPPLY: HeatCurveConfirmBy
+HEAT_CURVE_CONFIRM_BY_NONE: HeatCurveConfirmBy
 
 class DeviceAttribute(_message.Message):
     __slots__ = ("device_id", "attribute")
@@ -928,7 +939,7 @@ class HeatCurveMismatch(_message.Message):
     def __init__(self, kind: _Optional[_Union[HeatCurveMismatchKind, str]] = ..., outdoor_centidegrees: _Optional[int] = ..., expected_supply_centidegrees: _Optional[int] = ..., found_supply_centidegrees: _Optional[int] = ..., found_offset: _Optional[int] = ..., found_bend_offset_centidegrees: _Optional[int] = ..., found_curve: _Optional[int] = ...) -> None: ...
 
 class HeatCurveApplied(_message.Message):
-    __slots__ = ("suggestion_id", "mode", "applied_at", "settings", "settings_before", "revert", "verification", "verified_by", "verified_at", "mismatches")
+    __slots__ = ("suggestion_id", "mode", "applied_at", "settings", "settings_before", "revert", "verification", "verified_by", "verified_at", "mismatches", "confirms_by")
     SUGGESTION_ID_FIELD_NUMBER: _ClassVar[int]
     MODE_FIELD_NUMBER: _ClassVar[int]
     APPLIED_AT_FIELD_NUMBER: _ClassVar[int]
@@ -939,6 +950,7 @@ class HeatCurveApplied(_message.Message):
     VERIFIED_BY_FIELD_NUMBER: _ClassVar[int]
     VERIFIED_AT_FIELD_NUMBER: _ClassVar[int]
     MISMATCHES_FIELD_NUMBER: _ClassVar[int]
+    CONFIRMS_BY_FIELD_NUMBER: _ClassVar[int]
     suggestion_id: str
     mode: HeatCurveApplyMode
     applied_at: _timestamp_pb2.Timestamp
@@ -949,7 +961,8 @@ class HeatCurveApplied(_message.Message):
     verified_by: HeatCurveVerifiedBy
     verified_at: _timestamp_pb2.Timestamp
     mismatches: _containers.RepeatedCompositeFieldContainer[HeatCurveMismatch]
-    def __init__(self, suggestion_id: _Optional[str] = ..., mode: _Optional[_Union[HeatCurveApplyMode, str]] = ..., applied_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., settings: _Optional[_Union[_device_pb2.HeatSourceReadings, _Mapping]] = ..., settings_before: _Optional[_Union[_device_pb2.HeatSourceReadings, _Mapping]] = ..., revert: _Optional[bool] = ..., verification: _Optional[_Union[HeatCurveVerification, str]] = ..., verified_by: _Optional[_Union[HeatCurveVerifiedBy, str]] = ..., verified_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., mismatches: _Optional[_Iterable[_Union[HeatCurveMismatch, _Mapping]]] = ...) -> None: ...
+    confirms_by: HeatCurveConfirmBy
+    def __init__(self, suggestion_id: _Optional[str] = ..., mode: _Optional[_Union[HeatCurveApplyMode, str]] = ..., applied_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., settings: _Optional[_Union[_device_pb2.HeatSourceReadings, _Mapping]] = ..., settings_before: _Optional[_Union[_device_pb2.HeatSourceReadings, _Mapping]] = ..., revert: _Optional[bool] = ..., verification: _Optional[_Union[HeatCurveVerification, str]] = ..., verified_by: _Optional[_Union[HeatCurveVerifiedBy, str]] = ..., verified_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., mismatches: _Optional[_Iterable[_Union[HeatCurveMismatch, _Mapping]]] = ..., confirms_by: _Optional[_Union[HeatCurveConfirmBy, str]] = ...) -> None: ...
 
 class HeatCurveRoomTargetSuggestion(_message.Message):
     __slots__ = ("suggestion_id", "room_id", "target_centidegrees", "suggested_target_centidegrees", "curve_lowered_by_centidegrees", "band_outdoor_from_centidegrees", "suggested_at", "declined")

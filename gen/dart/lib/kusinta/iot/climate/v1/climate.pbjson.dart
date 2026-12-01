@@ -123,6 +123,15 @@ const ClimateExplanationKind$json = {
     {'1': 'CLIMATE_EXPLANATION_KIND_AT_COMFORT_CEILING', '2': 8},
     {'1': 'CLIMATE_EXPLANATION_KIND_NO_READING', '2': 9},
     {'1': 'CLIMATE_EXPLANATION_KIND_OUTSIDE_WINDOW', '2': 10},
+    {'1': 'CLIMATE_EXPLANATION_KIND_HEATING_BELOW_TARGET', '2': 11},
+    {'1': 'CLIMATE_EXPLANATION_KIND_OFF_AT_TARGET', '2': 12},
+    {'1': 'CLIMATE_EXPLANATION_KIND_TIME_SHARE', '2': 13},
+    {'1': 'CLIMATE_EXPLANATION_KIND_HELD_OFF_ABOVE_TARGET', '2': 14},
+    {'1': 'CLIMATE_EXPLANATION_KIND_ON_OFF_NO_MODEL', '2': 15},
+    {'1': 'CLIMATE_EXPLANATION_KIND_ZONE_TEST', '2': 16},
+    {'1': 'CLIMATE_EXPLANATION_KIND_KEPT_ON_FOR_PUMP', '2': 17},
+    {'1': 'CLIMATE_EXPLANATION_KIND_AT_REST_NOT_DRIVEN', '2': 18},
+    {'1': 'CLIMATE_EXPLANATION_KIND_WINDOW_OPEN', '2': 19},
   ],
 };
 
@@ -137,7 +146,14 @@ final $typed_data.Uint8List climateExplanationKindDescriptor = $convert.base64De
     'QVRFX0VYUExBTkFUSU9OX0tJTkRfRElTVFJJQ1RfSEVBVElOR19QRUFLEAcSLworQ0xJTUFURV'
     '9FWFBMQU5BVElPTl9LSU5EX0FUX0NPTUZPUlRfQ0VJTElORxAIEicKI0NMSU1BVEVfRVhQTEFO'
     'QVRJT05fS0lORF9OT19SRUFESU5HEAkSKwonQ0xJTUFURV9FWFBMQU5BVElPTl9LSU5EX09VVF'
-    'NJREVfV0lORE9XEAo=');
+    'NJREVfV0lORE9XEAoSMQotQ0xJTUFURV9FWFBMQU5BVElPTl9LSU5EX0hFQVRJTkdfQkVMT1df'
+    'VEFSR0VUEAsSKgomQ0xJTUFURV9FWFBMQU5BVElPTl9LSU5EX09GRl9BVF9UQVJHRVQQDBInCi'
+    'NDTElNQVRFX0VYUExBTkFUSU9OX0tJTkRfVElNRV9TSEFSRRANEjIKLkNMSU1BVEVfRVhQTEFO'
+    'QVRJT05fS0lORF9IRUxEX09GRl9BQk9WRV9UQVJHRVQQDhIsCihDTElNQVRFX0VYUExBTkFUSU'
+    '9OX0tJTkRfT05fT0ZGX05PX01PREVMEA8SJgoiQ0xJTUFURV9FWFBMQU5BVElPTl9LSU5EX1pP'
+    'TkVfVEVTVBAQEi0KKUNMSU1BVEVfRVhQTEFOQVRJT05fS0lORF9LRVBUX09OX0ZPUl9QVU1QEB'
+    'ESLworQ0xJTUFURV9FWFBMQU5BVElPTl9LSU5EX0FUX1JFU1RfTk9UX0RSSVZFThASEigKJENM'
+    'SU1BVEVfRVhQTEFOQVRJT05fS0lORF9XSU5ET1dfT1BFThAT');
 
 @$core.Deprecated('Use climateExplanationSubjectDescriptor instead')
 const ClimateExplanationSubject$json = {
@@ -807,6 +823,15 @@ const ClimateExplanation$json = {
       '6': '.google.protobuf.Timestamp',
       '10': 'endsAt'
     },
+    {
+      '1': 'started_at',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'startedAt'
+    },
+    {'1': 'share_permille', '3': 5, '4': 1, '5': 13, '10': 'sharePermille'},
   ],
 };
 
@@ -815,7 +840,9 @@ final $typed_data.Uint8List climateExplanationDescriptor = $convert.base64Decode
     'ChJDbGltYXRlRXhwbGFuYXRpb24SQgoEa2luZBgBIAEoDjIuLmt1c2ludGEuaW90LmNsaW1hdG'
     'UudjEuQ2xpbWF0ZUV4cGxhbmF0aW9uS2luZFIEa2luZBJLCgdzdWJqZWN0GAIgASgOMjEua3Vz'
     'aW50YS5pb3QuY2xpbWF0ZS52MS5DbGltYXRlRXhwbGFuYXRpb25TdWJqZWN0UgdzdWJqZWN0Ej'
-    'MKB2VuZHNfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUgZlbmRzQXQ=');
+    'MKB2VuZHNfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUgZlbmRzQXQSOQoK'
+    'c3RhcnRlZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBSCXN0YXJ0ZWRBdB'
+    'IlCg5zaGFyZV9wZXJtaWxsZRgFIAEoDVINc2hhcmVQZXJtaWxsZQ==');
 
 @$core.Deprecated('Use climateModeDescriptor instead')
 const ClimateMode$json = {
@@ -1003,6 +1030,30 @@ const RoomHistorySample$json = {
       '10': 'valveProbeCentidegrees',
       '17': true
     },
+    {
+      '1': 'dominant_floor_zone_reason',
+      '3': 9,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.climate.v1.ClimateExplanationKind',
+      '10': 'dominantFloorZoneReason'
+    },
+    {
+      '1': 'dominant_room_reason',
+      '3': 10,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.climate.v1.ClimateExplanationKind',
+      '10': 'dominantRoomReason'
+    },
+    {
+      '1': 'reasons',
+      '3': 11,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.climate.v1.ReasonTally',
+      '10': 'reasons'
+    },
   ],
   '8': [
     {'1': '_measured_centidegrees'},
@@ -1025,10 +1076,133 @@ final $typed_data.Uint8List roomHistorySampleDescriptor = $convert.base64Decode(
     'gDUhF2YWx2ZU9wZW5QZXJtaWxsZYgBARIxChJ2YWx2ZV9vcGVuX3NlY29uZHMYBiABKA1IBFIQ'
     'dmFsdmVPcGVuU2Vjb25kc4gBARI3ChVmbG9vcl9oZWF0aW5nX3NlY29uZHMYByABKA1IBVITZm'
     'xvb3JIZWF0aW5nU2Vjb25kc4gBARI9Chh2YWx2ZV9wcm9iZV9jZW50aWRlZ3JlZXMYCCABKBFI'
-    'BlIWdmFsdmVQcm9iZUNlbnRpZGVncmVlc4gBAUIYChZfbWVhc3VyZWRfY2VudGlkZWdyZWVzQh'
-    'YKFF90YXJnZXRfY2VudGlkZWdyZWVzQiAKHl9lZmZlY3RpdmVfdGFyZ2V0X2NlbnRpZGVncmVl'
-    'c0IWChRfdmFsdmVfb3Blbl9wZXJtaWxsZUIVChNfdmFsdmVfb3Blbl9zZWNvbmRzQhgKFl9mbG'
-    '9vcl9oZWF0aW5nX3NlY29uZHNCGwoZX3ZhbHZlX3Byb2JlX2NlbnRpZGVncmVlcw==');
+    'BlIWdmFsdmVQcm9iZUNlbnRpZGVncmVlc4gBARJrChpkb21pbmFudF9mbG9vcl96b25lX3JlYX'
+    'NvbhgJIAEoDjIuLmt1c2ludGEuaW90LmNsaW1hdGUudjEuQ2xpbWF0ZUV4cGxhbmF0aW9uS2lu'
+    'ZFIXZG9taW5hbnRGbG9vclpvbmVSZWFzb24SYAoUZG9taW5hbnRfcm9vbV9yZWFzb24YCiABKA'
+    '4yLi5rdXNpbnRhLmlvdC5jbGltYXRlLnYxLkNsaW1hdGVFeHBsYW5hdGlvbktpbmRSEmRvbWlu'
+    'YW50Um9vbVJlYXNvbhI9CgdyZWFzb25zGAsgAygLMiMua3VzaW50YS5pb3QuY2xpbWF0ZS52MS'
+    '5SZWFzb25UYWxseVIHcmVhc29uc0IYChZfbWVhc3VyZWRfY2VudGlkZWdyZWVzQhYKFF90YXJn'
+    'ZXRfY2VudGlkZWdyZWVzQiAKHl9lZmZlY3RpdmVfdGFyZ2V0X2NlbnRpZGVncmVlc0IWChRfdm'
+    'FsdmVfb3Blbl9wZXJtaWxsZUIVChNfdmFsdmVfb3Blbl9zZWNvbmRzQhgKFl9mbG9vcl9oZWF0'
+    'aW5nX3NlY29uZHNCGwoZX3ZhbHZlX3Byb2JlX2NlbnRpZGVncmVlcw==');
+
+@$core.Deprecated('Use reasonTallyDescriptor instead')
+const ReasonTally$json = {
+  '1': 'ReasonTally',
+  '2': [
+    {
+      '1': 'kind',
+      '3': 1,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.climate.v1.ClimateExplanationKind',
+      '10': 'kind'
+    },
+    {'1': 'count', '3': 2, '4': 1, '5': 13, '10': 'count'},
+    {'1': 'seconds', '3': 3, '4': 1, '5': 13, '10': 'seconds'},
+    {'1': 'continued', '3': 4, '4': 1, '5': 13, '10': 'continued'},
+  ],
+};
+
+/// Descriptor for `ReasonTally`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List reasonTallyDescriptor = $convert.base64Decode(
+    'CgtSZWFzb25UYWxseRJCCgRraW5kGAEgASgOMi4ua3VzaW50YS5pb3QuY2xpbWF0ZS52MS5DbG'
+    'ltYXRlRXhwbGFuYXRpb25LaW5kUgRraW5kEhQKBWNvdW50GAIgASgNUgVjb3VudBIYCgdzZWNv'
+    'bmRzGAMgASgNUgdzZWNvbmRzEhwKCWNvbnRpbnVlZBgEIAEoDVIJY29udGludWVk');
+
+@$core.Deprecated('Use roomReasonPeriodDescriptor instead')
+const RoomReasonPeriod$json = {
+  '1': 'RoomReasonPeriod',
+  '2': [
+    {
+      '1': 'starts_at',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'startsAt'
+    },
+    {
+      '1': 'ends_at',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'endsAt'
+    },
+    {
+      '1': 'counted_to',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'countedTo'
+    },
+    {
+      '1': 'reasons',
+      '3': 4,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.climate.v1.ReasonTally',
+      '10': 'reasons'
+    },
+  ],
+};
+
+/// Descriptor for `RoomReasonPeriod`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List roomReasonPeriodDescriptor = $convert.base64Decode(
+    'ChBSb29tUmVhc29uUGVyaW9kEjcKCXN0YXJ0c19hdBgBIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi'
+    '5UaW1lc3RhbXBSCHN0YXJ0c0F0EjMKB2VuZHNfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYu'
+    'VGltZXN0YW1wUgZlbmRzQXQSOQoKY291bnRlZF90bxgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi'
+    '5UaW1lc3RhbXBSCWNvdW50ZWRUbxI9CgdyZWFzb25zGAQgAygLMiMua3VzaW50YS5pb3QuY2xp'
+    'bWF0ZS52MS5SZWFzb25UYWxseVIHcmVhc29ucw==');
+
+@$core.Deprecated('Use roomReasonSummaryDescriptor instead')
+const RoomReasonSummary$json = {
+  '1': 'RoomReasonSummary',
+  '2': [
+    {
+      '1': 'room_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'roomId'
+    },
+    {
+      '1': 'period',
+      '3': 2,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.climate.v1.ClimateSummaryPeriod',
+      '10': 'period'
+    },
+    {
+      '1': 'kept_from',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'keptFrom'
+    },
+    {
+      '1': 'periods',
+      '3': 4,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.climate.v1.RoomReasonPeriod',
+      '10': 'periods'
+    },
+  ],
+};
+
+/// Descriptor for `RoomReasonSummary`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List roomReasonSummaryDescriptor = $convert.base64Decode(
+    'ChFSb29tUmVhc29uU3VtbWFyeRI5Cgdyb29tX2lkGAEgASgLMiAua3VzaW50YS5pb3QuaWRlbn'
+    'RpdHkudjEuU3BhY2VJZFIGcm9vbUlkEkQKBnBlcmlvZBgCIAEoDjIsLmt1c2ludGEuaW90LmNs'
+    'aW1hdGUudjEuQ2xpbWF0ZVN1bW1hcnlQZXJpb2RSBnBlcmlvZBI3CglrZXB0X2Zyb20YAyABKA'
+    'syGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUghrZXB0RnJvbRJCCgdwZXJpb2RzGAQgAygL'
+    'Migua3VzaW50YS5pb3QuY2xpbWF0ZS52MS5Sb29tUmVhc29uUGVyaW9kUgdwZXJpb2Rz');
 
 @$core.Deprecated('Use roomHistoryDescriptor instead')
 const RoomHistory$json = {

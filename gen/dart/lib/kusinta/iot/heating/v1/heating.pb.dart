@@ -5869,6 +5869,7 @@ class HeatCurveApplied extends $pb.GeneratedMessage {
     HeatCurveVerifiedBy? verifiedBy,
     $3.Timestamp? verifiedAt,
     $core.Iterable<HeatCurveMismatch>? mismatches,
+    HeatCurveConfirmBy? confirmsBy,
   }) {
     final result = create();
     if (suggestionId != null) result.suggestionId = suggestionId;
@@ -5881,6 +5882,7 @@ class HeatCurveApplied extends $pb.GeneratedMessage {
     if (verifiedBy != null) result.verifiedBy = verifiedBy;
     if (verifiedAt != null) result.verifiedAt = verifiedAt;
     if (mismatches != null) result.mismatches.addAll(mismatches);
+    if (confirmsBy != null) result.confirmsBy = confirmsBy;
     return result;
   }
 
@@ -5927,6 +5929,11 @@ class HeatCurveApplied extends $pb.GeneratedMessage {
     ..pc<HeatCurveMismatch>(
         10, _omitFieldNames ? '' : 'mismatches', $pb.PbFieldType.PM,
         subBuilder: HeatCurveMismatch.create)
+    ..e<HeatCurveConfirmBy>(
+        11, _omitFieldNames ? '' : 'confirmsBy', $pb.PbFieldType.OE,
+        defaultOrMaker: HeatCurveConfirmBy.HEAT_CURVE_CONFIRM_BY_UNSPECIFIED,
+        valueOf: HeatCurveConfirmBy.valueOf,
+        enumValues: HeatCurveConfirmBy.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6053,6 +6060,18 @@ class HeatCurveApplied extends $pb.GeneratedMessage {
   /// What was found otherwise, where MISMATCH: each setting once.
   @$pb.TagNumber(10)
   $pb.PbList<HeatCurveMismatch> get mismatches => $_getList(9);
+
+  /// How the gateway will confirm this change (APPLYING), set when it is applied, so that a
+  /// client can say so before the verification ends. UNSPECIFIED only from a gateway that
+  /// predates this field.
+  @$pb.TagNumber(11)
+  HeatCurveConfirmBy get confirmsBy => $_getN(10);
+  @$pb.TagNumber(11)
+  set confirmsBy(HeatCurveConfirmBy value) => $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasConfirmsBy() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearConfirmsBy() => $_clearField(11);
 }
 
 /// ROOM TARGETS (HeatCurveView.room_target_suggestions). Where the zone that limits a band does so

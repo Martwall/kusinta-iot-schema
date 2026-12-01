@@ -638,6 +638,15 @@ const ManagementResult$json = {
       '9': 0,
       '10': 'buildingRoomLimits'
     },
+    {
+      '1': 'room_reason_summary',
+      '3': 39,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.climate.v1.RoomReasonSummary',
+      '9': 0,
+      '10': 'roomReasonSummary'
+    },
   ],
   '8': [
     {'1': 'result'},
@@ -703,7 +712,8 @@ final $typed_data.Uint8List managementResultDescriptor = $convert.base64Decode(
     'Y2VzGCUgASgLMikua3VzaW50YS5pb3Qud2VicnRjLnYxLlByb3Zpc2lvbmVkRGV2aWNlc0gAUh'
     'Jwcm92aXNpb25lZERldmljZXMSXQoUYnVpbGRpbmdfcm9vbV9saW1pdHMYJiABKAsyKS5rdXNp'
     'bnRhLmlvdC53ZWJydGMudjEuQnVpbGRpbmdSb29tTGltaXRzSABSEmJ1aWxkaW5nUm9vbUxpbW'
-    'l0c0IICgZyZXN1bHQ=');
+    'l0cxJbChNyb29tX3JlYXNvbl9zdW1tYXJ5GCcgASgLMikua3VzaW50YS5pb3QuY2xpbWF0ZS52'
+    'MS5Sb29tUmVhc29uU3VtbWFyeUgAUhFyb29tUmVhc29uU3VtbWFyeUIICgZyZXN1bHQ=');
 
 @$core.Deprecated('Use startPairingDescriptor instead')
 const StartPairing$json = {
