@@ -1890,6 +1890,12 @@ enum HeatCurveNoSuggestionReason {
   // HeatCurveView.next_proposal_at. Never while rooms are short of heat. The preview stands
   // meanwhile.
   HEAT_CURVE_NO_SUGGESTION_REASON_UPDATE_HELD = 11;
+
+  // A curve higher than the one in force is estimated at some point seen, 1 °C or more above
+  // it, but no band of it is firm yet, and no band's rooms are short of heat: nothing is
+  // suggested until it is firm. The preview shows the estimate meanwhile, and each point how far
+  // it has got. Never given as the curve being close.
+  HEAT_CURVE_NO_SUGGESTION_REASON_RAISE_NOT_FIRM_YET = 12;
 }
 
 // The kind of change a suggestion makes (SUGGESTION). A closed list that grows only by a release

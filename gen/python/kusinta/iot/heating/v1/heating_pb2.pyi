@@ -124,6 +124,7 @@ class HeatCurveNoSuggestionReason(int, metaclass=_enum_type_wrapper.EnumTypeWrap
     HEAT_CURVE_NO_SUGGESTION_REASON_NOTHING_FIRM_YET: _ClassVar[HeatCurveNoSuggestionReason]
     HEAT_CURVE_NO_SUGGESTION_REASON_WAITING_FOR_SEASON_END: _ClassVar[HeatCurveNoSuggestionReason]
     HEAT_CURVE_NO_SUGGESTION_REASON_UPDATE_HELD: _ClassVar[HeatCurveNoSuggestionReason]
+    HEAT_CURVE_NO_SUGGESTION_REASON_RAISE_NOT_FIRM_YET: _ClassVar[HeatCurveNoSuggestionReason]
 
 class HeatCurveSuggestionKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -244,6 +245,7 @@ HEAT_CURVE_NO_SUGGESTION_REASON_OFFSET_AT_LIMIT: HeatCurveNoSuggestionReason
 HEAT_CURVE_NO_SUGGESTION_REASON_NOTHING_FIRM_YET: HeatCurveNoSuggestionReason
 HEAT_CURVE_NO_SUGGESTION_REASON_WAITING_FOR_SEASON_END: HeatCurveNoSuggestionReason
 HEAT_CURVE_NO_SUGGESTION_REASON_UPDATE_HELD: HeatCurveNoSuggestionReason
+HEAT_CURVE_NO_SUGGESTION_REASON_RAISE_NOT_FIRM_YET: HeatCurveNoSuggestionReason
 HEAT_CURVE_SUGGESTION_KIND_UNSPECIFIED: HeatCurveSuggestionKind
 HEAT_CURVE_SUGGESTION_KIND_CURVE: HeatCurveSuggestionKind
 HEAT_CURVE_SUGGESTION_KIND_SHIFT: HeatCurveSuggestionKind

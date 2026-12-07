@@ -684,6 +684,18 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
       HeatCurveNoSuggestionReason._(11,
           _omitEnumNames ? '' : 'HEAT_CURVE_NO_SUGGESTION_REASON_UPDATE_HELD');
 
+  /// A curve higher than the one in force is estimated at some point seen, 1 °C or more above
+  /// it, but no band of it is firm yet, and no band's rooms are short of heat: nothing is
+  /// suggested until it is firm. The preview shows the estimate meanwhile, and each point how far
+  /// it has got. Never given as the curve being close.
+  static const HeatCurveNoSuggestionReason
+      HEAT_CURVE_NO_SUGGESTION_REASON_RAISE_NOT_FIRM_YET =
+      HeatCurveNoSuggestionReason._(
+          12,
+          _omitEnumNames
+              ? ''
+              : 'HEAT_CURVE_NO_SUGGESTION_REASON_RAISE_NOT_FIRM_YET');
+
   static const $core.List<HeatCurveNoSuggestionReason> values =
       <HeatCurveNoSuggestionReason>[
     HEAT_CURVE_NO_SUGGESTION_REASON_UNSPECIFIED,
@@ -698,10 +710,11 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
     HEAT_CURVE_NO_SUGGESTION_REASON_NOTHING_FIRM_YET,
     HEAT_CURVE_NO_SUGGESTION_REASON_WAITING_FOR_SEASON_END,
     HEAT_CURVE_NO_SUGGESTION_REASON_UPDATE_HELD,
+    HEAT_CURVE_NO_SUGGESTION_REASON_RAISE_NOT_FIRM_YET,
   ];
 
   static final $core.List<HeatCurveNoSuggestionReason?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 11);
+      $pb.ProtobufEnum.$_initByValueList(values, 12);
   static HeatCurveNoSuggestionReason? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
