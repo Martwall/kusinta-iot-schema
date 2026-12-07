@@ -567,8 +567,8 @@ class HeatCurvePointConfidence extends $pb.ProtobufEnum {
 /// Why nothing is suggested for a plant (SUGGESTION): one reason, what stopped a suggestion.
 /// Where several hold, the first of these: COLD_END_UNKNOWN where the cold end alone stopped a
 /// curve; else ROOMS_SHORT; else WAITING_FOR_SEASON_END or UPDATE_HELD where a lower curve is
-/// found and waits (UPDATES), never while rooms are short; else NOTHING_FIRM_YET,
-/// TOO_LITTLE_SEEN, SHIFT_UNKNOWN, CURVE_UNKNOWN, CURVE_CLOSE or OWN_CURVE_CLOSE,
+/// found and waits (UPDATES), never while rooms are short; else RAISE_NOT_FIRM_YET; else
+/// NOTHING_FIRM_YET, TOO_LITTLE_SEEN, SHIFT_UNKNOWN, CURVE_UNKNOWN, CURVE_CLOSE or OWN_CURVE_CLOSE,
 /// OFFSET_AT_LIMIT. A closed list that grows only by
 /// a release of this schema: a client that does not know a value says that nothing is suggested,
 /// without a reason.
@@ -684,8 +684,8 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
       HeatCurveNoSuggestionReason._(11,
           _omitEnumNames ? '' : 'HEAT_CURVE_NO_SUGGESTION_REASON_UPDATE_HELD');
 
-  /// A curve higher than the one in force is estimated at some point seen, 1 °C or more above
-  /// it, but no band of it is firm yet, and no band's rooms are short of heat: nothing is
+  /// A curve higher than the one in force is estimated at some point seen, by a whole degree or
+  /// more, but that point is not firm yet, and no band's rooms are short of heat: nothing is
   /// suggested until it is firm. The preview shows the estimate meanwhile, and each point how far
   /// it has got. Never given as the curve being close.
   static const HeatCurveNoSuggestionReason
