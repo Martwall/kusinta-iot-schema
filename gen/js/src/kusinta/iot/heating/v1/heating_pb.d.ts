@@ -1656,8 +1656,9 @@ export declare type HeatCurveBand = Message<"kusinta.iot.heating.v1.HeatCurveBan
 
   /**
    * The quarter hours of the window whose outdoor mean fell in the band, leaving out those in
-   * which an external input moved the curve and those in the 24 hours after a change to the
-   * curve settings (WHAT IT SHOWS).
+   * which an external input moved the curve, those on a curve that gave the band a supply other
+   * than the curve in force now, and those in the 24 hours after a change to the curve settings
+   * that moved the band (WHAT IT SHOWS).
    *
    * @generated from field: uint32 quarters = 3;
    */
@@ -1702,6 +1703,27 @@ export declare type HeatCurveBand = Message<"kusinta.iot.heating.v1.HeatCurveBan
    * @generated from field: kusinta.iot.heating.v1.HeatCurveLimit limit = 8;
    */
   limit?: HeatCurveLimit | undefined;
+
+  /**
+   * The end of the 24 hours after the last change to the curve settings that moved the curve's
+   * supply across the band, or window_from where no such change lies in the window. Quarter
+   * hours before it count only where the curve then in force gave the band the supply it has
+   * now, as after a change reverted. A change that left the band's supply as it was does not
+   * move it; which change moves a band is the gateway's judgement, and one it cannot judge moves
+   * every band (WHAT IT SHOWS). Unset where figures are withheld
+   * (HeatCurveView.figures_withheld), as curve_settings_changed_at is.
+   *
+   * @generated from field: optional google.protobuf.Timestamp judged_since = 9;
+   */
+  judgedSince?: Timestamp | undefined;
+
+  /**
+   * The number of days in the window that have quarter hours counted for the band (quarters).
+   * 0 where none has, and where figures are withheld: it would bound when the curve was changed.
+   *
+   * @generated from field: uint32 judged_days = 10;
+   */
+  judgedDays: number;
 };
 
 /**
@@ -1730,7 +1752,8 @@ export declare type HeatCurveView = Message<"kusinta.iot.heating.v1.HeatCurveVie
 
   /**
    * The quarter hours counted, [window_from, window_to): a window of the gateway's choice, such
-   * as the last 28 days. It spans changes to the curve settings, less the 24 hours after each
+   * as the last 28 days. It spans changes to the curve settings; each band counts only the
+   * quarter hours judged on the curve in force now (HeatCurveBand.quarters, judged_since)
    * (WHAT IT SHOWS).
    *
    * @generated from field: google.protobuf.Timestamp window_from = 3;
@@ -1788,9 +1811,10 @@ export declare type HeatCurveView = Message<"kusinta.iot.heating.v1.HeatCurveVie
   curveSettingsChangedAt?: Timestamp | undefined;
 
   /**
-   * Set where the recipient is given the plant's limits alone (WHO SEES IT): the bands' supplies
-   * and add-on figures, the curve settings, the optimised curve, the suggestion and the last
-   * apply are left out, so that their absence is not read as not known.
+   * Set where the recipient is given the plant's limits alone (WHO SEES IT): the bands'
+   * supplies, add-on figures, judged_since and judged_days, the curve settings, the optimised
+   * curve, the suggestion and the last apply are left out, so that their absence is not read as
+   * not known.
    *
    * @generated from field: bool figures_withheld = 10;
    */
