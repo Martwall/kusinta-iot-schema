@@ -446,6 +446,14 @@ class HeatingLayout(_message.Message):
     comfort_loads: _containers.RepeatedCompositeFieldContainer[ComfortLoad]
     def __init__(self, plants: _Optional[_Iterable[_Union[HeatingPlant, _Mapping]]] = ..., circuits: _Optional[_Iterable[_Union[HeatingCircuit, _Mapping]]] = ..., floor_zones: _Optional[_Iterable[_Union[FloorZone, _Mapping]]] = ..., comfort_loads: _Optional[_Iterable[_Union[ComfortLoad, _Mapping]]] = ...) -> None: ...
 
+class HeatingLayoutChanged(_message.Message):
+    __slots__ = ("root_space_id", "layout")
+    ROOT_SPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    LAYOUT_FIELD_NUMBER: _ClassVar[int]
+    root_space_id: str
+    layout: HeatingLayout
+    def __init__(self, root_space_id: _Optional[str] = ..., layout: _Optional[_Union[HeatingLayout, _Mapping]] = ...) -> None: ...
+
 class HeatingRecord(_message.Message):
     __slots__ = ("plant", "circuit", "floor_zone", "comfort_load")
     PLANT_FIELD_NUMBER: _ClassVar[int]

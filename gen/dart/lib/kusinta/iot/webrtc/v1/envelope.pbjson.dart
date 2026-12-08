@@ -1233,6 +1233,15 @@ const GatewayMessage$json = {
       '9': 0,
       '10': 'heatBlockStatus'
     },
+    {
+      '1': 'heating_layout_changed',
+      '3': 31,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.HeatingLayoutChanged',
+      '9': 0,
+      '10': 'heatingLayoutChanged'
+    },
   ],
   '8': [
     {'1': 'payload'},
@@ -1287,9 +1296,10 @@ final $typed_data.Uint8List gatewayMessageDescriptor = $convert.base64Decode(
     'b3ZlckgAUhFob3VzZWhvbGRIYW5kb3ZlchJmChdjbGltYXRlX2hpc3RvcnlfY2xlYXJlZBgdIA'
     'EoCzIsLmt1c2ludGEuaW90LndlYnJ0Yy52MS5DbGltYXRlSGlzdG9yeUNsZWFyZWRIAFIVY2xp'
     'bWF0ZUhpc3RvcnlDbGVhcmVkElUKEWhlYXRfYmxvY2tfc3RhdHVzGB4gASgLMicua3VzaW50YS'
-    '5pb3QuaGVhdGluZy52MS5IZWF0QmxvY2tTdGF0dXNIAFIPaGVhdEJsb2NrU3RhdHVzQgkKB3Bh'
-    'eWxvYWRKBAgPEBBKBAgHEAhSFmF0dHJpYnV0ZV93cml0ZV9yZXN1bHRSDnByb3BlcnR5X2V2ZW'
-    '50');
+    '5pb3QuaGVhdGluZy52MS5IZWF0QmxvY2tTdGF0dXNIAFIPaGVhdEJsb2NrU3RhdHVzEmQKFmhl'
+    'YXRpbmdfbGF5b3V0X2NoYW5nZWQYHyABKAsyLC5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkhlYX'
+    'RpbmdMYXlvdXRDaGFuZ2VkSABSFGhlYXRpbmdMYXlvdXRDaGFuZ2VkQgkKB3BheWxvYWRKBAgP'
+    'EBBKBAgHEAhSFmF0dHJpYnV0ZV93cml0ZV9yZXN1bHRSDnByb3BlcnR5X2V2ZW50');
 
 @$core.Deprecated('Use appMessageDescriptor instead')
 const AppMessage$json = {

@@ -12,7 +12,7 @@ import type { DeviceLink, DeviceLinkList } from "../../link/v1/link_pb.js";
 import type { ApartmentClimateSummary, ClimateMode, PlantHistory, RoomClimate, RoomClimateList, RoomHistory, RoomReasonSummary } from "../../climate/v1/climate_pb.js";
 import type { IssuedInvite, SpaceInvites } from "./invite_pb.js";
 import type { GatewayMembers, PromotionRequests } from "./members_pb.js";
-import type { EnergyPriceAdder, HeatBlockHistory, HeatBlockStatus, HeatBlockStatuses, HeatCurveViews, HeatingLayout, HeatingRecord, ShadowSummary } from "../../heating/v1/heating_pb.js";
+import type { EnergyPriceAdder, HeatBlockHistory, HeatBlockStatus, HeatBlockStatuses, HeatCurveViews, HeatingLayout, HeatingLayoutChanged, HeatingRecord, ShadowSummary } from "../../heating/v1/heating_pb.js";
 import type { AccountLinkNonce, AccountLinks } from "../../accountlink/v1/account_link_pb.js";
 import type { CommissioningGrant, CommissioningGrants, CommissioningProfile, CommissioningRecord, CommissioningTest, HomeSetups } from "../../commissioning/v1/commissioning_pb.js";
 import type { ClimateHistoryCleared, HouseholdExport, HouseholdHandover, HouseholdHandovers } from "./household_pb.js";
@@ -1205,6 +1205,15 @@ export declare type GatewayMessage = Message<"kusinta.iot.webrtc.v1.GatewayMessa
      */
     value: HeatBlockStatus;
     case: "heatBlockStatus";
+  } | {
+    /**
+     * A slice of the heating layout changed for the recipient; see
+     * heating.v1.HeatingLayoutChanged.
+     *
+     * @generated from field: kusinta.iot.heating.v1.HeatingLayoutChanged heating_layout_changed = 31;
+     */
+    value: HeatingLayoutChanged;
+    case: "heatingLayoutChanged";
   } | { case: undefined; value?: undefined };
 };
 

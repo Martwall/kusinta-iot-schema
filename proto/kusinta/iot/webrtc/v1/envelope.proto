@@ -499,6 +499,9 @@ message GatewayMessage {
     // A plant's blocks or hold changed, to the sessions given them; see
     // heating.v1.HeatBlockStatus.
     kusinta.iot.heating.v1.HeatBlockStatus heat_block_status = 30;
+    // A slice of the heating layout changed for the recipient; see
+    // heating.v1.HeatingLayoutChanged.
+    kusinta.iot.heating.v1.HeatingLayoutChanged heating_layout_changed = 31;
   }
 }
 
