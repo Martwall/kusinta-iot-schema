@@ -695,6 +695,43 @@ export declare type HeatingLayout = Message<"kusinta.iot.heating.v1.HeatingLayou
 export declare const HeatingLayoutSchema: GenMessage<HeatingLayout>;
 
 /**
+ * A slice of the heating layout as the recipient would be given it now, pushed
+ * (webrtc.v1 GatewayMessage.heating_layout_changed) unasked when that slice changes for them,
+ * whoever or whatever changed it.
+ *
+ * root_space_id is the home whose records changed, or, for records outside every home, the
+ * building they lie in. The layout holds what ListHeating(root_space_id) would answer the
+ * recipient now, less the records of any home inside it, which come in that home's own
+ * messages. A receiver holding a wider listing replaces, within it, exactly the records under
+ * root_space_id and outside its nested homes.
+ *
+ * Sent only when the slice differs from the one last given to that recipient. An empty layout
+ * means none of the slice is the recipient's any longer, and is sent only to a recipient last
+ * given a non-empty one. A push is computed from committed state and reaches a recipient after
+ * any ListHeating answer to them already under way for a space containing root_space_id (an
+ * unset space contains every one), never before it.
+ *
+ * @generated from message kusinta.iot.heating.v1.HeatingLayoutChanged
+ */
+export declare type HeatingLayoutChanged = Message<"kusinta.iot.heating.v1.HeatingLayoutChanged"> & {
+  /**
+   * @generated from field: string root_space_id = 1;
+   */
+  rootSpaceId: string;
+
+  /**
+   * @generated from field: kusinta.iot.heating.v1.HeatingLayout layout = 2;
+   */
+  layout?: HeatingLayout | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.HeatingLayoutChanged.
+ * Use `create(HeatingLayoutChangedSchema)` to create a new message.
+ */
+export declare const HeatingLayoutChangedSchema: GenMessage<HeatingLayoutChanged>;
+
+/**
  * One heating record as stored, in reply to a put.
  *
  * @generated from message kusinta.iot.heating.v1.HeatingRecord

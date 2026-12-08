@@ -2387,6 +2387,7 @@ enum GatewayMessage_Payload {
   householdHandover,
   climateHistoryCleared,
   heatBlockStatus,
+  heatingLayoutChanged,
   notSet
 }
 
@@ -2420,6 +2421,7 @@ class GatewayMessage extends $pb.GeneratedMessage {
     $11.HouseholdHandover? householdHandover,
     $11.ClimateHistoryCleared? climateHistoryCleared,
     $8.HeatBlockStatus? heatBlockStatus,
+    $8.HeatingLayoutChanged? heatingLayoutChanged,
   }) {
     final result = create();
     if (messageId != null) result.messageId = messageId;
@@ -2456,6 +2458,8 @@ class GatewayMessage extends $pb.GeneratedMessage {
     if (climateHistoryCleared != null)
       result.climateHistoryCleared = climateHistoryCleared;
     if (heatBlockStatus != null) result.heatBlockStatus = heatBlockStatus;
+    if (heatingLayoutChanged != null)
+      result.heatingLayoutChanged = heatingLayoutChanged;
     return result;
   }
 
@@ -2496,6 +2500,7 @@ class GatewayMessage extends $pb.GeneratedMessage {
     28: GatewayMessage_Payload.householdHandover,
     29: GatewayMessage_Payload.climateHistoryCleared,
     30: GatewayMessage_Payload.heatBlockStatus,
+    31: GatewayMessage_Payload.heatingLayoutChanged,
     0: GatewayMessage_Payload.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -2529,7 +2534,8 @@ class GatewayMessage extends $pb.GeneratedMessage {
       27,
       28,
       29,
-      30
+      30,
+      31
     ])
     ..aOS(1, _omitFieldNames ? '' : 'messageId')
     ..aOM<$13.Timestamp>(2, _omitFieldNames ? '' : 'sentAt',
@@ -2589,6 +2595,9 @@ class GatewayMessage extends $pb.GeneratedMessage {
         subBuilder: $11.ClimateHistoryCleared.create)
     ..aOM<$8.HeatBlockStatus>(30, _omitFieldNames ? '' : 'heatBlockStatus',
         subBuilder: $8.HeatBlockStatus.create)
+    ..aOM<$8.HeatingLayoutChanged>(
+        31, _omitFieldNames ? '' : 'heatingLayoutChanged',
+        subBuilder: $8.HeatingLayoutChanged.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2938,6 +2947,20 @@ class GatewayMessage extends $pb.GeneratedMessage {
   void clearHeatBlockStatus() => $_clearField(30);
   @$pb.TagNumber(30)
   $8.HeatBlockStatus ensureHeatBlockStatus() => $_ensure(27);
+
+  /// A slice of the heating layout changed for the recipient; see
+  /// heating.v1.HeatingLayoutChanged.
+  @$pb.TagNumber(31)
+  $8.HeatingLayoutChanged get heatingLayoutChanged => $_getN(28);
+  @$pb.TagNumber(31)
+  set heatingLayoutChanged($8.HeatingLayoutChanged value) =>
+      $_setField(31, value);
+  @$pb.TagNumber(31)
+  $core.bool hasHeatingLayoutChanged() => $_has(28);
+  @$pb.TagNumber(31)
+  void clearHeatingLayoutChanged() => $_clearField(31);
+  @$pb.TagNumber(31)
+  $8.HeatingLayoutChanged ensureHeatingLayoutChanged() => $_ensure(28);
 }
 
 enum AppMessage_Payload {

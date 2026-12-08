@@ -943,6 +943,28 @@ final $typed_data.Uint8List heatingLayoutDescriptor = $convert.base64Decode(
     'cnRfbG9hZHMYBCADKAsyIy5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkNvbWZvcnRMb2FkUgxjb2'
     '1mb3J0TG9hZHM=');
 
+@$core.Deprecated('Use heatingLayoutChangedDescriptor instead')
+const HeatingLayoutChanged$json = {
+  '1': 'HeatingLayoutChanged',
+  '2': [
+    {'1': 'root_space_id', '3': 1, '4': 1, '5': 9, '10': 'rootSpaceId'},
+    {
+      '1': 'layout',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.HeatingLayout',
+      '10': 'layout'
+    },
+  ],
+};
+
+/// Descriptor for `HeatingLayoutChanged`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List heatingLayoutChangedDescriptor = $convert.base64Decode(
+    'ChRIZWF0aW5nTGF5b3V0Q2hhbmdlZBIiCg1yb290X3NwYWNlX2lkGAEgASgJUgtyb290U3BhY2'
+    'VJZBI9CgZsYXlvdXQYAiABKAsyJS5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkhlYXRpbmdMYXlv'
+    'dXRSBmxheW91dA==');
+
 @$core.Deprecated('Use heatingRecordDescriptor instead')
 const HeatingRecord$json = {
   '1': 'HeatingRecord',

@@ -1549,6 +1549,94 @@ class HeatingLayout extends $pb.GeneratedMessage {
   $pb.PbList<ComfortLoad> get comfortLoads => $_getList(3);
 }
 
+/// A slice of the heating layout as the recipient would be given it now, pushed
+/// (webrtc.v1 GatewayMessage.heating_layout_changed) unasked when that slice changes for them,
+/// whoever or whatever changed it.
+///
+/// root_space_id is the home whose records changed, or, for records outside every home, the
+/// building they lie in. The layout holds what ListHeating(root_space_id) would answer the
+/// recipient now, less the records of any home inside it, which come in that home's own
+/// messages. A receiver holding a wider listing replaces, within it, exactly the records under
+/// root_space_id and outside its nested homes.
+///
+/// Sent only when the slice differs from the one last given to that recipient. An empty layout
+/// means none of the slice is the recipient's any longer, and is sent only to a recipient last
+/// given a non-empty one. A push is computed from committed state and reaches a recipient after
+/// any ListHeating answer to them already under way for a space containing root_space_id (an
+/// unset space contains every one), never before it.
+class HeatingLayoutChanged extends $pb.GeneratedMessage {
+  factory HeatingLayoutChanged({
+    $core.String? rootSpaceId,
+    HeatingLayout? layout,
+  }) {
+    final result = create();
+    if (rootSpaceId != null) result.rootSpaceId = rootSpaceId;
+    if (layout != null) result.layout = layout;
+    return result;
+  }
+
+  HeatingLayoutChanged._();
+
+  factory HeatingLayoutChanged.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory HeatingLayoutChanged.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'HeatingLayoutChanged',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'rootSpaceId')
+    ..aOM<HeatingLayout>(2, _omitFieldNames ? '' : 'layout',
+        subBuilder: HeatingLayout.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HeatingLayoutChanged clone() =>
+      HeatingLayoutChanged()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HeatingLayoutChanged copyWith(void Function(HeatingLayoutChanged) updates) =>
+      super.copyWith((message) => updates(message as HeatingLayoutChanged))
+          as HeatingLayoutChanged;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static HeatingLayoutChanged create() => HeatingLayoutChanged._();
+  @$core.override
+  HeatingLayoutChanged createEmptyInstance() => create();
+  static $pb.PbList<HeatingLayoutChanged> createRepeated() =>
+      $pb.PbList<HeatingLayoutChanged>();
+  @$core.pragma('dart2js:noInline')
+  static HeatingLayoutChanged getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<HeatingLayoutChanged>(create);
+  static HeatingLayoutChanged? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get rootSpaceId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set rootSpaceId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRootSpaceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRootSpaceId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  HeatingLayout get layout => $_getN(1);
+  @$pb.TagNumber(2)
+  set layout(HeatingLayout value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLayout() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLayout() => $_clearField(2);
+  @$pb.TagNumber(2)
+  HeatingLayout ensureLayout() => $_ensure(1);
+}
+
 enum HeatingRecord_Record { plant, circuit, floorZone, comfortLoad, notSet }
 
 /// One heating record as stored, in reply to a put.
