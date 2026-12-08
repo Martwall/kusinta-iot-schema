@@ -3722,6 +3722,8 @@ class HeatCurveBand extends $pb.GeneratedMessage {
     $core.int? addOnHeatWh,
     $core.int? addOnRunningPermille,
     HeatCurveLimit? limit,
+    $3.Timestamp? judgedSince,
+    $core.int? judgedDays,
   }) {
     final result = create();
     if (outdoorFromCentidegrees != null)
@@ -3737,6 +3739,8 @@ class HeatCurveBand extends $pb.GeneratedMessage {
     if (addOnRunningPermille != null)
       result.addOnRunningPermille = addOnRunningPermille;
     if (limit != null) result.limit = limit;
+    if (judgedSince != null) result.judgedSince = judgedSince;
+    if (judgedDays != null) result.judgedDays = judgedDays;
     return result;
   }
 
@@ -3768,6 +3772,9 @@ class HeatCurveBand extends $pb.GeneratedMessage {
         7, _omitFieldNames ? '' : 'addOnRunningPermille', $pb.PbFieldType.OU3)
     ..aOM<HeatCurveLimit>(8, _omitFieldNames ? '' : 'limit',
         subBuilder: HeatCurveLimit.create)
+    ..aOM<$3.Timestamp>(9, _omitFieldNames ? '' : 'judgedSince',
+        subBuilder: $3.Timestamp.create)
+    ..a<$core.int>(10, _omitFieldNames ? '' : 'judgedDays', $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3813,8 +3820,8 @@ class HeatCurveBand extends $pb.GeneratedMessage {
   void clearOutdoorToCentidegrees() => $_clearField(2);
 
   /// The quarter hours of the window whose outdoor mean fell in the band, leaving out those in
-  /// which an external input moved the curve and those in the 24 hours after a change to the
-  /// curve settings (WHAT IT SHOWS).
+  /// which an external input moved the curve, those before judged_since, and those in the 24
+  /// hours after a change to the curve settings that moved the band (WHAT IT SHOWS).
   @$pb.TagNumber(3)
   $core.int get quarters => $_getIZ(2);
   @$pb.TagNumber(3)
@@ -3883,6 +3890,35 @@ class HeatCurveBand extends $pb.GeneratedMessage {
   void clearLimit() => $_clearField(8);
   @$pb.TagNumber(8)
   HeatCurveLimit ensureLimit() => $_ensure(7);
+
+  /// The time from which the band's quarter hours are judged on the curve in force at it: the end
+  /// of the 24 hours after the last change to the curve settings that moved the curve's supply
+  /// across the band, or window_from where no such change lies in the window. A change that left
+  /// the band's supply as it was does not move it. Which change moves a band is the gateway's
+  /// judgement; one it cannot judge moves every band (WHAT IT SHOWS). Unset where figures are
+  /// withheld (HeatCurveView.figures_withheld), as curve_settings_changed_at is.
+  @$pb.TagNumber(9)
+  $3.Timestamp get judgedSince => $_getN(8);
+  @$pb.TagNumber(9)
+  set judgedSince($3.Timestamp value) => $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasJudgedSince() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearJudgedSince() => $_clearField(9);
+  @$pb.TagNumber(9)
+  $3.Timestamp ensureJudgedSince() => $_ensure(8);
+
+  /// The number of days that have quarter hours counted for the band (quarters), from
+  /// judged_since to window_to. 0 where none has, and where figures are withheld: with window_to
+  /// it would tell when the curve was changed.
+  @$pb.TagNumber(10)
+  $core.int get judgedDays => $_getIZ(9);
+  @$pb.TagNumber(10)
+  set judgedDays($core.int value) => $_setUnsignedInt32(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasJudgedDays() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearJudgedDays() => $_clearField(10);
 }
 
 /// One plant's heating curve against what its zones draw (HEAT CURVE). Given as WHO SEES IT says.
@@ -4055,8 +4091,8 @@ class HeatCurveView extends $pb.GeneratedMessage {
   void clearPlantName() => $_clearField(2);
 
   /// The quarter hours counted, [window_from, window_to): a window of the gateway's choice, such
-  /// as the last 28 days. It spans changes to the curve settings, less the 24 hours after each
-  /// (WHAT IT SHOWS).
+  /// as the last 28 days. It spans changes to the curve settings; each band is judged from its
+  /// own judged_since (WHAT IT SHOWS).
   @$pb.TagNumber(3)
   $3.Timestamp get windowFrom => $_getN(2);
   @$pb.TagNumber(3)
@@ -4137,8 +4173,8 @@ class HeatCurveView extends $pb.GeneratedMessage {
   @$pb.TagNumber(9)
   $3.Timestamp ensureCurveSettingsChangedAt() => $_ensure(8);
 
-  /// Set where the recipient is given the plant's limits alone (WHO SEES IT): the bands' supplies
-  /// and add-on figures, the curve settings, the optimised curve, the suggestion and the last
+  /// Set where the recipient is given the plant's limits alone (WHO SEES IT): the bands' supplies,
+  /// add-on figures and judged_since and judged_days, the curve settings, the optimised curve, the suggestion and the last
   /// apply are left out, so that their absence is not read as not known.
   @$pb.TagNumber(10)
   $core.bool get figuresWithheld => $_getBF(9);
