@@ -3724,6 +3724,7 @@ class HeatCurveBand extends $pb.GeneratedMessage {
     HeatCurveLimit? limit,
     $3.Timestamp? judgedSince,
     $core.int? judgedDays,
+    HeatCurveAddOnChange? addOnChange,
   }) {
     final result = create();
     if (outdoorFromCentidegrees != null)
@@ -3741,6 +3742,7 @@ class HeatCurveBand extends $pb.GeneratedMessage {
     if (limit != null) result.limit = limit;
     if (judgedSince != null) result.judgedSince = judgedSince;
     if (judgedDays != null) result.judgedDays = judgedDays;
+    if (addOnChange != null) result.addOnChange = addOnChange;
     return result;
   }
 
@@ -3775,6 +3777,8 @@ class HeatCurveBand extends $pb.GeneratedMessage {
     ..aOM<$3.Timestamp>(9, _omitFieldNames ? '' : 'judgedSince',
         subBuilder: $3.Timestamp.create)
     ..a<$core.int>(10, _omitFieldNames ? '' : 'judgedDays', $pb.PbFieldType.OU3)
+    ..aOM<HeatCurveAddOnChange>(11, _omitFieldNames ? '' : 'addOnChange',
+        subBuilder: HeatCurveAddOnChange.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3920,6 +3924,228 @@ class HeatCurveBand extends $pb.GeneratedMessage {
   $core.bool hasJudgedDays() => $_has(9);
   @$pb.TagNumber(10)
   void clearJudgedDays() => $_clearField(10);
+
+  /// The add-on heat in the band before and after the last change to the curve settings that
+  /// moved the band (judged_since), so that the change's effect on it can be seen (WHAT IT
+  /// SHOWS). A change whose effect on the band's supply the gateway cannot judge counts as one
+  /// that moved it. Unset where no change in the window moved the band, where the heat source
+  /// reports no add-on heat (device.v1.HeatSourceReadings.add_on_heat_watts), and where figures
+  /// are withheld (HeatCurveView.figures_withheld).
+  @$pb.TagNumber(11)
+  HeatCurveAddOnChange get addOnChange => $_getN(10);
+  @$pb.TagNumber(11)
+  set addOnChange(HeatCurveAddOnChange value) => $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasAddOnChange() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearAddOnChange() => $_clearField(11);
+  @$pb.TagNumber(11)
+  HeatCurveAddOnChange ensureAddOnChange() => $_ensure(10);
+}
+
+/// The add-on heat in a band on each side of the last change that moved it
+/// (HeatCurveBand.add_on_change). Each side counts the band's quarter hours of the window on one
+/// curve: before, those on the curve in force just before the change, including any on it earlier
+/// still (a change reverted); after, those counted on the curve in force now
+/// (HeatCurveBand.quarters). The 24 hours after any change that moved the band count on neither
+/// side. Quarter hours in which the heat source made hot water, a periodic increase included,
+/// defrosted or drew heat back are left out of both sides.
+class HeatCurveAddOnChange extends $pb.GeneratedMessage {
+  factory HeatCurveAddOnChange({
+    $3.Timestamp? changedAt,
+    HeatCurveAddOnSide? before,
+    HeatCurveAddOnSide? after,
+    $core.int? minDays,
+  }) {
+    final result = create();
+    if (changedAt != null) result.changedAt = changedAt;
+    if (before != null) result.before = before;
+    if (after != null) result.after = after;
+    if (minDays != null) result.minDays = minDays;
+    return result;
+  }
+
+  HeatCurveAddOnChange._();
+
+  factory HeatCurveAddOnChange.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory HeatCurveAddOnChange.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'HeatCurveAddOnChange',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..aOM<$3.Timestamp>(1, _omitFieldNames ? '' : 'changedAt',
+        subBuilder: $3.Timestamp.create)
+    ..aOM<HeatCurveAddOnSide>(2, _omitFieldNames ? '' : 'before',
+        subBuilder: HeatCurveAddOnSide.create)
+    ..aOM<HeatCurveAddOnSide>(3, _omitFieldNames ? '' : 'after',
+        subBuilder: HeatCurveAddOnSide.create)
+    ..a<$core.int>(4, _omitFieldNames ? '' : 'minDays', $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HeatCurveAddOnChange clone() =>
+      HeatCurveAddOnChange()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HeatCurveAddOnChange copyWith(void Function(HeatCurveAddOnChange) updates) =>
+      super.copyWith((message) => updates(message as HeatCurveAddOnChange))
+          as HeatCurveAddOnChange;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static HeatCurveAddOnChange create() => HeatCurveAddOnChange._();
+  @$core.override
+  HeatCurveAddOnChange createEmptyInstance() => create();
+  static $pb.PbList<HeatCurveAddOnChange> createRepeated() =>
+      $pb.PbList<HeatCurveAddOnChange>();
+  @$core.pragma('dart2js:noInline')
+  static HeatCurveAddOnChange getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<HeatCurveAddOnChange>(create);
+  static HeatCurveAddOnChange? _defaultInstance;
+
+  /// When the change was made. Unset where it was made before the reader's household began, as
+  /// HeatCurveView.curve_settings_changed_at is; before is then unset too, and after counts every
+  /// day the band was seen, as judged_days does.
+  @$pb.TagNumber(1)
+  $3.Timestamp get changedAt => $_getN(0);
+  @$pb.TagNumber(1)
+  set changedAt($3.Timestamp value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasChangedAt() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearChangedAt() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $3.Timestamp ensureChangedAt() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  HeatCurveAddOnSide get before => $_getN(1);
+  @$pb.TagNumber(2)
+  set before(HeatCurveAddOnSide value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasBefore() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearBefore() => $_clearField(2);
+  @$pb.TagNumber(2)
+  HeatCurveAddOnSide ensureBefore() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  HeatCurveAddOnSide get after => $_getN(2);
+  @$pb.TagNumber(3)
+  set after(HeatCurveAddOnSide value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasAfter() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearAfter() => $_clearField(3);
+  @$pb.TagNumber(3)
+  HeatCurveAddOnSide ensureAfter() => $_ensure(2);
+
+  /// The fewest days each side given needs for the figures of both to be given: the gateway's,
+  /// such as 3. A client reads figures unset as not enough seen since the change.
+  @$pb.TagNumber(4)
+  $core.int get minDays => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set minDays($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMinDays() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMinDays() => $_clearField(4);
+}
+
+/// One side of a HeatCurveAddOnChange.
+class HeatCurveAddOnSide extends $pb.GeneratedMessage {
+  factory HeatCurveAddOnSide({
+    $core.int? days,
+    $core.int? addOnRunningPermille,
+    $core.int? addOnWhPerDay,
+  }) {
+    final result = create();
+    if (days != null) result.days = days;
+    if (addOnRunningPermille != null)
+      result.addOnRunningPermille = addOnRunningPermille;
+    if (addOnWhPerDay != null) result.addOnWhPerDay = addOnWhPerDay;
+    return result;
+  }
+
+  HeatCurveAddOnSide._();
+
+  factory HeatCurveAddOnSide.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory HeatCurveAddOnSide.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'HeatCurveAddOnSide',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..a<$core.int>(1, _omitFieldNames ? '' : 'days', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        2, _omitFieldNames ? '' : 'addOnRunningPermille', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        3, _omitFieldNames ? '' : 'addOnWhPerDay', $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HeatCurveAddOnSide clone() => HeatCurveAddOnSide()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HeatCurveAddOnSide copyWith(void Function(HeatCurveAddOnSide) updates) =>
+      super.copyWith((message) => updates(message as HeatCurveAddOnSide))
+          as HeatCurveAddOnSide;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static HeatCurveAddOnSide create() => HeatCurveAddOnSide._();
+  @$core.override
+  HeatCurveAddOnSide createEmptyInstance() => create();
+  static $pb.PbList<HeatCurveAddOnSide> createRepeated() =>
+      $pb.PbList<HeatCurveAddOnSide>();
+  @$core.pragma('dart2js:noInline')
+  static HeatCurveAddOnSide getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<HeatCurveAddOnSide>(create);
+  static HeatCurveAddOnSide? _defaultInstance;
+
+  /// The number of days in the window with quarter hours counted for the side. 0 where none has.
+  @$pb.TagNumber(1)
+  $core.int get days => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set days($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasDays() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearDays() => $_clearField(1);
+
+  /// The share of the side's quarter hours in which the add-on drew, in thousandths, of those its
+  /// draw is known in; and its mean draw over them as energy per day, in watt-hours: what the
+  /// add-on would draw over a whole day at the band's outdoor temperatures. Unset where a side
+  /// given has fewer than min_days days, or no quarter hour whose draw is known.
+  @$pb.TagNumber(2)
+  $core.int get addOnRunningPermille => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set addOnRunningPermille($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAddOnRunningPermille() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAddOnRunningPermille() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get addOnWhPerDay => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set addOnWhPerDay($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasAddOnWhPerDay() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearAddOnWhPerDay() => $_clearField(3);
 }
 
 /// One plant's heating curve against what its zones draw (HEAT CURVE). Given as WHO SEES IT says.
