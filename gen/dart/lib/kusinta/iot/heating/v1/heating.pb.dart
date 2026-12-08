@@ -3927,10 +3927,10 @@ class HeatCurveBand extends $pb.GeneratedMessage {
 
   /// The add-on heat in the band before and after the last change to the curve settings that
   /// moved the band (whose settling ends at judged_since), so that the change's effect on it can
-  /// be seen (WHAT IT SHOWS). A change whose effect on the band's supply the gateway cannot judge counts as one
-  /// that moved it. Unset where no change in the window moved the band, where the heat source
-  /// reports no add-on heat (device.v1.HeatSourceReadings.add_on_heat_watts), and where figures
-  /// are withheld (HeatCurveView.figures_withheld).
+  /// be seen (WHAT IT SHOWS). A change whose effect on the band's supply the gateway cannot judge
+  /// counts as one that moved it. Unset where no change in the window moved the band, where the
+  /// heat source reports no add-on heat (device.v1.HeatSourceReadings.add_on_heat_watts), and
+  /// where figures are withheld (HeatCurveView.figures_withheld).
   @$pb.TagNumber(11)
   HeatCurveAddOnChange get addOnChange => $_getN(10);
   @$pb.TagNumber(11)
