@@ -1911,9 +1911,7 @@ const HeatCurveAddOnChange$json = {
       '4': 1,
       '5': 11,
       '6': '.google.protobuf.Timestamp',
-      '9': 0,
-      '10': 'changedAt',
-      '17': true
+      '10': 'changedAt'
     },
     {
       '1': 'before',
@@ -1933,18 +1931,15 @@ const HeatCurveAddOnChange$json = {
     },
     {'1': 'min_days', '3': 4, '4': 1, '5': 13, '10': 'minDays'},
   ],
-  '8': [
-    {'1': '_changed_at'},
-  ],
 };
 
 /// Descriptor for `HeatCurveAddOnChange`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List heatCurveAddOnChangeDescriptor = $convert.base64Decode(
-    'ChRIZWF0Q3VydmVBZGRPbkNoYW5nZRI+CgpjaGFuZ2VkX2F0GAEgASgLMhouZ29vZ2xlLnByb3'
-    'RvYnVmLlRpbWVzdGFtcEgAUgljaGFuZ2VkQXSIAQESQgoGYmVmb3JlGAIgASgLMioua3VzaW50'
-    'YS5pb3QuaGVhdGluZy52MS5IZWF0Q3VydmVBZGRPblNpZGVSBmJlZm9yZRJACgVhZnRlchgDIA'
-    'EoCzIqLmt1c2ludGEuaW90LmhlYXRpbmcudjEuSGVhdEN1cnZlQWRkT25TaWRlUgVhZnRlchIZ'
-    'CghtaW5fZGF5cxgEIAEoDVIHbWluRGF5c0INCgtfY2hhbmdlZF9hdA==');
+    'ChRIZWF0Q3VydmVBZGRPbkNoYW5nZRI5CgpjaGFuZ2VkX2F0GAEgASgLMhouZ29vZ2xlLnByb3'
+    'RvYnVmLlRpbWVzdGFtcFIJY2hhbmdlZEF0EkIKBmJlZm9yZRgCIAEoCzIqLmt1c2ludGEuaW90'
+    'LmhlYXRpbmcudjEuSGVhdEN1cnZlQWRkT25TaWRlUgZiZWZvcmUSQAoFYWZ0ZXIYAyABKAsyKi'
+    '5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkhlYXRDdXJ2ZUFkZE9uU2lkZVIFYWZ0ZXISGQoIbWlu'
+    'X2RheXMYBCABKA1SB21pbkRheXM=');
 
 @$core.Deprecated('Use heatCurveAddOnSideDescriptor instead')
 const HeatCurveAddOnSide$json = {

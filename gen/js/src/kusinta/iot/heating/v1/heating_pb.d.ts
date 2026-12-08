@@ -1757,11 +1757,11 @@ export declare const HeatCurveBandSchema: GenMessage<HeatCurveBand>;
  */
 export declare type HeatCurveAddOnChange = Message<"kusinta.iot.heating.v1.HeatCurveAddOnChange"> & {
   /**
-   * When the change was made. Unset where it was made before the reader's household began, as
-   * HeatCurveView.curve_settings_changed_at is; before is then unset too, and after counts every
-   * day the band was seen, as judged_days does.
+   * When the change was made. Always within the window the reader is given, so a change made
+   * before the reader's household began is never given (add_on_change is then unset, as where
+   * no change moved the band).
    *
-   * @generated from field: optional google.protobuf.Timestamp changed_at = 1;
+   * @generated from field: google.protobuf.Timestamp changed_at = 1;
    */
   changedAt?: Timestamp | undefined;
 

@@ -1320,10 +1320,10 @@ message HeatCurveBand {
 // side. Quarter hours in which the heat source made hot water, a periodic increase included,
 // defrosted or drew heat back are left out of both sides.
 message HeatCurveAddOnChange {
-  // When the change was made. Unset where it was made before the reader's household began, as
-  // HeatCurveView.curve_settings_changed_at is; before is then unset too, and after counts every
-  // day the band was seen, as judged_days does.
-  optional google.protobuf.Timestamp changed_at = 1;
+  // When the change was made. Always within the window the reader is given, so a change made
+  // before the reader's household began is never given (add_on_change is then unset, as where
+  // no change moved the band).
+  google.protobuf.Timestamp changed_at = 1;
   HeatCurveAddOnSide before = 2;
   HeatCurveAddOnSide after = 3;
 

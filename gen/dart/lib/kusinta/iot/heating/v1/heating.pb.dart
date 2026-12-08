@@ -4010,9 +4010,9 @@ class HeatCurveAddOnChange extends $pb.GeneratedMessage {
       $pb.GeneratedMessage.$_defaultFor<HeatCurveAddOnChange>(create);
   static HeatCurveAddOnChange? _defaultInstance;
 
-  /// When the change was made. Unset where it was made before the reader's household began, as
-  /// HeatCurveView.curve_settings_changed_at is; before is then unset too, and after counts every
-  /// day the band was seen, as judged_days does.
+  /// When the change was made. Always within the window the reader is given, so a change made
+  /// before the reader's household began is never given (add_on_change is then unset, as where
+  /// no change moved the band).
   @$pb.TagNumber(1)
   $3.Timestamp get changedAt => $_getN(0);
   @$pb.TagNumber(1)
