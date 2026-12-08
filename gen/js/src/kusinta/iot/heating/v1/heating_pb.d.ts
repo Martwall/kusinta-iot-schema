@@ -1727,8 +1727,8 @@ export declare type HeatCurveBand = Message<"kusinta.iot.heating.v1.HeatCurveBan
 
   /**
    * The add-on heat in the band before and after the last change to the curve settings that
-   * moved the band (judged_since), so that the change's effect on it can be seen (WHAT IT
-   * SHOWS). A change whose effect on the band's supply the gateway cannot judge counts as one
+   * moved the band (whose settling ends at judged_since), so that the change's effect on it can
+   * be seen (WHAT IT SHOWS). A change whose effect on the band's supply the gateway cannot judge counts as one
    * that moved it. Unset where no change in the window moved the band, where the heat source
    * reports no add-on heat (device.v1.HeatSourceReadings.add_on_heat_watts), and where figures
    * are withheld (HeatCurveView.figures_withheld).
@@ -1776,8 +1776,8 @@ export declare type HeatCurveAddOnChange = Message<"kusinta.iot.heating.v1.HeatC
   after?: HeatCurveAddOnSide | undefined;
 
   /**
-   * The fewest days each side given needs for the figures of both to be given: the gateway's,
-   * such as 3. A client reads figures unset as not enough seen since the change.
+   * The fewest days each side must have before its figures are given, both sides together: the
+   * gateway's, such as 3. A client reads figures unset as not enough seen since the change.
    *
    * @generated from field: uint32 min_days = 4;
    */
@@ -1806,8 +1806,8 @@ export declare type HeatCurveAddOnSide = Message<"kusinta.iot.heating.v1.HeatCur
   /**
    * The share of the side's quarter hours in which the add-on drew, in thousandths, of those its
    * draw is known in; and its mean draw over them as energy per day, in watt-hours: what the
-   * add-on would draw over a whole day at the band's outdoor temperatures. Unset where a side
-   * given has fewer than min_days days, or no quarter hour whose draw is known.
+   * add-on would draw over a whole day at the band's outdoor temperatures. Unset where either
+   * side has fewer than min_days days, or no quarter hour whose draw is known.
    *
    * @generated from field: optional uint32 add_on_running_permille = 2;
    */
