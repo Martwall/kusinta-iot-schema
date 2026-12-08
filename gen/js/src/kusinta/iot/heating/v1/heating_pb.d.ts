@@ -1724,6 +1724,18 @@ export declare type HeatCurveBand = Message<"kusinta.iot.heating.v1.HeatCurveBan
    * @generated from field: uint32 judged_days = 10;
    */
   judgedDays: number;
+
+  /**
+   * The add-on heat in the band before and after the last change to the curve settings that
+   * moved the band (whose settling ends at judged_since), so that the change's effect on it can
+   * be seen (WHAT IT SHOWS). A change whose effect on the band's supply the gateway cannot judge
+   * counts as one that moved it. Unset where no change in the window moved the band, where the
+   * heat source reports no add-on heat (device.v1.HeatSourceReadings.add_on_heat_watts), and
+   * where figures are withheld (HeatCurveView.figures_withheld).
+   *
+   * @generated from field: kusinta.iot.heating.v1.HeatCurveAddOnChange add_on_change = 11;
+   */
+  addOnChange?: HeatCurveAddOnChange | undefined;
 };
 
 /**
@@ -1731,6 +1743,87 @@ export declare type HeatCurveBand = Message<"kusinta.iot.heating.v1.HeatCurveBan
  * Use `create(HeatCurveBandSchema)` to create a new message.
  */
 export declare const HeatCurveBandSchema: GenMessage<HeatCurveBand>;
+
+/**
+ * The add-on heat in a band on each side of the last change that moved it
+ * (HeatCurveBand.add_on_change). Each side counts the band's quarter hours of the window on one
+ * curve: before, those on the curve in force just before the change, including any on it earlier
+ * still (a change reverted); after, those counted on the curve in force now
+ * (HeatCurveBand.quarters). The 24 hours after any change that moved the band count on neither
+ * side. Quarter hours in which the heat source made hot water, a periodic increase included,
+ * defrosted or drew heat back are left out of both sides.
+ *
+ * @generated from message kusinta.iot.heating.v1.HeatCurveAddOnChange
+ */
+export declare type HeatCurveAddOnChange = Message<"kusinta.iot.heating.v1.HeatCurveAddOnChange"> & {
+  /**
+   * When the change was made. Always within the window the reader is given, so a change made
+   * before the reader's household began is never given (add_on_change is then unset, as where
+   * no change moved the band).
+   *
+   * @generated from field: google.protobuf.Timestamp changed_at = 1;
+   */
+  changedAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: kusinta.iot.heating.v1.HeatCurveAddOnSide before = 2;
+   */
+  before?: HeatCurveAddOnSide | undefined;
+
+  /**
+   * @generated from field: kusinta.iot.heating.v1.HeatCurveAddOnSide after = 3;
+   */
+  after?: HeatCurveAddOnSide | undefined;
+
+  /**
+   * The fewest days each side must have before its figures are given, both sides together: the
+   * gateway's, such as 3. A client reads figures unset as not enough seen since the change.
+   *
+   * @generated from field: uint32 min_days = 4;
+   */
+  minDays: number;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.HeatCurveAddOnChange.
+ * Use `create(HeatCurveAddOnChangeSchema)` to create a new message.
+ */
+export declare const HeatCurveAddOnChangeSchema: GenMessage<HeatCurveAddOnChange>;
+
+/**
+ * One side of a HeatCurveAddOnChange.
+ *
+ * @generated from message kusinta.iot.heating.v1.HeatCurveAddOnSide
+ */
+export declare type HeatCurveAddOnSide = Message<"kusinta.iot.heating.v1.HeatCurveAddOnSide"> & {
+  /**
+   * The number of days in the window with quarter hours counted for the side. 0 where none has.
+   *
+   * @generated from field: uint32 days = 1;
+   */
+  days: number;
+
+  /**
+   * The share of the side's quarter hours in which the add-on drew, in thousandths, of those its
+   * draw is known in; and its mean draw over them as energy per day, in watt-hours: what the
+   * add-on would draw over a whole day at the band's outdoor temperatures. Unset where either
+   * side has fewer than min_days days, or no quarter hour whose draw is known.
+   *
+   * @generated from field: optional uint32 add_on_running_permille = 2;
+   */
+  addOnRunningPermille?: number | undefined;
+
+  /**
+   * @generated from field: optional uint32 add_on_wh_per_day = 3;
+   */
+  addOnWhPerDay?: number | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.HeatCurveAddOnSide.
+ * Use `create(HeatCurveAddOnSideSchema)` to create a new message.
+ */
+export declare const HeatCurveAddOnSideSchema: GenMessage<HeatCurveAddOnSide>;
 
 /**
  * One plant's heating curve against what its zones draw (HEAT CURVE). Given as WHO SEES IT says.

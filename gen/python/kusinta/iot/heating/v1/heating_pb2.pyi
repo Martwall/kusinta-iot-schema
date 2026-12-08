@@ -691,7 +691,7 @@ class HeatCurveLimit(_message.Message):
     def __init__(self, reason: _Optional[_Union[HeatCurveLimitReason, str]] = ..., opening_permille: _Optional[int] = ..., has_headroom: _Optional[bool] = ..., room_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., floor_zone_id: _Optional[str] = ..., home_withheld: _Optional[bool] = ..., zone_kind: _Optional[_Union[HeatCurveZoneKind, str]] = ..., floor_zone_ids_together: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class HeatCurveBand(_message.Message):
-    __slots__ = ("outdoor_from_centidegrees", "outdoor_to_centidegrees", "quarters", "calculated_supply_centidegrees", "supply_centidegrees", "add_on_heat_wh", "add_on_running_permille", "limit", "judged_since", "judged_days")
+    __slots__ = ("outdoor_from_centidegrees", "outdoor_to_centidegrees", "quarters", "calculated_supply_centidegrees", "supply_centidegrees", "add_on_heat_wh", "add_on_running_permille", "limit", "judged_since", "judged_days", "add_on_change")
     OUTDOOR_FROM_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
     OUTDOOR_TO_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
     QUARTERS_FIELD_NUMBER: _ClassVar[int]
@@ -702,6 +702,7 @@ class HeatCurveBand(_message.Message):
     LIMIT_FIELD_NUMBER: _ClassVar[int]
     JUDGED_SINCE_FIELD_NUMBER: _ClassVar[int]
     JUDGED_DAYS_FIELD_NUMBER: _ClassVar[int]
+    ADD_ON_CHANGE_FIELD_NUMBER: _ClassVar[int]
     outdoor_from_centidegrees: int
     outdoor_to_centidegrees: int
     quarters: int
@@ -712,7 +713,30 @@ class HeatCurveBand(_message.Message):
     limit: HeatCurveLimit
     judged_since: _timestamp_pb2.Timestamp
     judged_days: int
-    def __init__(self, outdoor_from_centidegrees: _Optional[int] = ..., outdoor_to_centidegrees: _Optional[int] = ..., quarters: _Optional[int] = ..., calculated_supply_centidegrees: _Optional[int] = ..., supply_centidegrees: _Optional[int] = ..., add_on_heat_wh: _Optional[int] = ..., add_on_running_permille: _Optional[int] = ..., limit: _Optional[_Union[HeatCurveLimit, _Mapping]] = ..., judged_since: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., judged_days: _Optional[int] = ...) -> None: ...
+    add_on_change: HeatCurveAddOnChange
+    def __init__(self, outdoor_from_centidegrees: _Optional[int] = ..., outdoor_to_centidegrees: _Optional[int] = ..., quarters: _Optional[int] = ..., calculated_supply_centidegrees: _Optional[int] = ..., supply_centidegrees: _Optional[int] = ..., add_on_heat_wh: _Optional[int] = ..., add_on_running_permille: _Optional[int] = ..., limit: _Optional[_Union[HeatCurveLimit, _Mapping]] = ..., judged_since: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., judged_days: _Optional[int] = ..., add_on_change: _Optional[_Union[HeatCurveAddOnChange, _Mapping]] = ...) -> None: ...
+
+class HeatCurveAddOnChange(_message.Message):
+    __slots__ = ("changed_at", "before", "after", "min_days")
+    CHANGED_AT_FIELD_NUMBER: _ClassVar[int]
+    BEFORE_FIELD_NUMBER: _ClassVar[int]
+    AFTER_FIELD_NUMBER: _ClassVar[int]
+    MIN_DAYS_FIELD_NUMBER: _ClassVar[int]
+    changed_at: _timestamp_pb2.Timestamp
+    before: HeatCurveAddOnSide
+    after: HeatCurveAddOnSide
+    min_days: int
+    def __init__(self, changed_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., before: _Optional[_Union[HeatCurveAddOnSide, _Mapping]] = ..., after: _Optional[_Union[HeatCurveAddOnSide, _Mapping]] = ..., min_days: _Optional[int] = ...) -> None: ...
+
+class HeatCurveAddOnSide(_message.Message):
+    __slots__ = ("days", "add_on_running_permille", "add_on_wh_per_day")
+    DAYS_FIELD_NUMBER: _ClassVar[int]
+    ADD_ON_RUNNING_PERMILLE_FIELD_NUMBER: _ClassVar[int]
+    ADD_ON_WH_PER_DAY_FIELD_NUMBER: _ClassVar[int]
+    days: int
+    add_on_running_permille: int
+    add_on_wh_per_day: int
+    def __init__(self, days: _Optional[int] = ..., add_on_running_permille: _Optional[int] = ..., add_on_wh_per_day: _Optional[int] = ...) -> None: ...
 
 class HeatCurveView(_message.Message):
     __slots__ = ("plant_id", "plant_name", "window_from", "window_to", "bands", "threshold_permille", "opening_percentile", "curve_settings", "curve_settings_changed_at", "figures_withheld", "optimised", "suggestion", "last_applied", "automatic_savings", "room_target_suggestions", "history", "no_suggestion_reason", "compressor_wear", "preview", "update_mode", "season", "next_proposal_at", "outdoor_reading")
