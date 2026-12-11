@@ -1997,6 +1997,15 @@ export enum ModelFitGap {
    * @generated from enum value: MODEL_FIT_GAP_NO_SUPPLY = 11;
    */
   NO_SUPPLY = 11,
+
+  /**
+   * The fit lies within about 5 % of a plausibility bound it is judged on, so it is shown as
+   * FAIR at best and not trusted outright: it may move across the bound from one night to the
+   * next.
+   *
+   * @generated from enum value: MODEL_FIT_GAP_NEAR_BOUND = 12;
+   */
+  NEAR_BOUND = 12,
 }
 
 /**

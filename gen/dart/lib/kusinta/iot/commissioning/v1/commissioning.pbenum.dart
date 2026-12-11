@@ -650,6 +650,12 @@ class ModelFitGap extends $pb.ProtobufEnum {
   static const ModelFitGap MODEL_FIT_GAP_NO_SUPPLY =
       ModelFitGap._(11, _omitEnumNames ? '' : 'MODEL_FIT_GAP_NO_SUPPLY');
 
+  /// The fit lies within about 5 % of a plausibility bound it is judged on, so it is shown as
+  /// FAIR at best and not trusted outright: it may move across the bound from one night to the
+  /// next.
+  static const ModelFitGap MODEL_FIT_GAP_NEAR_BOUND =
+      ModelFitGap._(12, _omitEnumNames ? '' : 'MODEL_FIT_GAP_NEAR_BOUND');
+
   static const $core.List<ModelFitGap> values = <ModelFitGap>[
     MODEL_FIT_GAP_UNSPECIFIED,
     MODEL_FIT_GAP_NO_EXCITATION,
@@ -663,10 +669,11 @@ class ModelFitGap extends $pb.ProtobufEnum {
     MODEL_FIT_GAP_LEARNING_RETURNS,
     MODEL_FIT_GAP_OTHER_ZONES_UNKNOWN,
     MODEL_FIT_GAP_NO_SUPPLY,
+    MODEL_FIT_GAP_NEAR_BOUND,
   ];
 
   static final $core.List<ModelFitGap?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 11);
+      $pb.ProtobufEnum.$_initByValueList(values, 12);
   static ModelFitGap? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
