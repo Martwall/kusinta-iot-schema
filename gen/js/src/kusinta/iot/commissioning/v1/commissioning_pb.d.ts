@@ -2000,7 +2000,7 @@ export enum ModelFitGap {
   NO_SUPPLY = 11,
 
   /**
-   * The fit lies within about 5 % of a plausibility bound it is judged on, so it is shown as
+   * The fit lies within 5 % of a plausibility bound it is judged on, so it is shown as
    * FAIR at best and not trusted outright: it may move across the bound from one night to the
    * next. A band already POOR stays POOR. Time may settle it; where it does not, the installation
    * is likely near the edge of what the model accepts, and an installer checks the answers
