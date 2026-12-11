@@ -262,10 +262,10 @@ option optimize_for = SPEED;
 // the gateway assumes while it is unanswered, save where it says otherwise: it stays a need
 // of the feature, or of HomeSetup, that needs it. After each key's meaning: its FactTopic; its
 // Necessity, with the Feature for FOR_FEATURE; and the evidence it takes, any other refused,
-// DRAWING marking a key a house template may answer (TEMPLATES). A room key is asked of every room of the
-// home; a plant key of a plant the home's heating records hold whose source is a heat pump
-// (heating.v1.HeatingPlant.source), save "plant.located_in", asked of every plant with an
-// indoor unit; "home.grid_operator" and "home.main_fuse_amperes" only
+// DRAWING marking a key a house template may answer (TEMPLATES). A room key is asked of every
+// room of the home; a plant key of a plant the home's heating records hold whose source is a heat pump
+// (heating.v1.HeatingPlant.source), save "plant.located_in", asked of every plant;
+// "home.grid_operator" and "home.main_fuse_amperes" only
 // while "home.own_grid_subscription" is true. A key not asked is not needed and is read by no
 // feature; an answer it holds is kept. A plant key about a plant outside homes (a central
 // plant in a shared space) is answered by the owner organisation (OWNER_ORGANISATION), as
@@ -333,18 +333,21 @@ option optimize_for = SPEED;
 //       heat pump's maker that the heat pump is registered to, so that the home can be
 //       linked to it (accountlink.v1). HEAT_SOURCE; FOR_FEATURE PLANT; STATED, INSPECTED,
 //       DERIVED (true once the home holds a link that reaches the heat pump).
-//   "plant.located_in"  string; a plant with an indoor unit, whatever its source (an
-//       exhaust-air heat pump, an indoor ground-source pump, a boiler, a district-heating
-//       substation). Where the unit stands: the space id of a room (space.v1.Space), or
+//   "plant.located_in"  string; a plant, whatever its source (an exhaust-air heat pump, an
+//       indoor ground-source pump, a boiler, a district-heating substation). Where the unit
+//       stands: the space id of a room (space.v1.Space), or
 //       "unheated_space" (a storage room, cellar, attic, garage or shed not modelled as a
-//       heated room), or "outdoors" (an outdoor unit). Unanswered: unknown. A unit gives off
+//       heated room), or "outdoors" (an outdoor unit; a plant wholly outdoors answers
+//       so). Unanswered: unknown. A unit gives off
 //       heat into the space it stands in, more while it runs, so that a room's heating model may
 //       count it as free heat that follows the unit's running. That holds only in a room whose
 //       climate is modelled: an "unheated_space" or "outdoors" adds none. A home's plant names
 //       a room of that home, "unheated_space" or "outdoors", never a room of another home. A
 //       plant outside homes names any space outside homes that is a room (a basement common
 //       area, a plant room, a room under a building), "unheated_space" or "outdoors", never a
-//       room inside a home. A space id outside these, or one that is not a room, is refused.
+//       room inside a home. A space id outside these, or one that is not a room, is refused. A
+//       stored space id whose space is later deleted, moved to another home or moved across a
+//       home's boundary is read as unanswered: kept, and asked again.
 //       HEAT_SOURCE; OPTIONAL; STATED, INSPECTED.
 //   "home.position"  string; a home. Where the home sits along its row or floor, from: "mid"
 //       (walls shared on both sides), "end" (one side shared), "corner", "detached". Homes of the
@@ -363,12 +366,15 @@ option optimize_for = SPEED;
 //       "balanced_without_recovery". Unanswered: unknown. It sets what the home's heating
 //       models expect of the air's share of its heat loss, with "room.ventilation". Where a
 //       plant serving the home, wherever it stands, has the source
-//       heating.v1.HEAT_SOURCE_KIND_EXHAUST_AIR_HEAT_PUMP,
-//       the fact sent is "exhaust_air_heat_pump" over any answer stored, as the reading of a
-//       key its heat source reports is (above): provenance AUTOMATIC and DERIVED, an id and a
-//       revision of its own, a put refused as FAILED_PRECONDITION with metadata
-//       {"reason": "REPORTED"}, the stored answer kept and sent again once no plant serving
-//       the home is one. A put on the building is not refused for it, only outranked.
+//       heating.v1.HEAT_SOURCE_KIND_EXHAUST_AIR_HEAT_PUMP, and no answer in force, the home's
+//       or the building's and of any evidence, says "balanced_with_recovery" or
+//       "balanced_without_recovery" (an exhaust-air heat pump with a supply-air module is
+//       balanced), the fact sent is "exhaust_air_heat_pump" over any other answer stored, as
+//       the reading of a key its heat source reports is (above): provenance AUTOMATIC and
+//       DERIVED, an id and a revision of its own, a put refused as FAILED_PRECONDITION with
+//       metadata {"reason": "REPORTED"}, the stored answer kept and sent again once no plant
+//       serving the home is one, or one of those answers is in force, which then stands. A
+//       put on the building is not refused for the derivation, only outranked.
 //       Also a fact of a building, a space outside homes: there the owner organisation answers
 //       (OWNER_ORGANISATION), as for other facts about spaces outside homes, STATED or
 //       INSPECTED (an inspection protocol is INSPECTED), as the ventilation of a building of
@@ -1253,7 +1259,7 @@ enum ModelFitGap {
   // (heating.v1.HeatingPlant.readings_device_id): bind them. A model with no heat source is
   // NO_PLANT instead.
   MODEL_FIT_GAP_NO_SUPPLY = 11;
-  // The fit lies within about 5 % of a plausibility bound it is judged on, so it is shown as
+  // The fit lies within 5 % of a plausibility bound it is judged on, so it is shown as
   // FAIR at best and not trusted outright: it may move across the bound from one night to the
   // next. A band already POOR stays POOR. Time may settle it; where it does not, the installation
   // is likely near the edge of what the model accepts, and an installer checks the answers
