@@ -261,10 +261,11 @@ option optimize_for = SPEED;
 // HOUSE FACTS), save where it says otherwise. None feeds a safety rule, so none has a value
 // the gateway assumes while it is unanswered, save where it says otherwise: it stays a need
 // of the feature, or of HomeSetup, that needs it. After each key's meaning: its FactTopic; its
-// Necessity, with the Feature for FOR_FEATURE; and the evidence it takes, any other refused, DRAWING marking a
-// key a house template may answer (TEMPLATES). A room key is asked of every room of the
+// Necessity, with the Feature for FOR_FEATURE; and the evidence it takes, any other refused,
+// DRAWING marking a key a house template may answer (TEMPLATES). A room key is asked of every room of the
 // home; a plant key of a plant the home's heating records hold whose source is a heat pump
-// (heating.v1.HeatingPlant.source); "home.grid_operator" and "home.main_fuse_amperes" only
+// (heating.v1.HeatingPlant.source), save "plant.located_in", asked of every plant with an
+// indoor unit; "home.grid_operator" and "home.main_fuse_amperes" only
 // while "home.own_grid_subscription" is true. A key not asked is not needed and is read by no
 // feature; an answer it holds is kept. A plant key about a plant outside homes (a central
 // plant in a shared space) is answered by the owner organisation (OWNER_ORGANISATION), as
@@ -305,7 +306,8 @@ option optimize_for = SPEED;
 //   "room.ventilation"  string; a room. How air moves through the room, from: "supply"
 //       (outdoor air comes in: a vent above a window, a slot behind a radiator, a duct),
 //       "exhaust" (air goes out: often a round valve in the ceiling, usually in a kitchen or a
-//       wet room), "both", "none". Unanswered: unknown, and the room is modelled with neither coupling expected. The
+//       wet room), "both", "none". Unanswered: unknown, and the room is
+//       modelled with neither coupling expected. The
 //       heating model couples an "exhaust" or "none" room to the home's other rooms, and a
 //       "supply" or "both" room to outdoors, so a room's answer decides which of its
 //       couplings the model expects to be strong. An installer's answer replaces a household's,
@@ -331,6 +333,19 @@ option optimize_for = SPEED;
 //       heat pump's maker that the heat pump is registered to, so that the home can be
 //       linked to it (accountlink.v1). HEAT_SOURCE; FOR_FEATURE PLANT; STATED, INSPECTED,
 //       DERIVED (true once the home holds a link that reaches the heat pump).
+//   "plant.located_in"  string; a plant with an indoor unit, whatever its source (an
+//       exhaust-air heat pump, an indoor ground-source pump, a boiler, a district-heating
+//       substation). Where the unit stands: the space id of a room (space.v1.Space), or
+//       "unheated_space" (a storage room, cellar, attic, garage or shed not modelled as a
+//       heated room), or "outdoors" (an outdoor unit). Unanswered: unknown. A unit gives off
+//       heat into the space it stands in, more while it runs, so that a room's heating model may
+//       count it as free heat that follows the unit's running. That holds only in a room whose
+//       climate is modelled: an "unheated_space" or "outdoors" adds none. A home's plant names
+//       a room of that home, "unheated_space" or "outdoors", never a room of another home. A
+//       plant outside homes names any space outside homes that is a room (a basement common
+//       area, a plant room, a room under a building), "unheated_space" or "outdoors", never a
+//       room inside a home. A space id outside these, or one that is not a room, is refused.
+//       HEAT_SOURCE; OPTIONAL; STATED, INSPECTED.
 //   "home.position"  string; a home. Where the home sits along its row or floor, from: "mid"
 //       (walls shared on both sides), "end" (one side shared), "corner", "detached". Homes of the
 //       same template and position lose heat alike, so a new home's heating models may start
@@ -347,12 +362,13 @@ option optimize_for = SPEED;
 //       "balanced_with_recovery" (supply and exhaust fans through a heat exchanger),
 //       "balanced_without_recovery". Unanswered: unknown. It sets what the home's heating
 //       models expect of the air's share of its heat loss, with "room.ventilation". Where a
-//       plant serving the home has the source heating.v1.HEAT_SOURCE_KIND_EXHAUST_AIR_HEAT_PUMP,
+//       plant serving the home, wherever it stands, has the source
+//       heating.v1.HEAT_SOURCE_KIND_EXHAUST_AIR_HEAT_PUMP,
 //       the fact sent is "exhaust_air_heat_pump" over any answer stored, as the reading of a
 //       key its heat source reports is (above): provenance AUTOMATIC and DERIVED, an id and a
 //       revision of its own, a put refused as FAILED_PRECONDITION with metadata
 //       {"reason": "REPORTED"}, the stored answer kept and sent again once no plant serving
-//       the home is one.
+//       the home is one. A put on the building is not refused for it, only outranked.
 //       Also a fact of a building, a space outside homes: there the owner organisation answers
 //       (OWNER_ORGANISATION), as for other facts about spaces outside homes, STATED or
 //       INSPECTED (an inspection protocol is INSPECTED), as the ventilation of a building of
@@ -360,10 +376,11 @@ option optimize_for = SPEED;
 //       building's. Where both stand, the one read, of the facts in force, is the gateway's
 //       derivation first, then an INSPECTED answer, the home's before the building's, then a
 //       STATED one, the home's before the building's; which of a home's own answers is in force
-//       is as HOUSE FACTS AND HOUSEHOLD DATA says. A household admin or an installer under a
-//       commissioning grant puts the home's answer as for any fact about a home. Every resident
-//       of a home is given the answer that applies to it, so that a wrong one can be
-//       questioned. BUILDING; OPTIONAL; STATED, INSPECTED, DERIVED.
+//       is as HOUSE FACTS AND HOUSEHOLD DATA says. A home's STATED answer outranked by an
+//       INSPECTED one of the building's is kept, and not read. A household admin or an
+//       installer under a commissioning grant puts the home's answer as for any fact about a
+//       home. Every resident of a home is given the answer in force for it, the building's or the home's, so that a
+//       wrong one can be questioned. BUILDING; OPTIONAL; STATED, INSPECTED, DERIVED.
 //   "home.own_grid_subscription"  bool; a home. Whether the home has its own connection to
 //       the electricity grid, billed to the household by the grid operator. False: it is on
 //       the building's shared connection, which the owner organisation answers for.
