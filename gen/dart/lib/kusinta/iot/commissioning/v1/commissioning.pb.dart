@@ -2155,7 +2155,8 @@ class ModelFit extends $pb.GeneratedMessage {
   /// holds it at FAIR; LEARNING_RETURNS at every band while the zone learns its return;
   /// RETURNS_SHARED where it can never be alone on its circuit; OTHER_ZONES_UNKNOWN where
   /// whether the other zones on its circuit flowed is not known; NOT_PHYSICAL where its return
-  /// reads no floor's return.
+  /// reads no floor's return; NEAR_BOUND with FAIR where the fit lies within the margin of a
+  /// bound it is judged on.
   @$pb.TagNumber(4)
   ModelFitGap get gap => $_getN(3);
   @$pb.TagNumber(4)

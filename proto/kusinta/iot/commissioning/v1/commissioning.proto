@@ -260,8 +260,8 @@ option optimize_for = SPEED;
 // admin (HOUSEHOLD), or by an installer under a commissioning grant (WHO SEES AND CHANGES IT;
 // HOUSE FACTS), save where it says otherwise. None feeds a safety rule, so none has a value
 // the gateway assumes while it is unanswered, save where it says otherwise: it stays a need
-// of the feature, or of HomeSetup, that needs it. After each key's meaning: its FactTopic; its Necessity, with the
-// Feature for FOR_FEATURE; and the evidence it takes, any other refused, DRAWING marking a
+// of the feature, or of HomeSetup, that needs it. After each key's meaning: its FactTopic; its
+// Necessity, with the Feature for FOR_FEATURE; and the evidence it takes, any other refused, DRAWING marking a
 // key a house template may answer (TEMPLATES). A room key is asked of every room of the
 // home; a plant key of a plant the home's heating records hold whose source is a heat pump
 // (heating.v1.HeatingPlant.source); "home.grid_operator" and "home.main_fuse_amperes" only
@@ -305,7 +305,7 @@ option optimize_for = SPEED;
 //   "room.ventilation"  string; a room. How air moves through the room, from: "supply"
 //       (outdoor air comes in: a vent above a window, a slot behind a radiator, a duct),
 //       "exhaust" (air goes out: often a round valve in the ceiling, usually in a kitchen or a
-//       wet room), "both", "none". Unanswered: unknown, and the room is modelled as before. The
+//       wet room), "both", "none". Unanswered: unknown, and the room is modelled with neither coupling expected. The
 //       heating model couples an "exhaust" or "none" room to the home's other rooms, and a
 //       "supply" or "both" room to outdoors, so a room's answer decides which of its
 //       couplings the model expects to be strong. An installer's answer replaces a household's,
@@ -315,8 +315,8 @@ option optimize_for = SPEED;
 //       ROOMS; OPTIONAL; STATED, INSPECTED.
 //   "room.has_outside_wall"  bool; a room. Whether any wall of it faces outdoors. Unanswered:
 //       unknown, read as true. A room with no outside wall (an inner bathroom, a core room) may
-//       couple only weakly to outdoors without its model being refused as not physical
-//       (ModelFitGap). ROOMS; OPTIONAL; STATED, INSPECTED.
+//       couple only weakly to outdoors without its model being refused as
+//       MODEL_FIT_GAP_NOT_PHYSICAL. ROOMS; OPTIONAL; STATED, INSPECTED.
 //   "plant.heat_pump_brand"  string; a plant. The brand on the heat pump's nameplate, from:
 //       "nibe", "thermia", "ivt", "ctc", "bosch", "daikin", "mitsubishi_electric",
 //       "panasonic", "toshiba", "fujitsu", "lg", "samsung", "vaillant", "viessmann",
@@ -340,9 +340,10 @@ option optimize_for = SPEED;
 //       roof), "all" (it spans every storey, as a row house does). Pooled with "home.position",
 //       since a top or ground-floor home loses heat very differently from a middle one.
 //       BUILDING; OPTIONAL; STATED, INSPECTED, DRAWING.
-//   "home.ventilation"  string; a home, or a building. How a home is ventilated, from: "natural_draught",
-//       "exhaust_fan" (a fan pulls air out and vents let it in), "exhaust_air_heat_pump" (as an
-//       exhaust fan, the heat in the exhaust air going to the heating water and hot water),
+//   "home.ventilation"  string; a home, or a building. How a home is ventilated, from:
+//       "natural_draught", "exhaust_fan" (a fan pulls air out and vents let it in),
+//       "exhaust_air_heat_pump" (as an exhaust fan, the heat in the exhaust air going to the
+//       heating water and hot water),
 //       "balanced_with_recovery" (supply and exhaust fans through a heat exchanger),
 //       "balanced_without_recovery". Unanswered: unknown. It sets what the home's heating
 //       models expect of the air's share of its heat loss, with "room.ventilation". Where a
@@ -1237,7 +1238,9 @@ enum ModelFitGap {
   MODEL_FIT_GAP_NO_SUPPLY = 11;
   // The fit lies within about 5 % of a plausibility bound it is judged on, so it is shown as
   // FAIR at best and not trusted outright: it may move across the bound from one night to the
-  // next.
+  // next. A band already POOR stays POOR. Time may settle it; where it does not, the installation
+  // is likely near the edge of what the model accepts, and an installer checks the answers
+  // about the room.
   MODEL_FIT_GAP_NEAR_BOUND = 12;
 }
 
@@ -1254,7 +1257,8 @@ message ModelFit {
   // holds it at FAIR; LEARNING_RETURNS at every band while the zone learns its return;
   // RETURNS_SHARED where it can never be alone on its circuit; OTHER_ZONES_UNKNOWN where
   // whether the other zones on its circuit flowed is not known; NOT_PHYSICAL where its return
-  // reads no floor's return.
+  // reads no floor's return; NEAR_BOUND with FAIR where the fit lies within the margin of a
+  // bound it is judged on.
   ModelFitGap gap = 4;
 }
 
