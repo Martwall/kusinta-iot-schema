@@ -371,10 +371,13 @@ option optimize_for = SPEED;
 //       "balanced_without_recovery" (an exhaust-air heat pump with a supply-air module is
 //       balanced), the fact sent is "exhaust_air_heat_pump" over any other answer stored, as
 //       the reading of a key its heat source reports is (above): provenance AUTOMATIC and
-//       DERIVED, an id and a revision of its own, a put refused as FAILED_PRECONDITION with
-//       metadata {"reason": "REPORTED"}, the stored answer kept and sent again once no plant
-//       serving the home is one, or one of those answers is in force, which then stands. A
-//       put on the building is not refused for the derivation, only outranked.
+//       DERIVED, an id and a revision of its own, the stored answer kept and sent again once
+//       no plant serving the home is one, or one of those answers is in force, which then
+//       stands. While the derivation applies, a put on the home of "balanced_with_recovery" or
+//       "balanced_without_recovery" is accepted and from then on stands, the derivation
+//       yielding to it; a put of any other kind is refused as FAILED_PRECONDITION with
+//       metadata {"reason": "REPORTED"}. A put on the building is never refused for the
+//       derivation: a balanced kind there stands over it, any other is outranked by it.
 //       Also a fact of a building, a space outside homes: there the owner organisation answers
 //       (OWNER_ORGANISATION), as for other facts about spaces outside homes, STATED or
 //       INSPECTED (an inspection protocol is INSPECTED), as the ventilation of a building of
