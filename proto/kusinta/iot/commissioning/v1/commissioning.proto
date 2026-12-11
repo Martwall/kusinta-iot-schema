@@ -346,8 +346,9 @@ option optimize_for = SPEED;
 //       plant outside homes names any space outside homes that is a room (a basement common
 //       area, a plant room, a room under a building), "unheated_space" or "outdoors", never a
 //       room inside a home. A space id outside these, or one that is not a room, is refused. A
-//       stored space id whose space is later deleted, moved to another home or moved across a
-//       home's boundary is read as unanswered: kept, and asked again.
+//       stored space id whose space is later deleted, retyped so that it is no longer a room,
+//       moved to another home or moved across a home's boundary is read as unanswered: kept,
+//       and asked again.
 //       HEAT_SOURCE; OPTIONAL; STATED, INSPECTED.
 //   "home.position"  string; a home. Where the home sits along its row or floor, from: "mid"
 //       (walls shared on both sides), "end" (one side shared), "corner", "detached". Homes of the
