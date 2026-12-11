@@ -914,7 +914,8 @@ export declare type ModelFit = Message<"kusinta.iot.commissioning.v1.ModelFit"> 
    * holds it at FAIR; LEARNING_RETURNS at every band while the zone learns its return;
    * RETURNS_SHARED where it can never be alone on its circuit; OTHER_ZONES_UNKNOWN where
    * whether the other zones on its circuit flowed is not known; NOT_PHYSICAL where its return
-   * reads no floor's return.
+   * reads no floor's return; NEAR_BOUND with FAIR where the fit lies within the margin of a
+   * bound it is judged on.
    *
    * @generated from field: kusinta.iot.commissioning.v1.ModelFitGap gap = 4;
    */
@@ -1997,6 +1998,17 @@ export enum ModelFitGap {
    * @generated from enum value: MODEL_FIT_GAP_NO_SUPPLY = 11;
    */
   NO_SUPPLY = 11,
+
+  /**
+   * The fit lies within 5 % of a plausibility bound it is judged on, so it is shown as
+   * FAIR at best and not trusted outright: it may move across the bound from one night to the
+   * next. A band already POOR stays POOR. Time may settle it; where it does not, the installation
+   * is likely near the edge of what the model accepts, and an installer checks the answers
+   * about the room.
+   *
+   * @generated from enum value: MODEL_FIT_GAP_NEAR_BOUND = 12;
+   */
+  NEAR_BOUND = 12,
 }
 
 /**

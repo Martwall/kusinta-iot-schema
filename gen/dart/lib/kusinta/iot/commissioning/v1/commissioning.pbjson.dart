@@ -280,6 +280,7 @@ const ModelFitGap$json = {
     {'1': 'MODEL_FIT_GAP_LEARNING_RETURNS', '2': 9},
     {'1': 'MODEL_FIT_GAP_OTHER_ZONES_UNKNOWN', '2': 10},
     {'1': 'MODEL_FIT_GAP_NO_SUPPLY', '2': 11},
+    {'1': 'MODEL_FIT_GAP_NEAR_BOUND', '2': 12},
   ],
 };
 
@@ -292,7 +293,7 @@ final $typed_data.Uint8List modelFitGapDescriptor = $convert.base64Decode(
     'X1JFVFVSTlNfU0hBUkVEEAYSIAocTU9ERUxfRklUX0dBUF9UT09fRkVXX05JR0hUUxAHEh8KG0'
     '1PREVMX0ZJVF9HQVBfU0VUVVBfQ0hBTkdFRBAIEiIKHk1PREVMX0ZJVF9HQVBfTEVBUk5JTkdf'
     'UkVUVVJOUxAJEiUKIU1PREVMX0ZJVF9HQVBfT1RIRVJfWk9ORVNfVU5LTk9XThAKEhsKF01PRE'
-    'VMX0ZJVF9HQVBfTk9fU1VQUExZEAs=');
+    'VMX0ZJVF9HQVBfTk9fU1VQUExZEAsSHAoYTU9ERUxfRklUX0dBUF9ORUFSX0JPVU5EEAw=');
 
 @$core.Deprecated('Use setupMissingDescriptor instead')
 const SetupMissing$json = {
