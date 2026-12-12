@@ -2086,17 +2086,15 @@ class RoomHistorySample extends $pb.GeneratedMessage {
 /// HEATING_BELOW_TARGET and OFF_AT_TARGET, the quiet working of on/off control, are never
 /// tallied, nor is UNSPECIFIED.
 ///
-/// A kind is tallied from the explanations of the room's strip, as the dominant kinds name
-/// them. For a room that is the control room of a floor zone heating it, these are its
-/// FLOOR_ZONE-subject explanations, across every floor zone whose explanations are sent in the
-/// room, as dominant_floor_zone_reason counts them. They are its ROOM-subject explanations at
-/// any moment when none of those holds (the quiet kinds included), and for any other room.
-/// A ROOM-subject kind in a zone-steered room is therefore tallied only while no floor zone
-/// kind holds there. A kind is tallied in every quarter hour in which it held at all, whether
-/// or not it was that quarter hour's dominant kind. An occurrence is a run of consecutive quarter hours in which the kind held at
-/// some moment: spells within one run are one occurrence, so a window aired for 7 minutes
-/// across the turn of a quarter hour, and so in two quarter hours, counts once, with about 14
-/// minutes.
+/// A kind is tallied from the room's strip (RoomHistorySample, THE STRIP): at each moment, the
+/// FLOOR_ZONE-subject kinds held in the room, across every floor zone whose explanations are
+/// sent in it, where one holds, a quiet kind included; the room's own ROOM-subject kinds where
+/// none does. A ROOM-subject kind in a room a floor zone heats is therefore tallied only while
+/// no zone kind holds there. A kind is tallied in every quarter hour in which it held at all,
+/// whether or not it was that quarter hour's dominant kind. An occurrence is a run of
+/// consecutive quarter hours in which the kind held at some moment: spells within one run are
+/// one occurrence, so a window aired for 7 minutes across the turn of a quarter hour, and so in
+/// two quarter hours, counts once, with about 14 minutes.
 ///
 /// ACROSS BUCKETS. A run reaching across the boundary between two buckets or periods is counted
 /// in each it reaches into, and marked continued in every one but the first. Summing adjacent
