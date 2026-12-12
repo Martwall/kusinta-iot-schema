@@ -376,7 +376,9 @@ option optimize_for = SPEED;
 //       no plant serving the home is one, or one of those answers is in force, which then
 //       stands. While the derivation applies, a put on the home of "balanced_with_recovery" or
 //       "balanced_without_recovery" is accepted and from then on stands, the derivation
-//       yielding to it; a put of any other kind is refused as FAILED_PRECONDITION with
+//       yielding to it, unless an answer that outranks it below (an INSPECTED answer of the
+//       building outranking the home's STATED one) is not balanced, when the derivation is
+//       sent; a put of any other kind is refused as FAILED_PRECONDITION with
 //       metadata {"reason": "REPORTED"}. A put on the building is never refused for the
 //       derivation: a balanced kind there stands over it, any other is outranked by it.
 //       Also a fact of a building, a space outside homes: there the owner organisation answers
