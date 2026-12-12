@@ -438,11 +438,11 @@ option optimize_for = SPEED;
 // RemoveCommissioningFact).
 //
 // A create on a key whose fact is held but not given in the profile is not refused
-// FACT_EXISTS: it becomes that fact's next revision, whatever revision the fact stands at.
-// This covers two cases: a home's answer kept, and not read, beneath an answer of its
+// FACT_EXISTS in two cases only: a home's answer kept, and not read, beneath an answer of its
 // building that outranks it ("home.ventilation"); and a "plant.located_in" whose space no
-// longer names a space the plant may stand in. Everywhere else a create on a key that has a
-// fact is refused FACT_EXISTS, as before.
+// longer names a space the plant may stand in. There it becomes that fact's next revision,
+// whatever revision the fact stands at. A refusal as REPORTED is judged first, and stands.
+// Everywhere else a create on a key that has a fact is refused FACT_EXISTS, as before.
 //
 // A template's fact (TEMPLATES) is a house fact too, kept on its template: a home's own answer
 // to its key, the household's included, is a create of the home's fact, stands over it as
