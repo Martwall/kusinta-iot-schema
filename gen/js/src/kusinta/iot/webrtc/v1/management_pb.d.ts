@@ -3225,7 +3225,8 @@ export declare const ListCommissioningSchema: GenMessage<ListCommissioning>;
  *   "STALE_REVISION"    the fact changed since the revision the request names.
  *   "FACT_EXISTS"       a create for a space, record and key that already have a fact;
  *                       metadata "fact_id" names it. One answer per key: an answer over
- *                       a house fact replaces that fact (commissioning.v1, HOUSE FACTS
+ *                       a house fact replaces that fact, and a create over a fact held
+ *                       but not given is its next revision (commissioning.v1, HOUSE FACTS
  *                       AND HOUSEHOLD DATA).
  *   "HOUSE_FACT"        a household's "don't know" over a house fact that answers the key.
  *   "SET_BY_TEST"       a key only a test sets.
