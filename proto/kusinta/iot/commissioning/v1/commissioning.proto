@@ -367,18 +367,20 @@ option optimize_for = SPEED;
 //       "balanced_without_recovery". Unanswered: unknown. It sets what the home's heating
 //       models expect of the air's share of its heat loss, with "room.ventilation". Where a
 //       plant serving the home, wherever it stands, has the source
-//       heating.v1.HEAT_SOURCE_KIND_EXHAUST_AIR_HEAT_PUMP, and no answer in force, the home's
-//       or the building's and of any evidence, says "balanced_with_recovery" or
-//       "balanced_without_recovery" (an exhaust-air heat pump with a supply-air module is
-//       balanced), the fact sent is "exhaust_air_heat_pump" over any other answer stored, as
-//       the reading of a key its heat source reports is (above): provenance AUTOMATIC and
-//       DERIVED, an id and a revision of its own, the stored answer kept and sent again once
-//       no plant serving the home is one, or one of those answers is in force, which then
-//       stands. While the derivation applies, a put on the home of "balanced_with_recovery" or
-//       "balanced_without_recovery" is accepted and from then on stands, the derivation
-//       yielding to it; a put of any other kind is refused as FAILED_PRECONDITION with
-//       metadata {"reason": "REPORTED"}. A put on the building is never refused for the
-//       derivation: a balanced kind there stands over it, any other is outranked by it.
+//       heating.v1.HEAT_SOURCE_KIND_EXHAUST_AIR_HEAT_PUMP, and the answer read by the order
+//       below, of the home's and the building's answers in force, does not say
+//       "balanced_with_recovery" or "balanced_without_recovery" (an exhaust-air heat pump with
+//       a supply-air module is balanced), the fact sent is "exhaust_air_heat_pump" over any
+//       other answer stored, as the reading of a key its heat source reports is (above):
+//       provenance AUTOMATIC and DERIVED, an id and a revision of its own, the stored answer
+//       kept and sent again once no plant serving the home is one, or a balanced answer is the
+//       one read, which then stands. While the derivation applies, a put on the home of
+//       "balanced_with_recovery" or "balanced_without_recovery" is accepted: it stands where
+//       it is then the one read, and is otherwise kept, and not read, beneath the answer that
+//       outranks it, the derivation still sent. A put of any other kind is refused as
+//       FAILED_PRECONDITION with metadata {"reason": "REPORTED"}. A put on the building is
+//       never refused for the derivation: a balanced kind there stands over it where it is the
+//       one read.
 //       Also a fact of a building, a space outside homes: there the owner organisation answers
 //       (OWNER_ORGANISATION), as for other facts about spaces outside homes, STATED or
 //       INSPECTED (an inspection protocol is INSPECTED), as the ventilation of a building of
