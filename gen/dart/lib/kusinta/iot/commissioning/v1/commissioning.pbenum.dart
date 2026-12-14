@@ -653,8 +653,8 @@ class ModelFitGap extends $pb.ProtobufEnum {
   /// The fit lies within 5 % of a plausibility bound it is judged on, so it is shown as
   /// FAIR at best and not trusted outright: it may move across the bound from one night to the
   /// next. A band already POOR stays POOR. Time may settle it; where it does not, the installation
-  /// is likely near the edge of what the model accepts, and an installer checks the answers
-  /// about the room.
+  /// is likely near the edge of what the model accepts: the room may be asked about (ASK ON
+  /// REFUSAL), and an installer checks the answers about it.
   static const ModelFitGap MODEL_FIT_GAP_NEAR_BOUND =
       ModelFitGap._(12, _omitEnumNames ? '' : 'MODEL_FIT_GAP_NEAR_BOUND');
 

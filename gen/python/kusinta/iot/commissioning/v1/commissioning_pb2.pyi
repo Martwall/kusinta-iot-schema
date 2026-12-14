@@ -483,7 +483,7 @@ class TestEvidence(_message.Message):
     def __init__(self, reading: _Optional[str] = ..., value: _Optional[int] = ..., observed_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class CommissioningProfile(_message.Message):
-    __slots__ = ("space_id", "facts", "tests", "features", "template", "needs_withheld", "model_fits", "price_rule_readiness_withheld")
+    __slots__ = ("space_id", "facts", "tests", "features", "template", "needs_withheld", "model_fits", "price_rule_readiness_withheld", "fit_questions")
     SPACE_ID_FIELD_NUMBER: _ClassVar[int]
     FACTS_FIELD_NUMBER: _ClassVar[int]
     TESTS_FIELD_NUMBER: _ClassVar[int]
@@ -492,6 +492,7 @@ class CommissioningProfile(_message.Message):
     NEEDS_WITHHELD_FIELD_NUMBER: _ClassVar[int]
     MODEL_FITS_FIELD_NUMBER: _ClassVar[int]
     PRICE_RULE_READINESS_WITHHELD_FIELD_NUMBER: _ClassVar[int]
+    FIT_QUESTIONS_FIELD_NUMBER: _ClassVar[int]
     space_id: _identity_pb2.SpaceId
     facts: _containers.RepeatedCompositeFieldContainer[CommissioningFact]
     tests: _containers.RepeatedCompositeFieldContainer[CommissioningTest]
@@ -500,7 +501,8 @@ class CommissioningProfile(_message.Message):
     needs_withheld: bool
     model_fits: _containers.RepeatedCompositeFieldContainer[ModelFit]
     price_rule_readiness_withheld: bool
-    def __init__(self, space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., facts: _Optional[_Iterable[_Union[CommissioningFact, _Mapping]]] = ..., tests: _Optional[_Iterable[_Union[CommissioningTest, _Mapping]]] = ..., features: _Optional[_Iterable[_Union[FeatureStatus, _Mapping]]] = ..., template: _Optional[_Union[HouseTemplate, _Mapping]] = ..., needs_withheld: _Optional[bool] = ..., model_fits: _Optional[_Iterable[_Union[ModelFit, _Mapping]]] = ..., price_rule_readiness_withheld: _Optional[bool] = ...) -> None: ...
+    fit_questions: _containers.RepeatedCompositeFieldContainer[FitQuestion]
+    def __init__(self, space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., facts: _Optional[_Iterable[_Union[CommissioningFact, _Mapping]]] = ..., tests: _Optional[_Iterable[_Union[CommissioningTest, _Mapping]]] = ..., features: _Optional[_Iterable[_Union[FeatureStatus, _Mapping]]] = ..., template: _Optional[_Union[HouseTemplate, _Mapping]] = ..., needs_withheld: _Optional[bool] = ..., model_fits: _Optional[_Iterable[_Union[ModelFit, _Mapping]]] = ..., price_rule_readiness_withheld: _Optional[bool] = ..., fit_questions: _Optional[_Iterable[_Union[FitQuestion, _Mapping]]] = ...) -> None: ...
 
 class ModelFit(_message.Message):
     __slots__ = ("room_id", "floor_zone_id", "band", "gap")
@@ -514,17 +516,27 @@ class ModelFit(_message.Message):
     gap: ModelFitGap
     def __init__(self, room_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., floor_zone_id: _Optional[str] = ..., band: _Optional[_Union[ModelFitBand, str]] = ..., gap: _Optional[_Union[ModelFitGap, str]] = ...) -> None: ...
 
+class FitQuestion(_message.Message):
+    __slots__ = ("room_id", "fact_key")
+    ROOM_ID_FIELD_NUMBER: _ClassVar[int]
+    FACT_KEY_FIELD_NUMBER: _ClassVar[int]
+    room_id: _identity_pb2.SpaceId
+    fact_key: str
+    def __init__(self, room_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., fact_key: _Optional[str] = ...) -> None: ...
+
 class HomeSetup(_message.Message):
-    __slots__ = ("home_id", "set_up", "missing", "rooms_with_questions")
+    __slots__ = ("home_id", "set_up", "missing", "rooms_with_questions", "fit_question_open")
     HOME_ID_FIELD_NUMBER: _ClassVar[int]
     SET_UP_FIELD_NUMBER: _ClassVar[int]
     MISSING_FIELD_NUMBER: _ClassVar[int]
     ROOMS_WITH_QUESTIONS_FIELD_NUMBER: _ClassVar[int]
+    FIT_QUESTION_OPEN_FIELD_NUMBER: _ClassVar[int]
     home_id: _identity_pb2.SpaceId
     set_up: bool
     missing: _containers.RepeatedScalarFieldContainer[SetupMissing]
     rooms_with_questions: int
-    def __init__(self, home_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., set_up: _Optional[bool] = ..., missing: _Optional[_Iterable[_Union[SetupMissing, str]]] = ..., rooms_with_questions: _Optional[int] = ...) -> None: ...
+    fit_question_open: bool
+    def __init__(self, home_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., set_up: _Optional[bool] = ..., missing: _Optional[_Iterable[_Union[SetupMissing, str]]] = ..., rooms_with_questions: _Optional[int] = ..., fit_question_open: _Optional[bool] = ...) -> None: ...
 
 class HomeSetups(_message.Message):
     __slots__ = ("homes",)

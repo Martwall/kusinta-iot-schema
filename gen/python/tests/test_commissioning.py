@@ -255,3 +255,36 @@ def test_rooms_without_a_model_are_counted_apart_from_rooms_left_out():
 
     counted = _round_trip(readiness)
     assert (counted.rooms_left_out, counted.rooms_without_model) == (0, 2)
+
+
+def test_a_room_question_names_the_room_and_the_key_to_ask_next():
+    profile = c.CommissioningProfile(
+        fit_questions=[c.FitQuestion(room_id=identity_pb2.SpaceId(value="room-1"), fact_key="room.ventilation")]
+    )
+
+    question = _round_trip(profile).fit_questions[0]
+    assert (question.room_id.value, question.fact_key) == ("room-1", "room.ventilation")
+
+
+def test_a_home_setup_round_trips_whether_a_fit_question_is_open():
+    result = envelope_pb2.ManagementResult(
+        home_setups=c.HomeSetups(
+            homes=[c.HomeSetup(home_id=identity_pb2.SpaceId(value="home-15"), set_up=True, fit_question_open=True)]
+        )
+    )
+
+    assert _round_trip(result).home_setups.homes[0].fit_question_open is True
+
+
+def test_whether_a_fit_question_is_open_is_a_bare_yes_or_no():
+    flag = c.HomeSetup.DESCRIPTOR.fields_by_name["fit_question_open"]
+
+    assert flag.type == flag.TYPE_BOOL
+
+
+def test_a_home_setup_names_no_room_of_a_fit_question():
+    assert "room_id" not in c.HomeSetup.DESCRIPTOR.fields_by_name
+
+
+def test_a_home_setup_names_no_key_of_a_fit_question():
+    assert "fact_key" not in c.HomeSetup.DESCRIPTOR.fields_by_name

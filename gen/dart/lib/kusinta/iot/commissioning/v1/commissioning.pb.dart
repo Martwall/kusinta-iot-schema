@@ -1915,6 +1915,7 @@ class CommissioningProfile extends $pb.GeneratedMessage {
     $core.bool? needsWithheld,
     $core.Iterable<ModelFit>? modelFits,
     $core.bool? priceRuleReadinessWithheld,
+    $core.Iterable<FitQuestion>? fitQuestions,
   }) {
     final result = create();
     if (spaceId != null) result.spaceId = spaceId;
@@ -1926,6 +1927,7 @@ class CommissioningProfile extends $pb.GeneratedMessage {
     if (modelFits != null) result.modelFits.addAll(modelFits);
     if (priceRuleReadinessWithheld != null)
       result.priceRuleReadinessWithheld = priceRuleReadinessWithheld;
+    if (fitQuestions != null) result.fitQuestions.addAll(fitQuestions);
     return result;
   }
 
@@ -1960,6 +1962,9 @@ class CommissioningProfile extends $pb.GeneratedMessage {
     ..pc<ModelFit>(8, _omitFieldNames ? '' : 'modelFits', $pb.PbFieldType.PM,
         subBuilder: ModelFit.create)
     ..aOB(9, _omitFieldNames ? '' : 'priceRuleReadinessWithheld')
+    ..pc<FitQuestion>(
+        10, _omitFieldNames ? '' : 'fitQuestions', $pb.PbFieldType.PM,
+        subBuilder: FitQuestion.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2018,8 +2023,8 @@ class CommissioningProfile extends $pb.GeneratedMessage {
   @$pb.TagNumber(6)
   HouseTemplate ensureTemplate() => $_ensure(4);
 
-  /// Set when FeatureStatus.needs are left out for this caller, so that none listed is not
-  /// read as nothing missing.
+  /// Set when FeatureStatus.needs and fit_questions are left out for this caller, so that none
+  /// listed is not read as nothing missing.
   @$pb.TagNumber(7)
   $core.bool get needsWithheld => $_getBF(5);
   @$pb.TagNumber(7)
@@ -2045,6 +2050,12 @@ class CommissioningProfile extends $pb.GeneratedMessage {
   $core.bool hasPriceRuleReadinessWithheld() => $_has(7);
   @$pb.TagNumber(9)
   void clearPriceRuleReadinessWithheld() => $_clearField(9);
+
+  /// For a home, the next setup question about each room whose model is held up for want of an
+  /// answer about its air (ASK ON REFUSAL): at most one per room. Withheld as the needs are
+  /// (needs_withheld). Empty for a space that is not a home.
+  @$pb.TagNumber(10)
+  $pb.PbList<FitQuestion> get fitQuestions => $_getList(8);
 }
 
 enum ModelFit_Subject { roomId, floorZoneId, notSet }
@@ -2167,14 +2178,88 @@ class ModelFit extends $pb.GeneratedMessage {
   void clearGap() => $_clearField(4);
 }
 
+/// The next setup question about one room (ASK ON REFUSAL).
+class FitQuestion extends $pb.GeneratedMessage {
+  factory FitQuestion({
+    $1.SpaceId? roomId,
+    $core.String? factKey,
+  }) {
+    final result = create();
+    if (roomId != null) result.roomId = roomId;
+    if (factKey != null) result.factKey = factKey;
+    return result;
+  }
+
+  FitQuestion._();
+
+  factory FitQuestion.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory FitQuestion.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'FitQuestion',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.commissioning.v1'),
+      createEmptyInstance: create)
+    ..aOM<$1.SpaceId>(1, _omitFieldNames ? '' : 'roomId',
+        subBuilder: $1.SpaceId.create)
+    ..aOS(2, _omitFieldNames ? '' : 'factKey')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FitQuestion clone() => FitQuestion()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FitQuestion copyWith(void Function(FitQuestion) updates) =>
+      super.copyWith((message) => updates(message as FitQuestion))
+          as FitQuestion;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FitQuestion create() => FitQuestion._();
+  @$core.override
+  FitQuestion createEmptyInstance() => create();
+  static $pb.PbList<FitQuestion> createRepeated() => $pb.PbList<FitQuestion>();
+  @$core.pragma('dart2js:noInline')
+  static FitQuestion getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<FitQuestion>(create);
+  static FitQuestion? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $1.SpaceId get roomId => $_getN(0);
+  @$pb.TagNumber(1)
+  set roomId($1.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRoomId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRoomId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $1.SpaceId ensureRoomId() => $_ensure(0);
+
+  /// "room.ventilation", "room.has_outside_wall" or "room.open_to"; a key this schema adds to
+  /// the order later may appear, and a client that does not know it asks nothing for the room.
+  @$pb.TagNumber(2)
+  $core.String get factKey => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set factKey($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFactKey() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFactKey() => $_clearField(2);
+}
+
 /// Whether a home is set up: every REQUIRED fact answered with a value at least once, and
 /// every output bound in it passed OUTPUT_LEASE at least once on the output it is bound to.
 /// "Don't know" is not an answer here. What the household does afterwards counts neither
 /// way: a REQUIRED fact once answered still counts when it is removed or changed to "don't
 /// know", as a pass superseded by a change of a floor zone's rooms or control room still
 /// does, so that set_up tells the owner organisation neither of a household's edits nor of
-/// a renovation. Binding a new output, or a new device, is what it can show. All the owner
-/// organisation learns of a home's commissioning.
+/// a renovation. Binding a new output, or a new device, is what it can show. HomeSetup is all
+/// the owner organisation learns of a home's commissioning.
 ///
 /// The REQUIRED keys are those this file marks REQUIRED (HOUSEHOLD QUESTIONS) and no other, so
 /// that set_up means the same on every gateway. A home with no room is not set up. Once a
@@ -2190,6 +2275,7 @@ class HomeSetup extends $pb.GeneratedMessage {
     $core.bool? setUp,
     $core.Iterable<SetupMissing>? missing,
     $core.int? roomsWithQuestions,
+    $core.bool? fitQuestionOpen,
   }) {
     final result = create();
     if (homeId != null) result.homeId = homeId;
@@ -2197,6 +2283,7 @@ class HomeSetup extends $pb.GeneratedMessage {
     if (missing != null) result.missing.addAll(missing);
     if (roomsWithQuestions != null)
       result.roomsWithQuestions = roomsWithQuestions;
+    if (fitQuestionOpen != null) result.fitQuestionOpen = fitQuestionOpen;
     return result;
   }
 
@@ -2223,6 +2310,7 @@ class HomeSetup extends $pb.GeneratedMessage {
         defaultEnumValue: SetupMissing.SETUP_MISSING_UNSPECIFIED)
     ..a<$core.int>(
         4, _omitFieldNames ? '' : 'roomsWithQuestions', $pb.PbFieldType.OU3)
+    ..aOB(5, _omitFieldNames ? '' : 'fitQuestionOpen')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2284,6 +2372,28 @@ class HomeSetup extends $pb.GeneratedMessage {
   $core.bool hasRoomsWithQuestions() => $_has(3);
   @$pb.TagNumber(4)
   void clearRoomsWithQuestions() => $_clearField(4);
+
+  /// Whether some room of the home has a fit question open (ASK ON REFUSAL;
+  /// CommissioningProfile.fit_questions), the same for every reader. Given to everyone the
+  /// HomeSetup is given to, so that the owner organisation and the gateway's administrators, who
+  /// cannot answer for a private home, can remind its household or hand it to an installer under
+  /// a grant. Never which room, which key, how many, nor any answer. Apart from set_up and
+  /// missing: a home set up may have one open, and it never makes a home not set up.
+  ///
+  /// Unlike set_up, it follows the household's answers and the latest fits: it clears when the
+  /// last question is answered or a fit no longer holds a room up, and is set again when an
+  /// answer goes or a fit holds a room up again. So the owner organisation learns that a
+  /// question opened or closed, and when, but not why: not which answer, whether one was given,
+  /// or what in the home changed. That is the service fact the flag exists to give, accepted
+  /// so that a home whose heating cannot be tuned is not left unattended.
+  @$pb.TagNumber(5)
+  $core.bool get fitQuestionOpen => $_getBF(4);
+  @$pb.TagNumber(5)
+  set fitQuestionOpen($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasFitQuestionOpen() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearFitQuestionOpen() => $_clearField(5);
 }
 
 /// In reply to ListHomeSetups.

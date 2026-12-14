@@ -457,9 +457,9 @@ option optimize_for = SPEED;
 // the gateway answers, or one needing more evidence, is answered per home. A home's fact
 // that departs from its template names the template and version it departs from (a
 // deviation, CommissioningFact.deviates_from). The owner organisation never sees a home's
-// facts, deviations included, nor a home's tests or to-dos: only whether the home is set up
-// (HomeSetup). The commissioning profile must not become a channel that tells a building's
-// owner who has renovated.
+// facts, deviations included, nor a home's tests or to-dos: only what HomeSetup carries. The
+// commissioning profile must not become a channel that tells a building's owner who has
+// renovated.
 //
 // WHO SEES AND CHANGES IT. A fact, test or feature about a home — its rooms, or a heating
 // record naming a room in it (heating.v1) — is given to the home's residents and to an
@@ -473,9 +473,9 @@ option optimize_for = SPEED;
 // never under a commissioning grant, and no installer answers it.
 //
 // Of the feature states, residents who are not a household admin are given the states
-// and the blocks, not the needs (CommissioningProfile.needs_withheld): the to-dos belong
-// to whoever can answer them. "Don't know" from the household lists the fact as a need
-// for the installer.
+// and the blocks, not the needs, nor the fit questions (CommissioningProfile.needs_withheld):
+// the to-dos belong to whoever can answer them. "Don't know" from the household lists the
+// fact as a need for the installer.
 // A price rule's readiness (READINESS) is the exception: it is given to the home's residents
 // only, never under a commissioning grant (CommissioningProfile.price_rule_readiness_withheld).
 //
@@ -1177,8 +1177,8 @@ message CommissioningProfile {
   // The home's template, at its latest version. Unset: it follows none.
   HouseTemplate template = 6;
 
-  // Set when FeatureStatus.needs are left out for this caller, so that none listed is not
-  // read as nothing missing.
+  // Set when FeatureStatus.needs and fit_questions are left out for this caller, so that none
+  // listed is not read as nothing missing.
   bool needs_withheld = 7;
 
   // For a home, how well the gateway's model of each room and each floor zone in it predicts
@@ -1189,6 +1189,11 @@ message CommissioningProfile {
   // Set when FeatureStatus.price_rule_readiness is left out for this caller (READINESS, WHO SEES
   // IT), so that none listed is not read as no rule in SHADOW or LIVE.
   bool price_rule_readiness_withheld = 9;
+
+  // For a home, the next setup question about each room whose model is held up for want of an
+  // answer about its air (ASK ON REFUSAL): at most one per room. Withheld as the needs are
+  // (needs_withheld). Empty for a space that is not a home.
+  repeated FitQuestion fit_questions = 10;
 
   reserved 5;
   reserved "template_id";
@@ -1275,8 +1280,8 @@ enum ModelFitGap {
   // The fit lies within 5 % of a plausibility bound it is judged on, so it is shown as
   // FAIR at best and not trusted outright: it may move across the bound from one night to the
   // next. A band already POOR stays POOR. Time may settle it; where it does not, the installation
-  // is likely near the edge of what the model accepts, and an installer checks the answers
-  // about the room.
+  // is likely near the edge of what the model accepts: the room may be asked about (ASK ON
+  // REFUSAL), and an installer checks the answers about it.
   MODEL_FIT_GAP_NEAR_BOUND = 12;
 }
 
@@ -1298,14 +1303,44 @@ message ModelFit {
   ModelFitGap gap = 4;
 }
 
+// ASK ON REFUSAL. A room's model may be held up — refused, or not trusted outright near a
+// bound — because the room seems to lose too little heat to outdoors, where an answer about the
+// room's air would explain it. The gateway then asks for those answers one at a time, about
+// that room alone, never about every room (FitQuestion).
+//
+// A room is asked about while the latest fit of its model, or of a floor zone whose control room
+// it is (heating.v1 FloorZone.control_room_id), has the gap NOT_PHYSICAL or NEAR_BOUND for that
+// cause. Each such fit asks about its own room, so rooms open to one another are asked about each
+// on its own fit. A fit held up for any other cause asks nothing. The cause is the gateway's to
+// judge and is not sent: a client asks what it is given, and never derives a question from the
+// fits or the facts.
+//
+// The room's question is the first of "room.ventilation", "room.has_outside_wall" and
+// "room.open_to", in that order, that it has not answered. A key answered with a value, or
+// "don't know" (CommissioningFact.unknown), is answered for this, and the next is asked while
+// the cause stands. An answer that explains the weak coupling ("room.ventilation" "exhaust" or
+// "none", "room.has_outside_wall" false: HOUSEHOLD QUESTIONS) ends the room's questions. Once
+// all three are answered nothing more is asked, whatever the fit: the gap stays, for an
+// installer to check the answers. A key whose answer goes is asked again while the cause
+// stands. An answer is judged against the latest fit as it is: whether it settled the cause
+// shows in the next fit.
+
+// The next setup question about one room (ASK ON REFUSAL).
+message FitQuestion {
+  kusinta.iot.identity.v1.SpaceId room_id = 1;
+  // "room.ventilation", "room.has_outside_wall" or "room.open_to"; a key this schema adds to
+  // the order later may appear, and a client that does not know it asks nothing for the room.
+  string fact_key = 2;
+}
+
 // Whether a home is set up: every REQUIRED fact answered with a value at least once, and
 // every output bound in it passed OUTPUT_LEASE at least once on the output it is bound to.
 // "Don't know" is not an answer here. What the household does afterwards counts neither
 // way: a REQUIRED fact once answered still counts when it is removed or changed to "don't
 // know", as a pass superseded by a change of a floor zone's rooms or control room still
 // does, so that set_up tells the owner organisation neither of a household's edits nor of
-// a renovation. Binding a new output, or a new device, is what it can show. All the owner
-// organisation learns of a home's commissioning.
+// a renovation. Binding a new output, or a new device, is what it can show. HomeSetup is all
+// the owner organisation learns of a home's commissioning.
 //
 // The REQUIRED keys are those this file marks REQUIRED (HOUSEHOLD QUESTIONS) and no other, so
 // that set_up means the same on every gateway. A home with no room is not set up. Once a
@@ -1331,6 +1366,21 @@ message HomeSetup {
   // answers, so that they can finish them; unset for everyone else, the owner organisation and
   // the gateway's administrators included.
   optional uint32 rooms_with_questions = 4;
+
+  // Whether some room of the home has a fit question open (ASK ON REFUSAL;
+  // CommissioningProfile.fit_questions), the same for every reader. Given to everyone the
+  // HomeSetup is given to, so that the owner organisation and the gateway's administrators, who
+  // cannot answer for a private home, can remind its household or hand it to an installer under
+  // a grant. Never which room, which key, how many, nor any answer. Apart from set_up and
+  // missing: a home set up may have one open, and it never makes a home not set up.
+  //
+  // Unlike set_up, it follows the household's answers and the latest fits: it clears when the
+  // last question is answered or a fit no longer holds a room up, and is set again when an
+  // answer goes or a fit holds a room up again. So the owner organisation learns that a
+  // question opened or closed, and when, but not why: not which answer, whether one was given,
+  // or what in the home changed. That is the service fact the flag exists to give, accepted
+  // so that a home whose heating cannot be tuned is not left unattended.
+  bool fit_question_open = 5;
 }
 
 // A kind of step a home has left before it is set up (HomeSetup).

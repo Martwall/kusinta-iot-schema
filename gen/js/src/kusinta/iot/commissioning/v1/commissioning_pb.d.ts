@@ -847,8 +847,8 @@ export declare type CommissioningProfile = Message<"kusinta.iot.commissioning.v1
   template?: HouseTemplate | undefined;
 
   /**
-   * Set when FeatureStatus.needs are left out for this caller, so that none listed is not
-   * read as nothing missing.
+   * Set when FeatureStatus.needs and fit_questions are left out for this caller, so that none
+   * listed is not read as nothing missing.
    *
    * @generated from field: bool needs_withheld = 7;
    */
@@ -870,6 +870,15 @@ export declare type CommissioningProfile = Message<"kusinta.iot.commissioning.v1
    * @generated from field: bool price_rule_readiness_withheld = 9;
    */
   priceRuleReadinessWithheld: boolean;
+
+  /**
+   * For a home, the next setup question about each room whose model is held up for want of an
+   * answer about its air (ASK ON REFUSAL): at most one per room. Withheld as the needs are
+   * (needs_withheld). Empty for a space that is not a home.
+   *
+   * @generated from field: repeated kusinta.iot.commissioning.v1.FitQuestion fit_questions = 10;
+   */
+  fitQuestions: FitQuestion[];
 };
 
 /**
@@ -929,14 +938,40 @@ export declare type ModelFit = Message<"kusinta.iot.commissioning.v1.ModelFit"> 
 export declare const ModelFitSchema: GenMessage<ModelFit>;
 
 /**
+ * The next setup question about one room (ASK ON REFUSAL).
+ *
+ * @generated from message kusinta.iot.commissioning.v1.FitQuestion
+ */
+export declare type FitQuestion = Message<"kusinta.iot.commissioning.v1.FitQuestion"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId room_id = 1;
+   */
+  roomId?: SpaceId | undefined;
+
+  /**
+   * "room.ventilation", "room.has_outside_wall" or "room.open_to"; a key this schema adds to
+   * the order later may appear, and a client that does not know it asks nothing for the room.
+   *
+   * @generated from field: string fact_key = 2;
+   */
+  factKey: string;
+};
+
+/**
+ * Describes the message kusinta.iot.commissioning.v1.FitQuestion.
+ * Use `create(FitQuestionSchema)` to create a new message.
+ */
+export declare const FitQuestionSchema: GenMessage<FitQuestion>;
+
+/**
  * Whether a home is set up: every REQUIRED fact answered with a value at least once, and
  * every output bound in it passed OUTPUT_LEASE at least once on the output it is bound to.
  * "Don't know" is not an answer here. What the household does afterwards counts neither
  * way: a REQUIRED fact once answered still counts when it is removed or changed to "don't
  * know", as a pass superseded by a change of a floor zone's rooms or control room still
  * does, so that set_up tells the owner organisation neither of a household's edits nor of
- * a renovation. Binding a new output, or a new device, is what it can show. All the owner
- * organisation learns of a home's commissioning.
+ * a renovation. Binding a new output, or a new device, is what it can show. HomeSetup is all
+ * the owner organisation learns of a home's commissioning.
  *
  * The REQUIRED keys are those this file marks REQUIRED (HOUSEHOLD QUESTIONS) and no other, so
  * that set_up means the same on every gateway. A home with no room is not set up. Once a
@@ -980,6 +1015,25 @@ export declare type HomeSetup = Message<"kusinta.iot.commissioning.v1.HomeSetup"
    * @generated from field: optional uint32 rooms_with_questions = 4;
    */
   roomsWithQuestions?: number | undefined;
+
+  /**
+   * Whether some room of the home has a fit question open (ASK ON REFUSAL;
+   * CommissioningProfile.fit_questions), the same for every reader. Given to everyone the
+   * HomeSetup is given to, so that the owner organisation and the gateway's administrators, who
+   * cannot answer for a private home, can remind its household or hand it to an installer under
+   * a grant. Never which room, which key, how many, nor any answer. Apart from set_up and
+   * missing: a home set up may have one open, and it never makes a home not set up.
+   *
+   * Unlike set_up, it follows the household's answers and the latest fits: it clears when the
+   * last question is answered or a fit no longer holds a room up, and is set again when an
+   * answer goes or a fit holds a room up again. So the owner organisation learns that a
+   * question opened or closed, and when, but not why: not which answer, whether one was given,
+   * or what in the home changed. That is the service fact the flag exists to give, accepted
+   * so that a home whose heating cannot be tuned is not left unattended.
+   *
+   * @generated from field: bool fit_question_open = 5;
+   */
+  fitQuestionOpen: boolean;
 };
 
 /**
@@ -2003,8 +2057,8 @@ export enum ModelFitGap {
    * The fit lies within 5 % of a plausibility bound it is judged on, so it is shown as
    * FAIR at best and not trusted outright: it may move across the bound from one night to the
    * next. A band already POOR stays POOR. Time may settle it; where it does not, the installation
-   * is likely near the edge of what the model accepts, and an installer checks the answers
-   * about the room.
+   * is likely near the edge of what the model accepts: the room may be asked about (ASK ON
+   * REFUSAL), and an installer checks the answers about it.
    *
    * @generated from enum value: MODEL_FIT_GAP_NEAR_BOUND = 12;
    */
