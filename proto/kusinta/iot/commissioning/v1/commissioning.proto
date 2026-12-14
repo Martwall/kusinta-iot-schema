@@ -1309,8 +1309,8 @@ message ModelFit {
 // the room's air would explain it. The gateway then asks for those answers one at a time, about
 // that room alone, never about every room (FitQuestion).
 //
-// The cause is the fit's coupling to outdoors (the share of the room's heat it loses to outdoor
-// air, per unit time) lying below the lower plausibility bound the gateway judges it against
+// The cause is the fit's coupling to outdoors (the share of the room's heat it loses to
+// outdoors, per unit time) lying below the lower plausibility bound the gateway judges it against
 // (NOT_PHYSICAL), or within the NEAR_BOUND margin above that bound (NEAR_BOUND). A room is asked
 // about while the latest fit of its model, or of a floor zone whose control room it is
 // (heating.v1 FloorZone.control_room_id), has either gap for that cause. A floor zone's fit asks
