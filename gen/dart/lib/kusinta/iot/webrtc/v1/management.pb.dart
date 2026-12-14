@@ -7851,7 +7851,7 @@ class ConcludeCommissioningTest extends $pb.GeneratedMessage {
 /// administrators, and for a household admin for its own homes alone: unset root_space_id,
 /// the homes it administers; a root that is not one of them, or holds others, is refused as
 /// NOT_ENTITLED, as anyone else is. Answered with a HomeSetups; rooms_with_questions only on the
-/// caller's own homes.
+/// caller's own homes, fit_question_open on every home listed.
 class ListHomeSetups extends $pb.GeneratedMessage {
   factory ListHomeSetups({
     $0.SpaceId? rootSpaceId,

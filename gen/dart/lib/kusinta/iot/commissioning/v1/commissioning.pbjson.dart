@@ -1125,6 +1125,14 @@ const CommissioningProfile$json = {
       '5': 8,
       '10': 'priceRuleReadinessWithheld'
     },
+    {
+      '1': 'fit_questions',
+      '3': 10,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.commissioning.v1.FitQuestion',
+      '10': 'fitQuestions'
+    },
   ],
   '9': [
     {'1': 5, '2': 6},
@@ -1143,8 +1151,9 @@ final $typed_data.Uint8List commissioningProfileDescriptor = $convert.base64Deco
     'bW1pc3Npb25pbmcudjEuSG91c2VUZW1wbGF0ZVIIdGVtcGxhdGUSJQoObmVlZHNfd2l0aGhlbG'
     'QYByABKAhSDW5lZWRzV2l0aGhlbGQSRQoKbW9kZWxfZml0cxgIIAMoCzImLmt1c2ludGEuaW90'
     'LmNvbW1pc3Npb25pbmcudjEuTW9kZWxGaXRSCW1vZGVsRml0cxJBCh1wcmljZV9ydWxlX3JlYW'
-    'RpbmVzc193aXRoaGVsZBgJIAEoCFIacHJpY2VSdWxlUmVhZGluZXNzV2l0aGhlbGRKBAgFEAZS'
-    'C3RlbXBsYXRlX2lk');
+    'RpbmVzc193aXRoaGVsZBgJIAEoCFIacHJpY2VSdWxlUmVhZGluZXNzV2l0aGhlbGQSTgoNZml0'
+    'X3F1ZXN0aW9ucxgKIAMoCzIpLmt1c2ludGEuaW90LmNvbW1pc3Npb25pbmcudjEuRml0UXVlc3'
+    'Rpb25SDGZpdFF1ZXN0aW9uc0oECAUQBlILdGVtcGxhdGVfaWQ=');
 
 @$core.Deprecated('Use modelFitDescriptor instead')
 const ModelFit$json = {
@@ -1190,6 +1199,27 @@ final $typed_data.Uint8List modelFitDescriptor = $convert.base64Decode(
     'RSBGJhbmQSOwoDZ2FwGAQgASgOMikua3VzaW50YS5pb3QuY29tbWlzc2lvbmluZy52MS5Nb2Rl'
     'bEZpdEdhcFIDZ2FwQgkKB3N1YmplY3Q=');
 
+@$core.Deprecated('Use fitQuestionDescriptor instead')
+const FitQuestion$json = {
+  '1': 'FitQuestion',
+  '2': [
+    {
+      '1': 'room_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'roomId'
+    },
+    {'1': 'fact_key', '3': 2, '4': 1, '5': 9, '10': 'factKey'},
+  ],
+};
+
+/// Descriptor for `FitQuestion`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List fitQuestionDescriptor = $convert.base64Decode(
+    'CgtGaXRRdWVzdGlvbhI5Cgdyb29tX2lkGAEgASgLMiAua3VzaW50YS5pb3QuaWRlbnRpdHkudj'
+    'EuU3BhY2VJZFIGcm9vbUlkEhkKCGZhY3Rfa2V5GAIgASgJUgdmYWN0S2V5');
+
 @$core.Deprecated('Use homeSetupDescriptor instead')
 const HomeSetup$json = {
   '1': 'HomeSetup',
@@ -1220,6 +1250,7 @@ const HomeSetup$json = {
       '10': 'roomsWithQuestions',
       '17': true
     },
+    {'1': 'fit_question_open', '3': 5, '4': 1, '5': 8, '10': 'fitQuestionOpen'},
   ],
   '8': [
     {'1': '_rooms_with_questions'},
@@ -1231,8 +1262,9 @@ final $typed_data.Uint8List homeSetupDescriptor = $convert.base64Decode(
     'CglIb21lU2V0dXASOQoHaG9tZV9pZBgBIAEoCzIgLmt1c2ludGEuaW90LmlkZW50aXR5LnYxLl'
     'NwYWNlSWRSBmhvbWVJZBIVCgZzZXRfdXAYAiABKAhSBXNldFVwEkQKB21pc3NpbmcYAyADKA4y'
     'Ki5rdXNpbnRhLmlvdC5jb21taXNzaW9uaW5nLnYxLlNldHVwTWlzc2luZ1IHbWlzc2luZxI1Ch'
-    'Ryb29tc193aXRoX3F1ZXN0aW9ucxgEIAEoDUgAUhJyb29tc1dpdGhRdWVzdGlvbnOIAQFCFwoV'
-    'X3Jvb21zX3dpdGhfcXVlc3Rpb25z');
+    'Ryb29tc193aXRoX3F1ZXN0aW9ucxgEIAEoDUgAUhJyb29tc1dpdGhRdWVzdGlvbnOIAQESKgoR'
+    'Zml0X3F1ZXN0aW9uX29wZW4YBSABKAhSD2ZpdFF1ZXN0aW9uT3BlbkIXChVfcm9vbXNfd2l0aF'
+    '9xdWVzdGlvbnM=');
 
 @$core.Deprecated('Use homeSetupsDescriptor instead')
 const HomeSetups$json = {

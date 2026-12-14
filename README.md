@@ -346,10 +346,13 @@ built, the tests the gateway has run on its outputs, and which features work bec
   (`PutHouseTemplate`, versioned) and says which homes follow it (`SetHomeTemplate`). A
   template answers for its homes only what a drawing can, never a safety key. A home's fact
   that departs from it names the template and version. The owner organisation never sees a
-  home's facts or deviations, only whether it is set up (`ListHomeSetups`).
+  home's facts or deviations, only what `ListHomeSetups` carries.
 - **Feature states:** per home, each feature works, **needs** a fact or a test from a named
   party, or is **blocked for safety** with a reason. Residents who are not a household admin
   see states and blocks, not to-dos.
+- **Ask on refusal:** where a room's model is held up for want of an answer about its air,
+  the profile names the next question to ask about the room (`fit_questions`); the owner
+  organisation sees only `HomeSetup.fit_question_open`.
 - **Tests:** the gateway runs them on one record or one binding of it
   (`RunCommissioningTest`), every write leased to end by the test's `ends_at`.
   **OUTPUT_LEASE** (C1) proves an output leaves rest, holds through a renewal and returns to
