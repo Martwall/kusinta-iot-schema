@@ -263,13 +263,14 @@ option optimize_for = SPEED;
 // of the feature, or of HomeSetup, that needs it. After each key's meaning: its FactTopic; its
 // Necessity, with the Feature for FOR_FEATURE; and the evidence it takes, any other refused,
 // DRAWING marking a key a house template may answer (TEMPLATES). A room key is asked of every
-// room of the home; a plant key of a plant the home's heating records hold whose source is a heat pump
+// room of the home, save "room.electric_towel_heater", asked by the room's type; a plant key
+// of a plant the home's heating records hold whose source is a heat pump
 // (heating.v1.HeatingPlant.source), save "plant.located_in", asked of every plant;
-// "home.grid_operator" and "home.main_fuse_amperes" only
-// while "home.own_grid_subscription" is true. A key not asked is not needed and is read by no
-// feature; an answer it holds is kept. A plant key about a plant outside homes (a central
-// plant in a shared space) is answered by the owner organisation (OWNER_ORGANISATION), as
-// facts about spaces outside homes are, never by a household.
+// "home.grid_operator" and "home.main_fuse_amperes" only while "home.own_grid_subscription"
+// is true. A key not asked is not needed and is read by no feature; an answer it holds is
+// kept. A plant key about a plant outside homes (a central plant in a shared space) is
+// answered by the owner organisation (OWNER_ORGANISATION), as facts about spaces outside
+// homes are, never by a household.
 //
 //   "room.walls_changed"  bool; a room. Whether a wall bounding it was added, removed or
 //       moved since the house was built, so that the drawing's rooms, emitters and floor
@@ -290,8 +291,14 @@ option optimize_for = SPEED;
 //       DRAWING, INSPECTED.
 //   "room.electric_towel_heater"  bool; a room. Whether an electric towel heater is in it;
 //       one on a heating circuit is not. An electric floor, the other comfort load, is
-//       "room.heating" "floor_electric". COMFORT_LOADS; FOR_FEATURE COMFORT_LOADS; STATED,
-//       PHOTO, DRAWING, INSPECTED.
+//       "room.heating" "floor_electric". Asked only of a room whose type
+//       (space.v1.Space.room_type) is BATHROOM, LAUNDRY, OTHER or UNSPECIFIED: a towel heater
+//       is a wet-room and laundry fixture, and a room whose type says nothing is still asked.
+//       Of any other room it is not asked, so not needed, and is read as false: no towel
+//       heater. An answer held is kept and read whatever the room's type, and may be put of
+//       any room, so a towel heater elsewhere can be stated; a room whose type changes to
+//       one asked is asked again while unanswered. COMFORT_LOADS; FOR_FEATURE COMFORT_LOADS;
+//       STATED, PHOTO, DRAWING, INSPECTED.
 //   "room.open_to"  list of string; a room. The rooms it is open to, with no door between, by
 //       their space ids (space.v1.Space): an open plan, an archway. Within one home, or among
 //       rooms that are all outside homes (a common area's open plan); never across a home's
