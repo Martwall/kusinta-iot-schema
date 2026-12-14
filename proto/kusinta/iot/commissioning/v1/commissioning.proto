@@ -263,13 +263,14 @@ option optimize_for = SPEED;
 // of the feature, or of HomeSetup, that needs it. After each key's meaning: its FactTopic; its
 // Necessity, with the Feature for FOR_FEATURE; and the evidence it takes, any other refused,
 // DRAWING marking a key a house template may answer (TEMPLATES). A room key is asked of every
-// room of the home, save "room.electric_towel_heater", asked by the room's type; a plant key of a plant the home's heating records hold whose source is a heat pump
+// room of the home, save "room.electric_towel_heater", asked by the room's type; a plant key
+// of a plant the home's heating records hold whose source is a heat pump
 // (heating.v1.HeatingPlant.source), save "plant.located_in", asked of every plant;
-// "home.grid_operator" and "home.main_fuse_amperes" only
-// while "home.own_grid_subscription" is true. A key not asked is not needed and is read by no
-// feature; an answer it holds is kept. A plant key about a plant outside homes (a central
-// plant in a shared space) is answered by the owner organisation (OWNER_ORGANISATION), as
-// facts about spaces outside homes are, never by a household.
+// "home.grid_operator" and "home.main_fuse_amperes" only while "home.own_grid_subscription"
+// is true. A key not asked is not needed and is read by no feature; an answer it holds is
+// kept. A plant key about a plant outside homes (a central plant in a shared space) is
+// answered by the owner organisation (OWNER_ORGANISATION), as facts about spaces outside
+// homes are, never by a household.
 //
 //   "room.walls_changed"  bool; a room. Whether a wall bounding it was added, removed or
 //       moved since the house was built, so that the drawing's rooms, emitters and floor
