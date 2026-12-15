@@ -2471,7 +2471,7 @@ export declare const PutElectricityMeterSchema: GenMessage<PutElectricityMeter>;
  *
  * Who is given it is as heating.v1.SpaceElectricity (WHOSE) says, by what the space is now: a
  * home's to its residents only, from the start of their current residency; a building's or a
- * common area's to the property owner and the gateway administrators. Anyone else, a space that is
+ * common area's to the property owner and the gateway administrators who reach it. Anyone else, a space that is
  * none of these, and a space that does not exist are all refused as NOT_ENTITLED with the same
  * metadata. Whoever may read it is answered whether or not a meter is bound, with no samples where
  * none is kept, and is still answered for what was kept after its meter is removed.

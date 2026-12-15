@@ -1504,6 +1504,15 @@ class ComfortWindow extends $pb.GeneratedMessage {
 /// readings are therefore given live as any device's in its place are: a home's meter's to its
 /// residents, and to service only as a home's device's status, never its readings.
 ///
+/// A meter is never kept in part. Where HEATING ACROSS A HOME would remove its device's binding
+/// from it, or carry it across a home's boundary, the meter is removed whole. So is a meter
+/// whose space is deleted, or changed by UpdateSpace into a space a meter may not measure. The
+/// readings kept stay the space's (SpaceElectricity), and go with it where it is deleted.
+///
+/// TOTALS. A meter is bound by the endpoint that reports its totals. A reader that reports
+/// energy only per phase, or a phase per device, has no such endpoint and is not bound as a
+/// space's meter: the gateway keeps no electricity for it, rather than a part of it.
+///
 /// WHO. A home's meter is given to the home's residents and to an installer under a commissioning
 /// grant on the home (commissioning.v1, GRANTS), and put and removed by its household admins
 /// (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN) and that installer. A building's or a common
@@ -1601,7 +1610,8 @@ class ElectricityMeter extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   $0.SpaceId ensureSpaceId() => $_ensure(1);
 
-  /// The device the meter is read through.
+  /// The device the meter is read through. Unset is refused as INVALID_REQUEST, metadata "field"
+  /// "meter".
   @$pb.TagNumber(3)
   $0.DeviceId get deviceId => $_getN(2);
   @$pb.TagNumber(3)
@@ -6947,7 +6957,7 @@ class ElectricityPhase extends $pb.GeneratedMessage {
   void clearPowerMw() => $_clearField(2);
 
   /// QUARTER_HOUR only: the mean, lowest and highest of the phase's voltage readings in the
-  /// bucket, in millivolts.
+  /// bucket, in millivolts, the mean weighted by time as ElectricitySample.power_mw's is.
   @$pb.TagNumber(3)
   $fixnum.Int64 get voltageMeanMv => $_getI64(2);
   @$pb.TagNumber(3)
@@ -6976,7 +6986,7 @@ class ElectricityPhase extends $pb.GeneratedMessage {
   void clearVoltageMaxMv() => $_clearField(5);
 
   /// QUARTER_HOUR only: the mean, lowest and highest of the phase's current readings in the
-  /// bucket, in milliamps, negative on export. A reader that reports the peak current over its
+  /// bucket, in milliamps, negative on export, the mean weighted by time as power_mw's is. A reader that reports the peak current over its
   /// own period gives the spread of those peaks: what the main fuse saw.
   @$pb.TagNumber(6)
   $fixnum.Int64 get currentMeanMa => $_getI64(5);
@@ -7108,8 +7118,8 @@ class ElectricitySample extends $pb.GeneratedMessage {
   $3.Timestamp ensureAt() => $_ensure(0);
 
   /// The energy counters, imported and exported, in milliwatt-hours: RAW, as read; a bucket, as
-  /// last read in it, so energy over any range is the difference of two of them within one
-  /// segment (counter_segment).
+  /// last read in it, so energy over a range is the difference of two of them within one segment
+  /// (counter_segment).
   @$pb.TagNumber(2)
   $fixnum.Int64 get importedMwh => $_getI64(1);
   @$pb.TagNumber(2)
@@ -7128,10 +7138,12 @@ class ElectricitySample extends $pb.GeneratedMessage {
   @$pb.TagNumber(3)
   void clearExportedMwh() => $_clearField(3);
 
-  /// Which run of the counters the figures above belong to. A new run begins when a counter
-  /// reads lower than the reading before it (the meter replaced or reset), and when the meter
-  /// bound to the space is changed to another device or endpoint. Counters of two runs are
-  /// never subtracted. Opaque: only equality means anything.
+  /// Which run of the counters the figures above belong to: a bucket's, the run of its last
+  /// reading. A new run begins whenever a meter is bound to the space — created, put naming
+  /// another device or endpoint, or bound again after it was removed or moved away — and when a
+  /// counter stays lower than the last reading of its run (SpaceElectricity, RECORDING). Counters
+  /// of two runs are never subtracted, so no energy the endpoint counted while it was not this
+  /// space's meter is ever this space's. Opaque: only equality means anything.
   @$pb.TagNumber(4)
   $core.int get counterSegment => $_getIZ(3);
   @$pb.TagNumber(4)
@@ -7141,11 +7153,14 @@ class ElectricitySample extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   void clearCounterSegment() => $_clearField(4);
 
-  /// The energy imported and exported in this sample, in milliwatt-hours: the rise of each
-  /// counter in the same segment, never negative. RAW: since the RAW sample before it; a bucket:
-  /// since the last reading before the bucket, over every reading in it. The rise over a gap in
-  /// the readings counts in the sample that ends the gap. Absent where the counter was not read,
-  /// or no reading before it in the same segment is known.
+  /// The energy imported and exported in this sample, in milliwatt-hours, never negative: the sum
+  /// of each counter's rises within one run, from the reading before to each reading in the
+  /// sample. RAW: since the RAW sample before it; a bucket: over every reading in it, a bucket in
+  /// which a new run began summing the rises of both runs. The rise over a gap in the readings
+  /// counts in the sample that ends the gap. Absent where the counter was not read in the sample,
+  /// or no reading before it in the same run is known to the recipient: never one from before
+  /// the start of what they may read (SpaceElectricity, WHOSE), so a rise never reaches back
+  /// across it.
   @$pb.TagNumber(5)
   $fixnum.Int64 get importedEnergyMwh => $_getI64(4);
   @$pb.TagNumber(5)
@@ -7164,8 +7179,10 @@ class ElectricitySample extends $pb.GeneratedMessage {
   @$pb.TagNumber(6)
   void clearExportedEnergyMwh() => $_clearField(6);
 
-  /// The meter's total active power in milliwatts, negative on export: RAW, as read; a bucket,
-  /// the mean of its readings, and for an hour the mean of its quarter hours' means.
+  /// The meter's total active power in milliwatts, negative on export: RAW, as read; a quarter
+  /// hour, its readings' mean weighted by time, each reading counting from its time until the
+  /// next reading or the bucket's end, and the bucket's time before its first reading not
+  /// counted; an hour, the mean of its quarter hours' means.
   @$pb.TagNumber(7)
   $fixnum.Int64 get powerMw => $_getI64(6);
   @$pb.TagNumber(7)
@@ -7203,17 +7220,25 @@ class ElectricitySample extends $pb.GeneratedMessage {
 /// not kept RAW, whatever rate the reader reports at. Quarter hours are made from every reading
 /// as each closes; hours from the quarter hours.
 ///
+/// A reading timed at or before the last one heard for the space, or within a quarter hour
+/// already made, is dropped: it is not kept, counts in no bucket and begins no run. A counter
+/// reading lower than the last reading of its run begins a new run only when the reading after
+/// it is lower too; a single lower reading followed by one that is not (a reader that restarts
+/// and sends 0, or a stale value, once) is read as not read, and counts nothing.
+///
 /// KEPT. RAW for 13 months, quarter hours for 25 months, hours with no age limit (an hour is
 /// what a grid bills by). The same for every space, so it tells nothing of a space or of who may
 /// read it. No age limit is never an exemption from a wipe below.
 ///
 /// WHOSE. Fixed when each sample is made, by whether its space was then a home: a home's samples
 /// are its household's, read by the home's residents only, from the start of their current
-/// residency. Not by an installer under a commissioning grant, not by service, not by the
-/// property owner or the gateway administrators who do not live there: a home's electricity
-/// shows when someone is at home. A building's or a common area's samples are read by the
-/// property owner and the gateway administrators. The gateway leaves out every sample the
-/// recipient may not read before it sends the answer.
+/// residency and never from before the home's last ClearClimateHistory. Not by an installer under
+/// a commissioning grant, not by service, not by the property owner or the gateway
+/// administrators who do not live there: a home's electricity shows when someone is at home. A
+/// building's or a common area's samples are read by the property owner and the gateway
+/// administrators who reach the space. An hour, or a quarter hour, that begins before the start
+/// of what the recipient may read is left out, never trimmed; so is a RAW sample before it. The
+/// gateway leaves out every sample the recipient may not read before it sends the answer.
 ///
 /// WIPES. A home's samples, every resolution, are erased with its climate history: at the
 /// home's wipe (webrtc.v1 household.proto, WIPE), at its household's ClearClimateHistory, after
