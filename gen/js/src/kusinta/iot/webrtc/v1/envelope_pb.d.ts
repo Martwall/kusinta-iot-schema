@@ -12,7 +12,7 @@ import type { DeviceLink, DeviceLinkList } from "../../link/v1/link_pb.js";
 import type { ApartmentClimateSummary, ClimateMode, PlantHistory, RoomClimate, RoomClimateList, RoomHistory, RoomReasonSummary } from "../../climate/v1/climate_pb.js";
 import type { IssuedInvite, SpaceInvites } from "./invite_pb.js";
 import type { GatewayMembers, PromotionRequests } from "./members_pb.js";
-import type { EnergyPriceAdder, HeatBlockHistory, HeatBlockStatus, HeatBlockStatuses, HeatCurveViews, HeatingLayout, HeatingLayoutChanged, HeatingRecord, ShadowSummary } from "../../heating/v1/heating_pb.js";
+import type { EnergyPriceAdder, HeatBlockHistory, HeatBlockStatus, HeatBlockStatuses, HeatCurveViews, HeatingLayout, HeatingLayoutChanged, HeatingRecord, ShadowSummary, SpaceElectricity } from "../../heating/v1/heating_pb.js";
 import type { AccountLinkNonce, AccountLinks } from "../../accountlink/v1/account_link_pb.js";
 import type { CommissioningGrant, CommissioningGrants, CommissioningProfile, CommissioningRecord, CommissioningTest, HomeSetups } from "../../commissioning/v1/commissioning_pb.js";
 import type { ClimateHistoryCleared, HouseholdExport, HouseholdHandover, HouseholdHandovers } from "./household_pb.js";
@@ -422,7 +422,7 @@ export declare type ManagementResult = Message<"kusinta.iot.webrtc.v1.Management
   } | {
     /**
      * put_heating_plant, put_heating_circuit, put_floor_zone, put_comfort_load,
-     * set_comfort_windows, set_price_rule_mode
+     * put_electricity_meter, set_comfort_windows, set_price_rule_mode
      *
      * @generated from field: kusinta.iot.heating.v1.HeatingRecord heating_record = 16;
      */
@@ -614,6 +614,14 @@ export declare type ManagementResult = Message<"kusinta.iot.webrtc.v1.Management
      */
     value: RoomReasonSummary;
     case: "roomReasonSummary";
+  } | {
+    /**
+     * get_space_electricity
+     *
+     * @generated from field: kusinta.iot.heating.v1.SpaceElectricity space_electricity = 40;
+     */
+    value: SpaceElectricity;
+    case: "spaceElectricity";
   } | { case: undefined; value?: undefined };
 };
 

@@ -281,6 +281,8 @@ option optimize_for = SPEED;
 //   * the home's device events (device.v1.DeviceEvent): setpoint changes, window and door
 //     contacts, presence and the like, which say as much of how the home is lived in;
 //   * the gateway's models and plans for the home, learnt from that history;
+//   * the readings of the home's own electricity meter, at every resolution
+//     (heating.v1.SpaceElectricity), which say when someone is at home;
 //   * the heat blocks and releases of the home's own plants, and its shadow summary
 //     (heating.v1.HeatBlockHistory, ShadowSummary): what its price rules did, or would have
 //     done, to how warm it was kept. The record of their changes of mode is not part of it; it
@@ -553,7 +555,8 @@ message ClearClimateHistory {
 
 // A home's climate history was cleared (ClearClimateHistory), pushed as
 // GatewayMessage.climate_history_cleared to the sessions of its residents. An app drops on
-// arrival every room history, climate summary and device event of the home it holds from before
+// arrival every room history, electricity sample (heating.v1.SpaceElectricity), climate summary
+// and device event of the home it holds from before
 // cleared_at, rather than keeping what the gateway no longer does, and keeps cleared_at as a
 // lasting floor for the home: a sample, period or event dated before it that arrives later — an
 // answer already in flight at the clear — is dropped on arrival too. The push is the live

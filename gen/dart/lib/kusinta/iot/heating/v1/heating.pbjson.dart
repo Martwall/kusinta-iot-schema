@@ -412,6 +412,24 @@ final $typed_data.Uint8List heatCurveConfirmByDescriptor = $convert.base64Decode
     'VEEAASIwofSEVBVF9DVVJWRV9DT05GSVJNX0JZX1JFQURfQkFDSxABEiAKHEhFQVRfQ1VSVkVf'
     'Q09ORklSTV9CWV9TVVBQTFkQAhIeChpIRUFUX0NVUlZFX0NPTkZJUk1fQllfTk9ORRAD');
 
+@$core.Deprecated('Use electricityResolutionDescriptor instead')
+const ElectricityResolution$json = {
+  '1': 'ElectricityResolution',
+  '2': [
+    {'1': 'ELECTRICITY_RESOLUTION_UNSPECIFIED', '2': 0},
+    {'1': 'ELECTRICITY_RESOLUTION_RAW', '2': 1},
+    {'1': 'ELECTRICITY_RESOLUTION_QUARTER_HOUR', '2': 2},
+    {'1': 'ELECTRICITY_RESOLUTION_HOUR', '2': 3},
+  ],
+};
+
+/// Descriptor for `ElectricityResolution`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List electricityResolutionDescriptor = $convert.base64Decode(
+    'ChVFbGVjdHJpY2l0eVJlc29sdXRpb24SJgoiRUxFQ1RSSUNJVFlfUkVTT0xVVElPTl9VTlNQRU'
+    'NJRklFRBAAEh4KGkVMRUNUUklDSVRZX1JFU09MVVRJT05fUkFXEAESJwojRUxFQ1RSSUNJVFlf'
+    'UkVTT0xVVElPTl9RVUFSVEVSX0hPVVIQAhIfChtFTEVDVFJJQ0lUWV9SRVNPTFVUSU9OX0hPVV'
+    'IQAw==');
+
 @$core.Deprecated('Use deviceAttributeDescriptor instead')
 const DeviceAttribute$json = {
   '1': 'DeviceAttribute',
@@ -895,6 +913,48 @@ final $typed_data.Uint8List comfortWindowDescriptor = $convert.base64Decode(
     'Cg1Db21mb3J0V2luZG93EhoKCHdlZWtkYXlzGAEgASgNUgh3ZWVrZGF5cxIhCgxzdGFydF9taW'
     '51dGUYAiABKA1SC3N0YXJ0TWludXRlEh0KCmVuZF9taW51dGUYAyABKA1SCWVuZE1pbnV0ZQ==');
 
+@$core.Deprecated('Use electricityMeterDescriptor instead')
+const ElectricityMeter$json = {
+  '1': 'ElectricityMeter',
+  '2': [
+    {'1': 'meter_id', '3': 1, '4': 1, '5': 9, '10': 'meterId'},
+    {
+      '1': 'space_id',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'spaceId'
+    },
+    {
+      '1': 'device_id',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.DeviceId',
+      '10': 'deviceId'
+    },
+    {'1': 'endpoint_id', '3': 4, '4': 1, '5': 13, '10': 'endpointId'},
+    {
+      '1': 'phase_endpoint_ids',
+      '3': 5,
+      '4': 3,
+      '5': 13,
+      '10': 'phaseEndpointIds'
+    },
+    {'1': 'revision', '3': 6, '4': 1, '5': 4, '10': 'revision'},
+  ],
+};
+
+/// Descriptor for `ElectricityMeter`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List electricityMeterDescriptor = $convert.base64Decode(
+    'ChBFbGVjdHJpY2l0eU1ldGVyEhkKCG1ldGVyX2lkGAEgASgJUgdtZXRlcklkEjsKCHNwYWNlX2'
+    'lkGAIgASgLMiAua3VzaW50YS5pb3QuaWRlbnRpdHkudjEuU3BhY2VJZFIHc3BhY2VJZBI+Cglk'
+    'ZXZpY2VfaWQYAyABKAsyIS5rdXNpbnRhLmlvdC5pZGVudGl0eS52MS5EZXZpY2VJZFIIZGV2aW'
+    'NlSWQSHwoLZW5kcG9pbnRfaWQYBCABKA1SCmVuZHBvaW50SWQSLAoScGhhc2VfZW5kcG9pbnRf'
+    'aWRzGAUgAygNUhBwaGFzZUVuZHBvaW50SWRzEhoKCHJldmlzaW9uGAYgASgEUghyZXZpc2lvbg'
+    '==');
+
 @$core.Deprecated('Use heatingLayoutDescriptor instead')
 const HeatingLayout$json = {
   '1': 'HeatingLayout',
@@ -931,6 +991,14 @@ const HeatingLayout$json = {
       '6': '.kusinta.iot.heating.v1.ComfortLoad',
       '10': 'comfortLoads'
     },
+    {
+      '1': 'electricity_meters',
+      '3': 5,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.ElectricityMeter',
+      '10': 'electricityMeters'
+    },
   ],
 };
 
@@ -941,7 +1009,8 @@ final $typed_data.Uint8List heatingLayoutDescriptor = $convert.base64Decode(
     'ZWF0aW5nLnYxLkhlYXRpbmdDaXJjdWl0UghjaXJjdWl0cxJCCgtmbG9vcl96b25lcxgDIAMoCz'
     'IhLmt1c2ludGEuaW90LmhlYXRpbmcudjEuRmxvb3Jab25lUgpmbG9vclpvbmVzEkgKDWNvbWZv'
     'cnRfbG9hZHMYBCADKAsyIy5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkNvbWZvcnRMb2FkUgxjb2'
-    '1mb3J0TG9hZHM=');
+    '1mb3J0TG9hZHMSVwoSZWxlY3RyaWNpdHlfbWV0ZXJzGAUgAygLMigua3VzaW50YS5pb3QuaGVh'
+    'dGluZy52MS5FbGVjdHJpY2l0eU1ldGVyUhFlbGVjdHJpY2l0eU1ldGVycw==');
 
 @$core.Deprecated('Use heatingLayoutChangedDescriptor instead')
 const HeatingLayoutChanged$json = {
@@ -1005,6 +1074,15 @@ const HeatingRecord$json = {
       '9': 0,
       '10': 'comfortLoad'
     },
+    {
+      '1': 'electricity_meter',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.ElectricityMeter',
+      '9': 0,
+      '10': 'electricityMeter'
+    },
   ],
   '8': [
     {'1': 'record'},
@@ -1018,7 +1096,8 @@ final $typed_data.Uint8List heatingRecordDescriptor = $convert.base64Decode(
     'YXRpbmcudjEuSGVhdGluZ0NpcmN1aXRIAFIHY2lyY3VpdBJCCgpmbG9vcl96b25lGAMgASgLMi'
     'Eua3VzaW50YS5pb3QuaGVhdGluZy52MS5GbG9vclpvbmVIAFIJZmxvb3Jab25lEkgKDGNvbWZv'
     'cnRfbG9hZBgEIAEoCzIjLmt1c2ludGEuaW90LmhlYXRpbmcudjEuQ29tZm9ydExvYWRIAFILY2'
-    '9tZm9ydExvYWRCCAoGcmVjb3Jk');
+    '9tZm9ydExvYWQSVwoRZWxlY3RyaWNpdHlfbWV0ZXIYBSABKAsyKC5rdXNpbnRhLmlvdC5oZWF0'
+    'aW5nLnYxLkVsZWN0cmljaXR5TWV0ZXJIAFIQZWxlY3RyaWNpdHlNZXRlckIICgZyZWNvcmQ=');
 
 @$core.Deprecated('Use priceRuleChangeDescriptor instead')
 const PriceRuleChange$json = {
@@ -3047,3 +3126,269 @@ final $typed_data.Uint8List heatCurveRoomTargetSuggestionDescriptor = $convert.b
     'xzdWdnZXN0ZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUgtzdWdnZXN0'
     'ZWRBdBIaCghkZWNsaW5lZBgIIAEoCFIIZGVjbGluZWRCIAoeX2N1cnZlX2xvd2VyZWRfYnlfY2'
     'VudGlkZWdyZWVz');
+
+@$core.Deprecated('Use electricityPhaseDescriptor instead')
+const ElectricityPhase$json = {
+  '1': 'ElectricityPhase',
+  '2': [
+    {'1': 'phase', '3': 1, '4': 1, '5': 13, '10': 'phase'},
+    {
+      '1': 'power_mw',
+      '3': 2,
+      '4': 1,
+      '5': 18,
+      '9': 0,
+      '10': 'powerMw',
+      '17': true
+    },
+    {
+      '1': 'voltage_mean_mv',
+      '3': 3,
+      '4': 1,
+      '5': 18,
+      '9': 1,
+      '10': 'voltageMeanMv',
+      '17': true
+    },
+    {
+      '1': 'voltage_min_mv',
+      '3': 4,
+      '4': 1,
+      '5': 18,
+      '9': 2,
+      '10': 'voltageMinMv',
+      '17': true
+    },
+    {
+      '1': 'voltage_max_mv',
+      '3': 5,
+      '4': 1,
+      '5': 18,
+      '9': 3,
+      '10': 'voltageMaxMv',
+      '17': true
+    },
+    {
+      '1': 'current_mean_ma',
+      '3': 6,
+      '4': 1,
+      '5': 18,
+      '9': 4,
+      '10': 'currentMeanMa',
+      '17': true
+    },
+    {
+      '1': 'current_min_ma',
+      '3': 7,
+      '4': 1,
+      '5': 18,
+      '9': 5,
+      '10': 'currentMinMa',
+      '17': true
+    },
+    {
+      '1': 'current_max_ma',
+      '3': 8,
+      '4': 1,
+      '5': 18,
+      '9': 6,
+      '10': 'currentMaxMa',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_power_mw'},
+    {'1': '_voltage_mean_mv'},
+    {'1': '_voltage_min_mv'},
+    {'1': '_voltage_max_mv'},
+    {'1': '_current_mean_ma'},
+    {'1': '_current_min_ma'},
+    {'1': '_current_max_ma'},
+  ],
+};
+
+/// Descriptor for `ElectricityPhase`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List electricityPhaseDescriptor = $convert.base64Decode(
+    'ChBFbGVjdHJpY2l0eVBoYXNlEhQKBXBoYXNlGAEgASgNUgVwaGFzZRIeCghwb3dlcl9tdxgCIA'
+    'EoEkgAUgdwb3dlck13iAEBEisKD3ZvbHRhZ2VfbWVhbl9tdhgDIAEoEkgBUg12b2x0YWdlTWVh'
+    'bk12iAEBEikKDnZvbHRhZ2VfbWluX212GAQgASgSSAJSDHZvbHRhZ2VNaW5NdogBARIpCg52b2'
+    'x0YWdlX21heF9tdhgFIAEoEkgDUgx2b2x0YWdlTWF4TXaIAQESKwoPY3VycmVudF9tZWFuX21h'
+    'GAYgASgSSARSDWN1cnJlbnRNZWFuTWGIAQESKQoOY3VycmVudF9taW5fbWEYByABKBJIBVIMY3'
+    'VycmVudE1pbk1hiAEBEikKDmN1cnJlbnRfbWF4X21hGAggASgSSAZSDGN1cnJlbnRNYXhNYYgB'
+    'AUILCglfcG93ZXJfbXdCEgoQX3ZvbHRhZ2VfbWVhbl9tdkIRCg9fdm9sdGFnZV9taW5fbXZCEQ'
+    'oPX3ZvbHRhZ2VfbWF4X212QhIKEF9jdXJyZW50X21lYW5fbWFCEQoPX2N1cnJlbnRfbWluX21h'
+    'QhEKD19jdXJyZW50X21heF9tYQ==');
+
+@$core.Deprecated('Use electricitySampleDescriptor instead')
+const ElectricitySample$json = {
+  '1': 'ElectricitySample',
+  '2': [
+    {
+      '1': 'at',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'at'
+    },
+    {
+      '1': 'imported_mwh',
+      '3': 2,
+      '4': 1,
+      '5': 4,
+      '9': 0,
+      '10': 'importedMwh',
+      '17': true
+    },
+    {
+      '1': 'exported_mwh',
+      '3': 3,
+      '4': 1,
+      '5': 4,
+      '9': 1,
+      '10': 'exportedMwh',
+      '17': true
+    },
+    {'1': 'counter_segment', '3': 4, '4': 1, '5': 13, '10': 'counterSegment'},
+    {
+      '1': 'imported_energy_mwh',
+      '3': 5,
+      '4': 1,
+      '5': 4,
+      '9': 2,
+      '10': 'importedEnergyMwh',
+      '17': true
+    },
+    {
+      '1': 'exported_energy_mwh',
+      '3': 6,
+      '4': 1,
+      '5': 4,
+      '9': 3,
+      '10': 'exportedEnergyMwh',
+      '17': true
+    },
+    {
+      '1': 'power_mw',
+      '3': 7,
+      '4': 1,
+      '5': 18,
+      '9': 4,
+      '10': 'powerMw',
+      '17': true
+    },
+    {
+      '1': 'power_max_mw',
+      '3': 8,
+      '4': 1,
+      '5': 18,
+      '9': 5,
+      '10': 'powerMaxMw',
+      '17': true
+    },
+    {
+      '1': 'phases',
+      '3': 9,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.ElectricityPhase',
+      '10': 'phases'
+    },
+    {
+      '1': 'rise_from',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'riseFrom'
+    },
+  ],
+  '8': [
+    {'1': '_imported_mwh'},
+    {'1': '_exported_mwh'},
+    {'1': '_imported_energy_mwh'},
+    {'1': '_exported_energy_mwh'},
+    {'1': '_power_mw'},
+    {'1': '_power_max_mw'},
+  ],
+};
+
+/// Descriptor for `ElectricitySample`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List electricitySampleDescriptor = $convert.base64Decode(
+    'ChFFbGVjdHJpY2l0eVNhbXBsZRIqCgJhdBgBIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3'
+    'RhbXBSAmF0EiYKDGltcG9ydGVkX213aBgCIAEoBEgAUgtpbXBvcnRlZE13aIgBARImCgxleHBv'
+    'cnRlZF9td2gYAyABKARIAVILZXhwb3J0ZWRNd2iIAQESJwoPY291bnRlcl9zZWdtZW50GAQgAS'
+    'gNUg5jb3VudGVyU2VnbWVudBIzChNpbXBvcnRlZF9lbmVyZ3lfbXdoGAUgASgESAJSEWltcG9y'
+    'dGVkRW5lcmd5TXdoiAEBEjMKE2V4cG9ydGVkX2VuZXJneV9td2gYBiABKARIA1IRZXhwb3J0ZW'
+    'RFbmVyZ3lNd2iIAQESHgoIcG93ZXJfbXcYByABKBJIBFIHcG93ZXJNd4gBARIlCgxwb3dlcl9t'
+    'YXhfbXcYCCABKBJIBVIKcG93ZXJNYXhNd4gBARJACgZwaGFzZXMYCSADKAsyKC5rdXNpbnRhLm'
+    'lvdC5oZWF0aW5nLnYxLkVsZWN0cmljaXR5UGhhc2VSBnBoYXNlcxI3CglyaXNlX2Zyb20YCiAB'
+    'KAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUghyaXNlRnJvbUIPCg1faW1wb3J0ZWRfbX'
+    'doQg8KDV9leHBvcnRlZF9td2hCFgoUX2ltcG9ydGVkX2VuZXJneV9td2hCFgoUX2V4cG9ydGVk'
+    'X2VuZXJneV9td2hCCwoJX3Bvd2VyX213Qg8KDV9wb3dlcl9tYXhfbXc=');
+
+@$core.Deprecated('Use spaceElectricityDescriptor instead')
+const SpaceElectricity$json = {
+  '1': 'SpaceElectricity',
+  '2': [
+    {
+      '1': 'space_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'spaceId'
+    },
+    {
+      '1': 'kept_from',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'keptFrom'
+    },
+    {
+      '1': 'samples',
+      '3': 3,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.ElectricitySample',
+      '10': 'samples'
+    },
+    {
+      '1': 'resolution',
+      '3': 4,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.heating.v1.ElectricityResolution',
+      '10': 'resolution'
+    },
+    {
+      '1': 'covered_from',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'coveredFrom'
+    },
+    {
+      '1': 'covered_to',
+      '3': 6,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'coveredTo'
+    },
+  ],
+};
+
+/// Descriptor for `SpaceElectricity`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List spaceElectricityDescriptor = $convert.base64Decode(
+    'ChBTcGFjZUVsZWN0cmljaXR5EjsKCHNwYWNlX2lkGAEgASgLMiAua3VzaW50YS5pb3QuaWRlbn'
+    'RpdHkudjEuU3BhY2VJZFIHc3BhY2VJZBI3CglrZXB0X2Zyb20YAiABKAsyGi5nb29nbGUucHJv'
+    'dG9idWYuVGltZXN0YW1wUghrZXB0RnJvbRJDCgdzYW1wbGVzGAMgAygLMikua3VzaW50YS5pb3'
+    'QuaGVhdGluZy52MS5FbGVjdHJpY2l0eVNhbXBsZVIHc2FtcGxlcxJNCgpyZXNvbHV0aW9uGAQg'
+    'ASgOMi0ua3VzaW50YS5pb3QuaGVhdGluZy52MS5FbGVjdHJpY2l0eVJlc29sdXRpb25SCnJlc2'
+    '9sdXRpb24SPQoMY292ZXJlZF9mcm9tGAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFt'
+    'cFILY292ZXJlZEZyb20SOQoKY292ZXJlZF90bxgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW'
+    '1lc3RhbXBSCWNvdmVyZWRUbw==');

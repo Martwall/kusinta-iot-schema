@@ -754,6 +754,7 @@ enum ManagementResult_Result {
   provisionedDevices,
   buildingRoomLimits,
   roomReasonSummary,
+  spaceElectricity,
   notSet
 }
 
@@ -807,6 +808,7 @@ class ManagementResult extends $pb.GeneratedMessage {
     $3.ProvisionedDevices? provisionedDevices,
     $3.BuildingRoomLimits? buildingRoomLimits,
     $5.RoomReasonSummary? roomReasonSummary,
+    $8.SpaceElectricity? spaceElectricity,
   }) {
     final result = create();
     if (inReplyTo != null) result.inReplyTo = inReplyTo;
@@ -856,6 +858,7 @@ class ManagementResult extends $pb.GeneratedMessage {
     if (buildingRoomLimits != null)
       result.buildingRoomLimits = buildingRoomLimits;
     if (roomReasonSummary != null) result.roomReasonSummary = roomReasonSummary;
+    if (spaceElectricity != null) result.spaceElectricity = spaceElectricity;
     return result;
   }
 
@@ -908,6 +911,7 @@ class ManagementResult extends $pb.GeneratedMessage {
     37: ManagementResult_Result.provisionedDevices,
     38: ManagementResult_Result.buildingRoomLimits,
     39: ManagementResult_Result.roomReasonSummary,
+    40: ManagementResult_Result.spaceElectricity,
     0: ManagementResult_Result.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -953,7 +957,8 @@ class ManagementResult extends $pb.GeneratedMessage {
       36,
       37,
       38,
-      39
+      39,
+      40
     ])
     ..aOS(1, _omitFieldNames ? '' : 'inReplyTo')
     ..aOM<GatewayError>(2, _omitFieldNames ? '' : 'error',
@@ -1040,6 +1045,8 @@ class ManagementResult extends $pb.GeneratedMessage {
         subBuilder: $3.BuildingRoomLimits.create)
     ..aOM<$5.RoomReasonSummary>(39, _omitFieldNames ? '' : 'roomReasonSummary',
         subBuilder: $5.RoomReasonSummary.create)
+    ..aOM<$8.SpaceElectricity>(40, _omitFieldNames ? '' : 'spaceElectricity',
+        subBuilder: $8.SpaceElectricity.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1233,7 +1240,7 @@ class ManagementResult extends $pb.GeneratedMessage {
   $8.HeatingLayout ensureHeatingLayout() => $_ensure(14);
 
   /// put_heating_plant, put_heating_circuit, put_floor_zone, put_comfort_load,
-  /// set_comfort_windows, set_price_rule_mode
+  /// put_electricity_meter, set_comfort_windows, set_price_rule_mode
   @$pb.TagNumber(16)
   $8.HeatingRecord get heatingRecord => $_getN(15);
   @$pb.TagNumber(16)
@@ -1512,6 +1519,18 @@ class ManagementResult extends $pb.GeneratedMessage {
   void clearRoomReasonSummary() => $_clearField(39);
   @$pb.TagNumber(39)
   $5.RoomReasonSummary ensureRoomReasonSummary() => $_ensure(38);
+
+  /// get_space_electricity
+  @$pb.TagNumber(40)
+  $8.SpaceElectricity get spaceElectricity => $_getN(39);
+  @$pb.TagNumber(40)
+  set spaceElectricity($8.SpaceElectricity value) => $_setField(40, value);
+  @$pb.TagNumber(40)
+  $core.bool hasSpaceElectricity() => $_has(39);
+  @$pb.TagNumber(40)
+  void clearSpaceElectricity() => $_clearField(40);
+  @$pb.TagNumber(40)
+  $8.SpaceElectricity ensureSpaceElectricity() => $_ensure(39);
 }
 
 /// Asks the gateway to put a connector into pairing mode, so a device joined during the

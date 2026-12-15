@@ -42,16 +42,17 @@ option optimize_for = SPEED;
 //     in another home, outside homes while the record is in one, in a home while the record is
 //     outside homes, or filed in no space;
 //   * a floor zone's rooms lie on both sides of a home's boundary;
-//   * a household's record — a plant in a home with its circuits and their zones, or a floor
-//     zone or comfort load in a home — is carried out of its home whole, or a building's record
-//     — a plant outside homes with its circuits and zones, or a floor zone outside homes — into
-//     a home. A plant is carried whenever its space is, and a floor zone whenever all its rooms
+//   * a household's record — a plant in a home with its circuits and their zones, a floor
+//     zone or comfort load in a home, or a home's electricity meter — is carried out of its home
+//     whole, or a building's record — a plant outside homes with its circuits and zones, a floor
+//     zone outside homes, or a building's or a common area's electricity meter — into a home. A plant is carried whenever its space is, and a floor zone whenever all its rooms
 //     are, whatever its plant. A deletion carries a record when it changes whose the record is:
 //     a home's comfort load whose room is deleted would be the building's.
 // Only what the change touches is weighed: a crossing it leaves as it was, made before this
 // rule, refuses nothing and is undone by nothing.
 //
-// A heating put (PutHeatingPlant, PutHeatingCircuit, PutFloorZone, PutComfortLoad) never makes
+// A heating put (PutHeatingPlant, PutHeatingCircuit, PutFloorZone, PutComfortLoad,
+// PutElectricityMeter) never makes
 // a crossing: one binding or reading a device on the other side of the record's home boundary,
 // or filed in no space, is refused as NOT_ENTITLED with the metadata of a device out of reach,
 // so the answer says nothing of where the device is filed. A binding the put leaves as stored
@@ -1446,6 +1447,10 @@ message ListHeating {
 //   "OUTPUT_NOT_LEASED"     an output whose write its producer does not state as leased.
 //   "REST_STATE"            an output whose lapse value, read through closed_value, does not
 //                           leave the contact where its role rests.
+//   "METER_BOUND_TWICE"     a meter endpoint that would be both a plant's meter and named by a
+//                           space's meter, or named by two spaces' meters (heating.v1
+//                           ELECTRICITY METERS).
+//   "SPACE_METERED"         a space's second meter (PutElectricityMeter).
 //   "TEST_RUNNING"          a put that would change what a running commissioning test drives
 //                           or judges: an output binding of a record whose output it drives,
 //                           or a floor zone's rooms, control room or circuit while a test runs
@@ -1455,7 +1460,7 @@ message ListHeating {
 //
 // A refusal about one binding names it in metadata "field", by its proto field name:
 // "sg_ready_block", "sg_ready_boost", "add_on_heater_block", "hot_water_block",
-// "curve_adjustment", "meter", "output", "supply_probe", "return_probe".
+// "curve_adjustment", "meter", "output", "supply_probe", "return_probe", "phase_endpoint_ids".
 //
 // A device or room the caller cannot reach, a parent it may not use (see heating.v1) and an
 // id that does not exist are all refused as NOT_ENTITLED with the same metadata, so no answer
@@ -1493,6 +1498,34 @@ message PutFloorZone {
 // PutHeatingPlant.
 message PutComfortLoad {
   kusinta.iot.heating.v1.ComfortLoad comfort_load = 1;
+}
+
+// Creates a space's electricity meter (empty meter_id) or replaces one; as PutHeatingPlant, and
+// as heating.v1 ELECTRICITY METERS says. Refused as INVALID_REQUEST with metadata "reason"
+// "METER_SPACE" for a space that is not an apartment, a top-level space or a common area,
+// "NO_ENDPOINT" for endpoint_id 0, and "PHASES" for a list of phases it does not allow. A
+// replacement may name another space, device or endpoint: the readings kept stay with the space
+// they were kept for (heating.v1.SpaceElectricity).
+message PutElectricityMeter {
+  kusinta.iot.heating.v1.ElectricityMeter meter = 1;
+}
+
+// Reads a space's electricity at one resolution, answered with a heating.v1.SpaceElectricity.
+// The range, clamping and paging are GetRoomHistory's. Unset resolution, and one the gateway does
+// not give, it chooses as GetRoomHistory says among QUARTER_HOUR and HOUR alone: RAW is given
+// only when asked for.
+//
+// Who is given it is as heating.v1.SpaceElectricity (WHOSE) says, by what the space is now: a
+// home's to its residents only, from the start of their current residency; a building's or a
+// common area's to the property owner and the gateway administrators who reach it. Anyone else, a space that is
+// none of these, and a space that does not exist are all refused as NOT_ENTITLED with the same
+// metadata. Whoever may read it is answered whether or not a meter is bound, with no samples where
+// none is kept, and is still answered for what was kept after its meter is removed.
+message GetSpaceElectricity {
+  kusinta.iot.identity.v1.SpaceId space_id = 1;
+  google.protobuf.Timestamp from_time = 2;
+  google.protobuf.Timestamp to_time = 3;
+  kusinta.iot.heating.v1.ElectricityResolution resolution = 4;
 }
 
 // Removes a heating record by its id, naming the revision it removes. Refused as
@@ -2232,5 +2265,8 @@ message ManagementRequest {
     SetBuildingRoomLimits set_building_room_limits = 94;
     // A room's reasons over days, weeks or months; see GetRoomReasonSummary.
     GetRoomReasonSummary get_room_reason_summary = 95;
+    // A space's electricity meter and its readings; see heating.v1 ELECTRICITY METERS.
+    PutElectricityMeter put_electricity_meter = 96;
+    GetSpaceElectricity get_space_electricity = 97;
   }
 }

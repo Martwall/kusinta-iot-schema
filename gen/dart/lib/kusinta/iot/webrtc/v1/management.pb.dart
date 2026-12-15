@@ -5269,6 +5269,10 @@ class ListHeating extends $pb.GeneratedMessage {
 ///   "OUTPUT_NOT_LEASED"     an output whose write its producer does not state as leased.
 ///   "REST_STATE"            an output whose lapse value, read through closed_value, does not
 ///                           leave the contact where its role rests.
+///   "METER_BOUND_TWICE"     a meter endpoint that would be both a plant's meter and named by a
+///                           space's meter, or named by two spaces' meters (heating.v1
+///                           ELECTRICITY METERS).
+///   "SPACE_METERED"         a space's second meter (PutElectricityMeter).
 ///   "TEST_RUNNING"          a put that would change what a running commissioning test drives
 ///                           or judges: an output binding of a record whose output it drives,
 ///                           or a floor zone's rooms, control room or circuit while a test runs
@@ -5278,7 +5282,7 @@ class ListHeating extends $pb.GeneratedMessage {
 ///
 /// A refusal about one binding names it in metadata "field", by its proto field name:
 /// "sg_ready_block", "sg_ready_boost", "add_on_heater_block", "hot_water_block",
-/// "curve_adjustment", "meter", "output", "supply_probe", "return_probe".
+/// "curve_adjustment", "meter", "output", "supply_probe", "return_probe", "phase_endpoint_ids".
 ///
 /// A device or room the caller cannot reach, a parent it may not use (see heating.v1) and an
 /// id that does not exist are all refused as NOT_ENTITLED with the same metadata, so no answer
@@ -5540,6 +5544,190 @@ class PutComfortLoad extends $pb.GeneratedMessage {
   void clearComfortLoad() => $_clearField(1);
   @$pb.TagNumber(1)
   $9.ComfortLoad ensureComfortLoad() => $_ensure(0);
+}
+
+/// Creates a space's electricity meter (empty meter_id) or replaces one; as PutHeatingPlant, and
+/// as heating.v1 ELECTRICITY METERS says. Refused as INVALID_REQUEST with metadata "reason"
+/// "METER_SPACE" for a space that is not an apartment, a top-level space or a common area,
+/// "NO_ENDPOINT" for endpoint_id 0, and "PHASES" for a list of phases it does not allow. A
+/// replacement may name another space, device or endpoint: the readings kept stay with the space
+/// they were kept for (heating.v1.SpaceElectricity).
+class PutElectricityMeter extends $pb.GeneratedMessage {
+  factory PutElectricityMeter({
+    $9.ElectricityMeter? meter,
+  }) {
+    final result = create();
+    if (meter != null) result.meter = meter;
+    return result;
+  }
+
+  PutElectricityMeter._();
+
+  factory PutElectricityMeter.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory PutElectricityMeter.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PutElectricityMeter',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOM<$9.ElectricityMeter>(1, _omitFieldNames ? '' : 'meter',
+        subBuilder: $9.ElectricityMeter.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PutElectricityMeter clone() => PutElectricityMeter()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PutElectricityMeter copyWith(void Function(PutElectricityMeter) updates) =>
+      super.copyWith((message) => updates(message as PutElectricityMeter))
+          as PutElectricityMeter;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static PutElectricityMeter create() => PutElectricityMeter._();
+  @$core.override
+  PutElectricityMeter createEmptyInstance() => create();
+  static $pb.PbList<PutElectricityMeter> createRepeated() =>
+      $pb.PbList<PutElectricityMeter>();
+  @$core.pragma('dart2js:noInline')
+  static PutElectricityMeter getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PutElectricityMeter>(create);
+  static PutElectricityMeter? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $9.ElectricityMeter get meter => $_getN(0);
+  @$pb.TagNumber(1)
+  set meter($9.ElectricityMeter value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMeter() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMeter() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $9.ElectricityMeter ensureMeter() => $_ensure(0);
+}
+
+/// Reads a space's electricity at one resolution, answered with a heating.v1.SpaceElectricity.
+/// The range, clamping and paging are GetRoomHistory's. Unset resolution, and one the gateway does
+/// not give, it chooses as GetRoomHistory says among QUARTER_HOUR and HOUR alone: RAW is given
+/// only when asked for.
+///
+/// Who is given it is as heating.v1.SpaceElectricity (WHOSE) says, by what the space is now: a
+/// home's to its residents only, from the start of their current residency; a building's or a
+/// common area's to the property owner and the gateway administrators who reach it. Anyone else, a space that is
+/// none of these, and a space that does not exist are all refused as NOT_ENTITLED with the same
+/// metadata. Whoever may read it is answered whether or not a meter is bound, with no samples where
+/// none is kept, and is still answered for what was kept after its meter is removed.
+class GetSpaceElectricity extends $pb.GeneratedMessage {
+  factory GetSpaceElectricity({
+    $0.SpaceId? spaceId,
+    $2.Timestamp? fromTime,
+    $2.Timestamp? toTime,
+    $9.ElectricityResolution? resolution,
+  }) {
+    final result = create();
+    if (spaceId != null) result.spaceId = spaceId;
+    if (fromTime != null) result.fromTime = fromTime;
+    if (toTime != null) result.toTime = toTime;
+    if (resolution != null) result.resolution = resolution;
+    return result;
+  }
+
+  GetSpaceElectricity._();
+
+  factory GetSpaceElectricity.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory GetSpaceElectricity.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetSpaceElectricity',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOM<$0.SpaceId>(1, _omitFieldNames ? '' : 'spaceId',
+        subBuilder: $0.SpaceId.create)
+    ..aOM<$2.Timestamp>(2, _omitFieldNames ? '' : 'fromTime',
+        subBuilder: $2.Timestamp.create)
+    ..aOM<$2.Timestamp>(3, _omitFieldNames ? '' : 'toTime',
+        subBuilder: $2.Timestamp.create)
+    ..e<$9.ElectricityResolution>(
+        4, _omitFieldNames ? '' : 'resolution', $pb.PbFieldType.OE,
+        defaultOrMaker:
+            $9.ElectricityResolution.ELECTRICITY_RESOLUTION_UNSPECIFIED,
+        valueOf: $9.ElectricityResolution.valueOf,
+        enumValues: $9.ElectricityResolution.values)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetSpaceElectricity clone() => GetSpaceElectricity()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetSpaceElectricity copyWith(void Function(GetSpaceElectricity) updates) =>
+      super.copyWith((message) => updates(message as GetSpaceElectricity))
+          as GetSpaceElectricity;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static GetSpaceElectricity create() => GetSpaceElectricity._();
+  @$core.override
+  GetSpaceElectricity createEmptyInstance() => create();
+  static $pb.PbList<GetSpaceElectricity> createRepeated() =>
+      $pb.PbList<GetSpaceElectricity>();
+  @$core.pragma('dart2js:noInline')
+  static GetSpaceElectricity getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetSpaceElectricity>(create);
+  static GetSpaceElectricity? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.SpaceId get spaceId => $_getN(0);
+  @$pb.TagNumber(1)
+  set spaceId($0.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSpaceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSpaceId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.SpaceId ensureSpaceId() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $2.Timestamp get fromTime => $_getN(1);
+  @$pb.TagNumber(2)
+  set fromTime($2.Timestamp value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFromTime() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFromTime() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $2.Timestamp ensureFromTime() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $2.Timestamp get toTime => $_getN(2);
+  @$pb.TagNumber(3)
+  set toTime($2.Timestamp value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasToTime() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearToTime() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $2.Timestamp ensureToTime() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  $9.ElectricityResolution get resolution => $_getN(3);
+  @$pb.TagNumber(4)
+  set resolution($9.ElectricityResolution value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasResolution() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearResolution() => $_clearField(4);
 }
 
 /// Removes a heating record by its id, naming the revision it removes. Refused as
@@ -8415,6 +8603,8 @@ enum ManagementRequest_Request {
   getBuildingRoomLimits,
   setBuildingRoomLimits,
   getRoomReasonSummary,
+  putElectricityMeter,
+  getSpaceElectricity,
   notSet
 }
 
@@ -8516,6 +8706,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
     GetBuildingRoomLimits? getBuildingRoomLimits,
     SetBuildingRoomLimits? setBuildingRoomLimits,
     GetRoomReasonSummary? getRoomReasonSummary,
+    PutElectricityMeter? putElectricityMeter,
+    GetSpaceElectricity? getSpaceElectricity,
   }) {
     final result = create();
     if (createSpace != null) result.createSpace = createSpace;
@@ -8657,6 +8849,10 @@ class ManagementRequest extends $pb.GeneratedMessage {
       result.setBuildingRoomLimits = setBuildingRoomLimits;
     if (getRoomReasonSummary != null)
       result.getRoomReasonSummary = getRoomReasonSummary;
+    if (putElectricityMeter != null)
+      result.putElectricityMeter = putElectricityMeter;
+    if (getSpaceElectricity != null)
+      result.getSpaceElectricity = getSpaceElectricity;
     return result;
   }
 
@@ -8766,6 +8962,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
     93: ManagementRequest_Request.getBuildingRoomLimits,
     94: ManagementRequest_Request.setBuildingRoomLimits,
     95: ManagementRequest_Request.getRoomReasonSummary,
+    96: ManagementRequest_Request.putElectricityMeter,
+    97: ManagementRequest_Request.getSpaceElectricity,
     0: ManagementRequest_Request.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -8868,7 +9066,9 @@ class ManagementRequest extends $pb.GeneratedMessage {
       92,
       93,
       94,
-      95
+      95,
+      96,
+      97
     ])
     ..aOM<CreateSpace>(1, _omitFieldNames ? '' : 'createSpace',
         subBuilder: CreateSpace.create)
@@ -9093,6 +9293,10 @@ class ManagementRequest extends $pb.GeneratedMessage {
     ..aOM<GetRoomReasonSummary>(
         95, _omitFieldNames ? '' : 'getRoomReasonSummary',
         subBuilder: GetRoomReasonSummary.create)
+    ..aOM<PutElectricityMeter>(96, _omitFieldNames ? '' : 'putElectricityMeter',
+        subBuilder: PutElectricityMeter.create)
+    ..aOM<GetSpaceElectricity>(97, _omitFieldNames ? '' : 'getSpaceElectricity',
+        subBuilder: GetSpaceElectricity.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -10216,6 +10420,29 @@ class ManagementRequest extends $pb.GeneratedMessage {
   void clearGetRoomReasonSummary() => $_clearField(95);
   @$pb.TagNumber(95)
   GetRoomReasonSummary ensureGetRoomReasonSummary() => $_ensure(94);
+
+  /// A space's electricity meter and its readings; see heating.v1 ELECTRICITY METERS.
+  @$pb.TagNumber(96)
+  PutElectricityMeter get putElectricityMeter => $_getN(95);
+  @$pb.TagNumber(96)
+  set putElectricityMeter(PutElectricityMeter value) => $_setField(96, value);
+  @$pb.TagNumber(96)
+  $core.bool hasPutElectricityMeter() => $_has(95);
+  @$pb.TagNumber(96)
+  void clearPutElectricityMeter() => $_clearField(96);
+  @$pb.TagNumber(96)
+  PutElectricityMeter ensurePutElectricityMeter() => $_ensure(95);
+
+  @$pb.TagNumber(97)
+  GetSpaceElectricity get getSpaceElectricity => $_getN(96);
+  @$pb.TagNumber(97)
+  set getSpaceElectricity(GetSpaceElectricity value) => $_setField(97, value);
+  @$pb.TagNumber(97)
+  $core.bool hasGetSpaceElectricity() => $_has(96);
+  @$pb.TagNumber(97)
+  void clearGetSpaceElectricity() => $_clearField(97);
+  @$pb.TagNumber(97)
+  GetSpaceElectricity ensureGetSpaceElectricity() => $_ensure(96);
 }
 
 const $core.bool _omitFieldNames =

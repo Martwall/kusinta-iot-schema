@@ -662,6 +662,114 @@ export declare type ComfortWindow = Message<"kusinta.iot.heating.v1.ComfortWindo
 export declare const ComfortWindowSchema: GenMessage<ComfortWindow>;
 
 /**
+ * ELECTRICITY METERS. A space's own electricity meter: the meter on its grid connection, or a
+ * submeter of it, read through one device. It says what a space uses, not what heats it. It
+ * is carried with the heating records (HeatingLayout, HeatingRecord, HeatingLayoutChanged,
+ * webrtc.v1 RemoveHeatingRecord) only so that it is put, revisioned, authorized, unbound and
+ * kept within a home's boundary as they are, and so that a meter is never both a space's and
+ * a heat source's; nothing about it is heating.
+ *
+ * WHAT IT MEASURES. A meter measures the space it is bound to: a home (an apartment), a
+ * building (a top-level space), or a common area. A building's main meter that includes its
+ * homes is the building's, never a home's. Each space has at most one: a second is refused as
+ * FAILED_PRECONDITION "SPACE_METERED" (webrtc.v1 PutElectricityMeter). A home with two grid
+ * connections binds one of them; a separate connection, such as one for a car charger, is
+ * bound to a space of its own or not at all.
+ *
+ * A METER IS WHAT IT MEASURES. A meter that measures a heat source alone is that heat
+ * source's (HeatingPlant.meter). One that measures a space is the space's, and is never a heat
+ * source's, though the heat source is among what it measures. No device endpoint is both: an
+ * endpoint a space's meter names (endpoint_id or one of phase_endpoint_ids) is never a
+ * plant's meter, and a plant's meter is never named by a space's meter. A put making it both,
+ * either way, is refused as FAILED_PRECONDITION "METER_BOUND_TWICE", metadata "field"
+ * "meter". So is an endpoint named by two spaces' meters.
+ *
+ * FILING. The device is filed on the same side of a home's boundary as the space it measures,
+ * wherever it physically hangs, as webrtc.v1 management.proto (HEATING ACROSS A HOME) says of
+ * every heating record: a home's meter is filed in that home, on its apartment or a room, and
+ * a building's or a common area's outside every home. A put naming a device on the other side,
+ * or filed in no space, is refused as NOT_ENTITLED with the metadata of a device out of reach;
+ * a change of filing that would leave it so is refused or undone as that section says. Its
+ * readings are therefore given live as any device's in its place are: a home's meter's to its
+ * residents, and to service only as a home's device's status, never its readings.
+ *
+ * A meter is never kept in part. Where HEATING ACROSS A HOME would remove its device's binding
+ * from it, or carry it across a home's boundary, the meter is removed whole. So is a meter
+ * whose space is deleted, or changed by UpdateSpace into a space a meter may not measure. The
+ * readings kept stay the space's (SpaceElectricity), and go with it where it is deleted.
+ *
+ * TOTALS. A meter is bound by the endpoint that reports its totals. A reader that reports
+ * energy only per phase, or a phase per device, has no such endpoint and is not bound as a
+ * space's meter: the gateway keeps no electricity for it, rather than a part of it.
+ *
+ * WHO. A home's meter is given to the home's residents and to an installer under a commissioning
+ * grant on the home (commissioning.v1, GRANTS), and put and removed by its household admins
+ * (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN) and that installer. A building's or a common
+ * area's is given to, put and removed by the property owner and the gateway administrators who
+ * reach it. A caller who reaches a home as service is given none, and a request naming one is
+ * refused as NOT_ENTITLED. Who is given its readings over time is narrower (SpaceElectricity).
+ *
+ * @generated from message kusinta.iot.heating.v1.ElectricityMeter
+ */
+export declare type ElectricityMeter = Message<"kusinta.iot.heating.v1.ElectricityMeter"> & {
+  /**
+   * Assigned by the gateway, unique among heating records; empty when creating.
+   *
+   * @generated from field: string meter_id = 1;
+   */
+  meterId: string;
+
+  /**
+   * The space measured: an apartment, a top-level space, or a common area. Any other is refused
+   * as INVALID_REQUEST "METER_SPACE".
+   *
+   * @generated from field: kusinta.iot.identity.v1.SpaceId space_id = 2;
+   */
+  spaceId?: SpaceId | undefined;
+
+  /**
+   * The device the meter is read through. Unset is refused as INVALID_REQUEST, metadata "field"
+   * "meter".
+   *
+   * @generated from field: kusinta.iot.identity.v1.DeviceId device_id = 3;
+   */
+  deviceId?: DeviceId | undefined;
+
+  /**
+   * The device's endpoint that is the meter as a whole: its energy counters
+   * (device.v1.EnergySensorProperties.cumulative_energy_imported and _exported) and its total
+   * power (active_power). Never 0, the root node: refused as INVALID_REQUEST "NO_ENDPOINT".
+   *
+   * @generated from field: uint32 endpoint_id = 4;
+   */
+  endpointId: number;
+
+  /**
+   * The device's endpoints that are the meter's phases, L1 first: each the phase's
+   * active_power, voltage and active_current. At most three, each listed once, none 0 and none
+   * endpoint_id; any other list is refused as INVALID_REQUEST "PHASES". Empty: no reading per
+   * phase is kept, as for a single-phase meter whose reader reports none. A phase the meter
+   * sends nothing for is kept as nothing, never as 0.
+   *
+   * @generated from field: repeated uint32 phase_endpoint_ids = 5;
+   */
+  phaseEndpointIds: number[];
+
+  /**
+   * See the file comment.
+   *
+   * @generated from field: uint64 revision = 6;
+   */
+  revision: bigint;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.ElectricityMeter.
+ * Use `create(ElectricityMeterSchema)` to create a new message.
+ */
+export declare const ElectricityMeterSchema: GenMessage<ElectricityMeter>;
+
+/**
  * The heating records a caller may see under a space, in reply to ListHeating.
  *
  * @generated from message kusinta.iot.heating.v1.HeatingLayout
@@ -686,6 +794,11 @@ export declare type HeatingLayout = Message<"kusinta.iot.heating.v1.HeatingLayou
    * @generated from field: repeated kusinta.iot.heating.v1.ComfortLoad comfort_loads = 4;
    */
   comfortLoads: ComfortLoad[];
+
+  /**
+   * @generated from field: repeated kusinta.iot.heating.v1.ElectricityMeter electricity_meters = 5;
+   */
+  electricityMeters: ElectricityMeter[];
 };
 
 /**
@@ -764,6 +877,12 @@ export declare type HeatingRecord = Message<"kusinta.iot.heating.v1.HeatingRecor
      */
     value: ComfortLoad;
     case: "comfortLoad";
+  } | {
+    /**
+     * @generated from field: kusinta.iot.heating.v1.ElectricityMeter electricity_meter = 5;
+     */
+    value: ElectricityMeter;
+    case: "electricityMeter";
   } | { case: undefined; value?: undefined };
 };
 
@@ -2919,6 +3038,278 @@ export declare type HeatCurveRoomTargetSuggestion = Message<"kusinta.iot.heating
 export declare const HeatCurveRoomTargetSuggestionSchema: GenMessage<HeatCurveRoomTargetSuggestion>;
 
 /**
+ * One phase of a meter (ElectricityMeter.phase_endpoint_ids) in one sample. Every figure is
+ * optional: absent means the meter sent nothing for it, never zero; 0 is a measured zero.
+ *
+ * @generated from message kusinta.iot.heating.v1.ElectricityPhase
+ */
+export declare type ElectricityPhase = Message<"kusinta.iot.heating.v1.ElectricityPhase"> & {
+  /**
+   * 1, 2 or 3: L1, L2, L3.
+   *
+   * @generated from field: uint32 phase = 1;
+   */
+  phase: number;
+
+  /**
+   * RAW only: the phase's active power as read, in milliwatts, negative on export.
+   *
+   * @generated from field: optional sint64 power_mw = 2;
+   */
+  powerMw?: bigint | undefined;
+
+  /**
+   * QUARTER_HOUR only: the mean, lowest and highest of the phase's voltage readings in the
+   * bucket, in millivolts, the mean weighted by time as ElectricitySample.power_mw's is.
+   *
+   * @generated from field: optional sint64 voltage_mean_mv = 3;
+   */
+  voltageMeanMv?: bigint | undefined;
+
+  /**
+   * @generated from field: optional sint64 voltage_min_mv = 4;
+   */
+  voltageMinMv?: bigint | undefined;
+
+  /**
+   * @generated from field: optional sint64 voltage_max_mv = 5;
+   */
+  voltageMaxMv?: bigint | undefined;
+
+  /**
+   * QUARTER_HOUR only: the mean, lowest and highest of the phase's current readings in the
+   * bucket, in milliamps, negative on export, the mean weighted by time as power_mw's is. A
+   * reader that reports the peak current over its own period gives the spread of those peaks:
+   * what the main fuse saw.
+   *
+   * @generated from field: optional sint64 current_mean_ma = 6;
+   */
+  currentMeanMa?: bigint | undefined;
+
+  /**
+   * @generated from field: optional sint64 current_min_ma = 7;
+   */
+  currentMinMa?: bigint | undefined;
+
+  /**
+   * @generated from field: optional sint64 current_max_ma = 8;
+   */
+  currentMaxMa?: bigint | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.ElectricityPhase.
+ * Use `create(ElectricityPhaseSchema)` to create a new message.
+ */
+export declare const ElectricityPhaseSchema: GenMessage<ElectricityPhase>;
+
+/**
+ * One reading (RAW), or one bucket, of a space's electricity. Every figure is optional: absent
+ * means the meter sent nothing for it, never zero; 0 is a measured zero. Integers in Matter's
+ * units (device.v1.EnergySensorProperties).
+ *
+ * @generated from message kusinta.iot.heating.v1.ElectricitySample
+ */
+export declare type ElectricitySample = Message<"kusinta.iot.heating.v1.ElectricitySample"> & {
+  /**
+   * RAW: the time of the reading. A bucket: its start.
+   *
+   * @generated from field: google.protobuf.Timestamp at = 1;
+   */
+  at?: Timestamp | undefined;
+
+  /**
+   * The energy counters, imported and exported, in milliwatt-hours: RAW, as read; a bucket, as
+   * last read in it, so energy over a range is the difference of two of them within one segment
+   * (counter_segment).
+   *
+   * @generated from field: optional uint64 imported_mwh = 2;
+   */
+  importedMwh?: bigint | undefined;
+
+  /**
+   * @generated from field: optional uint64 exported_mwh = 3;
+   */
+  exportedMwh?: bigint | undefined;
+
+  /**
+   * Which run of the counters the figures above belong to: a bucket's, the run of its last
+   * reading. A new run begins whenever a meter is bound to the space — created, put naming
+   * another device or endpoint, or bound again after it was removed or moved away — and when a
+   * counter stays lower than the last reading of its run (SpaceElectricity, RECORDING). Counters
+   * of two runs are never subtracted, so no energy the endpoint counted while it was not this
+   * space's meter is ever this space's. Opaque: only equality means anything.
+   *
+   * @generated from field: uint32 counter_segment = 4;
+   */
+  counterSegment: number;
+
+  /**
+   * The energy imported and exported in this sample, in milliwatt-hours, never negative: the sum
+   * of each counter's rises within one run, from the reading before to each reading in the
+   * sample. RAW: since the RAW sample before it; a bucket: over every reading in it, a bucket in
+   * which a new run began summing the rises of both runs. The rise over a gap in the readings
+   * counts in the sample that ends the gap (rise_from). Absent where the counter was not read in
+   * the sample, or no reading before it in the same run is known to the recipient: never one
+   * from before the start of what they may read (SpaceElectricity, WHOSE), so a rise never
+   * reaches back across it.
+   *
+   * @generated from field: optional uint64 imported_energy_mwh = 5;
+   */
+  importedEnergyMwh?: bigint | undefined;
+
+  /**
+   * @generated from field: optional uint64 exported_energy_mwh = 6;
+   */
+  exportedEnergyMwh?: bigint | undefined;
+
+  /**
+   * The meter's total active power in milliwatts, negative on export: RAW, as read; a quarter
+   * hour, its readings' mean weighted by time, each reading counting from its time until the
+   * next reading or the bucket's end, and the bucket's time before its first reading not
+   * counted; an hour, the mean of its quarter hours' means.
+   *
+   * @generated from field: optional sint64 power_mw = 7;
+   */
+  powerMw?: bigint | undefined;
+
+  /**
+   * A bucket only: the highest power read in it. An hour: the highest of its quarter hours'.
+   *
+   * @generated from field: optional sint64 power_max_mw = 8;
+   */
+  powerMaxMw?: bigint | undefined;
+
+  /**
+   * Per phase, for a meter that names its phases: RAW, each phase's power; QUARTER_HOUR, each
+   * phase's voltage and current. Empty for an hour. A phase the meter sent nothing for in the
+   * sample is left out.
+   *
+   * @generated from field: repeated kusinta.iot.heating.v1.ElectricityPhase phases = 9;
+   */
+  phases: ElectricityPhase[];
+
+  /**
+   * The time of the earliest reading a rise in this sample is counted from: the earlier of the
+   * two counters' prior readings, each in its own run, since each counter is judged on its own.
+   * Set wherever imported_energy_mwh or exported_energy_mwh is, and absent wherever both are.
+   * Earlier than the sample's own span, it says the rise spans a gap in the readings and
+   * holds the energy of all of it (SpaceElectricity, GAPS). Never earlier than the start of
+   * what the recipient may read.
+   *
+   * @generated from field: google.protobuf.Timestamp rise_from = 10;
+   */
+  riseFrom?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.ElectricitySample.
+ * Use `create(ElectricitySampleSchema)` to create a new message.
+ */
+export declare const ElectricitySampleSchema: GenMessage<ElectricitySample>;
+
+/**
+ * A space's electricity at one resolution, in reply to webrtc.v1.GetSpaceElectricity, read as
+ * climate.v1.RoomHistory is: the same half-open range, kept_from, covered_from and covered_to,
+ * and the same cap of 768 samples and paging.
+ *
+ * RECORDING. The gateway keeps the readings of the meter bound to the space (ElectricityMeter)
+ * while it is bound: one RAW sample per reading, at the reading's time
+ * (device.v1.PropertyUpdate.timestamp), never later than when the gateway heard it. At most one
+ * a minute: a reading less than a minute after the last kept is counted in its quarter hour but
+ * not kept RAW, whatever rate the reader reports at. Quarter hours are made from every reading,
+ * each a few minutes after it ends, so that a reading that reaches the gateway late still
+ * counts in it; hours from the quarter hours.
+ *
+ * A reading timed at or before the last one heard for the space, or within a quarter hour
+ * already made, is dropped: it is not kept, counts in no bucket and begins no run.
+ *
+ * Each counter, imported and exported, is judged on its own:
+ *   * a 0 after a non-zero reading of the same counter since the meter was bound is read as not
+ *     read: a reader that restarts or loses the meter sends 0;
+ *   * a counter that has read only 0 since the meter was bound reads 0, a measured 0, as an
+ *     export counter does where nothing is exported;
+ *   * no rise is ever counted from a 0 to a non-zero reading: the non-zero reading is a
+ *     baseline, so a reader restarted at binding never counts its whole register, and a meter
+ *     that begins to export loses only its first interval;
+ *   * a reading lower than the last reading of its run begins a new run only when the reading
+ *     after it is lower too; a single lower reading followed by one that is not (a stale value
+ *     sent once) is read as not read, and counts nothing;
+ *   * the first reading of a run, however it began, is only its baseline: no rise is counted
+ *     to it.
+ *
+ * GAPS. A counter counts on while nothing is heard (a lost radio link, an outage of the reader,
+ * a gateway restart), so the first reading after a gap carries the whole gap's energy, exactly,
+ * and its rise counts in the sample that ends the gap (ElectricitySample.rise_from says from
+ * when). The gateway never spreads it over the buckets of the gap, which hold nothing. A gateway
+ * restart continues the run from the last reading it stored.
+ *
+ * KEPT. RAW for 13 months, quarter hours for 25 months, hours with no age limit (an hour is
+ * what a grid bills by). The same for every space, so it tells nothing of a space or of who may
+ * read it. No age limit is never an exemption from a wipe below.
+ *
+ * WHOSE. Fixed when each sample is made, by whether its space was then a home: a home's samples
+ * are its household's, read by the home's residents only, from the start of their current
+ * residency and never from before the home's last ClearClimateHistory. Not by an installer under
+ * a commissioning grant, not by service, not by the property owner or the gateway
+ * administrators who do not live there: a home's electricity shows when someone is at home. A
+ * building's or a common area's samples are read by the property owner and the gateway
+ * administrators who reach the space. An hour, or a quarter hour, that begins before the start
+ * of what the recipient may read is left out, never trimmed; so is a RAW sample before it. The
+ * gateway leaves out every sample the recipient may not read before it sends the answer.
+ *
+ * WIPES. A home's samples, every resolution, are erased with its climate history: at the
+ * home's wipe (webrtc.v1 household.proto, WIPE), at its household's ClearClimateHistory, after
+ * which nothing from before the clear is kept or recorded, and at the gateway's wipe. A space
+ * that is deleted takes its samples with it. Changing or removing the meter keeps the samples
+ * made, which stay the space's.
+ *
+ * @generated from message kusinta.iot.heating.v1.SpaceElectricity
+ */
+export declare type SpaceElectricity = Message<"kusinta.iot.heating.v1.SpaceElectricity"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId space_id = 1;
+   */
+  spaceId?: SpaceId | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp kept_from = 2;
+   */
+  keptFrom?: Timestamp | undefined;
+
+  /**
+   * Within [covered_from, covered_to), in order of `at`.
+   *
+   * @generated from field: repeated kusinta.iot.heating.v1.ElectricitySample samples = 3;
+   */
+  samples: ElectricitySample[];
+
+  /**
+   * RAW, QUARTER_HOUR or HOUR. An app labels and plots them by this, never by the resolution it
+   * asked for.
+   *
+   * @generated from field: kusinta.iot.heating.v1.ElectricityResolution resolution = 4;
+   */
+  resolution: ElectricityResolution;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp covered_from = 5;
+   */
+  coveredFrom?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp covered_to = 6;
+   */
+  coveredTo?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.SpaceElectricity.
+ * Use `create(SpaceElectricitySchema)` to create a new message.
+ */
+export declare const SpaceElectricitySchema: GenMessage<SpaceElectricity>;
+
+/**
  * @generated from enum kusinta.iot.heating.v1.HeatSourceKind
  */
 export enum HeatSourceKind {
@@ -3986,4 +4377,45 @@ export enum HeatCurveConfirmBy {
  * Describes the enum kusinta.iot.heating.v1.HeatCurveConfirmBy.
  */
 export declare const HeatCurveConfirmBySchema: GenEnum<HeatCurveConfirmBy>;
+
+/**
+ * The resolution of a space's electricity (SpaceElectricity).
+ *
+ * @generated from enum kusinta.iot.heating.v1.ElectricityResolution
+ */
+export enum ElectricityResolution {
+  /**
+   * In a request: the gateway chooses, as webrtc.v1.GetSpaceElectricity says. Never in an
+   * answer.
+   *
+   * @generated from enum value: ELECTRICITY_RESOLUTION_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Each reading kept, at its own time: at most one a minute (SpaceElectricity, RECORDING).
+   *
+   * @generated from enum value: ELECTRICITY_RESOLUTION_RAW = 1;
+   */
+  RAW = 1,
+
+  /**
+   * 15-minute buckets (:00, :15, :30, :45).
+   *
+   * @generated from enum value: ELECTRICITY_RESOLUTION_QUARTER_HOUR = 2;
+   */
+  QUARTER_HOUR = 2,
+
+  /**
+   * Hour buckets, each made of its quarter hours.
+   *
+   * @generated from enum value: ELECTRICITY_RESOLUTION_HOUR = 3;
+   */
+  HOUR = 3,
+}
+
+/**
+ * Describes the enum kusinta.iot.heating.v1.ElectricityResolution.
+ */
+export declare const ElectricityResolutionSchema: GenEnum<ElectricityResolution>;
 

@@ -1035,5 +1035,44 @@ class HeatCurveConfirmBy extends $pb.ProtobufEnum {
   const HeatCurveConfirmBy._(super.value, super.name);
 }
 
+/// The resolution of a space's electricity (SpaceElectricity).
+class ElectricityResolution extends $pb.ProtobufEnum {
+  /// In a request: the gateway chooses, as webrtc.v1.GetSpaceElectricity says. Never in an
+  /// answer.
+  static const ElectricityResolution ELECTRICITY_RESOLUTION_UNSPECIFIED =
+      ElectricityResolution._(
+          0, _omitEnumNames ? '' : 'ELECTRICITY_RESOLUTION_UNSPECIFIED');
+
+  /// Each reading kept, at its own time: at most one a minute (SpaceElectricity, RECORDING).
+  static const ElectricityResolution ELECTRICITY_RESOLUTION_RAW =
+      ElectricityResolution._(
+          1, _omitEnumNames ? '' : 'ELECTRICITY_RESOLUTION_RAW');
+
+  /// 15-minute buckets (:00, :15, :30, :45).
+  static const ElectricityResolution ELECTRICITY_RESOLUTION_QUARTER_HOUR =
+      ElectricityResolution._(
+          2, _omitEnumNames ? '' : 'ELECTRICITY_RESOLUTION_QUARTER_HOUR');
+
+  /// Hour buckets, each made of its quarter hours.
+  static const ElectricityResolution ELECTRICITY_RESOLUTION_HOUR =
+      ElectricityResolution._(
+          3, _omitEnumNames ? '' : 'ELECTRICITY_RESOLUTION_HOUR');
+
+  static const $core.List<ElectricityResolution> values =
+      <ElectricityResolution>[
+    ELECTRICITY_RESOLUTION_UNSPECIFIED,
+    ELECTRICITY_RESOLUTION_RAW,
+    ELECTRICITY_RESOLUTION_QUARTER_HOUR,
+    ELECTRICITY_RESOLUTION_HOUR,
+  ];
+
+  static final $core.List<ElectricityResolution?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 3);
+  static ElectricityResolution? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const ElectricityResolution._(super.value, super.name);
+}
+
 const $core.bool _omitEnumNames =
     $core.bool.fromEnvironment('protobuf.omit_enum_names');
