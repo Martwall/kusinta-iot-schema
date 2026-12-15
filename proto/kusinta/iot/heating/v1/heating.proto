@@ -2451,8 +2451,9 @@ message ElectricityPhase {
   optional sint64 voltage_max_mv = 5;
 
   // QUARTER_HOUR only: the mean, lowest and highest of the phase's current readings in the
-  // bucket, in milliamps, negative on export, the mean weighted by time as power_mw's is. A reader that reports the peak current over its
-  // own period gives the spread of those peaks: what the main fuse saw.
+  // bucket, in milliamps, negative on export, the mean weighted by time as power_mw's is. A
+  // reader that reports the peak current over its own period gives the spread of those peaks:
+  // what the main fuse saw.
   optional sint64 current_mean_ma = 6;
   optional sint64 current_min_ma = 7;
   optional sint64 current_max_ma = 8;

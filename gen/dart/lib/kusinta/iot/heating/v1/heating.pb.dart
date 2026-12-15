@@ -6986,8 +6986,9 @@ class ElectricityPhase extends $pb.GeneratedMessage {
   void clearVoltageMaxMv() => $_clearField(5);
 
   /// QUARTER_HOUR only: the mean, lowest and highest of the phase's current readings in the
-  /// bucket, in milliamps, negative on export, the mean weighted by time as power_mw's is. A reader that reports the peak current over its
-  /// own period gives the spread of those peaks: what the main fuse saw.
+  /// bucket, in milliamps, negative on export, the mean weighted by time as power_mw's is. A
+  /// reader that reports the peak current over its own period gives the spread of those peaks:
+  /// what the main fuse saw.
   @$pb.TagNumber(6)
   $fixnum.Int64 get currentMeanMa => $_getI64(5);
   @$pb.TagNumber(6)

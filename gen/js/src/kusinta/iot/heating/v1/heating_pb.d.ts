@@ -3078,8 +3078,9 @@ export declare type ElectricityPhase = Message<"kusinta.iot.heating.v1.Electrici
 
   /**
    * QUARTER_HOUR only: the mean, lowest and highest of the phase's current readings in the
-   * bucket, in milliamps, negative on export, the mean weighted by time as power_mw's is. A reader that reports the peak current over its
-   * own period gives the spread of those peaks: what the main fuse saw.
+   * bucket, in milliamps, negative on export, the mean weighted by time as power_mw's is. A
+   * reader that reports the peak current over its own period gives the spread of those peaks:
+   * what the main fuse saw.
    *
    * @generated from field: optional sint64 current_mean_ma = 6;
    */
