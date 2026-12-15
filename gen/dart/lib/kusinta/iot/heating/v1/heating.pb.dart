@@ -7213,9 +7213,10 @@ class ElectricitySample extends $pb.GeneratedMessage {
   @$pb.TagNumber(9)
   $pb.PbList<ElectricityPhase> get phases => $_getList(8);
 
-  /// The time of the earliest reading a rise in this sample is counted from: the reading before
-  /// the sample's first, in the same run. Set wherever imported_energy_mwh or exported_energy_mwh
-  /// is. Earlier than the sample's own span, it says the rise spans a gap in the readings and
+  /// The time of the earliest reading a rise in this sample is counted from: the earlier of the
+  /// two counters' prior readings, each in its own run, since each counter is judged on its own.
+  /// Set wherever imported_energy_mwh or exported_energy_mwh is, and absent wherever both are.
+  /// Earlier than the sample's own span, it says the rise spans a gap in the readings and
   /// holds the energy of all of it (SpaceElectricity, GAPS). Never earlier than the start of
   /// what the recipient may read.
   @$pb.TagNumber(10)
