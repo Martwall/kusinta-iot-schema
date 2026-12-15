@@ -559,8 +559,10 @@ export declare type HeatSourceReadings = Message<"kusinta.iot.device.v1.HeatSour
    * always the text of the alarm alarm_code names now: whenever alarm_code changes, a
    * connector sends the new alarm's text, or a null value for this and alarm_description
    * where it has none or could not fetch it, so that no earlier alarm's text stays beside a
-   * new code. A gateway keeps only the current text, no history of it. Service is given it,
-   * with alarm_description, as webrtc.v1.ServiceStatus.fault_text.
+   * new code. A connector sends it, and alarm_description, with the same time as the
+   * alarm_code they belong to, so that a consumer pairs them by it and drops a text whose time
+   * is older than alarm_code's. A gateway keeps only the current text, no history of it.
+   * Service is given it, with alarm_description, as webrtc.v1.ServiceStatus.fault_text.
    *
    * @generated from field: optional string alarm_header = 42;
    */
@@ -568,8 +570,8 @@ export declare type HeatSourceReadings = Message<"kusinta.iot.device.v1.HeatSour
 
   /**
    * The maker's longer text for the same alarm: what it means and what to do about it. Read
-   * and given as alarm_header is; absent where the maker states only a header, and whenever
-   * alarm_header is.
+   * and given as alarm_header is, with the same time as alarm_code; absent where the maker
+   * states only a header, and whenever alarm_header is.
    *
    * @generated from field: optional string alarm_description = 43;
    */
