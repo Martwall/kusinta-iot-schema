@@ -3210,8 +3210,8 @@ export declare const ElectricitySampleSchema: GenMessage<ElectricitySample>;
  *
  * A reading timed at or before the last one heard for the space, or within a quarter hour
  * already made, is dropped: it is not kept, counts in no bucket and begins no run. A counter
- * reading of exactly 0 is read as not read, unless it is the first reading after the meter is
- * bound: a reader that restarts or loses the meter sends 0. A counter reading lower than the
+ * reading of exactly 0 is read as not read: a reader that restarts or loses the meter sends 0.
+ * A counter reading lower than the
  * last reading of its run begins a new run only when the reading after it is lower too; a
  * single lower reading followed by one that is not (a stale value sent once) is read as not
  * read, and counts nothing. The first reading of a run, however it began, is only its baseline:
