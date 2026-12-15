@@ -428,10 +428,11 @@ export enum ServiceSignal {
   FIRMWARE = 4,
 
   /**
-   * Faults it reports about itself: errors and tampering, and what it needs before it works as
-   * it should, as a device.v1.AttentionReason — a closed list of device conditions, never a
-   * reading or a setting — such as a valve not calibrated. Not configuration it has yet to
-   * take, which would show when its residents changed a setting.
+   * Faults it reports about itself: errors and tampering, with the maker's own words for an
+   * error where the device states them (webrtc.v1.ServiceStatus.fault_text), and what it needs
+   * before it works as it should, as a device.v1.AttentionReason — a closed list of device
+   * conditions, never a reading or a setting — such as a valve not calibrated. Not
+   * configuration it has yet to take, which would show when its residents changed a setting.
    *
    * @generated from enum value: SERVICE_SIGNAL_FAULT = 5;
    */

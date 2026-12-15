@@ -319,12 +319,14 @@ class CredentialsUpdate extends $pb.GeneratedMessage {
     $10.LinkedService? service,
     $core.String? accessToken,
     $2.Timestamp? expiresAt,
+    $core.String? makerTextLanguage,
   }) {
     final result = create();
     if (accountLinkId != null) result.accountLinkId = accountLinkId;
     if (service != null) result.service = service;
     if (accessToken != null) result.accessToken = accessToken;
     if (expiresAt != null) result.expiresAt = expiresAt;
+    if (makerTextLanguage != null) result.makerTextLanguage = makerTextLanguage;
     return result;
   }
 
@@ -351,6 +353,7 @@ class CredentialsUpdate extends $pb.GeneratedMessage {
     ..aOS(3, _omitFieldNames ? '' : 'accessToken')
     ..aOM<$2.Timestamp>(4, _omitFieldNames ? '' : 'expiresAt',
         subBuilder: $2.Timestamp.create)
+    ..aOS(5, _omitFieldNames ? '' : 'makerTextLanguage')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -422,6 +425,21 @@ class CredentialsUpdate extends $pb.GeneratedMessage {
   void clearExpiresAt() => $_clearField(4);
   @$pb.TagNumber(4)
   $2.Timestamp ensureExpiresAt() => $_ensure(3);
+
+  /// The language the connector asks the service for the maker's texts in (such as
+  /// device.v1.HeatSourceReadings.alarm_header), and for nothing else, as a BCP 47 tag
+  /// ("sv-SE"): the gateway's own, set by whoever administers it, the same for every link it
+  /// holds. A building's setting, never a person's: it says nothing of a household, and both
+  /// the household and service read the maker's texts in it. Empty: none is set, and the
+  /// connector asks in "en-GB".
+  @$pb.TagNumber(5)
+  $core.String get makerTextLanguage => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set makerTextLanguage($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMakerTextLanguage() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMakerTextLanguage() => $_clearField(5);
 }
 
 /// Every live account link for the services this connector declares, sent once after each

@@ -638,12 +638,32 @@ const HeatSourceReadings$json = {
       '17': true
     },
     {
+      '1': 'alarm_header',
+      '3': 42,
+      '4': 1,
+      '5': 9,
+      '8': {},
+      '9': 15,
+      '10': 'alarmHeader',
+      '17': true
+    },
+    {
+      '1': 'alarm_description',
+      '3': 43,
+      '4': 1,
+      '5': 9,
+      '8': {},
+      '9': 16,
+      '10': 'alarmDescription',
+      '17': true
+    },
+    {
       '1': 'compressor_module_alarm_code',
       '3': 41,
       '4': 1,
       '5': 13,
       '8': {},
-      '9': 15,
+      '9': 17,
       '10': 'compressorModuleAlarmCode',
       '17': true
     },
@@ -653,7 +673,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 13,
       '8': {},
-      '9': 16,
+      '9': 18,
       '10': 'addOnHeatWatts',
       '17': true
     },
@@ -663,7 +683,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 13,
       '8': {},
-      '9': 17,
+      '9': 19,
       '10': 'addOnHeatState',
       '17': true
     },
@@ -673,7 +693,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 18,
+      '9': 20,
       '10': 'addOnHeatMediumCentidegrees',
       '17': true
     },
@@ -683,7 +703,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 8,
       '8': {},
-      '9': 19,
+      '9': 21,
       '10': 'externalAdjustmentActive',
       '17': true
     },
@@ -693,7 +713,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 13,
       '8': {},
-      '9': 20,
+      '9': 22,
       '10': 'operatingMode',
       '17': true
     },
@@ -703,7 +723,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 21,
+      '9': 23,
       '10': 'heatingStopOutdoorCentidegrees',
       '17': true
     },
@@ -713,7 +733,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 22,
+      '9': 24,
       '10': 'addOnStopOutdoorCentidegrees',
       '17': true
     },
@@ -723,7 +743,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 13,
       '8': {},
-      '9': 23,
+      '9': 25,
       '10': 'outdoorFilterHours',
       '17': true
     },
@@ -733,7 +753,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 13,
       '8': {},
-      '9': 24,
+      '9': 26,
       '10': 'addOnMaxWatts',
       '17': true
     },
@@ -743,7 +763,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 8,
       '8': {},
-      '9': 25,
+      '9': 27,
       '10': 'ownCurveInForce',
       '17': true
     },
@@ -753,7 +773,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 13,
       '8': {},
-      '9': 26,
+      '9': 28,
       '10': 'heatingCurve',
       '17': true
     },
@@ -763,7 +783,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 27,
+      '9': 29,
       '10': 'heatingCurveOffset',
       '17': true
     },
@@ -773,7 +793,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 28,
+      '9': 30,
       '10': 'minSupplyCentidegrees',
       '17': true
     },
@@ -783,7 +803,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 29,
+      '9': 31,
       '10': 'ownCurveSupplyPlus30Centidegrees',
       '17': true
     },
@@ -793,7 +813,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 30,
+      '9': 32,
       '10': 'ownCurveSupplyPlus20Centidegrees',
       '17': true
     },
@@ -803,7 +823,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 31,
+      '9': 33,
       '10': 'ownCurveSupplyPlus10Centidegrees',
       '17': true
     },
@@ -813,7 +833,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 32,
+      '9': 34,
       '10': 'ownCurveSupply0Centidegrees',
       '17': true
     },
@@ -823,7 +843,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 33,
+      '9': 35,
       '10': 'ownCurveSupplyMinus10Centidegrees',
       '17': true
     },
@@ -833,7 +853,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 34,
+      '9': 36,
       '10': 'ownCurveSupplyMinus20Centidegrees',
       '17': true
     },
@@ -843,7 +863,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 35,
+      '9': 37,
       '10': 'ownCurveSupplyMinus30Centidegrees',
       '17': true
     },
@@ -853,7 +873,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 36,
+      '9': 38,
       '10': 'curvePointOutdoorCentidegrees',
       '17': true
     },
@@ -863,7 +883,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 37,
+      '9': 39,
       '10': 'curvePointOffsetCentidegrees',
       '17': true
     },
@@ -873,7 +893,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 8,
       '8': {},
-      '9': 38,
+      '9': 40,
       '10': 'periodicIncreaseEnabled',
       '17': true
     },
@@ -883,7 +903,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 13,
       '8': {},
-      '9': 39,
+      '9': 41,
       '10': 'periodicIncreaseIntervalDays',
       '17': true
     },
@@ -893,7 +913,7 @@ const HeatSourceReadings$json = {
       '4': 1,
       '5': 17,
       '8': {},
-      '9': 40,
+      '9': 42,
       '10': 'periodicIncreaseStopCentidegrees',
       '17': true
     },
@@ -915,6 +935,8 @@ const HeatSourceReadings$json = {
     {'1': '_degree_minutes'},
     {'1': '_alarm_active'},
     {'1': '_alarm_code'},
+    {'1': '_alarm_header'},
+    {'1': '_alarm_description'},
     {'1': '_compressor_module_alarm_code'},
     {'1': '_add_on_heat_watts'},
     {'1': '_add_on_heat_state'},
@@ -969,80 +991,83 @@ final $typed_data.Uint8List heatSourceReadingsDescriptor = $convert.base64Decode
     'bmdIb3Vyc4gBARJCCg5kZWdyZWVfbWludXRlcxgJIAEoEUIWorUYDmRlZ3JlZV9taW51dGVz0L'
     'UYBUgMUg1kZWdyZWVNaW51dGVziAEBEjwKDGFsYXJtX2FjdGl2ZRgKIAEoCEIUorUYDGFsYXJt'
     'X2FjdGl2ZdC1GAVIDVILYWxhcm1BY3RpdmWIAQESNgoKYWxhcm1fY29kZRgLIAEoDUISorUYCm'
-    'FsYXJtX2NvZGXQtRgFSA5SCWFsYXJtQ29kZYgBARJqChxjb21wcmVzc29yX21vZHVsZV9hbGFy'
-    'bV9jb2RlGCkgASgNQiSitRgcY29tcHJlc3Nvcl9tb2R1bGVfYWxhcm1fY29kZdC1GAVID1IZY2'
-    '9tcHJlc3Nvck1vZHVsZUFsYXJtQ29kZYgBARJJChFhZGRfb25faGVhdF93YXR0cxgMIAEoDUIZ'
-    'orUYEWFkZF9vbl9oZWF0X3dhdHRz0LUYBUgQUg5hZGRPbkhlYXRXYXR0c4gBARJJChFhZGRfb2'
-    '5faGVhdF9zdGF0ZRgoIAEoDUIZorUYEWFkZF9vbl9oZWF0X3N0YXRl0LUYBUgRUg5hZGRPbkhl'
-    'YXRTdGF0ZYgBARJyCh9hZGRfb25faGVhdF9tZWRpdW1fY2VudGlkZWdyZWVzGCYgASgRQieitR'
-    'gfYWRkX29uX2hlYXRfbWVkaXVtX2NlbnRpZGVncmVlc9C1GAVIElIbYWRkT25IZWF0TWVkaXVt'
-    'Q2VudGlkZWdyZWVziAEBEmUKGmV4dGVybmFsX2FkanVzdG1lbnRfYWN0aXZlGB4gASgIQiKitR'
-    'gaZXh0ZXJuYWxfYWRqdXN0bWVudF9hY3RpdmXQtRgFSBNSGGV4dGVybmFsQWRqdXN0bWVudEFj'
-    'dGl2ZYgBARJCCg5vcGVyYXRpbmdfbW9kZRgNIAEoDUIWorUYDm9wZXJhdGluZ19tb2Rl0LUYBU'
-    'gUUg1vcGVyYXRpbmdNb2RliAEBEnkKIWhlYXRpbmdfc3RvcF9vdXRkb29yX2NlbnRpZGVncmVl'
-    'cxgOIAEoEUIporUYIWhlYXRpbmdfc3RvcF9vdXRkb29yX2NlbnRpZGVncmVlc9C1GAVIFVIeaG'
-    'VhdGluZ1N0b3BPdXRkb29yQ2VudGlkZWdyZWVziAEBEnUKIGFkZF9vbl9zdG9wX291dGRvb3Jf'
-    'Y2VudGlkZWdyZWVzGA8gASgRQiiitRggYWRkX29uX3N0b3Bfb3V0ZG9vcl9jZW50aWRlZ3JlZX'
-    'PQtRgFSBZSHGFkZE9uU3RvcE91dGRvb3JDZW50aWRlZ3JlZXOIAQESUwoUb3V0ZG9vcl9maWx0'
-    'ZXJfaG91cnMYECABKA1CHKK1GBRvdXRkb29yX2ZpbHRlcl9ob3Vyc9C1GAVIF1ISb3V0ZG9vck'
-    'ZpbHRlckhvdXJziAEBEkYKEGFkZF9vbl9tYXhfd2F0dHMYESABKA1CGKK1GBBhZGRfb25fbWF4'
-    'X3dhdHRz0LUYBUgYUg1hZGRPbk1heFdhdHRziAEBEkwKEm93bl9jdXJ2ZV9pbl9mb3JjZRgfIA'
-    'EoCEIaorUYEm93bl9jdXJ2ZV9pbl9mb3JjZdC1GAVIGVIPb3duQ3VydmVJbkZvcmNliAEBEj8K'
-    'DWhlYXRpbmdfY3VydmUYEiABKA1CFaK1GA1oZWF0aW5nX2N1cnZl0LUYBUgaUgxoZWF0aW5nQ3'
-    'VydmWIAQESUwoUaGVhdGluZ19jdXJ2ZV9vZmZzZXQYEyABKBFCHKK1GBRoZWF0aW5nX2N1cnZl'
-    'X29mZnNldNC1GAVIG1ISaGVhdGluZ0N1cnZlT2Zmc2V0iAEBElwKF21pbl9zdXBwbHlfY2VudG'
-    'lkZWdyZWVzGBQgASgRQh+itRgXbWluX3N1cHBseV9jZW50aWRlZ3JlZXPQtRgFSBxSFW1pblN1'
-    'cHBseUNlbnRpZGVncmVlc4gBARKDAQolb3duX2N1cnZlX3N1cHBseV9wbHVzXzMwX2NlbnRpZG'
-    'VncmVlcxgVIAEoEUItorUYJW93bl9jdXJ2ZV9zdXBwbHlfcGx1c18zMF9jZW50aWRlZ3JlZXPQ'
-    'tRgFSB1SIG93bkN1cnZlU3VwcGx5UGx1czMwQ2VudGlkZWdyZWVziAEBEoMBCiVvd25fY3Vydm'
-    'Vfc3VwcGx5X3BsdXNfMjBfY2VudGlkZWdyZWVzGBYgASgRQi2itRglb3duX2N1cnZlX3N1cHBs'
-    'eV9wbHVzXzIwX2NlbnRpZGVncmVlc9C1GAVIHlIgb3duQ3VydmVTdXBwbHlQbHVzMjBDZW50aW'
-    'RlZ3JlZXOIAQESgwEKJW93bl9jdXJ2ZV9zdXBwbHlfcGx1c18xMF9jZW50aWRlZ3JlZXMYFyAB'
-    'KBFCLaK1GCVvd25fY3VydmVfc3VwcGx5X3BsdXNfMTBfY2VudGlkZWdyZWVz0LUYBUgfUiBvd2'
-    '5DdXJ2ZVN1cHBseVBsdXMxMENlbnRpZGVncmVlc4gBARJyCh9vd25fY3VydmVfc3VwcGx5XzBf'
-    'Y2VudGlkZWdyZWVzGBggASgRQieitRgfb3duX2N1cnZlX3N1cHBseV8wX2NlbnRpZGVncmVlc9'
-    'C1GAVIIFIbb3duQ3VydmVTdXBwbHkwQ2VudGlkZWdyZWVziAEBEoYBCiZvd25fY3VydmVfc3Vw'
-    'cGx5X21pbnVzXzEwX2NlbnRpZGVncmVlcxgZIAEoEUIuorUYJm93bl9jdXJ2ZV9zdXBwbHlfbW'
-    'ludXNfMTBfY2VudGlkZWdyZWVz0LUYBUghUiFvd25DdXJ2ZVN1cHBseU1pbnVzMTBDZW50aWRl'
-    'Z3JlZXOIAQEShgEKJm93bl9jdXJ2ZV9zdXBwbHlfbWludXNfMjBfY2VudGlkZWdyZWVzGBogAS'
-    'gRQi6itRgmb3duX2N1cnZlX3N1cHBseV9taW51c18yMF9jZW50aWRlZ3JlZXPQtRgFSCJSIW93'
-    'bkN1cnZlU3VwcGx5TWludXMyMENlbnRpZGVncmVlc4gBARKGAQomb3duX2N1cnZlX3N1cHBseV'
-    '9taW51c18zMF9jZW50aWRlZ3JlZXMYGyABKBFCLqK1GCZvd25fY3VydmVfc3VwcGx5X21pbnVz'
-    'XzMwX2NlbnRpZGVncmVlc9C1GAVII1Ihb3duQ3VydmVTdXBwbHlNaW51czMwQ2VudGlkZWdyZW'
-    'VziAEBEnYKIGN1cnZlX3BvaW50X291dGRvb3JfY2VudGlkZWdyZWVzGBwgASgRQiiitRggY3Vy'
-    'dmVfcG9pbnRfb3V0ZG9vcl9jZW50aWRlZ3JlZXPQtRgFSCRSHWN1cnZlUG9pbnRPdXRkb29yQ2'
-    'VudGlkZWdyZWVziAEBEnMKH2N1cnZlX3BvaW50X29mZnNldF9jZW50aWRlZ3JlZXMYHSABKBFC'
-    'J6K1GB9jdXJ2ZV9wb2ludF9vZmZzZXRfY2VudGlkZWdyZWVz0LUYBUglUhxjdXJ2ZVBvaW50T2'
-    'Zmc2V0Q2VudGlkZWdyZWVziAEBEmIKGXBlcmlvZGljX2luY3JlYXNlX2VuYWJsZWQYIyABKAhC'
-    'IaK1GBlwZXJpb2RpY19pbmNyZWFzZV9lbmFibGVk0LUYBUgmUhdwZXJpb2RpY0luY3JlYXNlRW'
-    '5hYmxlZIgBARJzCh9wZXJpb2RpY19pbmNyZWFzZV9pbnRlcnZhbF9kYXlzGCQgASgNQieitRgf'
-    'cGVyaW9kaWNfaW5jcmVhc2VfaW50ZXJ2YWxfZGF5c9C1GAVIJ1IccGVyaW9kaWNJbmNyZWFzZU'
-    'ludGVydmFsRGF5c4gBARJ/CiNwZXJpb2RpY19pbmNyZWFzZV9zdG9wX2NlbnRpZGVncmVlcxgl'
-    'IAEoEUIrorUYI3BlcmlvZGljX2luY3JlYXNlX3N0b3BfY2VudGlkZWdyZWVz0LUYBUgoUiBwZX'
-    'Jpb2RpY0luY3JlYXNlU3RvcENlbnRpZGVncmVlc4gBAToXqrUYE2t1c2ludGEuaGVhdF9zb3Vy'
-    'Y2VCFwoVX291dGRvb3JfY2VudGlkZWdyZWVzQhYKFF9zdXBwbHlfY2VudGlkZWdyZWVzQhYKFF'
-    '9yZXR1cm5fY2VudGlkZWdyZWVzQh0KG19ob3Rfd2F0ZXJfdG9wX2NlbnRpZGVncmVlc0IiCiBf'
-    'aG90X3dhdGVyX2NoYXJnaW5nX2NlbnRpZGVncmVlc0IhCh9fY2FsY3VsYXRlZF9zdXBwbHlfY2'
-    'VudGlkZWdyZWVzQgwKCl9wcm9kdWNpbmdCEwoRX2NvbXByZXNzb3Jfc3RhdGVCEwoRX2NvbXBy'
-    'ZXNzb3JfcGhhc2VCFAoSX2NvbXByZXNzb3Jfc3RhcnRzQh0KG19jb21wcmVzc29yX29wZXJhdG'
-    'luZ19ob3Vyc0InCiVfY29tcHJlc3Nvcl9ob3Rfd2F0ZXJfb3BlcmF0aW5nX2hvdXJzQhEKD19k'
-    'ZWdyZWVfbWludXRlc0IPCg1fYWxhcm1fYWN0aXZlQg0KC19hbGFybV9jb2RlQh8KHV9jb21wcm'
-    'Vzc29yX21vZHVsZV9hbGFybV9jb2RlQhQKEl9hZGRfb25faGVhdF93YXR0c0IUChJfYWRkX29u'
-    'X2hlYXRfc3RhdGVCIgogX2FkZF9vbl9oZWF0X21lZGl1bV9jZW50aWRlZ3JlZXNCHQobX2V4dG'
-    'VybmFsX2FkanVzdG1lbnRfYWN0aXZlQhEKD19vcGVyYXRpbmdfbW9kZUIkCiJfaGVhdGluZ19z'
-    'dG9wX291dGRvb3JfY2VudGlkZWdyZWVzQiMKIV9hZGRfb25fc3RvcF9vdXRkb29yX2NlbnRpZG'
-    'VncmVlc0IXChVfb3V0ZG9vcl9maWx0ZXJfaG91cnNCEwoRX2FkZF9vbl9tYXhfd2F0dHNCFQoT'
-    'X293bl9jdXJ2ZV9pbl9mb3JjZUIQCg5faGVhdGluZ19jdXJ2ZUIXChVfaGVhdGluZ19jdXJ2ZV'
-    '9vZmZzZXRCGgoYX21pbl9zdXBwbHlfY2VudGlkZWdyZWVzQigKJl9vd25fY3VydmVfc3VwcGx5'
-    'X3BsdXNfMzBfY2VudGlkZWdyZWVzQigKJl9vd25fY3VydmVfc3VwcGx5X3BsdXNfMjBfY2VudG'
-    'lkZWdyZWVzQigKJl9vd25fY3VydmVfc3VwcGx5X3BsdXNfMTBfY2VudGlkZWdyZWVzQiIKIF9v'
-    'd25fY3VydmVfc3VwcGx5XzBfY2VudGlkZWdyZWVzQikKJ19vd25fY3VydmVfc3VwcGx5X21pbn'
-    'VzXzEwX2NlbnRpZGVncmVlc0IpCidfb3duX2N1cnZlX3N1cHBseV9taW51c18yMF9jZW50aWRl'
-    'Z3JlZXNCKQonX293bl9jdXJ2ZV9zdXBwbHlfbWludXNfMzBfY2VudGlkZWdyZWVzQiMKIV9jdX'
-    'J2ZV9wb2ludF9vdXRkb29yX2NlbnRpZGVncmVlc0IiCiBfY3VydmVfcG9pbnRfb2Zmc2V0X2Nl'
-    'bnRpZGVncmVlc0IcChpfcGVyaW9kaWNfaW5jcmVhc2VfZW5hYmxlZEIiCiBfcGVyaW9kaWNfaW'
-    '5jcmVhc2VfaW50ZXJ2YWxfZGF5c0ImCiRfcGVyaW9kaWNfaW5jcmVhc2Vfc3RvcF9jZW50aWRl'
-    'Z3JlZXM=');
+    'FsYXJtX2NvZGXQtRgFSA5SCWFsYXJtQ29kZYgBARI8CgxhbGFybV9oZWFkZXIYKiABKAlCFKK1'
+    'GAxhbGFybV9oZWFkZXLQtRgFSA9SC2FsYXJtSGVhZGVyiAEBEksKEWFsYXJtX2Rlc2NyaXB0aW'
+    '9uGCsgASgJQhmitRgRYWxhcm1fZGVzY3JpcHRpb27QtRgFSBBSEGFsYXJtRGVzY3JpcHRpb26I'
+    'AQESagocY29tcHJlc3Nvcl9tb2R1bGVfYWxhcm1fY29kZRgpIAEoDUIkorUYHGNvbXByZXNzb3'
+    'JfbW9kdWxlX2FsYXJtX2NvZGXQtRgFSBFSGWNvbXByZXNzb3JNb2R1bGVBbGFybUNvZGWIAQES'
+    'SQoRYWRkX29uX2hlYXRfd2F0dHMYDCABKA1CGaK1GBFhZGRfb25faGVhdF93YXR0c9C1GAVIEl'
+    'IOYWRkT25IZWF0V2F0dHOIAQESSQoRYWRkX29uX2hlYXRfc3RhdGUYKCABKA1CGaK1GBFhZGRf'
+    'b25faGVhdF9zdGF0ZdC1GAVIE1IOYWRkT25IZWF0U3RhdGWIAQEScgofYWRkX29uX2hlYXRfbW'
+    'VkaXVtX2NlbnRpZGVncmVlcxgmIAEoEUInorUYH2FkZF9vbl9oZWF0X21lZGl1bV9jZW50aWRl'
+    'Z3JlZXPQtRgFSBRSG2FkZE9uSGVhdE1lZGl1bUNlbnRpZGVncmVlc4gBARJlChpleHRlcm5hbF'
+    '9hZGp1c3RtZW50X2FjdGl2ZRgeIAEoCEIiorUYGmV4dGVybmFsX2FkanVzdG1lbnRfYWN0aXZl'
+    '0LUYBUgVUhhleHRlcm5hbEFkanVzdG1lbnRBY3RpdmWIAQESQgoOb3BlcmF0aW5nX21vZGUYDS'
+    'ABKA1CFqK1GA5vcGVyYXRpbmdfbW9kZdC1GAVIFlINb3BlcmF0aW5nTW9kZYgBARJ5CiFoZWF0'
+    'aW5nX3N0b3Bfb3V0ZG9vcl9jZW50aWRlZ3JlZXMYDiABKBFCKaK1GCFoZWF0aW5nX3N0b3Bfb3'
+    'V0ZG9vcl9jZW50aWRlZ3JlZXPQtRgFSBdSHmhlYXRpbmdTdG9wT3V0ZG9vckNlbnRpZGVncmVl'
+    'c4gBARJ1CiBhZGRfb25fc3RvcF9vdXRkb29yX2NlbnRpZGVncmVlcxgPIAEoEUIoorUYIGFkZF'
+    '9vbl9zdG9wX291dGRvb3JfY2VudGlkZWdyZWVz0LUYBUgYUhxhZGRPblN0b3BPdXRkb29yQ2Vu'
+    'dGlkZWdyZWVziAEBElMKFG91dGRvb3JfZmlsdGVyX2hvdXJzGBAgASgNQhyitRgUb3V0ZG9vcl'
+    '9maWx0ZXJfaG91cnPQtRgFSBlSEm91dGRvb3JGaWx0ZXJIb3Vyc4gBARJGChBhZGRfb25fbWF4'
+    'X3dhdHRzGBEgASgNQhiitRgQYWRkX29uX21heF93YXR0c9C1GAVIGlINYWRkT25NYXhXYXR0c4'
+    'gBARJMChJvd25fY3VydmVfaW5fZm9yY2UYHyABKAhCGqK1GBJvd25fY3VydmVfaW5fZm9yY2XQ'
+    'tRgFSBtSD293bkN1cnZlSW5Gb3JjZYgBARI/Cg1oZWF0aW5nX2N1cnZlGBIgASgNQhWitRgNaG'
+    'VhdGluZ19jdXJ2ZdC1GAVIHFIMaGVhdGluZ0N1cnZliAEBElMKFGhlYXRpbmdfY3VydmVfb2Zm'
+    'c2V0GBMgASgRQhyitRgUaGVhdGluZ19jdXJ2ZV9vZmZzZXTQtRgFSB1SEmhlYXRpbmdDdXJ2ZU'
+    '9mZnNldIgBARJcChdtaW5fc3VwcGx5X2NlbnRpZGVncmVlcxgUIAEoEUIforUYF21pbl9zdXBw'
+    'bHlfY2VudGlkZWdyZWVz0LUYBUgeUhVtaW5TdXBwbHlDZW50aWRlZ3JlZXOIAQESgwEKJW93bl'
+    '9jdXJ2ZV9zdXBwbHlfcGx1c18zMF9jZW50aWRlZ3JlZXMYFSABKBFCLaK1GCVvd25fY3VydmVf'
+    'c3VwcGx5X3BsdXNfMzBfY2VudGlkZWdyZWVz0LUYBUgfUiBvd25DdXJ2ZVN1cHBseVBsdXMzME'
+    'NlbnRpZGVncmVlc4gBARKDAQolb3duX2N1cnZlX3N1cHBseV9wbHVzXzIwX2NlbnRpZGVncmVl'
+    'cxgWIAEoEUItorUYJW93bl9jdXJ2ZV9zdXBwbHlfcGx1c18yMF9jZW50aWRlZ3JlZXPQtRgFSC'
+    'BSIG93bkN1cnZlU3VwcGx5UGx1czIwQ2VudGlkZWdyZWVziAEBEoMBCiVvd25fY3VydmVfc3Vw'
+    'cGx5X3BsdXNfMTBfY2VudGlkZWdyZWVzGBcgASgRQi2itRglb3duX2N1cnZlX3N1cHBseV9wbH'
+    'VzXzEwX2NlbnRpZGVncmVlc9C1GAVIIVIgb3duQ3VydmVTdXBwbHlQbHVzMTBDZW50aWRlZ3Jl'
+    'ZXOIAQEScgofb3duX2N1cnZlX3N1cHBseV8wX2NlbnRpZGVncmVlcxgYIAEoEUInorUYH293bl'
+    '9jdXJ2ZV9zdXBwbHlfMF9jZW50aWRlZ3JlZXPQtRgFSCJSG293bkN1cnZlU3VwcGx5MENlbnRp'
+    'ZGVncmVlc4gBARKGAQomb3duX2N1cnZlX3N1cHBseV9taW51c18xMF9jZW50aWRlZ3JlZXMYGS'
+    'ABKBFCLqK1GCZvd25fY3VydmVfc3VwcGx5X21pbnVzXzEwX2NlbnRpZGVncmVlc9C1GAVII1Ih'
+    'b3duQ3VydmVTdXBwbHlNaW51czEwQ2VudGlkZWdyZWVziAEBEoYBCiZvd25fY3VydmVfc3VwcG'
+    'x5X21pbnVzXzIwX2NlbnRpZGVncmVlcxgaIAEoEUIuorUYJm93bl9jdXJ2ZV9zdXBwbHlfbWlu'
+    'dXNfMjBfY2VudGlkZWdyZWVz0LUYBUgkUiFvd25DdXJ2ZVN1cHBseU1pbnVzMjBDZW50aWRlZ3'
+    'JlZXOIAQEShgEKJm93bl9jdXJ2ZV9zdXBwbHlfbWludXNfMzBfY2VudGlkZWdyZWVzGBsgASgR'
+    'Qi6itRgmb3duX2N1cnZlX3N1cHBseV9taW51c18zMF9jZW50aWRlZ3JlZXPQtRgFSCVSIW93bk'
+    'N1cnZlU3VwcGx5TWludXMzMENlbnRpZGVncmVlc4gBARJ2CiBjdXJ2ZV9wb2ludF9vdXRkb29y'
+    'X2NlbnRpZGVncmVlcxgcIAEoEUIoorUYIGN1cnZlX3BvaW50X291dGRvb3JfY2VudGlkZWdyZW'
+    'Vz0LUYBUgmUh1jdXJ2ZVBvaW50T3V0ZG9vckNlbnRpZGVncmVlc4gBARJzCh9jdXJ2ZV9wb2lu'
+    'dF9vZmZzZXRfY2VudGlkZWdyZWVzGB0gASgRQieitRgfY3VydmVfcG9pbnRfb2Zmc2V0X2Nlbn'
+    'RpZGVncmVlc9C1GAVIJ1IcY3VydmVQb2ludE9mZnNldENlbnRpZGVncmVlc4gBARJiChlwZXJp'
+    'b2RpY19pbmNyZWFzZV9lbmFibGVkGCMgASgIQiGitRgZcGVyaW9kaWNfaW5jcmVhc2VfZW5hYm'
+    'xlZNC1GAVIKFIXcGVyaW9kaWNJbmNyZWFzZUVuYWJsZWSIAQEScwofcGVyaW9kaWNfaW5jcmVh'
+    'c2VfaW50ZXJ2YWxfZGF5cxgkIAEoDUInorUYH3BlcmlvZGljX2luY3JlYXNlX2ludGVydmFsX2'
+    'RheXPQtRgFSClSHHBlcmlvZGljSW5jcmVhc2VJbnRlcnZhbERheXOIAQESfwojcGVyaW9kaWNf'
+    'aW5jcmVhc2Vfc3RvcF9jZW50aWRlZ3JlZXMYJSABKBFCK6K1GCNwZXJpb2RpY19pbmNyZWFzZV'
+    '9zdG9wX2NlbnRpZGVncmVlc9C1GAVIKlIgcGVyaW9kaWNJbmNyZWFzZVN0b3BDZW50aWRlZ3Jl'
+    'ZXOIAQE6F6q1GBNrdXNpbnRhLmhlYXRfc291cmNlQhcKFV9vdXRkb29yX2NlbnRpZGVncmVlc0'
+    'IWChRfc3VwcGx5X2NlbnRpZGVncmVlc0IWChRfcmV0dXJuX2NlbnRpZGVncmVlc0IdChtfaG90'
+    'X3dhdGVyX3RvcF9jZW50aWRlZ3JlZXNCIgogX2hvdF93YXRlcl9jaGFyZ2luZ19jZW50aWRlZ3'
+    'JlZXNCIQofX2NhbGN1bGF0ZWRfc3VwcGx5X2NlbnRpZGVncmVlc0IMCgpfcHJvZHVjaW5nQhMK'
+    'EV9jb21wcmVzc29yX3N0YXRlQhMKEV9jb21wcmVzc29yX3BoYXNlQhQKEl9jb21wcmVzc29yX3'
+    'N0YXJ0c0IdChtfY29tcHJlc3Nvcl9vcGVyYXRpbmdfaG91cnNCJwolX2NvbXByZXNzb3JfaG90'
+    'X3dhdGVyX29wZXJhdGluZ19ob3Vyc0IRCg9fZGVncmVlX21pbnV0ZXNCDwoNX2FsYXJtX2FjdG'
+    'l2ZUINCgtfYWxhcm1fY29kZUIPCg1fYWxhcm1faGVhZGVyQhQKEl9hbGFybV9kZXNjcmlwdGlv'
+    'bkIfCh1fY29tcHJlc3Nvcl9tb2R1bGVfYWxhcm1fY29kZUIUChJfYWRkX29uX2hlYXRfd2F0dH'
+    'NCFAoSX2FkZF9vbl9oZWF0X3N0YXRlQiIKIF9hZGRfb25faGVhdF9tZWRpdW1fY2VudGlkZWdy'
+    'ZWVzQh0KG19leHRlcm5hbF9hZGp1c3RtZW50X2FjdGl2ZUIRCg9fb3BlcmF0aW5nX21vZGVCJA'
+    'oiX2hlYXRpbmdfc3RvcF9vdXRkb29yX2NlbnRpZGVncmVlc0IjCiFfYWRkX29uX3N0b3Bfb3V0'
+    'ZG9vcl9jZW50aWRlZ3JlZXNCFwoVX291dGRvb3JfZmlsdGVyX2hvdXJzQhMKEV9hZGRfb25fbW'
+    'F4X3dhdHRzQhUKE19vd25fY3VydmVfaW5fZm9yY2VCEAoOX2hlYXRpbmdfY3VydmVCFwoVX2hl'
+    'YXRpbmdfY3VydmVfb2Zmc2V0QhoKGF9taW5fc3VwcGx5X2NlbnRpZGVncmVlc0IoCiZfb3duX2'
+    'N1cnZlX3N1cHBseV9wbHVzXzMwX2NlbnRpZGVncmVlc0IoCiZfb3duX2N1cnZlX3N1cHBseV9w'
+    'bHVzXzIwX2NlbnRpZGVncmVlc0IoCiZfb3duX2N1cnZlX3N1cHBseV9wbHVzXzEwX2NlbnRpZG'
+    'VncmVlc0IiCiBfb3duX2N1cnZlX3N1cHBseV8wX2NlbnRpZGVncmVlc0IpCidfb3duX2N1cnZl'
+    'X3N1cHBseV9taW51c18xMF9jZW50aWRlZ3JlZXNCKQonX293bl9jdXJ2ZV9zdXBwbHlfbWludX'
+    'NfMjBfY2VudGlkZWdyZWVzQikKJ19vd25fY3VydmVfc3VwcGx5X21pbnVzXzMwX2NlbnRpZGVn'
+    'cmVlc0IjCiFfY3VydmVfcG9pbnRfb3V0ZG9vcl9jZW50aWRlZ3JlZXNCIgogX2N1cnZlX3BvaW'
+    '50X29mZnNldF9jZW50aWRlZ3JlZXNCHAoaX3BlcmlvZGljX2luY3JlYXNlX2VuYWJsZWRCIgog'
+    'X3BlcmlvZGljX2luY3JlYXNlX2ludGVydmFsX2RheXNCJgokX3BlcmlvZGljX2luY3JlYXNlX3'
+    'N0b3BfY2VudGlkZWdyZWVz');
 
 @$core.Deprecated('Use deviceAttentionDescriptor instead')
 const DeviceAttention$json = {

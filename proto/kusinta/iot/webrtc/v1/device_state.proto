@@ -88,6 +88,26 @@ message ServiceStatus {
   // follow from what someone did — a valve refitted, its battery changed — and service learns
   // that within the quarter hour; that much attention reporting discloses.
   kusinta.iot.device.v1.AttentionReason attention = 10;
+
+  // The maker's own words for the error a device reports now, where its connector states them
+  // (device.v1.HeatSourceReadings.alarm_header and alarm_description), as a fault is given
+  // (access.v1.SERVICE_SIGNAL_FAULT): so that whoever services the device knows what is wrong
+  // before arriving. In the maker's words and the language its connector asked for; a client
+  // shows it as given and never parses it. Absent when faults holds no
+  // SERVICE_FAULT_ERROR, or the device states no text for it. The gateway adds no code or
+  // reading to it, but the maker's text may itself name one, such as an alarm number or a
+  // temperature, and can follow from what someone did; service learns that within the quarter
+  // hour; that much a fault's text discloses.
+  optional FaultText fault_text = 11;
+}
+
+// A maker's own words for a fault, as service is given them (ServiceStatus.fault_text).
+message FaultText {
+  // Its header (title). Always set.
+  string header = 1;
+
+  // What it means and what to do about it. Empty where the maker states only a header.
+  string description = 2;
 }
 
 // A fault a device reports about itself, as service sees it.

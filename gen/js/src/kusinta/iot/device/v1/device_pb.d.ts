@@ -400,8 +400,9 @@ export declare const DeviceSchema: GenMessage<Device>;
  * nothing of who sees what). A heat source filed in a home is household data there: its
  * readings go to the home's residents and never to service (access.v1.DeviceAcl.relation
  * SERVICE), who are given of it only what a webrtc.v1.ServiceStatus carries, within the
- * service signals (access.v1.ServiceSignal): an alarm as a fault (alarm_active), and never
- * alarm_code or any other reading here.
+ * service signals (access.v1.ServiceSignal): an alarm as a fault (alarm_active), with the
+ * maker's own text for it (alarm_header, alarm_description) as webrtc.v1.ServiceStatus.fault_text,
+ * and never alarm_code or any other reading here.
  *
  * @generated from message kusinta.iot.device.v1.HeatSourceReadings
  */
@@ -531,7 +532,8 @@ export declare type HeatSourceReadings = Message<"kusinta.iot.device.v1.HeatSour
   /**
    * Whether the heat source reports an alarm now. An error it reports in its own operation:
    * service is given it as webrtc.v1.SERVICE_FAULT_ERROR (access.v1.SERVICE_SIGNAL_FAULT), as
-   * any device's error, and nothing more of it.
+   * any device's error, with the maker's own text for it (alarm_header, alarm_description) and
+   * nothing more of it.
    *
    * @generated from field: optional bool alarm_active = 10;
    */
@@ -547,6 +549,31 @@ export declare type HeatSourceReadings = Message<"kusinta.iot.device.v1.HeatSour
    * @generated from field: optional uint32 alarm_code = 11;
    */
   alarmCode?: number | undefined;
+
+  /**
+   * The maker's own header (title) for the current alarm (alarm_code), in the language the
+   * connector asks the maker's texts in (connector.v1.CredentialsUpdate.maker_text_language).
+   * The maker's words, not this schema's: a consumer shows them as given, never parses or
+   * translates them, and decides nothing by them, so a household whose own language differs
+   * reads them in the gateway's. Present and nulled as alarm_code is, and
+   * always the text of the alarm alarm_code names now: whenever alarm_code changes, a
+   * connector sends the new alarm's text, or a null value for this and alarm_description
+   * where it has none or could not fetch it, so that no earlier alarm's text stays beside a
+   * new code. A gateway keeps only the current text, no history of it. Service is given it,
+   * with alarm_description, as webrtc.v1.ServiceStatus.fault_text.
+   *
+   * @generated from field: optional string alarm_header = 42;
+   */
+  alarmHeader?: string | undefined;
+
+  /**
+   * The maker's longer text for the same alarm: what it means and what to do about it. Read
+   * and given as alarm_header is; absent where the maker states only a header, and whenever
+   * alarm_header is.
+   *
+   * @generated from field: optional string alarm_description = 43;
+   */
+  alarmDescription?: string | undefined;
 
   /**
    * The maker's own number for the current alarm of its compressor module (its first, where it

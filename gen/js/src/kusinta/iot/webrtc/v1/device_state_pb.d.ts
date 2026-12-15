@@ -164,6 +164,21 @@ export declare type ServiceStatus = Message<"kusinta.iot.webrtc.v1.ServiceStatus
    * @generated from field: kusinta.iot.device.v1.AttentionReason attention = 10;
    */
   attention: AttentionReason;
+
+  /**
+   * The maker's own words for the error a device reports now, where its connector states them
+   * (device.v1.HeatSourceReadings.alarm_header and alarm_description), as a fault is given
+   * (access.v1.SERVICE_SIGNAL_FAULT): so that whoever services the device knows what is wrong
+   * before arriving. In the maker's words and the language its connector asked for; a client
+   * shows it as given and never parses it. Absent when faults holds no
+   * SERVICE_FAULT_ERROR, or the device states no text for it. The gateway adds no code or
+   * reading to it, but the maker's text may itself name one, such as an alarm number or a
+   * temperature, and can follow from what someone did; service learns that within the quarter
+   * hour; that much a fault's text discloses.
+   *
+   * @generated from field: optional kusinta.iot.webrtc.v1.FaultText fault_text = 11;
+   */
+  faultText?: FaultText | undefined;
 };
 
 /**
@@ -171,6 +186,33 @@ export declare type ServiceStatus = Message<"kusinta.iot.webrtc.v1.ServiceStatus
  * Use `create(ServiceStatusSchema)` to create a new message.
  */
 export declare const ServiceStatusSchema: GenMessage<ServiceStatus>;
+
+/**
+ * A maker's own words for a fault, as service is given them (ServiceStatus.fault_text).
+ *
+ * @generated from message kusinta.iot.webrtc.v1.FaultText
+ */
+export declare type FaultText = Message<"kusinta.iot.webrtc.v1.FaultText"> & {
+  /**
+   * Its header (title). Always set.
+   *
+   * @generated from field: string header = 1;
+   */
+  header: string;
+
+  /**
+   * What it means and what to do about it. Empty where the maker states only a header.
+   *
+   * @generated from field: string description = 2;
+   */
+  description: string;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.FaultText.
+ * Use `create(FaultTextSchema)` to create a new message.
+ */
+export declare const FaultTextSchema: GenMessage<FaultText>;
 
 /**
  * The service statuses that changed at a quarter hour, gateway → app. Apply each as an

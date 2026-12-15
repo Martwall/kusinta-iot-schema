@@ -64,16 +64,18 @@ class ConnectorInfo(_message.Message):
     def __init__(self, connector_id: _Optional[_Union[_identity_pb2.ConnectorId, _Mapping]] = ..., display_name: _Optional[str] = ..., version: _Optional[str] = ..., transport: _Optional[_Union[_types_pb2.ConnectorTransport, str]] = ..., endpoint: _Optional[str] = ..., supported_device_type_ids: _Optional[_Iterable[int]] = ..., supports_pairing: _Optional[bool] = ..., supports_provisioning: _Optional[bool] = ..., brokers_links: _Optional[bool] = ..., kind: _Optional[_Union[_types_pb2.ConnectorKind, str]] = ..., description: _Optional[str] = ..., supports_backend_reinitialize: _Optional[bool] = ..., consumes_credentials: _Optional[_Iterable[_Union[_account_link_pb2.LinkedService, str]]] = ..., provisioning_models: _Optional[_Iterable[_Union[_types_pb2.ProvisioningModel, _Mapping]]] = ...) -> None: ...
 
 class CredentialsUpdate(_message.Message):
-    __slots__ = ("account_link_id", "service", "access_token", "expires_at")
+    __slots__ = ("account_link_id", "service", "access_token", "expires_at", "maker_text_language")
     ACCOUNT_LINK_ID_FIELD_NUMBER: _ClassVar[int]
     SERVICE_FIELD_NUMBER: _ClassVar[int]
     ACCESS_TOKEN_FIELD_NUMBER: _ClassVar[int]
     EXPIRES_AT_FIELD_NUMBER: _ClassVar[int]
+    MAKER_TEXT_LANGUAGE_FIELD_NUMBER: _ClassVar[int]
     account_link_id: str
     service: _account_link_pb2.LinkedService
     access_token: str
     expires_at: _timestamp_pb2.Timestamp
-    def __init__(self, account_link_id: _Optional[str] = ..., service: _Optional[_Union[_account_link_pb2.LinkedService, str]] = ..., access_token: _Optional[str] = ..., expires_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    maker_text_language: str
+    def __init__(self, account_link_id: _Optional[str] = ..., service: _Optional[_Union[_account_link_pb2.LinkedService, str]] = ..., access_token: _Optional[str] = ..., expires_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., maker_text_language: _Optional[str] = ...) -> None: ...
 
 class CredentialsSnapshot(_message.Message):
     __slots__ = ("links",)

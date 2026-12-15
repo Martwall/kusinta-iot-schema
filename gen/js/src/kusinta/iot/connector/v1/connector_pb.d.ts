@@ -215,6 +215,18 @@ export declare type CredentialsUpdate = Message<"kusinta.iot.connector.v1.Creden
    * @generated from field: google.protobuf.Timestamp expires_at = 4;
    */
   expiresAt?: Timestamp | undefined;
+
+  /**
+   * The language the connector asks the service for the maker's texts in (such as
+   * device.v1.HeatSourceReadings.alarm_header), and for nothing else, as a BCP 47 tag
+   * ("sv-SE"): the gateway's own, set by whoever administers it, the same for every link it
+   * holds. A building's setting, never a person's: it says nothing of a household, and both
+   * the household and service read the maker's texts in it. Empty: none is set, and the
+   * connector asks in "en-GB".
+   *
+   * @generated from field: string maker_text_language = 5;
+   */
+  makerTextLanguage: string;
 };
 
 /**

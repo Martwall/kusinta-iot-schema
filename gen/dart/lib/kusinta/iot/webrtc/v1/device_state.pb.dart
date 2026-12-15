@@ -163,6 +163,7 @@ class ServiceStatus extends $pb.GeneratedMessage {
     $core.int? radioQuality,
     $core.Iterable<ServiceFault>? faults,
     $0.AttentionReason? attention,
+    FaultText? faultText,
   }) {
     final result = create();
     if (deviceId != null) result.deviceId = deviceId;
@@ -176,6 +177,7 @@ class ServiceStatus extends $pb.GeneratedMessage {
     if (radioQuality != null) result.radioQuality = radioQuality;
     if (faults != null) result.faults.addAll(faults);
     if (attention != null) result.attention = attention;
+    if (faultText != null) result.faultText = faultText;
     return result;
   }
 
@@ -215,6 +217,8 @@ class ServiceStatus extends $pb.GeneratedMessage {
         defaultOrMaker: $0.AttentionReason.ATTENTION_REASON_UNSPECIFIED,
         valueOf: $0.AttentionReason.valueOf,
         enumValues: $0.AttentionReason.values)
+    ..aOM<FaultText>(11, _omitFieldNames ? '' : 'faultText',
+        subBuilder: FaultText.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -355,6 +359,96 @@ class ServiceStatus extends $pb.GeneratedMessage {
   $core.bool hasAttention() => $_has(9);
   @$pb.TagNumber(10)
   void clearAttention() => $_clearField(10);
+
+  /// The maker's own words for the error a device reports now, where its connector states them
+  /// (device.v1.HeatSourceReadings.alarm_header and alarm_description), as a fault is given
+  /// (access.v1.SERVICE_SIGNAL_FAULT): so that whoever services the device knows what is wrong
+  /// before arriving. In the maker's words and the language its connector asked for; a client
+  /// shows it as given and never parses it. Absent when faults holds no
+  /// SERVICE_FAULT_ERROR, or the device states no text for it. The gateway adds no code or
+  /// reading to it, but the maker's text may itself name one, such as an alarm number or a
+  /// temperature, and can follow from what someone did; service learns that within the quarter
+  /// hour; that much a fault's text discloses.
+  @$pb.TagNumber(11)
+  FaultText get faultText => $_getN(10);
+  @$pb.TagNumber(11)
+  set faultText(FaultText value) => $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasFaultText() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearFaultText() => $_clearField(11);
+  @$pb.TagNumber(11)
+  FaultText ensureFaultText() => $_ensure(10);
+}
+
+/// A maker's own words for a fault, as service is given them (ServiceStatus.fault_text).
+class FaultText extends $pb.GeneratedMessage {
+  factory FaultText({
+    $core.String? header,
+    $core.String? description,
+  }) {
+    final result = create();
+    if (header != null) result.header = header;
+    if (description != null) result.description = description;
+    return result;
+  }
+
+  FaultText._();
+
+  factory FaultText.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory FaultText.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'FaultText',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'header')
+    ..aOS(2, _omitFieldNames ? '' : 'description')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FaultText clone() => FaultText()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FaultText copyWith(void Function(FaultText) updates) =>
+      super.copyWith((message) => updates(message as FaultText)) as FaultText;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FaultText create() => FaultText._();
+  @$core.override
+  FaultText createEmptyInstance() => create();
+  static $pb.PbList<FaultText> createRepeated() => $pb.PbList<FaultText>();
+  @$core.pragma('dart2js:noInline')
+  static FaultText getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FaultText>(create);
+  static FaultText? _defaultInstance;
+
+  /// Its header (title). Always set.
+  @$pb.TagNumber(1)
+  $core.String get header => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set header($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasHeader() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearHeader() => $_clearField(1);
+
+  /// What it means and what to do about it. Empty where the maker states only a header.
+  @$pb.TagNumber(2)
+  $core.String get description => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set description($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDescription() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDescription() => $_clearField(2);
 }
 
 /// The service statuses that changed at a quarter hour, gateway → app. Apply each as an

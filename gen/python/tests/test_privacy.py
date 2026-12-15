@@ -6,7 +6,8 @@
   * a room's state can be withheld while its configuration is still sent
   * an apartment's climate summary leaves an unknown mean absent, never zero
   * a device event names the previous one its user was due, so a skip is not a gap
-  * service sees a device in a home as a quarter-hourly status, not its readings
+  * service sees a device in a home as a quarter-hourly status, not its readings, with the
+    maker's words for an error it reports
 """
 
 from google.protobuf import timestamp_pb2
@@ -248,6 +249,22 @@ def test_a_status_lists_the_faults_a_device_reports():
         device_state_pb2.SERVICE_FAULT_ERROR,
         device_state_pb2.SERVICE_FAULT_TAMPER,
     ]
+
+
+def test_a_status_gives_the_makers_own_words_for_a_fault():
+    status = device_state_pb2.ServiceStatus(
+        faults=[device_state_pb2.SERVICE_FAULT_ERROR],
+        fault_text=device_state_pb2.FaultText(header="Sensor fault", description="Check the sensor."),
+    )
+
+    decoded = _round_trip(status).fault_text
+    assert (decoded.header, decoded.description) == ("Sensor fault", "Check the sensor.")
+
+
+def test_a_status_with_no_fault_text_leaves_it_absent():
+    status = device_state_pb2.ServiceStatus(faults=[device_state_pb2.SERVICE_FAULT_ERROR])
+
+    assert not _round_trip(status).HasField("fault_text")
 
 
 def test_a_status_says_what_a_device_needs_to_work():
