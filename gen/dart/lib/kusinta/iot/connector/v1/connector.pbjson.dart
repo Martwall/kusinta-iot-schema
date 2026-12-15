@@ -145,6 +145,13 @@ const CredentialsUpdate$json = {
       '6': '.google.protobuf.Timestamp',
       '10': 'expiresAt'
     },
+    {
+      '1': 'maker_text_language',
+      '3': 5,
+      '4': 1,
+      '5': 9,
+      '10': 'makerTextLanguage'
+    },
   ],
 };
 
@@ -153,7 +160,8 @@ final $typed_data.Uint8List credentialsUpdateDescriptor = $convert.base64Decode(
     'ChFDcmVkZW50aWFsc1VwZGF0ZRImCg9hY2NvdW50X2xpbmtfaWQYASABKAlSDWFjY291bnRMaW'
     '5rSWQSQwoHc2VydmljZRgCIAEoDjIpLmt1c2ludGEuaW90LmFjY291bnRsaW5rLnYxLkxpbmtl'
     'ZFNlcnZpY2VSB3NlcnZpY2USIQoMYWNjZXNzX3Rva2VuGAMgASgJUgthY2Nlc3NUb2tlbhI5Cg'
-    'pleHBpcmVzX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcFIJZXhwaXJlc0F0');
+    'pleHBpcmVzX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcFIJZXhwaXJlc0F0'
+    'Ei4KE21ha2VyX3RleHRfbGFuZ3VhZ2UYBSABKAlSEW1ha2VyVGV4dExhbmd1YWdl');
 
 @$core.Deprecated('Use credentialsSnapshotDescriptor instead')
 const CredentialsSnapshot$json = {

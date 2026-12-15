@@ -7,6 +7,8 @@ These assert the decisions the shape encodes:
   * after a handshake the gateway sends every live link at once, so a link that ended while
     the connector was away is dropped
   * every device read through a link is announced under it, so the gateway files it in that home
+  * the gateway says which language the connector asks the service's texts in: its own, never
+    a person's
 """
 
 from google.protobuf import timestamp_pb2
@@ -51,7 +53,17 @@ def test_a_credentials_update_carries_an_access_token_for_one_account_link():
 def test_a_credentials_update_carries_no_refresh_token():
     names = set(connector_pb2.CredentialsUpdate.DESCRIPTOR.fields_by_name)
 
-    assert names == {"account_link_id", "service", "access_token", "expires_at"}
+    assert names == {"account_link_id", "service", "access_token", "expires_at", "maker_text_language"}
+
+
+def test_a_credentials_update_says_the_language_the_makers_texts_are_asked_in():
+    update = connector_pb2.CredentialsUpdate(account_link_id="l-1", maker_text_language="sv-SE")
+
+    assert _round_trip(update).maker_text_language == "sv-SE"
+
+
+def test_a_credentials_update_states_no_language_by_default():
+    assert connector_pb2.CredentialsUpdate().maker_text_language == ""
 
 
 def test_a_snapshot_lists_every_live_account_link():

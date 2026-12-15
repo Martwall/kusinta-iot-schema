@@ -38,10 +38,13 @@ class ServiceSignal extends $pb.ProtobufEnum {
   static const ServiceSignal SERVICE_SIGNAL_FIRMWARE =
       ServiceSignal._(4, _omitEnumNames ? '' : 'SERVICE_SIGNAL_FIRMWARE');
 
-  /// Faults it reports about itself: errors and tampering, and what it needs before it works as
-  /// it should, as a device.v1.AttentionReason — a closed list of device conditions, never a
-  /// reading or a setting — such as a valve not calibrated. Not configuration it has yet to
-  /// take, which would show when its residents changed a setting.
+  /// Faults it reports about itself: errors and tampering, with the maker's own words for an
+  /// error where the device states them (webrtc.v1.ServiceStatus.fault_text), and what it needs
+  /// before it works as it should, as a device.v1.AttentionReason — a closed list of device
+  /// conditions, never a reading or a setting — such as a valve not calibrated. Not
+  /// configuration it has yet to take, which would show when its residents changed a setting.
+  /// Given to service, as relation SERVICE sees a home: the property owner, its administrators
+  /// and technicians.
   static const ServiceSignal SERVICE_SIGNAL_FAULT =
       ServiceSignal._(5, _omitEnumNames ? '' : 'SERVICE_SIGNAL_FAULT');
 

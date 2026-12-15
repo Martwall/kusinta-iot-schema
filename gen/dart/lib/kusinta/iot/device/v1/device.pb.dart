@@ -756,8 +756,9 @@ class Device extends $pb.GeneratedMessage {
 /// nothing of who sees what). A heat source filed in a home is household data there: its
 /// readings go to the home's residents and never to service (access.v1.DeviceAcl.relation
 /// SERVICE), who are given of it only what a webrtc.v1.ServiceStatus carries, within the
-/// service signals (access.v1.ServiceSignal): an alarm as a fault (alarm_active), and never
-/// alarm_code or any other reading here.
+/// service signals (access.v1.ServiceSignal): an alarm as a fault (alarm_active), with the
+/// maker's own text for it (alarm_header, alarm_description) as webrtc.v1.ServiceStatus.fault_text,
+/// and never alarm_code or any other reading here.
 class HeatSourceReadings extends $pb.GeneratedMessage {
   factory HeatSourceReadings({
     $core.int? outdoorCentidegrees,
@@ -801,6 +802,8 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
     $core.int? compressorPhase,
     $core.int? addOnHeatState,
     $core.int? compressorModuleAlarmCode,
+    $core.String? alarmHeader,
+    $core.String? alarmDescription,
   }) {
     final result = create();
     if (outdoorCentidegrees != null)
@@ -880,6 +883,8 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
     if (addOnHeatState != null) result.addOnHeatState = addOnHeatState;
     if (compressorModuleAlarmCode != null)
       result.compressorModuleAlarmCode = compressorModuleAlarmCode;
+    if (alarmHeader != null) result.alarmHeader = alarmHeader;
+    if (alarmDescription != null) result.alarmDescription = alarmDescription;
     return result;
   }
 
@@ -996,6 +1001,8 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
         40, _omitFieldNames ? '' : 'addOnHeatState', $pb.PbFieldType.OU3)
     ..a<$core.int>(41, _omitFieldNames ? '' : 'compressorModuleAlarmCode',
         $pb.PbFieldType.OU3)
+    ..aOS(42, _omitFieldNames ? '' : 'alarmHeader')
+    ..aOS(43, _omitFieldNames ? '' : 'alarmDescription')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1132,7 +1139,8 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
 
   /// Whether the heat source reports an alarm now. An error it reports in its own operation:
   /// service is given it as webrtc.v1.SERVICE_FAULT_ERROR (access.v1.SERVICE_SIGNAL_FAULT), as
-  /// any device's error, and nothing more of it.
+  /// any device's error, with the maker's own text for it (alarm_header, alarm_description) and
+  /// nothing more of it.
   @$pb.TagNumber(10)
   $core.bool get alarmActive => $_getBF(9);
   @$pb.TagNumber(10)
@@ -1536,6 +1544,41 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
   $core.bool hasCompressorModuleAlarmCode() => $_has(40);
   @$pb.TagNumber(41)
   void clearCompressorModuleAlarmCode() => $_clearField(41);
+
+  /// The maker's own header (title) for the current alarm (alarm_code), in the language the
+  /// connector asks the maker's texts in (connector.v1.CredentialsUpdate.maker_text_language).
+  /// The maker's words, not this schema's: a consumer shows them as given, never parses or
+  /// translates them, and decides nothing by them, so a household whose own language differs
+  /// reads them in the gateway's. Present and nulled as alarm_code is, and
+  /// always the text of the alarm alarm_code names now: whenever alarm_code changes, a
+  /// connector sends the new alarm's text, or a null value for this and alarm_description
+  /// where it has none or could not fetch it, so that no earlier alarm's text stays beside a
+  /// new code. A connector sends it, and alarm_description, with the same time as the
+  /// alarm_code they belong to, so that a consumer pairs them by it and drops a text whose time
+  /// is older than alarm_code's. A connector may withhold the text for a maker's information
+  /// messages, sending null as for an alarm without one. A gateway keeps only the current text,
+  /// no history of it.
+  /// Service is given it, with alarm_description, as webrtc.v1.ServiceStatus.fault_text.
+  @$pb.TagNumber(42)
+  $core.String get alarmHeader => $_getSZ(41);
+  @$pb.TagNumber(42)
+  set alarmHeader($core.String value) => $_setString(41, value);
+  @$pb.TagNumber(42)
+  $core.bool hasAlarmHeader() => $_has(41);
+  @$pb.TagNumber(42)
+  void clearAlarmHeader() => $_clearField(42);
+
+  /// The maker's longer text for the same alarm: what it means and what to do about it. Read
+  /// and given as alarm_header is, with the same time as alarm_code; absent where the maker
+  /// states only a header, and whenever alarm_header is.
+  @$pb.TagNumber(43)
+  $core.String get alarmDescription => $_getSZ(42);
+  @$pb.TagNumber(43)
+  set alarmDescription($core.String value) => $_setString(42, value);
+  @$pb.TagNumber(43)
+  $core.bool hasAlarmDescription() => $_has(42);
+  @$pb.TagNumber(43)
+  void clearAlarmDescription() => $_clearField(43);
 }
 
 /// What a device needs before it works as it should, as its connector judges it from the

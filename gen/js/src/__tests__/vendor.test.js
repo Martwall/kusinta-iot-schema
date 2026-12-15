@@ -189,6 +189,28 @@ describe('HeatSourceReadings', () => {
     expect([decoded.alarmActive, decoded.alarmCode, decoded.producing]).toEqual([false, undefined, undefined])
   })
 
+  it("carries the maker's own text for an alarm beside its number", () => {
+    const readings = create(HeatSourceReadingsSchema, {
+      alarmActive: true,
+      alarmCode: 70,
+      alarmHeader: 'Sensor fault',
+      alarmDescription: 'Check the sensor and its connections.',
+    })
+    const decoded = fromBinary(HeatSourceReadingsSchema, toBinary(HeatSourceReadingsSchema, readings))
+    expect([decoded.alarmHeader, decoded.alarmDescription]).toEqual([
+      'Sensor fault',
+      'Check the sensor and its connections.',
+    ])
+  })
+
+  it("leaves an alarm's text absent where the maker states none", () => {
+    const decoded = fromBinary(
+      HeatSourceReadingsSchema,
+      toBinary(HeatSourceReadingsSchema, create(HeatSourceReadingsSchema, { alarmActive: true, alarmCode: 70 })),
+    )
+    expect([decoded.alarmHeader, decoded.alarmDescription]).toEqual([undefined, undefined])
+  })
+
   it('pins the production and compressor numbers that travel on the wire', () => {
     expect([
       HeatSourceProduction.UNSPECIFIED,

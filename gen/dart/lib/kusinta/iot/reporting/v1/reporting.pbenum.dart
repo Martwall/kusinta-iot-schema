@@ -16,7 +16,9 @@ import 'package:protobuf/protobuf.dart' as $pb;
 
 /// What kind of problem is open. The device kinds, FLOOR_ZONE_UNCONTROLLED aside, mirror what
 /// service staff are given of a device (webrtc.v1.ServiceStatus: reachability, the battery
-/// flags, the ServiceFault values); a device signal added there is added here too.
+/// flags, the ServiceFault values); a device signal added there is added here too, save the
+/// maker's own words for a fault (webrtc.v1.ServiceStatus.fault_text), which stay out of
+/// reporting on purpose: a maker's free text is never put in a problem.
 class ProblemKind extends $pb.ProtobufEnum {
   static const ProblemKind PROBLEM_KIND_UNSPECIFIED =
       ProblemKind._(0, _omitEnumNames ? '' : 'PROBLEM_KIND_UNSPECIFIED');

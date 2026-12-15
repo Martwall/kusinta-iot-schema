@@ -973,6 +973,8 @@ def test_heat_source_fields_carry_the_published_attribute_names():
         _heat_source_attribute("degree_minutes"),
         _heat_source_attribute("alarm_active"),
         _heat_source_attribute("alarm_code"),
+        _heat_source_attribute("alarm_header"),
+        _heat_source_attribute("alarm_description"),
     ] == [
         "outdoor_centidegrees",
         "supply_centidegrees",
@@ -985,6 +987,8 @@ def test_heat_source_fields_carry_the_published_attribute_names():
         "degree_minutes",
         "alarm_active",
         "alarm_code",
+        "alarm_header",
+        "alarm_description",
     ]
 
 

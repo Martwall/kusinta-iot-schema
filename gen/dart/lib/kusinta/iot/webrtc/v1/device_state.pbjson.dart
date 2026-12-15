@@ -157,10 +157,21 @@ const ServiceStatus$json = {
       '6': '.kusinta.iot.device.v1.AttentionReason',
       '10': 'attention'
     },
+    {
+      '1': 'fault_text',
+      '3': 11,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.FaultText',
+      '9': 2,
+      '10': 'faultText',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_battery_percent'},
     {'1': '_radio_quality'},
+    {'1': '_fault_text'},
   ],
 };
 
@@ -175,8 +186,24 @@ final $typed_data.Uint8List serviceStatusDescriptor = $convert.base64Decode(
     'X25lZWRlZBgHIAEoCFIYYmF0dGVyeVJlcGxhY2VtZW50TmVlZGVkEigKDXJhZGlvX3F1YWxpdH'
     'kYCCABKA1IAVIMcmFkaW9RdWFsaXR5iAEBEjsKBmZhdWx0cxgJIAMoDjIjLmt1c2ludGEuaW90'
     'LndlYnJ0Yy52MS5TZXJ2aWNlRmF1bHRSBmZhdWx0cxJECglhdHRlbnRpb24YCiABKA4yJi5rdX'
-    'NpbnRhLmlvdC5kZXZpY2UudjEuQXR0ZW50aW9uUmVhc29uUglhdHRlbnRpb25CEgoQX2JhdHRl'
-    'cnlfcGVyY2VudEIQCg5fcmFkaW9fcXVhbGl0eQ==');
+    'NpbnRhLmlvdC5kZXZpY2UudjEuQXR0ZW50aW9uUmVhc29uUglhdHRlbnRpb24SRAoKZmF1bHRf'
+    'dGV4dBgLIAEoCzIgLmt1c2ludGEuaW90LndlYnJ0Yy52MS5GYXVsdFRleHRIAlIJZmF1bHRUZX'
+    'h0iAEBQhIKEF9iYXR0ZXJ5X3BlcmNlbnRCEAoOX3JhZGlvX3F1YWxpdHlCDQoLX2ZhdWx0X3Rl'
+    'eHQ=');
+
+@$core.Deprecated('Use faultTextDescriptor instead')
+const FaultText$json = {
+  '1': 'FaultText',
+  '2': [
+    {'1': 'header', '3': 1, '4': 1, '5': 9, '10': 'header'},
+    {'1': 'description', '3': 2, '4': 1, '5': 9, '10': 'description'},
+  ],
+};
+
+/// Descriptor for `FaultText`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List faultTextDescriptor = $convert.base64Decode(
+    'CglGYXVsdFRleHQSFgoGaGVhZGVyGAEgASgJUgZoZWFkZXISIAoLZGVzY3JpcHRpb24YAiABKA'
+    'lSC2Rlc2NyaXB0aW9u');
 
 @$core.Deprecated('Use serviceStatusChangedDescriptor instead')
 const ServiceStatusChanged$json = {
