@@ -14,10 +14,12 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
-/// The value set of HeatSourceReadings.producing: what a heat source is producing now. Not a
-/// field type — producing is a uint32 like every enum-valued reading, so it keeps explicit
-/// presence — but the named constants for its numbers. A connector maps its maker's codes onto
-/// these; a code none of them names is OTHER.
+/// The value set of HeatSourceReadings.producing, what a heat source is producing now, and of
+/// HeatSourceReadings.compressor_phase, what its compressor is working for now. Not a field
+/// type — each is a uint32 like every enum-valued reading, so it keeps explicit presence — but
+/// the named constants for its numbers. A connector maps its maker's codes onto these: a state
+/// the maker names that none of them does is OTHER, and a code whose meaning the connector does
+/// not know is sent as none, never a guess or OTHER.
 class HeatSourceProduction extends $pb.ProtobufEnum {
   /// Never sent; an unreported state is an absent field.
   static const HeatSourceProduction HEAT_SOURCE_PRODUCTION_UNSPECIFIED =
@@ -49,10 +51,16 @@ class HeatSourceProduction extends $pb.ProtobufEnum {
       HeatSourceProduction._(
           5, _omitEnumNames ? '' : 'HEAT_SOURCE_PRODUCTION_COOLING');
 
-  /// Something none of the above names, such as a transfer between stores.
+  /// Something none of the others names.
   static const HeatSourceProduction HEAT_SOURCE_PRODUCTION_OTHER =
       HeatSourceProduction._(
           6, _omitEnumNames ? '' : 'HEAT_SOURCE_PRODUCTION_OTHER');
+
+  /// Between two phases: it has finished one, such as a hot-water charge, and holds before it
+  /// begins the next, such as heating the climate systems.
+  static const HeatSourceProduction HEAT_SOURCE_PRODUCTION_TRANSFER =
+      HeatSourceProduction._(
+          7, _omitEnumNames ? '' : 'HEAT_SOURCE_PRODUCTION_TRANSFER');
 
   static const $core.List<HeatSourceProduction> values = <HeatSourceProduction>[
     HEAT_SOURCE_PRODUCTION_UNSPECIFIED,
@@ -62,10 +70,11 @@ class HeatSourceProduction extends $pb.ProtobufEnum {
     HEAT_SOURCE_PRODUCTION_POOL,
     HEAT_SOURCE_PRODUCTION_COOLING,
     HEAT_SOURCE_PRODUCTION_OTHER,
+    HEAT_SOURCE_PRODUCTION_TRANSFER,
   ];
 
   static final $core.List<HeatSourceProduction?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 6);
+      $pb.ProtobufEnum.$_initByValueList(values, 7);
   static HeatSourceProduction? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
@@ -154,6 +163,47 @@ class CompressorState extends $pb.ProtobufEnum {
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
   const CompressorState._(super.value, super.name);
+}
+
+/// The value set of HeatSourceReadings.add_on_heat_state, as the named constants for its
+/// numbers.
+class AddOnHeatState extends $pb.ProtobufEnum {
+  /// Never sent; an unreported state is an absent field.
+  static const AddOnHeatState ADD_ON_HEAT_STATE_UNSPECIFIED = AddOnHeatState._(
+      0, _omitEnumNames ? '' : 'ADD_ON_HEAT_STATE_UNSPECIFIED');
+
+  /// Not running, and free to run when the heat source needs it.
+  static const AddOnHeatState ADD_ON_HEAT_STATE_OFF =
+      AddOnHeatState._(1, _omitEnumNames ? '' : 'ADD_ON_HEAT_STATE_OFF');
+
+  /// In use by the heat source now; what it draws is add_on_heat_watts.
+  static const AddOnHeatState ADD_ON_HEAT_STATE_ACTIVE =
+      AddOnHeatState._(2, _omitEnumNames ? '' : 'ADD_ON_HEAT_STATE_ACTIVE');
+
+  /// Held off: the heat source says its add-on may not run, for whatever reason it has (a
+  /// setting, an external input, a tariff or load limit) other than a fault of the add-on's own,
+  /// which is ALARM. Not a statement of why.
+  static const AddOnHeatState ADD_ON_HEAT_STATE_BLOCKED =
+      AddOnHeatState._(3, _omitEnumNames ? '' : 'ADD_ON_HEAT_STATE_BLOCKED');
+
+  /// The heat source reports a fault of its add-on.
+  static const AddOnHeatState ADD_ON_HEAT_STATE_ALARM =
+      AddOnHeatState._(4, _omitEnumNames ? '' : 'ADD_ON_HEAT_STATE_ALARM');
+
+  static const $core.List<AddOnHeatState> values = <AddOnHeatState>[
+    ADD_ON_HEAT_STATE_UNSPECIFIED,
+    ADD_ON_HEAT_STATE_OFF,
+    ADD_ON_HEAT_STATE_ACTIVE,
+    ADD_ON_HEAT_STATE_BLOCKED,
+    ADD_ON_HEAT_STATE_ALARM,
+  ];
+
+  static final $core.List<AddOnHeatState?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
+  static AddOnHeatState? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const AddOnHeatState._(super.value, super.name);
 }
 
 /// The value set of RadioLink.quality: how well a link is doing, as the device's
