@@ -3294,6 +3294,14 @@ const ElectricitySample$json = {
       '6': '.kusinta.iot.heating.v1.ElectricityPhase',
       '10': 'phases'
     },
+    {
+      '1': 'rise_from',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'riseFrom'
+    },
   ],
   '8': [
     {'1': '_imported_mwh'},
@@ -3314,9 +3322,10 @@ final $typed_data.Uint8List electricitySampleDescriptor = $convert.base64Decode(
     'dGVkRW5lcmd5TXdoiAEBEjMKE2V4cG9ydGVkX2VuZXJneV9td2gYBiABKARIA1IRZXhwb3J0ZW'
     'RFbmVyZ3lNd2iIAQESHgoIcG93ZXJfbXcYByABKBJIBFIHcG93ZXJNd4gBARIlCgxwb3dlcl9t'
     'YXhfbXcYCCABKBJIBVIKcG93ZXJNYXhNd4gBARJACgZwaGFzZXMYCSADKAsyKC5rdXNpbnRhLm'
-    'lvdC5oZWF0aW5nLnYxLkVsZWN0cmljaXR5UGhhc2VSBnBoYXNlc0IPCg1faW1wb3J0ZWRfbXdo'
-    'Qg8KDV9leHBvcnRlZF9td2hCFgoUX2ltcG9ydGVkX2VuZXJneV9td2hCFgoUX2V4cG9ydGVkX2'
-    'VuZXJneV9td2hCCwoJX3Bvd2VyX213Qg8KDV9wb3dlcl9tYXhfbXc=');
+    'lvdC5oZWF0aW5nLnYxLkVsZWN0cmljaXR5UGhhc2VSBnBoYXNlcxI3CglyaXNlX2Zyb20YCiAB'
+    'KAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUghyaXNlRnJvbUIPCg1faW1wb3J0ZWRfbX'
+    'doQg8KDV9leHBvcnRlZF9td2hCFgoUX2ltcG9ydGVkX2VuZXJneV9td2hCFgoUX2V4cG9ydGVk'
+    'X2VuZXJneV9td2hCCwoJX3Bvd2VyX213Qg8KDV9wb3dlcl9tYXhfbXc=');
 
 @$core.Deprecated('Use spaceElectricityDescriptor instead')
 const SpaceElectricity$json = {

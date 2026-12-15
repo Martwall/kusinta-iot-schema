@@ -1076,7 +1076,7 @@ class ElectricityPhase(_message.Message):
     def __init__(self, phase: _Optional[int] = ..., power_mw: _Optional[int] = ..., voltage_mean_mv: _Optional[int] = ..., voltage_min_mv: _Optional[int] = ..., voltage_max_mv: _Optional[int] = ..., current_mean_ma: _Optional[int] = ..., current_min_ma: _Optional[int] = ..., current_max_ma: _Optional[int] = ...) -> None: ...
 
 class ElectricitySample(_message.Message):
-    __slots__ = ("at", "imported_mwh", "exported_mwh", "counter_segment", "imported_energy_mwh", "exported_energy_mwh", "power_mw", "power_max_mw", "phases")
+    __slots__ = ("at", "imported_mwh", "exported_mwh", "counter_segment", "imported_energy_mwh", "exported_energy_mwh", "power_mw", "power_max_mw", "phases", "rise_from")
     AT_FIELD_NUMBER: _ClassVar[int]
     IMPORTED_MWH_FIELD_NUMBER: _ClassVar[int]
     EXPORTED_MWH_FIELD_NUMBER: _ClassVar[int]
@@ -1086,6 +1086,7 @@ class ElectricitySample(_message.Message):
     POWER_MW_FIELD_NUMBER: _ClassVar[int]
     POWER_MAX_MW_FIELD_NUMBER: _ClassVar[int]
     PHASES_FIELD_NUMBER: _ClassVar[int]
+    RISE_FROM_FIELD_NUMBER: _ClassVar[int]
     at: _timestamp_pb2.Timestamp
     imported_mwh: int
     exported_mwh: int
@@ -1095,7 +1096,8 @@ class ElectricitySample(_message.Message):
     power_mw: int
     power_max_mw: int
     phases: _containers.RepeatedCompositeFieldContainer[ElectricityPhase]
-    def __init__(self, at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., imported_mwh: _Optional[int] = ..., exported_mwh: _Optional[int] = ..., counter_segment: _Optional[int] = ..., imported_energy_mwh: _Optional[int] = ..., exported_energy_mwh: _Optional[int] = ..., power_mw: _Optional[int] = ..., power_max_mw: _Optional[int] = ..., phases: _Optional[_Iterable[_Union[ElectricityPhase, _Mapping]]] = ...) -> None: ...
+    rise_from: _timestamp_pb2.Timestamp
+    def __init__(self, at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., imported_mwh: _Optional[int] = ..., exported_mwh: _Optional[int] = ..., counter_segment: _Optional[int] = ..., imported_energy_mwh: _Optional[int] = ..., exported_energy_mwh: _Optional[int] = ..., power_mw: _Optional[int] = ..., power_max_mw: _Optional[int] = ..., phases: _Optional[_Iterable[_Union[ElectricityPhase, _Mapping]]] = ..., rise_from: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class SpaceElectricity(_message.Message):
     __slots__ = ("space_id", "kept_from", "samples", "resolution", "covered_from", "covered_to")

@@ -3148,10 +3148,10 @@ export declare type ElectricitySample = Message<"kusinta.iot.heating.v1.Electric
    * of each counter's rises within one run, from the reading before to each reading in the
    * sample. RAW: since the RAW sample before it; a bucket: over every reading in it, a bucket in
    * which a new run began summing the rises of both runs. The rise over a gap in the readings
-   * counts in the sample that ends the gap. Absent where the counter was not read in the sample,
-   * or no reading before it in the same run is known to the recipient: never one from before
-   * the start of what they may read (SpaceElectricity, WHOSE), so a rise never reaches back
-   * across it.
+   * counts in the sample that ends the gap (rise_from). Absent where the counter was not read in
+   * the sample, or no reading before it in the same run is known to the recipient: never one
+   * from before the start of what they may read (SpaceElectricity, WHOSE), so a rise never
+   * reaches back across it.
    *
    * @generated from field: optional uint64 imported_energy_mwh = 5;
    */
@@ -3187,6 +3187,17 @@ export declare type ElectricitySample = Message<"kusinta.iot.heating.v1.Electric
    * @generated from field: repeated kusinta.iot.heating.v1.ElectricityPhase phases = 9;
    */
   phases: ElectricityPhase[];
+
+  /**
+   * The time of the earliest reading a rise in this sample is counted from: the reading before
+   * the sample's first, in the same run. Set wherever imported_energy_mwh or exported_energy_mwh
+   * is. Earlier than the sample's own span, it says the rise spans a gap in the readings and
+   * holds the energy of all of it (SpaceElectricity, GAPS). Never earlier than the start of
+   * what the recipient may read.
+   *
+   * @generated from field: google.protobuf.Timestamp rise_from = 10;
+   */
+  riseFrom?: Timestamp | undefined;
 };
 
 /**
@@ -3209,13 +3220,27 @@ export declare const ElectricitySampleSchema: GenMessage<ElectricitySample>;
  * counts in it; hours from the quarter hours.
  *
  * A reading timed at or before the last one heard for the space, or within a quarter hour
- * already made, is dropped: it is not kept, counts in no bucket and begins no run. A counter
- * reading of exactly 0 is read as not read: a reader that restarts or loses the meter sends 0.
- * A counter reading lower than the
- * last reading of its run begins a new run only when the reading after it is lower too; a
- * single lower reading followed by one that is not (a stale value sent once) is read as not
- * read, and counts nothing. The first reading of a run, however it began, is only its baseline:
- * no rise is counted to it.
+ * already made, is dropped: it is not kept, counts in no bucket and begins no run.
+ *
+ * Each counter, imported and exported, is judged on its own:
+ *   * a 0 after a non-zero reading of the same counter since the meter was bound is read as not
+ *     read: a reader that restarts or loses the meter sends 0;
+ *   * a counter that has read only 0 since the meter was bound reads 0, a measured 0, as an
+ *     export counter does where nothing is exported;
+ *   * no rise is ever counted from a 0 to a non-zero reading: the non-zero reading is a
+ *     baseline, so a reader restarted at binding never counts its whole register, and a meter
+ *     that begins to export loses only its first interval;
+ *   * a reading lower than the last reading of its run begins a new run only when the reading
+ *     after it is lower too; a single lower reading followed by one that is not (a stale value
+ *     sent once) is read as not read, and counts nothing;
+ *   * the first reading of a run, however it began, is only its baseline: no rise is counted
+ *     to it.
+ *
+ * GAPS. A counter counts on while nothing is heard (a lost radio link, an outage of the reader,
+ * a gateway restart), so the first reading after a gap carries the whole gap's energy, exactly,
+ * and its rise counts in the sample that ends the gap (ElectricitySample.rise_from says from
+ * when). The gateway never spreads it over the buckets of the gap, which hold nothing. A gateway
+ * restart continues the run from the last reading it stored.
  *
  * KEPT. RAW for 13 months, quarter hours for 25 months, hours with no age limit (an hour is
  * what a grid bills by). The same for every space, so it tells nothing of a space or of who may
