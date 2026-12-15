@@ -7217,14 +7217,18 @@ class ElectricitySample extends $pb.GeneratedMessage {
 /// while it is bound: one RAW sample per reading, at the reading's time
 /// (device.v1.PropertyUpdate.timestamp), never later than when the gateway heard it. At most one
 /// a minute: a reading less than a minute after the last kept is counted in its quarter hour but
-/// not kept RAW, whatever rate the reader reports at. Quarter hours are made from every reading
-/// as each closes; hours from the quarter hours.
+/// not kept RAW, whatever rate the reader reports at. Quarter hours are made from every reading,
+/// each a few minutes after it ends, so that a reading that reaches the gateway late still
+/// counts in it; hours from the quarter hours.
 ///
 /// A reading timed at or before the last one heard for the space, or within a quarter hour
 /// already made, is dropped: it is not kept, counts in no bucket and begins no run. A counter
-/// reading lower than the last reading of its run begins a new run only when the reading after
-/// it is lower too; a single lower reading followed by one that is not (a reader that restarts
-/// and sends 0, or a stale value, once) is read as not read, and counts nothing.
+/// reading of exactly 0 is read as not read, unless it is the first reading after the meter is
+/// bound: a reader that restarts or loses the meter sends 0. A counter reading lower than the
+/// last reading of its run begins a new run only when the reading after it is lower too; a
+/// single lower reading followed by one that is not (a stale value sent once) is read as not
+/// read, and counts nothing. The first reading of a run, however it began, is only its baseline:
+/// no rise is counted to it.
 ///
 /// KEPT. RAW for 13 months, quarter hours for 25 months, hours with no age limit (an hour is
 /// what a grid bills by). The same for every space, so it tells nothing of a space or of who may
