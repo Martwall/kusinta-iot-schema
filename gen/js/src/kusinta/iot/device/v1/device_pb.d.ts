@@ -461,7 +461,9 @@ export declare type HeatSourceReadings = Message<"kusinta.iot.device.v1.HeatSour
    * makes hot water its supply and return say nothing of the space heating, which is what a
    * consumer reading them for the heating sets aside. A connector that cannot tell what its
    * heat source is producing sends none, rather than a guess or OTHER: OTHER is a state the
-   * heat source reports, not a reading the connector lacks.
+   * heat source reports, not a reading the connector lacks. A transfer between two phases is
+   * TRANSFER; a connector built before TRANSFER was named sends OTHER for one, so a consumer
+   * never reads OTHER as no transfer, and reads a number it does not know as OTHER.
    *
    * @generated from field: optional uint32 producing = 7;
    */
@@ -474,6 +476,18 @@ export declare type HeatSourceReadings = Message<"kusinta.iot.device.v1.HeatSour
    * @generated from field: optional uint32 compressor_state = 8;
    */
   compressorState?: number | undefined;
+
+  /**
+   * What its compressor is working for now (HeatSourceProduction), as its number: the
+   * compressor's own phase — its first compressor, where it has several. Distinct from
+   * producing, what the heat source as a whole produces: it says nothing of the add-on heat,
+   * which may charge the hot water while the compressor heats the building, or the reverse. A
+   * maker's code whose meaning the connector does not know is sent as none (HeatSourceProduction).
+   * Absent for a heat source with no compressor, or that does not state its phase.
+   *
+   * @generated from field: optional uint32 compressor_phase = 39;
+   */
+  compressorPhase?: number | undefined;
 
   /**
    * How many times its compressor has started, in all: a running total kept by the heat
@@ -535,6 +549,18 @@ export declare type HeatSourceReadings = Message<"kusinta.iot.device.v1.HeatSour
   alarmCode?: number | undefined;
 
   /**
+   * The maker's own number for the current alarm of its compressor module (its first, where it
+   * has several), where the heat source states that module's alarm apart from its own
+   * (alarm_code). Neither is derived from the other: the heat source may or may not raise the
+   * module's alarm as its own, so a consumer never reads one for the other, and this field does
+   * not move alarm_active. Read as alarm_code is, except that it is present only while the
+   * module has an alarm. Never sent to service, in a home or out of one.
+   *
+   * @generated from field: optional uint32 compressor_module_alarm_code = 41;
+   */
+  compressorModuleAlarmCode?: number | undefined;
+
+  /**
    * The power its internal electric add-on heat (an immersion heater or an electric boiler
    * inside the heat source) draws now, in watts: 0 while it is off or blocked. Absent for a
    * heat source without one, or whose connector cannot read it.
@@ -542,6 +568,17 @@ export declare type HeatSourceReadings = Message<"kusinta.iot.device.v1.HeatSour
    * @generated from field: optional uint32 add_on_heat_watts = 12;
    */
   addOnHeatWatts?: number | undefined;
+
+  /**
+   * The state of its internal electric add-on heat (AddOnHeatState), as its number: off,
+   * active, blocked or in alarm. It tells an add-on that is held off or has failed from one
+   * that is simply not needed, which add_on_heat_watts, 0 in all three, cannot. A maker's code
+   * whose meaning the connector does not know is sent as none, never a guess. Absent for a heat
+   * source without one, or that does not state it.
+   *
+   * @generated from field: optional uint32 add_on_heat_state = 40;
+   */
+  addOnHeatState?: number | undefined;
 
   /**
    * The heating medium where its internal electric add-on heat (add_on_heat_watts) sits, at
@@ -834,10 +871,12 @@ export declare type RadioLink = Message<"kusinta.iot.device.v1.RadioLink"> & {
 export declare const RadioLinkSchema: GenMessage<RadioLink>;
 
 /**
- * The value set of HeatSourceReadings.producing: what a heat source is producing now. Not a
- * field type — producing is a uint32 like every enum-valued reading, so it keeps explicit
- * presence — but the named constants for its numbers. A connector maps its maker's codes onto
- * these; a code none of them names is OTHER.
+ * The value set of HeatSourceReadings.producing, what a heat source is producing now, and of
+ * HeatSourceReadings.compressor_phase, what its compressor is working for now. Not a field
+ * type — each is a uint32 like every enum-valued reading, so it keeps explicit presence — but
+ * the named constants for its numbers. A connector maps its maker's codes onto these: a state
+ * the maker names that none of them does is OTHER, and a code whose meaning the connector does
+ * not know is sent as none, never a guess or OTHER.
  *
  * @generated from enum kusinta.iot.device.v1.HeatSourceProduction
  */
@@ -885,11 +924,19 @@ export enum HeatSourceProduction {
   COOLING = 5,
 
   /**
-   * Something none of the above names, such as a transfer between stores.
+   * Something none of the others names.
    *
    * @generated from enum value: HEAT_SOURCE_PRODUCTION_OTHER = 6;
    */
   OTHER = 6,
+
+  /**
+   * Between two phases: it has finished one, such as a hot-water charge, and holds before it
+   * begins the next, such as heating the climate systems.
+   *
+   * @generated from enum value: HEAT_SOURCE_PRODUCTION_TRANSFER = 7;
+   */
+  TRANSFER = 7,
 }
 
 /**
@@ -994,6 +1041,56 @@ export enum CompressorState {
  * Describes the enum kusinta.iot.device.v1.CompressorState.
  */
 export declare const CompressorStateSchema: GenEnum<CompressorState>;
+
+/**
+ * The value set of HeatSourceReadings.add_on_heat_state, as the named constants for its
+ * numbers.
+ *
+ * @generated from enum kusinta.iot.device.v1.AddOnHeatState
+ */
+export enum AddOnHeatState {
+  /**
+   * Never sent; an unreported state is an absent field.
+   *
+   * @generated from enum value: ADD_ON_HEAT_STATE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Not running, and free to run when the heat source needs it.
+   *
+   * @generated from enum value: ADD_ON_HEAT_STATE_OFF = 1;
+   */
+  OFF = 1,
+
+  /**
+   * In use by the heat source now; what it draws is add_on_heat_watts.
+   *
+   * @generated from enum value: ADD_ON_HEAT_STATE_ACTIVE = 2;
+   */
+  ACTIVE = 2,
+
+  /**
+   * Held off: the heat source says its add-on may not run, for whatever reason it has (a
+   * setting, an external input, a tariff or load limit) other than a fault of the add-on's own,
+   * which is ALARM. Not a statement of why.
+   *
+   * @generated from enum value: ADD_ON_HEAT_STATE_BLOCKED = 3;
+   */
+  BLOCKED = 3,
+
+  /**
+   * The heat source reports a fault of its add-on.
+   *
+   * @generated from enum value: ADD_ON_HEAT_STATE_ALARM = 4;
+   */
+  ALARM = 4,
+}
+
+/**
+ * Describes the enum kusinta.iot.device.v1.AddOnHeatState.
+ */
+export declare const AddOnHeatStateSchema: GenEnum<AddOnHeatState>;
 
 /**
  * The value set of RadioLink.quality: how well a link is doing, as the device's

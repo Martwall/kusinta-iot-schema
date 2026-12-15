@@ -798,6 +798,9 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
     $core.int? periodicIncreaseIntervalDays,
     $core.int? periodicIncreaseStopCentidegrees,
     $core.int? addOnHeatMediumCentidegrees,
+    $core.int? compressorPhase,
+    $core.int? addOnHeatState,
+    $core.int? compressorModuleAlarmCode,
   }) {
     final result = create();
     if (outdoorCentidegrees != null)
@@ -873,6 +876,10 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
           periodicIncreaseStopCentidegrees;
     if (addOnHeatMediumCentidegrees != null)
       result.addOnHeatMediumCentidegrees = addOnHeatMediumCentidegrees;
+    if (compressorPhase != null) result.compressorPhase = compressorPhase;
+    if (addOnHeatState != null) result.addOnHeatState = addOnHeatState;
+    if (compressorModuleAlarmCode != null)
+      result.compressorModuleAlarmCode = compressorModuleAlarmCode;
     return result;
   }
 
@@ -983,6 +990,12 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
         $pb.PbFieldType.OS3)
     ..a<$core.int>(38, _omitFieldNames ? '' : 'addOnHeatMediumCentidegrees',
         $pb.PbFieldType.OS3)
+    ..a<$core.int>(
+        39, _omitFieldNames ? '' : 'compressorPhase', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        40, _omitFieldNames ? '' : 'addOnHeatState', $pb.PbFieldType.OU3)
+    ..a<$core.int>(41, _omitFieldNames ? '' : 'compressorModuleAlarmCode',
+        $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1080,7 +1093,9 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
   /// makes hot water its supply and return say nothing of the space heating, which is what a
   /// consumer reading them for the heating sets aside. A connector that cannot tell what its
   /// heat source is producing sends none, rather than a guess or OTHER: OTHER is a state the
-  /// heat source reports, not a reading the connector lacks.
+  /// heat source reports, not a reading the connector lacks. A transfer between two phases is
+  /// TRANSFER; a connector built before TRANSFER was named sends OTHER for one, so a consumer
+  /// never reads OTHER as no transfer, and reads a number it does not know as OTHER.
   @$pb.TagNumber(7)
   $core.int get producing => $_getIZ(6);
   @$pb.TagNumber(7)
@@ -1476,6 +1491,51 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
   $core.bool hasAddOnHeatMediumCentidegrees() => $_has(37);
   @$pb.TagNumber(38)
   void clearAddOnHeatMediumCentidegrees() => $_clearField(38);
+
+  /// What its compressor is working for now (HeatSourceProduction), as its number: the
+  /// compressor's own phase — its first compressor, where it has several. Distinct from
+  /// producing, what the heat source as a whole produces: it says nothing of the add-on heat,
+  /// which may charge the hot water while the compressor heats the building, or the reverse. A
+  /// maker's code whose meaning the connector does not know is sent as none (HeatSourceProduction).
+  /// Absent for a heat source with no compressor, or that does not state its phase.
+  @$pb.TagNumber(39)
+  $core.int get compressorPhase => $_getIZ(38);
+  @$pb.TagNumber(39)
+  set compressorPhase($core.int value) => $_setUnsignedInt32(38, value);
+  @$pb.TagNumber(39)
+  $core.bool hasCompressorPhase() => $_has(38);
+  @$pb.TagNumber(39)
+  void clearCompressorPhase() => $_clearField(39);
+
+  /// The state of its internal electric add-on heat (AddOnHeatState), as its number: off,
+  /// active, blocked or in alarm. It tells an add-on that is held off or has failed from one
+  /// that is simply not needed, which add_on_heat_watts, 0 in all three, cannot. A maker's code
+  /// whose meaning the connector does not know is sent as none, never a guess. Absent for a heat
+  /// source without one, or that does not state it.
+  @$pb.TagNumber(40)
+  $core.int get addOnHeatState => $_getIZ(39);
+  @$pb.TagNumber(40)
+  set addOnHeatState($core.int value) => $_setUnsignedInt32(39, value);
+  @$pb.TagNumber(40)
+  $core.bool hasAddOnHeatState() => $_has(39);
+  @$pb.TagNumber(40)
+  void clearAddOnHeatState() => $_clearField(40);
+
+  /// The maker's own number for the current alarm of its compressor module (its first, where it
+  /// has several), where the heat source states that module's alarm apart from its own
+  /// (alarm_code). Neither is derived from the other: the heat source may or may not raise the
+  /// module's alarm as its own, so a consumer never reads one for the other, and this field does
+  /// not move alarm_active. Read as alarm_code is, except that it is present only while the
+  /// module has an alarm. Never sent to service, in a home or out of one.
+  @$pb.TagNumber(41)
+  $core.int get compressorModuleAlarmCode => $_getIZ(40);
+  @$pb.TagNumber(41)
+  set compressorModuleAlarmCode($core.int value) =>
+      $_setUnsignedInt32(40, value);
+  @$pb.TagNumber(41)
+  $core.bool hasCompressorModuleAlarmCode() => $_has(40);
+  @$pb.TagNumber(41)
+  void clearCompressorModuleAlarmCode() => $_clearField(41);
 }
 
 /// What a device needs before it works as it should, as its connector judges it from the
