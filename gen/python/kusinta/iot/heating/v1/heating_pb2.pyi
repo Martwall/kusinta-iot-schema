@@ -179,6 +179,13 @@ class HeatCurveConfirmBy(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     HEAT_CURVE_CONFIRM_BY_READ_BACK: _ClassVar[HeatCurveConfirmBy]
     HEAT_CURVE_CONFIRM_BY_SUPPLY: _ClassVar[HeatCurveConfirmBy]
     HEAT_CURVE_CONFIRM_BY_NONE: _ClassVar[HeatCurveConfirmBy]
+
+class ElectricityResolution(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    ELECTRICITY_RESOLUTION_UNSPECIFIED: _ClassVar[ElectricityResolution]
+    ELECTRICITY_RESOLUTION_RAW: _ClassVar[ElectricityResolution]
+    ELECTRICITY_RESOLUTION_QUARTER_HOUR: _ClassVar[ElectricityResolution]
+    ELECTRICITY_RESOLUTION_HOUR: _ClassVar[ElectricityResolution]
 HEAT_SOURCE_KIND_UNSPECIFIED: HeatSourceKind
 HEAT_SOURCE_KIND_EXHAUST_AIR_HEAT_PUMP: HeatSourceKind
 HEAT_SOURCE_KIND_GROUND_SOURCE_HEAT_PUMP: HeatSourceKind
@@ -279,6 +286,10 @@ HEAT_CURVE_CONFIRM_BY_UNSPECIFIED: HeatCurveConfirmBy
 HEAT_CURVE_CONFIRM_BY_READ_BACK: HeatCurveConfirmBy
 HEAT_CURVE_CONFIRM_BY_SUPPLY: HeatCurveConfirmBy
 HEAT_CURVE_CONFIRM_BY_NONE: HeatCurveConfirmBy
+ELECTRICITY_RESOLUTION_UNSPECIFIED: ElectricityResolution
+ELECTRICITY_RESOLUTION_RAW: ElectricityResolution
+ELECTRICITY_RESOLUTION_QUARTER_HOUR: ElectricityResolution
+ELECTRICITY_RESOLUTION_HOUR: ElectricityResolution
 
 class DeviceAttribute(_message.Message):
     __slots__ = ("device_id", "attribute")
@@ -434,17 +445,35 @@ class ComfortWindow(_message.Message):
     end_minute: int
     def __init__(self, weekdays: _Optional[int] = ..., start_minute: _Optional[int] = ..., end_minute: _Optional[int] = ...) -> None: ...
 
+class ElectricityMeter(_message.Message):
+    __slots__ = ("meter_id", "space_id", "device_id", "endpoint_id", "phase_endpoint_ids", "revision")
+    METER_ID_FIELD_NUMBER: _ClassVar[int]
+    SPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    DEVICE_ID_FIELD_NUMBER: _ClassVar[int]
+    ENDPOINT_ID_FIELD_NUMBER: _ClassVar[int]
+    PHASE_ENDPOINT_IDS_FIELD_NUMBER: _ClassVar[int]
+    REVISION_FIELD_NUMBER: _ClassVar[int]
+    meter_id: str
+    space_id: _identity_pb2.SpaceId
+    device_id: _identity_pb2.DeviceId
+    endpoint_id: int
+    phase_endpoint_ids: _containers.RepeatedScalarFieldContainer[int]
+    revision: int
+    def __init__(self, meter_id: _Optional[str] = ..., space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., device_id: _Optional[_Union[_identity_pb2.DeviceId, _Mapping]] = ..., endpoint_id: _Optional[int] = ..., phase_endpoint_ids: _Optional[_Iterable[int]] = ..., revision: _Optional[int] = ...) -> None: ...
+
 class HeatingLayout(_message.Message):
-    __slots__ = ("plants", "circuits", "floor_zones", "comfort_loads")
+    __slots__ = ("plants", "circuits", "floor_zones", "comfort_loads", "electricity_meters")
     PLANTS_FIELD_NUMBER: _ClassVar[int]
     CIRCUITS_FIELD_NUMBER: _ClassVar[int]
     FLOOR_ZONES_FIELD_NUMBER: _ClassVar[int]
     COMFORT_LOADS_FIELD_NUMBER: _ClassVar[int]
+    ELECTRICITY_METERS_FIELD_NUMBER: _ClassVar[int]
     plants: _containers.RepeatedCompositeFieldContainer[HeatingPlant]
     circuits: _containers.RepeatedCompositeFieldContainer[HeatingCircuit]
     floor_zones: _containers.RepeatedCompositeFieldContainer[FloorZone]
     comfort_loads: _containers.RepeatedCompositeFieldContainer[ComfortLoad]
-    def __init__(self, plants: _Optional[_Iterable[_Union[HeatingPlant, _Mapping]]] = ..., circuits: _Optional[_Iterable[_Union[HeatingCircuit, _Mapping]]] = ..., floor_zones: _Optional[_Iterable[_Union[FloorZone, _Mapping]]] = ..., comfort_loads: _Optional[_Iterable[_Union[ComfortLoad, _Mapping]]] = ...) -> None: ...
+    electricity_meters: _containers.RepeatedCompositeFieldContainer[ElectricityMeter]
+    def __init__(self, plants: _Optional[_Iterable[_Union[HeatingPlant, _Mapping]]] = ..., circuits: _Optional[_Iterable[_Union[HeatingCircuit, _Mapping]]] = ..., floor_zones: _Optional[_Iterable[_Union[FloorZone, _Mapping]]] = ..., comfort_loads: _Optional[_Iterable[_Union[ComfortLoad, _Mapping]]] = ..., electricity_meters: _Optional[_Iterable[_Union[ElectricityMeter, _Mapping]]] = ...) -> None: ...
 
 class HeatingLayoutChanged(_message.Message):
     __slots__ = ("root_space_id", "layout")
@@ -455,16 +484,18 @@ class HeatingLayoutChanged(_message.Message):
     def __init__(self, root_space_id: _Optional[str] = ..., layout: _Optional[_Union[HeatingLayout, _Mapping]] = ...) -> None: ...
 
 class HeatingRecord(_message.Message):
-    __slots__ = ("plant", "circuit", "floor_zone", "comfort_load")
+    __slots__ = ("plant", "circuit", "floor_zone", "comfort_load", "electricity_meter")
     PLANT_FIELD_NUMBER: _ClassVar[int]
     CIRCUIT_FIELD_NUMBER: _ClassVar[int]
     FLOOR_ZONE_FIELD_NUMBER: _ClassVar[int]
     COMFORT_LOAD_FIELD_NUMBER: _ClassVar[int]
+    ELECTRICITY_METER_FIELD_NUMBER: _ClassVar[int]
     plant: HeatingPlant
     circuit: HeatingCircuit
     floor_zone: FloorZone
     comfort_load: ComfortLoad
-    def __init__(self, plant: _Optional[_Union[HeatingPlant, _Mapping]] = ..., circuit: _Optional[_Union[HeatingCircuit, _Mapping]] = ..., floor_zone: _Optional[_Union[FloorZone, _Mapping]] = ..., comfort_load: _Optional[_Union[ComfortLoad, _Mapping]] = ...) -> None: ...
+    electricity_meter: ElectricityMeter
+    def __init__(self, plant: _Optional[_Union[HeatingPlant, _Mapping]] = ..., circuit: _Optional[_Union[HeatingCircuit, _Mapping]] = ..., floor_zone: _Optional[_Union[FloorZone, _Mapping]] = ..., comfort_load: _Optional[_Union[ComfortLoad, _Mapping]] = ..., electricity_meter: _Optional[_Union[ElectricityMeter, _Mapping]] = ...) -> None: ...
 
 class PriceRuleChange(_message.Message):
     __slots__ = ("rule", "mode", "previous_mode", "at", "set_by_role", "set_by")
@@ -1023,3 +1054,61 @@ class HeatCurveRoomTargetSuggestion(_message.Message):
     suggested_at: _timestamp_pb2.Timestamp
     declined: bool
     def __init__(self, suggestion_id: _Optional[str] = ..., room_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., target_centidegrees: _Optional[int] = ..., suggested_target_centidegrees: _Optional[int] = ..., curve_lowered_by_centidegrees: _Optional[int] = ..., band_outdoor_from_centidegrees: _Optional[_Iterable[int]] = ..., suggested_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., declined: _Optional[bool] = ...) -> None: ...
+
+class ElectricityPhase(_message.Message):
+    __slots__ = ("phase", "power_mw", "voltage_mean_mv", "voltage_min_mv", "voltage_max_mv", "current_mean_ma", "current_min_ma", "current_max_ma")
+    PHASE_FIELD_NUMBER: _ClassVar[int]
+    POWER_MW_FIELD_NUMBER: _ClassVar[int]
+    VOLTAGE_MEAN_MV_FIELD_NUMBER: _ClassVar[int]
+    VOLTAGE_MIN_MV_FIELD_NUMBER: _ClassVar[int]
+    VOLTAGE_MAX_MV_FIELD_NUMBER: _ClassVar[int]
+    CURRENT_MEAN_MA_FIELD_NUMBER: _ClassVar[int]
+    CURRENT_MIN_MA_FIELD_NUMBER: _ClassVar[int]
+    CURRENT_MAX_MA_FIELD_NUMBER: _ClassVar[int]
+    phase: int
+    power_mw: int
+    voltage_mean_mv: int
+    voltage_min_mv: int
+    voltage_max_mv: int
+    current_mean_ma: int
+    current_min_ma: int
+    current_max_ma: int
+    def __init__(self, phase: _Optional[int] = ..., power_mw: _Optional[int] = ..., voltage_mean_mv: _Optional[int] = ..., voltage_min_mv: _Optional[int] = ..., voltage_max_mv: _Optional[int] = ..., current_mean_ma: _Optional[int] = ..., current_min_ma: _Optional[int] = ..., current_max_ma: _Optional[int] = ...) -> None: ...
+
+class ElectricitySample(_message.Message):
+    __slots__ = ("at", "imported_mwh", "exported_mwh", "counter_segment", "imported_energy_mwh", "exported_energy_mwh", "power_mw", "power_max_mw", "phases")
+    AT_FIELD_NUMBER: _ClassVar[int]
+    IMPORTED_MWH_FIELD_NUMBER: _ClassVar[int]
+    EXPORTED_MWH_FIELD_NUMBER: _ClassVar[int]
+    COUNTER_SEGMENT_FIELD_NUMBER: _ClassVar[int]
+    IMPORTED_ENERGY_MWH_FIELD_NUMBER: _ClassVar[int]
+    EXPORTED_ENERGY_MWH_FIELD_NUMBER: _ClassVar[int]
+    POWER_MW_FIELD_NUMBER: _ClassVar[int]
+    POWER_MAX_MW_FIELD_NUMBER: _ClassVar[int]
+    PHASES_FIELD_NUMBER: _ClassVar[int]
+    at: _timestamp_pb2.Timestamp
+    imported_mwh: int
+    exported_mwh: int
+    counter_segment: int
+    imported_energy_mwh: int
+    exported_energy_mwh: int
+    power_mw: int
+    power_max_mw: int
+    phases: _containers.RepeatedCompositeFieldContainer[ElectricityPhase]
+    def __init__(self, at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., imported_mwh: _Optional[int] = ..., exported_mwh: _Optional[int] = ..., counter_segment: _Optional[int] = ..., imported_energy_mwh: _Optional[int] = ..., exported_energy_mwh: _Optional[int] = ..., power_mw: _Optional[int] = ..., power_max_mw: _Optional[int] = ..., phases: _Optional[_Iterable[_Union[ElectricityPhase, _Mapping]]] = ...) -> None: ...
+
+class SpaceElectricity(_message.Message):
+    __slots__ = ("space_id", "kept_from", "samples", "resolution", "covered_from", "covered_to")
+    SPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    KEPT_FROM_FIELD_NUMBER: _ClassVar[int]
+    SAMPLES_FIELD_NUMBER: _ClassVar[int]
+    RESOLUTION_FIELD_NUMBER: _ClassVar[int]
+    COVERED_FROM_FIELD_NUMBER: _ClassVar[int]
+    COVERED_TO_FIELD_NUMBER: _ClassVar[int]
+    space_id: _identity_pb2.SpaceId
+    kept_from: _timestamp_pb2.Timestamp
+    samples: _containers.RepeatedCompositeFieldContainer[ElectricitySample]
+    resolution: ElectricityResolution
+    covered_from: _timestamp_pb2.Timestamp
+    covered_to: _timestamp_pb2.Timestamp
+    def __init__(self, space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., kept_from: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., samples: _Optional[_Iterable[_Union[ElectricitySample, _Mapping]]] = ..., resolution: _Optional[_Union[ElectricityResolution, str]] = ..., covered_from: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., covered_to: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...

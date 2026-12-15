@@ -1473,6 +1473,177 @@ class ComfortWindow extends $pb.GeneratedMessage {
   void clearEndMinute() => $_clearField(3);
 }
 
+/// ELECTRICITY METERS. A space's own electricity meter: the meter on its grid connection, or a
+/// submeter of it, read through one device. It says what a space uses, not what heats it. It
+/// is carried with the heating records (HeatingLayout, HeatingRecord, HeatingLayoutChanged,
+/// webrtc.v1 RemoveHeatingRecord) only so that it is put, revisioned, authorized, unbound and
+/// kept within a home's boundary as they are, and so that a meter is never both a space's and
+/// a heat source's; nothing about it is heating.
+///
+/// WHAT IT MEASURES. A meter measures the space it is bound to: a home (an apartment), a
+/// building (a top-level space), or a common area. A building's main meter that includes its
+/// homes is the building's, never a home's. Each space has at most one: a second is refused as
+/// FAILED_PRECONDITION "SPACE_METERED" (webrtc.v1 PutElectricityMeter). A home with two grid
+/// connections binds one of them; a separate connection, such as one for a car charger, is
+/// bound to a space of its own or not at all.
+///
+/// A METER IS WHAT IT MEASURES. A meter that measures a heat source alone is that heat
+/// source's (HeatingPlant.meter). One that measures a space is the space's, and is never a heat
+/// source's, though the heat source is among what it measures. No device endpoint is both: an
+/// endpoint a space's meter names (endpoint_id or one of phase_endpoint_ids) is never a
+/// plant's meter, and a plant's meter is never named by a space's meter. A put making it both,
+/// either way, is refused as FAILED_PRECONDITION "METER_BOUND_TWICE", metadata "field"
+/// "meter". So is an endpoint named by two spaces' meters.
+///
+/// FILING. The device is filed on the same side of a home's boundary as the space it measures,
+/// wherever it physically hangs, as webrtc.v1 management.proto (HEATING ACROSS A HOME) says of
+/// every heating record: a home's meter is filed in that home, on its apartment or a room, and
+/// a building's or a common area's outside every home. A put naming a device on the other side,
+/// or filed in no space, is refused as NOT_ENTITLED with the metadata of a device out of reach;
+/// a change of filing that would leave it so is refused or undone as that section says. Its
+/// readings are therefore given live as any device's in its place are: a home's meter's to its
+/// residents, and to service only as a home's device's status, never its readings.
+///
+/// WHO. A home's meter is given to the home's residents and to an installer under a commissioning
+/// grant on the home (commissioning.v1, GRANTS), and put and removed by its household admins
+/// (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN) and that installer. A building's or a common
+/// area's is given to, put and removed by the property owner and the gateway administrators who
+/// reach it. A caller who reaches a home as service is given none, and a request naming one is
+/// refused as NOT_ENTITLED. Who is given its readings over time is narrower (SpaceElectricity).
+class ElectricityMeter extends $pb.GeneratedMessage {
+  factory ElectricityMeter({
+    $core.String? meterId,
+    $0.SpaceId? spaceId,
+    $0.DeviceId? deviceId,
+    $core.int? endpointId,
+    $core.Iterable<$core.int>? phaseEndpointIds,
+    $fixnum.Int64? revision,
+  }) {
+    final result = create();
+    if (meterId != null) result.meterId = meterId;
+    if (spaceId != null) result.spaceId = spaceId;
+    if (deviceId != null) result.deviceId = deviceId;
+    if (endpointId != null) result.endpointId = endpointId;
+    if (phaseEndpointIds != null)
+      result.phaseEndpointIds.addAll(phaseEndpointIds);
+    if (revision != null) result.revision = revision;
+    return result;
+  }
+
+  ElectricityMeter._();
+
+  factory ElectricityMeter.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ElectricityMeter.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ElectricityMeter',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'meterId')
+    ..aOM<$0.SpaceId>(2, _omitFieldNames ? '' : 'spaceId',
+        subBuilder: $0.SpaceId.create)
+    ..aOM<$0.DeviceId>(3, _omitFieldNames ? '' : 'deviceId',
+        subBuilder: $0.DeviceId.create)
+    ..a<$core.int>(4, _omitFieldNames ? '' : 'endpointId', $pb.PbFieldType.OU3)
+    ..p<$core.int>(
+        5, _omitFieldNames ? '' : 'phaseEndpointIds', $pb.PbFieldType.KU3)
+    ..a<$fixnum.Int64>(
+        6, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ElectricityMeter clone() => ElectricityMeter()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ElectricityMeter copyWith(void Function(ElectricityMeter) updates) =>
+      super.copyWith((message) => updates(message as ElectricityMeter))
+          as ElectricityMeter;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ElectricityMeter create() => ElectricityMeter._();
+  @$core.override
+  ElectricityMeter createEmptyInstance() => create();
+  static $pb.PbList<ElectricityMeter> createRepeated() =>
+      $pb.PbList<ElectricityMeter>();
+  @$core.pragma('dart2js:noInline')
+  static ElectricityMeter getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ElectricityMeter>(create);
+  static ElectricityMeter? _defaultInstance;
+
+  /// Assigned by the gateway, unique among heating records; empty when creating.
+  @$pb.TagNumber(1)
+  $core.String get meterId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set meterId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMeterId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMeterId() => $_clearField(1);
+
+  /// The space measured: an apartment, a top-level space, or a common area. Any other is refused
+  /// as INVALID_REQUEST "METER_SPACE".
+  @$pb.TagNumber(2)
+  $0.SpaceId get spaceId => $_getN(1);
+  @$pb.TagNumber(2)
+  set spaceId($0.SpaceId value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSpaceId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSpaceId() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $0.SpaceId ensureSpaceId() => $_ensure(1);
+
+  /// The device the meter is read through.
+  @$pb.TagNumber(3)
+  $0.DeviceId get deviceId => $_getN(2);
+  @$pb.TagNumber(3)
+  set deviceId($0.DeviceId value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasDeviceId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearDeviceId() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $0.DeviceId ensureDeviceId() => $_ensure(2);
+
+  /// The device's endpoint that is the meter as a whole: its energy counters
+  /// (device.v1.EnergySensorProperties.cumulative_energy_imported and _exported) and its total
+  /// power (active_power). Never 0, the root node: refused as INVALID_REQUEST "NO_ENDPOINT".
+  @$pb.TagNumber(4)
+  $core.int get endpointId => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set endpointId($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasEndpointId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearEndpointId() => $_clearField(4);
+
+  /// The device's endpoints that are the meter's phases, L1 first: each the phase's
+  /// active_power, voltage and active_current. At most three, each listed once, none 0 and none
+  /// endpoint_id; any other list is refused as INVALID_REQUEST "PHASES". Empty: no reading per
+  /// phase is kept, as for a single-phase meter whose reader reports none. A phase the meter
+  /// sends nothing for is kept as nothing, never as 0.
+  @$pb.TagNumber(5)
+  $pb.PbList<$core.int> get phaseEndpointIds => $_getList(4);
+
+  /// See the file comment.
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get revision => $_getI64(5);
+  @$pb.TagNumber(6)
+  set revision($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasRevision() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearRevision() => $_clearField(6);
+}
+
 /// The heating records a caller may see under a space, in reply to ListHeating.
 class HeatingLayout extends $pb.GeneratedMessage {
   factory HeatingLayout({
@@ -1480,12 +1651,15 @@ class HeatingLayout extends $pb.GeneratedMessage {
     $core.Iterable<HeatingCircuit>? circuits,
     $core.Iterable<FloorZone>? floorZones,
     $core.Iterable<ComfortLoad>? comfortLoads,
+    $core.Iterable<ElectricityMeter>? electricityMeters,
   }) {
     final result = create();
     if (plants != null) result.plants.addAll(plants);
     if (circuits != null) result.circuits.addAll(circuits);
     if (floorZones != null) result.floorZones.addAll(floorZones);
     if (comfortLoads != null) result.comfortLoads.addAll(comfortLoads);
+    if (electricityMeters != null)
+      result.electricityMeters.addAll(electricityMeters);
     return result;
   }
 
@@ -1513,6 +1687,9 @@ class HeatingLayout extends $pb.GeneratedMessage {
     ..pc<ComfortLoad>(
         4, _omitFieldNames ? '' : 'comfortLoads', $pb.PbFieldType.PM,
         subBuilder: ComfortLoad.create)
+    ..pc<ElectricityMeter>(
+        5, _omitFieldNames ? '' : 'electricityMeters', $pb.PbFieldType.PM,
+        subBuilder: ElectricityMeter.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1547,6 +1724,9 @@ class HeatingLayout extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(4)
   $pb.PbList<ComfortLoad> get comfortLoads => $_getList(3);
+
+  @$pb.TagNumber(5)
+  $pb.PbList<ElectricityMeter> get electricityMeters => $_getList(4);
 }
 
 /// A slice of the heating layout as the recipient would be given it now, pushed
@@ -1637,7 +1817,14 @@ class HeatingLayoutChanged extends $pb.GeneratedMessage {
   HeatingLayout ensureLayout() => $_ensure(1);
 }
 
-enum HeatingRecord_Record { plant, circuit, floorZone, comfortLoad, notSet }
+enum HeatingRecord_Record {
+  plant,
+  circuit,
+  floorZone,
+  comfortLoad,
+  electricityMeter,
+  notSet
+}
 
 /// One heating record as stored, in reply to a put.
 class HeatingRecord extends $pb.GeneratedMessage {
@@ -1646,12 +1833,14 @@ class HeatingRecord extends $pb.GeneratedMessage {
     HeatingCircuit? circuit,
     FloorZone? floorZone,
     ComfortLoad? comfortLoad,
+    ElectricityMeter? electricityMeter,
   }) {
     final result = create();
     if (plant != null) result.plant = plant;
     if (circuit != null) result.circuit = circuit;
     if (floorZone != null) result.floorZone = floorZone;
     if (comfortLoad != null) result.comfortLoad = comfortLoad;
+    if (electricityMeter != null) result.electricityMeter = electricityMeter;
     return result;
   }
 
@@ -1670,6 +1859,7 @@ class HeatingRecord extends $pb.GeneratedMessage {
     2: HeatingRecord_Record.circuit,
     3: HeatingRecord_Record.floorZone,
     4: HeatingRecord_Record.comfortLoad,
+    5: HeatingRecord_Record.electricityMeter,
     0: HeatingRecord_Record.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -1677,7 +1867,7 @@ class HeatingRecord extends $pb.GeneratedMessage {
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
       createEmptyInstance: create)
-    ..oo(0, [1, 2, 3, 4])
+    ..oo(0, [1, 2, 3, 4, 5])
     ..aOM<HeatingPlant>(1, _omitFieldNames ? '' : 'plant',
         subBuilder: HeatingPlant.create)
     ..aOM<HeatingCircuit>(2, _omitFieldNames ? '' : 'circuit',
@@ -1686,6 +1876,8 @@ class HeatingRecord extends $pb.GeneratedMessage {
         subBuilder: FloorZone.create)
     ..aOM<ComfortLoad>(4, _omitFieldNames ? '' : 'comfortLoad',
         subBuilder: ComfortLoad.create)
+    ..aOM<ElectricityMeter>(5, _omitFieldNames ? '' : 'electricityMeter',
+        subBuilder: ElectricityMeter.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1756,6 +1948,17 @@ class HeatingRecord extends $pb.GeneratedMessage {
   void clearComfortLoad() => $_clearField(4);
   @$pb.TagNumber(4)
   ComfortLoad ensureComfortLoad() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  ElectricityMeter get electricityMeter => $_getN(4);
+  @$pb.TagNumber(5)
+  set electricityMeter(ElectricityMeter value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasElectricityMeter() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearElectricityMeter() => $_clearField(5);
+  @$pb.TagNumber(5)
+  ElectricityMeter ensureElectricityMeter() => $_ensure(4);
 }
 
 /// One change of a price rule's mode on a plant (PRICE RULES, WHO SWITCHES THEM); as
@@ -6638,6 +6841,516 @@ class HeatCurveRoomTargetSuggestion extends $pb.GeneratedMessage {
   $core.bool hasDeclined() => $_has(7);
   @$pb.TagNumber(8)
   void clearDeclined() => $_clearField(8);
+}
+
+/// One phase of a meter (ElectricityMeter.phase_endpoint_ids) in one sample. Every figure is
+/// optional: absent means the meter sent nothing for it, never zero; 0 is a measured zero.
+class ElectricityPhase extends $pb.GeneratedMessage {
+  factory ElectricityPhase({
+    $core.int? phase,
+    $fixnum.Int64? powerMw,
+    $fixnum.Int64? voltageMeanMv,
+    $fixnum.Int64? voltageMinMv,
+    $fixnum.Int64? voltageMaxMv,
+    $fixnum.Int64? currentMeanMa,
+    $fixnum.Int64? currentMinMa,
+    $fixnum.Int64? currentMaxMa,
+  }) {
+    final result = create();
+    if (phase != null) result.phase = phase;
+    if (powerMw != null) result.powerMw = powerMw;
+    if (voltageMeanMv != null) result.voltageMeanMv = voltageMeanMv;
+    if (voltageMinMv != null) result.voltageMinMv = voltageMinMv;
+    if (voltageMaxMv != null) result.voltageMaxMv = voltageMaxMv;
+    if (currentMeanMa != null) result.currentMeanMa = currentMeanMa;
+    if (currentMinMa != null) result.currentMinMa = currentMinMa;
+    if (currentMaxMa != null) result.currentMaxMa = currentMaxMa;
+    return result;
+  }
+
+  ElectricityPhase._();
+
+  factory ElectricityPhase.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ElectricityPhase.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ElectricityPhase',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..a<$core.int>(1, _omitFieldNames ? '' : 'phase', $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(2, _omitFieldNames ? '' : 'powerMw', $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        3, _omitFieldNames ? '' : 'voltageMeanMv', $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        4, _omitFieldNames ? '' : 'voltageMinMv', $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        5, _omitFieldNames ? '' : 'voltageMaxMv', $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        6, _omitFieldNames ? '' : 'currentMeanMa', $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        7, _omitFieldNames ? '' : 'currentMinMa', $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        8, _omitFieldNames ? '' : 'currentMaxMa', $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ElectricityPhase clone() => ElectricityPhase()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ElectricityPhase copyWith(void Function(ElectricityPhase) updates) =>
+      super.copyWith((message) => updates(message as ElectricityPhase))
+          as ElectricityPhase;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ElectricityPhase create() => ElectricityPhase._();
+  @$core.override
+  ElectricityPhase createEmptyInstance() => create();
+  static $pb.PbList<ElectricityPhase> createRepeated() =>
+      $pb.PbList<ElectricityPhase>();
+  @$core.pragma('dart2js:noInline')
+  static ElectricityPhase getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ElectricityPhase>(create);
+  static ElectricityPhase? _defaultInstance;
+
+  /// 1, 2 or 3: L1, L2, L3.
+  @$pb.TagNumber(1)
+  $core.int get phase => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set phase($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPhase() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPhase() => $_clearField(1);
+
+  /// RAW only: the phase's active power as read, in milliwatts, negative on export.
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get powerMw => $_getI64(1);
+  @$pb.TagNumber(2)
+  set powerMw($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPowerMw() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPowerMw() => $_clearField(2);
+
+  /// QUARTER_HOUR only: the mean, lowest and highest of the phase's voltage readings in the
+  /// bucket, in millivolts.
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get voltageMeanMv => $_getI64(2);
+  @$pb.TagNumber(3)
+  set voltageMeanMv($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasVoltageMeanMv() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearVoltageMeanMv() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get voltageMinMv => $_getI64(3);
+  @$pb.TagNumber(4)
+  set voltageMinMv($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasVoltageMinMv() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearVoltageMinMv() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get voltageMaxMv => $_getI64(4);
+  @$pb.TagNumber(5)
+  set voltageMaxMv($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasVoltageMaxMv() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearVoltageMaxMv() => $_clearField(5);
+
+  /// QUARTER_HOUR only: the mean, lowest and highest of the phase's current readings in the
+  /// bucket, in milliamps, negative on export. A reader that reports the peak current over its
+  /// own period gives the spread of those peaks: what the main fuse saw.
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get currentMeanMa => $_getI64(5);
+  @$pb.TagNumber(6)
+  set currentMeanMa($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasCurrentMeanMa() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearCurrentMeanMa() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get currentMinMa => $_getI64(6);
+  @$pb.TagNumber(7)
+  set currentMinMa($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasCurrentMinMa() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearCurrentMinMa() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $fixnum.Int64 get currentMaxMa => $_getI64(7);
+  @$pb.TagNumber(8)
+  set currentMaxMa($fixnum.Int64 value) => $_setInt64(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasCurrentMaxMa() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearCurrentMaxMa() => $_clearField(8);
+}
+
+/// One reading (RAW), or one bucket, of a space's electricity. Every figure is optional: absent
+/// means the meter sent nothing for it, never zero; 0 is a measured zero. Integers in Matter's
+/// units (device.v1.EnergySensorProperties).
+class ElectricitySample extends $pb.GeneratedMessage {
+  factory ElectricitySample({
+    $3.Timestamp? at,
+    $fixnum.Int64? importedMwh,
+    $fixnum.Int64? exportedMwh,
+    $core.int? counterSegment,
+    $fixnum.Int64? importedEnergyMwh,
+    $fixnum.Int64? exportedEnergyMwh,
+    $fixnum.Int64? powerMw,
+    $fixnum.Int64? powerMaxMw,
+    $core.Iterable<ElectricityPhase>? phases,
+  }) {
+    final result = create();
+    if (at != null) result.at = at;
+    if (importedMwh != null) result.importedMwh = importedMwh;
+    if (exportedMwh != null) result.exportedMwh = exportedMwh;
+    if (counterSegment != null) result.counterSegment = counterSegment;
+    if (importedEnergyMwh != null) result.importedEnergyMwh = importedEnergyMwh;
+    if (exportedEnergyMwh != null) result.exportedEnergyMwh = exportedEnergyMwh;
+    if (powerMw != null) result.powerMw = powerMw;
+    if (powerMaxMw != null) result.powerMaxMw = powerMaxMw;
+    if (phases != null) result.phases.addAll(phases);
+    return result;
+  }
+
+  ElectricitySample._();
+
+  factory ElectricitySample.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ElectricitySample.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ElectricitySample',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..aOM<$3.Timestamp>(1, _omitFieldNames ? '' : 'at',
+        subBuilder: $3.Timestamp.create)
+    ..a<$fixnum.Int64>(
+        2, _omitFieldNames ? '' : 'importedMwh', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        3, _omitFieldNames ? '' : 'exportedMwh', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$core.int>(
+        4, _omitFieldNames ? '' : 'counterSegment', $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(
+        5, _omitFieldNames ? '' : 'importedEnergyMwh', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        6, _omitFieldNames ? '' : 'exportedEnergyMwh', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(7, _omitFieldNames ? '' : 'powerMw', $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        8, _omitFieldNames ? '' : 'powerMaxMw', $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..pc<ElectricityPhase>(
+        9, _omitFieldNames ? '' : 'phases', $pb.PbFieldType.PM,
+        subBuilder: ElectricityPhase.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ElectricitySample clone() => ElectricitySample()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ElectricitySample copyWith(void Function(ElectricitySample) updates) =>
+      super.copyWith((message) => updates(message as ElectricitySample))
+          as ElectricitySample;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ElectricitySample create() => ElectricitySample._();
+  @$core.override
+  ElectricitySample createEmptyInstance() => create();
+  static $pb.PbList<ElectricitySample> createRepeated() =>
+      $pb.PbList<ElectricitySample>();
+  @$core.pragma('dart2js:noInline')
+  static ElectricitySample getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ElectricitySample>(create);
+  static ElectricitySample? _defaultInstance;
+
+  /// RAW: the time of the reading. A bucket: its start.
+  @$pb.TagNumber(1)
+  $3.Timestamp get at => $_getN(0);
+  @$pb.TagNumber(1)
+  set at($3.Timestamp value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasAt() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearAt() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $3.Timestamp ensureAt() => $_ensure(0);
+
+  /// The energy counters, imported and exported, in milliwatt-hours: RAW, as read; a bucket, as
+  /// last read in it, so energy over any range is the difference of two of them within one
+  /// segment (counter_segment).
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get importedMwh => $_getI64(1);
+  @$pb.TagNumber(2)
+  set importedMwh($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasImportedMwh() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearImportedMwh() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get exportedMwh => $_getI64(2);
+  @$pb.TagNumber(3)
+  set exportedMwh($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasExportedMwh() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearExportedMwh() => $_clearField(3);
+
+  /// Which run of the counters the figures above belong to. A new run begins when a counter
+  /// reads lower than the reading before it (the meter replaced or reset), and when the meter
+  /// bound to the space is changed to another device or endpoint. Counters of two runs are
+  /// never subtracted. Opaque: only equality means anything.
+  @$pb.TagNumber(4)
+  $core.int get counterSegment => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set counterSegment($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasCounterSegment() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearCounterSegment() => $_clearField(4);
+
+  /// The energy imported and exported in this sample, in milliwatt-hours: the rise of each
+  /// counter in the same segment, never negative. RAW: since the RAW sample before it; a bucket:
+  /// since the last reading before the bucket, over every reading in it. The rise over a gap in
+  /// the readings counts in the sample that ends the gap. Absent where the counter was not read,
+  /// or no reading before it in the same segment is known.
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get importedEnergyMwh => $_getI64(4);
+  @$pb.TagNumber(5)
+  set importedEnergyMwh($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasImportedEnergyMwh() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearImportedEnergyMwh() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get exportedEnergyMwh => $_getI64(5);
+  @$pb.TagNumber(6)
+  set exportedEnergyMwh($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasExportedEnergyMwh() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearExportedEnergyMwh() => $_clearField(6);
+
+  /// The meter's total active power in milliwatts, negative on export: RAW, as read; a bucket,
+  /// the mean of its readings, and for an hour the mean of its quarter hours' means.
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get powerMw => $_getI64(6);
+  @$pb.TagNumber(7)
+  set powerMw($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasPowerMw() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearPowerMw() => $_clearField(7);
+
+  /// A bucket only: the highest power read in it. An hour: the highest of its quarter hours'.
+  @$pb.TagNumber(8)
+  $fixnum.Int64 get powerMaxMw => $_getI64(7);
+  @$pb.TagNumber(8)
+  set powerMaxMw($fixnum.Int64 value) => $_setInt64(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasPowerMaxMw() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearPowerMaxMw() => $_clearField(8);
+
+  /// Per phase, for a meter that names its phases: RAW, each phase's power; QUARTER_HOUR, each
+  /// phase's voltage and current. Empty for an hour. A phase the meter sent nothing for in the
+  /// sample is left out.
+  @$pb.TagNumber(9)
+  $pb.PbList<ElectricityPhase> get phases => $_getList(8);
+}
+
+/// A space's electricity at one resolution, in reply to webrtc.v1.GetSpaceElectricity, read as
+/// climate.v1.RoomHistory is: the same half-open range, kept_from, covered_from and covered_to,
+/// and the same cap of 768 samples and paging.
+///
+/// RECORDING. The gateway keeps the readings of the meter bound to the space (ElectricityMeter)
+/// while it is bound: one RAW sample per reading, at the reading's time
+/// (device.v1.PropertyUpdate.timestamp), never later than when the gateway heard it. At most one
+/// a minute: a reading less than a minute after the last kept is counted in its quarter hour but
+/// not kept RAW, whatever rate the reader reports at. Quarter hours are made from every reading
+/// as each closes; hours from the quarter hours.
+///
+/// KEPT. RAW for 13 months, quarter hours for 25 months, hours with no age limit (an hour is
+/// what a grid bills by). The same for every space, so it tells nothing of a space or of who may
+/// read it. No age limit is never an exemption from a wipe below.
+///
+/// WHOSE. Fixed when each sample is made, by whether its space was then a home: a home's samples
+/// are its household's, read by the home's residents only, from the start of their current
+/// residency. Not by an installer under a commissioning grant, not by service, not by the
+/// property owner or the gateway administrators who do not live there: a home's electricity
+/// shows when someone is at home. A building's or a common area's samples are read by the
+/// property owner and the gateway administrators. The gateway leaves out every sample the
+/// recipient may not read before it sends the answer.
+///
+/// WIPES. A home's samples, every resolution, are erased with its climate history: at the
+/// home's wipe (webrtc.v1 household.proto, WIPE), at its household's ClearClimateHistory, after
+/// which nothing from before the clear is kept or recorded, and at the gateway's wipe. A space
+/// that is deleted takes its samples with it. Changing or removing the meter keeps the samples
+/// made, which stay the space's.
+class SpaceElectricity extends $pb.GeneratedMessage {
+  factory SpaceElectricity({
+    $0.SpaceId? spaceId,
+    $3.Timestamp? keptFrom,
+    $core.Iterable<ElectricitySample>? samples,
+    ElectricityResolution? resolution,
+    $3.Timestamp? coveredFrom,
+    $3.Timestamp? coveredTo,
+  }) {
+    final result = create();
+    if (spaceId != null) result.spaceId = spaceId;
+    if (keptFrom != null) result.keptFrom = keptFrom;
+    if (samples != null) result.samples.addAll(samples);
+    if (resolution != null) result.resolution = resolution;
+    if (coveredFrom != null) result.coveredFrom = coveredFrom;
+    if (coveredTo != null) result.coveredTo = coveredTo;
+    return result;
+  }
+
+  SpaceElectricity._();
+
+  factory SpaceElectricity.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory SpaceElectricity.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SpaceElectricity',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..aOM<$0.SpaceId>(1, _omitFieldNames ? '' : 'spaceId',
+        subBuilder: $0.SpaceId.create)
+    ..aOM<$3.Timestamp>(2, _omitFieldNames ? '' : 'keptFrom',
+        subBuilder: $3.Timestamp.create)
+    ..pc<ElectricitySample>(
+        3, _omitFieldNames ? '' : 'samples', $pb.PbFieldType.PM,
+        subBuilder: ElectricitySample.create)
+    ..e<ElectricityResolution>(
+        4, _omitFieldNames ? '' : 'resolution', $pb.PbFieldType.OE,
+        defaultOrMaker:
+            ElectricityResolution.ELECTRICITY_RESOLUTION_UNSPECIFIED,
+        valueOf: ElectricityResolution.valueOf,
+        enumValues: ElectricityResolution.values)
+    ..aOM<$3.Timestamp>(5, _omitFieldNames ? '' : 'coveredFrom',
+        subBuilder: $3.Timestamp.create)
+    ..aOM<$3.Timestamp>(6, _omitFieldNames ? '' : 'coveredTo',
+        subBuilder: $3.Timestamp.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SpaceElectricity clone() => SpaceElectricity()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SpaceElectricity copyWith(void Function(SpaceElectricity) updates) =>
+      super.copyWith((message) => updates(message as SpaceElectricity))
+          as SpaceElectricity;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static SpaceElectricity create() => SpaceElectricity._();
+  @$core.override
+  SpaceElectricity createEmptyInstance() => create();
+  static $pb.PbList<SpaceElectricity> createRepeated() =>
+      $pb.PbList<SpaceElectricity>();
+  @$core.pragma('dart2js:noInline')
+  static SpaceElectricity getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SpaceElectricity>(create);
+  static SpaceElectricity? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.SpaceId get spaceId => $_getN(0);
+  @$pb.TagNumber(1)
+  set spaceId($0.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSpaceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSpaceId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.SpaceId ensureSpaceId() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $3.Timestamp get keptFrom => $_getN(1);
+  @$pb.TagNumber(2)
+  set keptFrom($3.Timestamp value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasKeptFrom() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearKeptFrom() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $3.Timestamp ensureKeptFrom() => $_ensure(1);
+
+  /// Within [covered_from, covered_to), in order of `at`.
+  @$pb.TagNumber(3)
+  $pb.PbList<ElectricitySample> get samples => $_getList(2);
+
+  /// RAW, QUARTER_HOUR or HOUR. An app labels and plots them by this, never by the resolution it
+  /// asked for.
+  @$pb.TagNumber(4)
+  ElectricityResolution get resolution => $_getN(3);
+  @$pb.TagNumber(4)
+  set resolution(ElectricityResolution value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasResolution() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearResolution() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $3.Timestamp get coveredFrom => $_getN(4);
+  @$pb.TagNumber(5)
+  set coveredFrom($3.Timestamp value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasCoveredFrom() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearCoveredFrom() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $3.Timestamp ensureCoveredFrom() => $_ensure(4);
+
+  @$pb.TagNumber(6)
+  $3.Timestamp get coveredTo => $_getN(5);
+  @$pb.TagNumber(6)
+  set coveredTo($3.Timestamp value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasCoveredTo() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearCoveredTo() => $_clearField(6);
+  @$pb.TagNumber(6)
+  $3.Timestamp ensureCoveredTo() => $_ensure(5);
 }
 
 const $core.bool _omitFieldNames =

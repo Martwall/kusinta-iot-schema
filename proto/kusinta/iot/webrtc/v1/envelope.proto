@@ -206,7 +206,7 @@ message ManagementResult {
     PromotionRequests promotion_requests = 14; // list_promotion_requests
     kusinta.iot.heating.v1.HeatingLayout heating_layout = 15; // list_heating
     // put_heating_plant, put_heating_circuit, put_floor_zone, put_comfort_load,
-    // set_comfort_windows, set_price_rule_mode
+    // put_electricity_meter, set_comfort_windows, set_price_rule_mode
     kusinta.iot.heating.v1.HeatingRecord heating_record = 16;
     // request_account_link_nonce
     kusinta.iot.accountlink.v1.AccountLinkNonce account_link_nonce = 17;
@@ -243,6 +243,8 @@ message ManagementResult {
     BuildingRoomLimits building_room_limits = 38;
     // get_room_reason_summary
     kusinta.iot.climate.v1.RoomReasonSummary room_reason_summary = 39;
+    // get_space_electricity
+    kusinta.iot.heating.v1.SpaceElectricity space_electricity = 40;
   }
 }
 

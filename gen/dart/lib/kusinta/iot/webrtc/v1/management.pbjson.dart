@@ -1861,6 +1861,73 @@ final $typed_data.Uint8List putComfortLoadDescriptor = $convert.base64Decode(
     'Cg5QdXRDb21mb3J0TG9hZBJGCgxjb21mb3J0X2xvYWQYASABKAsyIy5rdXNpbnRhLmlvdC5oZW'
     'F0aW5nLnYxLkNvbWZvcnRMb2FkUgtjb21mb3J0TG9hZA==');
 
+@$core.Deprecated('Use putElectricityMeterDescriptor instead')
+const PutElectricityMeter$json = {
+  '1': 'PutElectricityMeter',
+  '2': [
+    {
+      '1': 'meter',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.ElectricityMeter',
+      '10': 'meter'
+    },
+  ],
+};
+
+/// Descriptor for `PutElectricityMeter`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List putElectricityMeterDescriptor = $convert.base64Decode(
+    'ChNQdXRFbGVjdHJpY2l0eU1ldGVyEj4KBW1ldGVyGAEgASgLMigua3VzaW50YS5pb3QuaGVhdG'
+    'luZy52MS5FbGVjdHJpY2l0eU1ldGVyUgVtZXRlcg==');
+
+@$core.Deprecated('Use getSpaceElectricityDescriptor instead')
+const GetSpaceElectricity$json = {
+  '1': 'GetSpaceElectricity',
+  '2': [
+    {
+      '1': 'space_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'spaceId'
+    },
+    {
+      '1': 'from_time',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'fromTime'
+    },
+    {
+      '1': 'to_time',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'toTime'
+    },
+    {
+      '1': 'resolution',
+      '3': 4,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.heating.v1.ElectricityResolution',
+      '10': 'resolution'
+    },
+  ],
+};
+
+/// Descriptor for `GetSpaceElectricity`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getSpaceElectricityDescriptor = $convert.base64Decode(
+    'ChNHZXRTcGFjZUVsZWN0cmljaXR5EjsKCHNwYWNlX2lkGAEgASgLMiAua3VzaW50YS5pb3QuaW'
+    'RlbnRpdHkudjEuU3BhY2VJZFIHc3BhY2VJZBI3Cglmcm9tX3RpbWUYAiABKAsyGi5nb29nbGUu'
+    'cHJvdG9idWYuVGltZXN0YW1wUghmcm9tVGltZRIzCgd0b190aW1lGAMgASgLMhouZ29vZ2xlLn'
+    'Byb3RvYnVmLlRpbWVzdGFtcFIGdG9UaW1lEk0KCnJlc29sdXRpb24YBCABKA4yLS5rdXNpbnRh'
+    'LmlvdC5oZWF0aW5nLnYxLkVsZWN0cmljaXR5UmVzb2x1dGlvblIKcmVzb2x1dGlvbg==');
+
 @$core.Deprecated('Use removeHeatingRecordDescriptor instead')
 const RemoveHeatingRecord$json = {
   '1': 'RemoveHeatingRecord',
@@ -3467,6 +3534,24 @@ const ManagementRequest$json = {
       '9': 0,
       '10': 'getRoomReasonSummary'
     },
+    {
+      '1': 'put_electricity_meter',
+      '3': 96,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.PutElectricityMeter',
+      '9': 0,
+      '10': 'putElectricityMeter'
+    },
+    {
+      '1': 'get_space_electricity',
+      '3': 97,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.GetSpaceElectricity',
+      '9': 0,
+      '10': 'getSpaceElectricity'
+    },
   ],
   '8': [
     {'1': 'request'},
@@ -3635,4 +3720,7 @@ final $typed_data.Uint8List managementRequestDescriptor = $convert.base64Decode(
     'IsLmt1c2ludGEuaW90LndlYnJ0Yy52MS5TZXRCdWlsZGluZ1Jvb21MaW1pdHNIAFIVc2V0QnVp'
     'bGRpbmdSb29tTGltaXRzEmQKF2dldF9yb29tX3JlYXNvbl9zdW1tYXJ5GF8gASgLMisua3VzaW'
     '50YS5pb3Qud2VicnRjLnYxLkdldFJvb21SZWFzb25TdW1tYXJ5SABSFGdldFJvb21SZWFzb25T'
-    'dW1tYXJ5QgkKB3JlcXVlc3Q=');
+    'dW1tYXJ5EmAKFXB1dF9lbGVjdHJpY2l0eV9tZXRlchhgIAEoCzIqLmt1c2ludGEuaW90LndlYn'
+    'J0Yy52MS5QdXRFbGVjdHJpY2l0eU1ldGVySABSE3B1dEVsZWN0cmljaXR5TWV0ZXISYAoVZ2V0'
+    'X3NwYWNlX2VsZWN0cmljaXR5GGEgASgLMioua3VzaW50YS5pb3Qud2VicnRjLnYxLkdldFNwYW'
+    'NlRWxlY3RyaWNpdHlIAFITZ2V0U3BhY2VFbGVjdHJpY2l0eUIJCgdyZXF1ZXN0');

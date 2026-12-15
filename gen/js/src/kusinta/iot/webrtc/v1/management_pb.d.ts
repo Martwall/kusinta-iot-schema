@@ -16,7 +16,7 @@ import type { ExchangeRate, ForecastCell, PriceInterval } from "../../planning/v
 import type { CancelHouseholdHandover, ClearClimateHistory, ConfirmHouseholdHandover, DemoteHouseholdAdmin, ExportHouseholdData, ListHouseholdHandovers, SetHomeName, StaffAppointment, StartHouseholdHandover } from "./household_pb.js";
 import type { BindingRef, CommissioningFact, CommissioningGrantRecord, HouseTemplate, TestKind, TestState } from "../../commissioning/v1/commissioning_pb.js";
 import type { ServiceSignal } from "../../access/v1/acl_pb.js";
-import type { ComfortLoad, ComfortWindow, EnergyPricePayer, FloorZone, HeatCurveApplyMode, HeatCurveAutomaticSavings, HeatCurveUpdateMode, HeatingCircuit, HeatingPlant, PriceRule, PriceRuleMode } from "../../heating/v1/heating_pb.js";
+import type { ComfortLoad, ComfortWindow, ElectricityMeter, ElectricityResolution, EnergyPricePayer, FloorZone, HeatCurveApplyMode, HeatCurveAutomaticSavings, HeatCurveUpdateMode, HeatingCircuit, HeatingPlant, PriceRule, PriceRuleMode } from "../../heating/v1/heating_pb.js";
 import type { LinkedService } from "../../accountlink/v1/account_link_pb.js";
 import type { ApproveJoinRequest, CreateInvite, DenyJoinRequest, ListSpaceInvites, MarkInviteEmailSent, ResendInvite, RevokeInvite } from "./invite_pb.js";
 import type { AnswerPromotion, ListGatewayMembers, ListPromotionRequests, RemoveFromGateway, RequestPromotion, SetAccessUntil, SetMemberRole, SetOwnerOrganisation } from "./members_pb.js";
@@ -2336,6 +2336,10 @@ export declare const ListHeatingSchema: GenMessage<ListHeating>;
  *   "OUTPUT_NOT_LEASED"     an output whose write its producer does not state as leased.
  *   "REST_STATE"            an output whose lapse value, read through closed_value, does not
  *                           leave the contact where its role rests.
+ *   "METER_BOUND_TWICE"     a meter endpoint that would be both a plant's meter and named by a
+ *                           space's meter, or named by two spaces' meters (heating.v1
+ *                           ELECTRICITY METERS).
+ *   "SPACE_METERED"         a space's second meter (PutElectricityMeter).
  *   "TEST_RUNNING"          a put that would change what a running commissioning test drives
  *                           or judges: an output binding of a record whose output it drives,
  *                           or a floor zone's rooms, control room or circuit while a test runs
@@ -2345,7 +2349,7 @@ export declare const ListHeatingSchema: GenMessage<ListHeating>;
  *
  * A refusal about one binding names it in metadata "field", by its proto field name:
  * "sg_ready_block", "sg_ready_boost", "add_on_heater_block", "hot_water_block",
- * "curve_adjustment", "meter", "output", "supply_probe", "return_probe".
+ * "curve_adjustment", "meter", "output", "supply_probe", "return_probe", "phase_endpoint_ids".
  *
  * A device or room the caller cannot reach, a parent it may not use (see heating.v1) and an
  * id that does not exist are all refused as NOT_ENTITLED with the same metadata, so no answer
@@ -2435,6 +2439,72 @@ export declare type PutComfortLoad = Message<"kusinta.iot.webrtc.v1.PutComfortLo
  * Use `create(PutComfortLoadSchema)` to create a new message.
  */
 export declare const PutComfortLoadSchema: GenMessage<PutComfortLoad>;
+
+/**
+ * Creates a space's electricity meter (empty meter_id) or replaces one; as PutHeatingPlant, and
+ * as heating.v1 ELECTRICITY METERS says. Refused as INVALID_REQUEST with metadata "reason"
+ * "METER_SPACE" for a space that is not an apartment, a top-level space or a common area,
+ * "NO_ENDPOINT" for endpoint_id 0, and "PHASES" for a list of phases it does not allow. A
+ * replacement may name another space, device or endpoint: the readings kept stay with the space
+ * they were kept for (heating.v1.SpaceElectricity).
+ *
+ * @generated from message kusinta.iot.webrtc.v1.PutElectricityMeter
+ */
+export declare type PutElectricityMeter = Message<"kusinta.iot.webrtc.v1.PutElectricityMeter"> & {
+  /**
+   * @generated from field: kusinta.iot.heating.v1.ElectricityMeter meter = 1;
+   */
+  meter?: ElectricityMeter | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.PutElectricityMeter.
+ * Use `create(PutElectricityMeterSchema)` to create a new message.
+ */
+export declare const PutElectricityMeterSchema: GenMessage<PutElectricityMeter>;
+
+/**
+ * Reads a space's electricity at one resolution, answered with a heating.v1.SpaceElectricity.
+ * The range, clamping and paging are GetRoomHistory's. Unset resolution, and one the gateway does
+ * not give, it chooses as GetRoomHistory says among QUARTER_HOUR and HOUR alone: RAW is given
+ * only when asked for.
+ *
+ * Who is given it is as heating.v1.SpaceElectricity (WHOSE) says, by what the space is now: a
+ * home's to its residents only, from the start of their current residency; a building's or a
+ * common area's to the property owner and the gateway administrators. Anyone else, a space that is
+ * none of these, and a space that does not exist are all refused as NOT_ENTITLED with the same
+ * metadata. Whoever may read it is answered whether or not a meter is bound, with no samples where
+ * none is kept, and is still answered for what was kept after its meter is removed.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.GetSpaceElectricity
+ */
+export declare type GetSpaceElectricity = Message<"kusinta.iot.webrtc.v1.GetSpaceElectricity"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId space_id = 1;
+   */
+  spaceId?: SpaceId | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp from_time = 2;
+   */
+  fromTime?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp to_time = 3;
+   */
+  toTime?: Timestamp | undefined;
+
+  /**
+   * @generated from field: kusinta.iot.heating.v1.ElectricityResolution resolution = 4;
+   */
+  resolution: ElectricityResolution;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.GetSpaceElectricity.
+ * Use `create(GetSpaceElectricitySchema)` to create a new message.
+ */
+export declare const GetSpaceElectricitySchema: GenMessage<GetSpaceElectricity>;
 
 /**
  * Removes a heating record by its id, naming the revision it removes. Refused as
@@ -4220,6 +4290,20 @@ export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.Managemen
      */
     value: GetRoomReasonSummary;
     case: "getRoomReasonSummary";
+  } | {
+    /**
+     * A space's electricity meter and its readings; see heating.v1 ELECTRICITY METERS.
+     *
+     * @generated from field: kusinta.iot.webrtc.v1.PutElectricityMeter put_electricity_meter = 96;
+     */
+    value: PutElectricityMeter;
+    case: "putElectricityMeter";
+  } | {
+    /**
+     * @generated from field: kusinta.iot.webrtc.v1.GetSpaceElectricity get_space_electricity = 97;
+     */
+    value: GetSpaceElectricity;
+    case: "getSpaceElectricity";
   } | { case: undefined; value?: undefined };
 };
 

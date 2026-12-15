@@ -647,6 +647,15 @@ const ManagementResult$json = {
       '9': 0,
       '10': 'roomReasonSummary'
     },
+    {
+      '1': 'space_electricity',
+      '3': 40,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.SpaceElectricity',
+      '9': 0,
+      '10': 'spaceElectricity'
+    },
   ],
   '8': [
     {'1': 'result'},
@@ -713,7 +722,9 @@ final $typed_data.Uint8List managementResultDescriptor = $convert.base64Decode(
     'Jwcm92aXNpb25lZERldmljZXMSXQoUYnVpbGRpbmdfcm9vbV9saW1pdHMYJiABKAsyKS5rdXNp'
     'bnRhLmlvdC53ZWJydGMudjEuQnVpbGRpbmdSb29tTGltaXRzSABSEmJ1aWxkaW5nUm9vbUxpbW'
     'l0cxJbChNyb29tX3JlYXNvbl9zdW1tYXJ5GCcgASgLMikua3VzaW50YS5pb3QuY2xpbWF0ZS52'
-    'MS5Sb29tUmVhc29uU3VtbWFyeUgAUhFyb29tUmVhc29uU3VtbWFyeUIICgZyZXN1bHQ=');
+    'MS5Sb29tUmVhc29uU3VtbWFyeUgAUhFyb29tUmVhc29uU3VtbWFyeRJXChFzcGFjZV9lbGVjdH'
+    'JpY2l0eRgoIAEoCzIoLmt1c2ludGEuaW90LmhlYXRpbmcudjEuU3BhY2VFbGVjdHJpY2l0eUgA'
+    'UhBzcGFjZUVsZWN0cmljaXR5QggKBnJlc3VsdA==');
 
 @$core.Deprecated('Use startPairingDescriptor instead')
 const StartPairing$json = {
