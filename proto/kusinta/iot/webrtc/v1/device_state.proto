@@ -91,8 +91,8 @@ message ServiceStatus {
 
   // The maker's own words for the error a device reports now, where its connector states them
   // (device.v1.HeatSourceReadings.alarm_header and alarm_description), as a fault is given
-  // (access.v1.SERVICE_SIGNAL_FAULT): so that whoever services the device knows what is wrong
-  // before arriving. In the maker's words and the language its connector asked for; a client
+  // (access.v1.SERVICE_SIGNAL_FAULT): to service, as access.v1 relation SERVICE sees a home: the
+  // property owner, its administrators and technicians. In the maker's words and the language its connector asked for; a client
   // shows it as given and never parses it. Absent when faults holds no
   // SERVICE_FAULT_ERROR, or the device states no text for it. The gateway adds no code or
   // reading to it, but the maker's text may itself name one, such as an alarm number or a
