@@ -1736,6 +1736,21 @@ export declare type HeatCurveBand = Message<"kusinta.iot.heating.v1.HeatCurveBan
    * @generated from field: kusinta.iot.heating.v1.HeatCurveAddOnChange add_on_change = 11;
    */
   addOnChange?: HeatCurveAddOnChange | undefined;
+
+  /**
+   * Of add_on_heat_wh, the add-on heat in the band's quarter hours that the gateway marked as
+   * hot-water charges, in watt-hours: a time attribution, saying when the add-on ran, not how
+   * much of its heat went into the hot water. A marked quarter hour counts whole, so add-on heat
+   * that served space heating in it is included, and a charge the gateway did not mark counts in
+   * the rest of add_on_heat_wh: no bound is claimed either way. Which quarter hours are marked is
+   * the gateway's judgement, and may differ from those left out of the supplies. Given as
+   * add_on_heat_wh is (WHO SEES IT). Unset where add_on_heat_wh is, where no charge can be marked
+   * (the heat source reports neither what it produces nor a hot-water temperature), and where
+   * figures are withheld.
+   *
+   * @generated from field: optional uint32 add_on_heat_wh_in_charges = 12;
+   */
+  addOnHeatWhInCharges?: number | undefined;
 };
 
 /**
@@ -1751,7 +1766,9 @@ export declare const HeatCurveBandSchema: GenMessage<HeatCurveBand>;
  * still (a change reverted); after, those counted on the curve in force now
  * (HeatCurveBand.quarters). The 24 hours after any change that moved the band count on neither
  * side. Quarter hours in which the heat source made hot water, a periodic increase included,
- * defrosted or drew heat back are left out of both sides.
+ * defrosted or drew heat back are left out of both sides, and so are those marked as hot-water
+ * charges (HeatCurveBand.add_on_heat_wh_in_charges): the add-on in a charge follows the hot water
+ * drawn, not the curve.
  *
  * @generated from message kusinta.iot.heating.v1.HeatCurveAddOnChange
  */

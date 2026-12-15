@@ -3725,6 +3725,7 @@ class HeatCurveBand extends $pb.GeneratedMessage {
     $3.Timestamp? judgedSince,
     $core.int? judgedDays,
     HeatCurveAddOnChange? addOnChange,
+    $core.int? addOnHeatWhInCharges,
   }) {
     final result = create();
     if (outdoorFromCentidegrees != null)
@@ -3743,6 +3744,8 @@ class HeatCurveBand extends $pb.GeneratedMessage {
     if (judgedSince != null) result.judgedSince = judgedSince;
     if (judgedDays != null) result.judgedDays = judgedDays;
     if (addOnChange != null) result.addOnChange = addOnChange;
+    if (addOnHeatWhInCharges != null)
+      result.addOnHeatWhInCharges = addOnHeatWhInCharges;
     return result;
   }
 
@@ -3779,6 +3782,8 @@ class HeatCurveBand extends $pb.GeneratedMessage {
     ..a<$core.int>(10, _omitFieldNames ? '' : 'judgedDays', $pb.PbFieldType.OU3)
     ..aOM<HeatCurveAddOnChange>(11, _omitFieldNames ? '' : 'addOnChange',
         subBuilder: HeatCurveAddOnChange.create)
+    ..a<$core.int>(
+        12, _omitFieldNames ? '' : 'addOnHeatWhInCharges', $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3941,6 +3946,24 @@ class HeatCurveBand extends $pb.GeneratedMessage {
   void clearAddOnChange() => $_clearField(11);
   @$pb.TagNumber(11)
   HeatCurveAddOnChange ensureAddOnChange() => $_ensure(10);
+
+  /// Of add_on_heat_wh, the add-on heat in the band's quarter hours that the gateway marked as
+  /// hot-water charges, in watt-hours: a time attribution, saying when the add-on ran, not how
+  /// much of its heat went into the hot water. A marked quarter hour counts whole, so add-on heat
+  /// that served space heating in it is included, and a charge the gateway did not mark counts in
+  /// the rest of add_on_heat_wh: no bound is claimed either way. Which quarter hours are marked is
+  /// the gateway's judgement, and may differ from those left out of the supplies. Given as
+  /// add_on_heat_wh is (WHO SEES IT). Unset where add_on_heat_wh is, where no charge can be marked
+  /// (the heat source reports neither what it produces nor a hot-water temperature), and where
+  /// figures are withheld.
+  @$pb.TagNumber(12)
+  $core.int get addOnHeatWhInCharges => $_getIZ(11);
+  @$pb.TagNumber(12)
+  set addOnHeatWhInCharges($core.int value) => $_setUnsignedInt32(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasAddOnHeatWhInCharges() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearAddOnHeatWhInCharges() => $_clearField(12);
 }
 
 /// The add-on heat in a band on each side of the last change that moved it
@@ -3949,7 +3972,9 @@ class HeatCurveBand extends $pb.GeneratedMessage {
 /// still (a change reverted); after, those counted on the curve in force now
 /// (HeatCurveBand.quarters). The 24 hours after any change that moved the band count on neither
 /// side. Quarter hours in which the heat source made hot water, a periodic increase included,
-/// defrosted or drew heat back are left out of both sides.
+/// defrosted or drew heat back are left out of both sides, and so are those marked as hot-water
+/// charges (HeatCurveBand.add_on_heat_wh_in_charges): the add-on in a charge follows the hot water
+/// drawn, not the curve.
 class HeatCurveAddOnChange extends $pb.GeneratedMessage {
   factory HeatCurveAddOnChange({
     $3.Timestamp? changedAt,

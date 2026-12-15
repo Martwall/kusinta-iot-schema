@@ -1874,6 +1874,15 @@ const HeatCurveBand$json = {
       '6': '.kusinta.iot.heating.v1.HeatCurveAddOnChange',
       '10': 'addOnChange'
     },
+    {
+      '1': 'add_on_heat_wh_in_charges',
+      '3': 12,
+      '4': 1,
+      '5': 13,
+      '9': 5,
+      '10': 'addOnHeatWhInCharges',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_calculated_supply_centidegrees'},
@@ -1881,6 +1890,7 @@ const HeatCurveBand$json = {
     {'1': '_add_on_heat_wh'},
     {'1': '_add_on_running_permille'},
     {'1': '_judged_since'},
+    {'1': '_add_on_heat_wh_in_charges'},
   ],
 };
 
@@ -1897,9 +1907,11 @@ final $typed_data.Uint8List heatCurveBandDescriptor = $convert.base64Decode(
     'dFIFbGltaXQSQgoManVkZ2VkX3NpbmNlGAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdG'
     'FtcEgEUgtqdWRnZWRTaW5jZYgBARIfCgtqdWRnZWRfZGF5cxgKIAEoDVIKanVkZ2VkRGF5cxJQ'
     'Cg1hZGRfb25fY2hhbmdlGAsgASgLMiwua3VzaW50YS5pb3QuaGVhdGluZy52MS5IZWF0Q3Vydm'
-    'VBZGRPbkNoYW5nZVILYWRkT25DaGFuZ2VCIQofX2NhbGN1bGF0ZWRfc3VwcGx5X2NlbnRpZGVn'
-    'cmVlc0IWChRfc3VwcGx5X2NlbnRpZGVncmVlc0IRCg9fYWRkX29uX2hlYXRfd2hCGgoYX2FkZF'
-    '9vbl9ydW5uaW5nX3Blcm1pbGxlQg8KDV9qdWRnZWRfc2luY2U=');
+    'VBZGRPbkNoYW5nZVILYWRkT25DaGFuZ2USPAoZYWRkX29uX2hlYXRfd2hfaW5fY2hhcmdlcxgM'
+    'IAEoDUgFUhRhZGRPbkhlYXRXaEluQ2hhcmdlc4gBAUIhCh9fY2FsY3VsYXRlZF9zdXBwbHlfY2'
+    'VudGlkZWdyZWVzQhYKFF9zdXBwbHlfY2VudGlkZWdyZWVzQhEKD19hZGRfb25faGVhdF93aEIa'
+    'ChhfYWRkX29uX3J1bm5pbmdfcGVybWlsbGVCDwoNX2p1ZGdlZF9zaW5jZUIcChpfYWRkX29uX2'
+    'hlYXRfd2hfaW5fY2hhcmdlcw==');
 
 @$core.Deprecated('Use heatCurveAddOnChangeDescriptor instead')
 const HeatCurveAddOnChange$json = {
