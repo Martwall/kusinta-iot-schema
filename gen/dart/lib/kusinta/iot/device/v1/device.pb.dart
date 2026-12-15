@@ -797,6 +797,7 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
     $core.bool? periodicIncreaseEnabled,
     $core.int? periodicIncreaseIntervalDays,
     $core.int? periodicIncreaseStopCentidegrees,
+    $core.int? addOnHeatMediumCentidegrees,
   }) {
     final result = create();
     if (outdoorCentidegrees != null)
@@ -870,6 +871,8 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
     if (periodicIncreaseStopCentidegrees != null)
       result.periodicIncreaseStopCentidegrees =
           periodicIncreaseStopCentidegrees;
+    if (addOnHeatMediumCentidegrees != null)
+      result.addOnHeatMediumCentidegrees = addOnHeatMediumCentidegrees;
     return result;
   }
 
@@ -977,6 +980,8 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
     ..a<$core.int>(
         37,
         _omitFieldNames ? '' : 'periodicIncreaseStopCentidegrees',
+        $pb.PbFieldType.OS3)
+    ..a<$core.int>(38, _omitFieldNames ? '' : 'addOnHeatMediumCentidegrees',
         $pb.PbFieldType.OS3)
     ..hasRequiredFields = false;
 
@@ -1452,6 +1457,25 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
   $core.bool hasPeriodicIncreaseStopCentidegrees() => $_has(36);
   @$pb.TagNumber(37)
   void clearPeriodicIncreaseStopCentidegrees() => $_clearField(37);
+
+  /// The heating medium where its internal electric add-on heat (add_on_heat_watts) sits, at
+  /// the heat source's own sensor there. What that is depends on how its hot-water tank is
+  /// built. In a tank-in-tank heat source, whose hot-water vessel stands inside a jacket of
+  /// heating medium that the add-on heats, it reads that jacket: during a hot-water charge it
+  /// rises above hot_water_charging_centidegrees, as heat flows from the jacket into the
+  /// vessel, and falls back after; between charges it can read well below it. In a heat source
+  /// whose tank is heated through a coil, or which heats a separate tank behind a switching
+  /// valve, the sensor sits elsewhere and reads otherwise: a consumer reads it with the tank's
+  /// construction, never alone. Absent for a heat source without such a sensor.
+  @$pb.TagNumber(38)
+  $core.int get addOnHeatMediumCentidegrees => $_getIZ(37);
+  @$pb.TagNumber(38)
+  set addOnHeatMediumCentidegrees($core.int value) =>
+      $_setSignedInt32(37, value);
+  @$pb.TagNumber(38)
+  $core.bool hasAddOnHeatMediumCentidegrees() => $_has(37);
+  @$pb.TagNumber(38)
+  void clearAddOnHeatMediumCentidegrees() => $_clearField(38);
 }
 
 /// What a device needs before it works as it should, as its connector judges it from the
