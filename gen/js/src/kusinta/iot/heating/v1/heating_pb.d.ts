@@ -710,6 +710,17 @@ export declare const ComfortWindowSchema: GenMessage<ComfortWindow>;
  * reach it. A caller who reaches a home as service is given none, and a request naming one is
  * refused as NOT_ENTITLED. Who is given its readings over time is narrower (SpaceElectricity).
  *
+ * HOMES INSIDE. A building's or a common area's meter may also measure homes: a building's main
+ * meter often counts its homes' electricity with its own, and in a building of few homes that
+ * shows a household's day as plainly as a home's own meter does. Whoever puts such a meter is
+ * asked whether it does (includes_homes), and the answer decides how finely its readings are
+ * given, over time and live (SpaceElectricity, HOMES INSIDE). Unanswered is read as yes, never
+ * as no. The answer is told to the residents of the building's homes (webrtc.v1
+ * PrivacyDisclosure.building_electricity), so a wrong "no" is seen by the people it would
+ * expose, and they can ask for it to be corrected. It is changed as the meter is, by a put
+ * naming the meter (webrtc.v1 PutElectricityMeter); a put that changes it alone begins no new
+ * run of the counters (ElectricitySample.counter_segment).
+ *
  * @generated from message kusinta.iot.heating.v1.ElectricityMeter
  */
 export declare type ElectricityMeter = Message<"kusinta.iot.heating.v1.ElectricityMeter"> & {
@@ -762,6 +773,16 @@ export declare type ElectricityMeter = Message<"kusinta.iot.heating.v1.Electrici
    * @generated from field: uint64 revision = 6;
    */
   revision: bigint;
+
+  /**
+   * Whether the meter also measures one or more homes (HOMES INSIDE): true, it does; false, it
+   * measures none; unset, not answered, which is read as true. For a building's or a common
+   * area's meter only: set on a home's meter, it is refused as INVALID_REQUEST
+   * "INCLUDES_HOMES", metadata "field" "includes_homes".
+   *
+   * @generated from field: optional bool includes_homes = 7;
+   */
+  includesHomes?: boolean | undefined;
 };
 
 /**
@@ -3168,14 +3189,15 @@ export declare type ElectricitySample = Message<"kusinta.iot.heating.v1.Electric
    * The meter's total active power in milliwatts, negative on export: RAW, as read; a quarter
    * hour, its readings' mean weighted by time, each reading counting from its time until the
    * next reading or the bucket's end, and the bucket's time before its first reading not
-   * counted; an hour, the mean of its quarter hours' means.
+   * counted; an hour, the mean of its quarter hours' means; a day, the mean of its hours' means.
    *
    * @generated from field: optional sint64 power_mw = 7;
    */
   powerMw?: bigint | undefined;
 
   /**
-   * A bucket only: the highest power read in it. An hour: the highest of its quarter hours'.
+   * A quarter hour or an hour only: the highest power read in it; an hour, the highest of its
+   * quarter hours'. Never for a day, which gives totals alone.
    *
    * @generated from field: optional sint64 power_max_mw = 8;
    */
@@ -3183,8 +3205,8 @@ export declare type ElectricitySample = Message<"kusinta.iot.heating.v1.Electric
 
   /**
    * Per phase, for a meter that names its phases: RAW, each phase's power; QUARTER_HOUR, each
-   * phase's voltage and current. Empty for an hour. A phase the meter sent nothing for in the
-   * sample is left out.
+   * phase's voltage and current. Empty for an hour and a day. A phase the meter sent nothing for
+   * in the sample is left out.
    *
    * @generated from field: repeated kusinta.iot.heating.v1.ElectricityPhase phases = 9;
    */
@@ -3255,9 +3277,32 @@ export declare const ElectricitySampleSchema: GenMessage<ElectricitySample>;
  * a commissioning grant, not by service, not by the property owner or the gateway
  * administrators who do not live there: a home's electricity shows when someone is at home. A
  * building's or a common area's samples are read by the property owner and the gateway
- * administrators who reach the space. An hour, or a quarter hour, that begins before the start
- * of what the recipient may read is left out, never trimmed; so is a RAW sample before it. The
- * gateway leaves out every sample the recipient may not read before it sends the answer.
+ * administrators who reach the space, as finely as HOMES INSIDE allows. A day, an hour, or a
+ * quarter hour, that begins before the start of what the recipient may read is left out, never
+ * trimmed; so is a RAW sample before it. The gateway leaves out every sample the recipient may
+ * not read before it sends the answer.
+ *
+ * HOMES INSIDE. A building's or a common area's samples are given more coarsely while its meter
+ * may measure homes (ElectricityMeter.includes_homes true, or unanswered), by how many homes
+ * the building it lies in holds when it is read:
+ *   * fewer than 3 homes: DAY alone;
+ *   * 3 homes or more: HOUR at the finest, never QUARTER_HOUR or RAW.
+ * A meter answered false, and a building that holds no home, are given at every resolution. A
+ * request for a resolution finer than allowed is answered at the finest allowed, and
+ * SpaceElectricity.resolution says which; the gateway chooses among those allowed alone.
+ *
+ * The answer and the count as they stand when the samples are read rule all of them, those made
+ * before either changed included: an answer changed to false gives the samples kept from before
+ * it at every resolution, and one changed back takes that away again. Nothing is kept more
+ * coarsely than it was recorded, so a corrected answer loses nothing. A space with no meter
+ * bound, its samples kept from a meter since removed, is read as unanswered.
+ *
+ * The same holds live: while a space's samples are given coarsely, its meter's live power,
+ * energy and current (device.v1 properties of endpoint_id and of each of phase_endpoint_ids:
+ * active power, the energy counters, active current) are given to no one, in the device's
+ * state as read and in its property reports as they come. Its other properties, whether it is
+ * reachable and its status are given as any device's in its place. A meter answered false,
+ * and a home's meter, are given live as any device's.
  *
  * WIPES. A home's samples, every resolution, are erased with its climate history: at the
  * home's wipe (webrtc.v1 household.proto, WIPE), at its household's ClearClimateHistory, after
@@ -4505,6 +4550,16 @@ export enum ElectricityResolution {
    * @generated from enum value: ELECTRICITY_RESOLUTION_HOUR = 3;
    */
   HOUR = 3,
+
+  /**
+   * Day buckets: the building's local date (space.v1.Space.time_zone), from local midnight to
+   * the next, so 23 or 25 hours on a day the clocks change; while the building's time zone is
+   * not known, the UTC date. Each is made of the hours that begin in it, once every one of them
+   * is made, and so never given before the day ends. Kept as long as its hours are.
+   *
+   * @generated from enum value: ELECTRICITY_RESOLUTION_DAY = 4;
+   */
+  DAY = 4,
 }
 
 /**

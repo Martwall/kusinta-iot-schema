@@ -1068,16 +1068,25 @@ class ElectricityResolution extends $pb.ProtobufEnum {
       ElectricityResolution._(
           3, _omitEnumNames ? '' : 'ELECTRICITY_RESOLUTION_HOUR');
 
+  /// Day buckets: the building's local date (space.v1.Space.time_zone), from local midnight to
+  /// the next, so 23 or 25 hours on a day the clocks change; while the building's time zone is
+  /// not known, the UTC date. Each is made of the hours that begin in it, once every one of them
+  /// is made, and so never given before the day ends. Kept as long as its hours are.
+  static const ElectricityResolution ELECTRICITY_RESOLUTION_DAY =
+      ElectricityResolution._(
+          4, _omitEnumNames ? '' : 'ELECTRICITY_RESOLUTION_DAY');
+
   static const $core.List<ElectricityResolution> values =
       <ElectricityResolution>[
     ELECTRICITY_RESOLUTION_UNSPECIFIED,
     ELECTRICITY_RESOLUTION_RAW,
     ELECTRICITY_RESOLUTION_QUARTER_HOUR,
     ELECTRICITY_RESOLUTION_HOUR,
+    ELECTRICITY_RESOLUTION_DAY,
   ];
 
   static final $core.List<ElectricityResolution?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 3);
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
   static ElectricityResolution? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

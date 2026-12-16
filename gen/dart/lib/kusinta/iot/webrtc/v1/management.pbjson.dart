@@ -1624,6 +1624,14 @@ const PrivacyDisclosure$json = {
       '6': '.kusinta.iot.commissioning.v1.CommissioningGrantRecord',
       '10': 'commissioningGrants'
     },
+    {
+      '1': 'building_electricity',
+      '3': 10,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.BuildingElectricityDisclosure',
+      '10': 'buildingElectricity'
+    },
   ],
   '9': [
     {'1': 2, '2': 4},
@@ -1641,7 +1649,46 @@ final $typed_data.Uint8List privacyDisclosureDescriptor = $convert.base64Decode(
     'ByABKAhSDW5hbWVzV2l0aGhlbGQSVgoSc3RhZmZfYXBwb2ludG1lbnRzGAggAygLMicua3VzaW'
     '50YS5pb3Qud2VicnRjLnYxLlN0YWZmQXBwb2ludG1lbnRSEXN0YWZmQXBwb2ludG1lbnRzEmkK'
     'FGNvbW1pc3Npb25pbmdfZ3JhbnRzGAkgAygLMjYua3VzaW50YS5pb3QuY29tbWlzc2lvbmluZy'
-    '52MS5Db21taXNzaW9uaW5nR3JhbnRSZWNvcmRSE2NvbW1pc3Npb25pbmdHcmFudHNKBAgCEAQ=');
+    '52MS5Db21taXNzaW9uaW5nR3JhbnRSZWNvcmRSE2NvbW1pc3Npb25pbmdHcmFudHMSZwoUYnVp'
+    'bGRpbmdfZWxlY3RyaWNpdHkYCiADKAsyNC5rdXNpbnRhLmlvdC53ZWJydGMudjEuQnVpbGRpbm'
+    'dFbGVjdHJpY2l0eURpc2Nsb3N1cmVSE2J1aWxkaW5nRWxlY3RyaWNpdHlKBAgCEAQ=');
+
+@$core.Deprecated('Use buildingElectricityDisclosureDescriptor instead')
+const BuildingElectricityDisclosure$json = {
+  '1': 'BuildingElectricityDisclosure',
+  '2': [
+    {'1': 'common_area', '3': 1, '4': 1, '5': 8, '10': 'commonArea'},
+    {
+      '1': 'includes_homes',
+      '3': 2,
+      '4': 1,
+      '5': 8,
+      '9': 0,
+      '10': 'includesHomes',
+      '17': true
+    },
+    {
+      '1': 'finest_resolution',
+      '3': 3,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.heating.v1.ElectricityResolution',
+      '10': 'finestResolution'
+    },
+    {'1': 'live_given', '3': 4, '4': 1, '5': 8, '10': 'liveGiven'},
+  ],
+  '8': [
+    {'1': '_includes_homes'},
+  ],
+};
+
+/// Descriptor for `BuildingElectricityDisclosure`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List buildingElectricityDisclosureDescriptor = $convert.base64Decode(
+    'Ch1CdWlsZGluZ0VsZWN0cmljaXR5RGlzY2xvc3VyZRIfCgtjb21tb25fYXJlYRgBIAEoCFIKY2'
+    '9tbW9uQXJlYRIqCg5pbmNsdWRlc19ob21lcxgCIAEoCEgAUg1pbmNsdWRlc0hvbWVziAEBEloK'
+    'EWZpbmVzdF9yZXNvbHV0aW9uGAMgASgOMi0ua3VzaW50YS5pb3QuaGVhdGluZy52MS5FbGVjdH'
+    'JpY2l0eVJlc29sdXRpb25SEGZpbmVzdFJlc29sdXRpb24SHQoKbGl2ZV9naXZlbhgEIAEoCFIJ'
+    'bGl2ZUdpdmVuQhEKD19pbmNsdWRlc19ob21lcw==');
 
 @$core.Deprecated('Use servicePartyDescriptor instead')
 const ServiceParty$json = {

@@ -4615,6 +4615,7 @@ class PrivacyDisclosure extends $pb.GeneratedMessage {
     $core.bool? namesWithheld,
     $core.Iterable<$7.StaffAppointment>? staffAppointments,
     $core.Iterable<$8.CommissioningGrantRecord>? commissioningGrants,
+    $core.Iterable<BuildingElectricityDisclosure>? buildingElectricity,
   }) {
     final result = create();
     if (spaceId != null) result.spaceId = spaceId;
@@ -4628,6 +4629,8 @@ class PrivacyDisclosure extends $pb.GeneratedMessage {
       result.staffAppointments.addAll(staffAppointments);
     if (commissioningGrants != null)
       result.commissioningGrants.addAll(commissioningGrants);
+    if (buildingElectricity != null)
+      result.buildingElectricity.addAll(buildingElectricity);
     return result;
   }
 
@@ -4664,6 +4667,9 @@ class PrivacyDisclosure extends $pb.GeneratedMessage {
     ..pc<$8.CommissioningGrantRecord>(
         9, _omitFieldNames ? '' : 'commissioningGrants', $pb.PbFieldType.PM,
         subBuilder: $8.CommissioningGrantRecord.create)
+    ..pc<BuildingElectricityDisclosure>(
+        10, _omitFieldNames ? '' : 'buildingElectricity', $pb.PbFieldType.PM,
+        subBuilder: BuildingElectricityDisclosure.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4769,6 +4775,127 @@ class PrivacyDisclosure extends $pb.GeneratedMessage {
   @$pb.TagNumber(9)
   $pb.PbList<$8.CommissioningGrantRecord> get commissioningGrants =>
       $_getList(6);
+
+  /// Each electricity meter bound to the building this home lies in, or to a common area in it
+  /// (heating.v1 ELECTRICITY METERS), with whether it is said to measure the homes and how finely
+  /// its readings are therefore given (heating.v1.SpaceElectricity, HOMES INSIDE): a meter that
+  /// measures the homes shows something of every household it measures. Empty where none is
+  /// bound. Given to the home's residents only, as staff_appointments is.
+  @$pb.TagNumber(10)
+  $pb.PbList<BuildingElectricityDisclosure> get buildingElectricity =>
+      $_getList(7);
+}
+
+/// One meter of a home's building, as told to the home's residents (PrivacyDisclosure). It names
+/// no device, reading or person.
+class BuildingElectricityDisclosure extends $pb.GeneratedMessage {
+  factory BuildingElectricityDisclosure({
+    $core.bool? commonArea,
+    $core.bool? includesHomes,
+    $9.ElectricityResolution? finestResolution,
+    $core.bool? liveGiven,
+  }) {
+    final result = create();
+    if (commonArea != null) result.commonArea = commonArea;
+    if (includesHomes != null) result.includesHomes = includesHomes;
+    if (finestResolution != null) result.finestResolution = finestResolution;
+    if (liveGiven != null) result.liveGiven = liveGiven;
+    return result;
+  }
+
+  BuildingElectricityDisclosure._();
+
+  factory BuildingElectricityDisclosure.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory BuildingElectricityDisclosure.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'BuildingElectricityDisclosure',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOB(1, _omitFieldNames ? '' : 'commonArea')
+    ..aOB(2, _omitFieldNames ? '' : 'includesHomes')
+    ..e<$9.ElectricityResolution>(
+        3, _omitFieldNames ? '' : 'finestResolution', $pb.PbFieldType.OE,
+        defaultOrMaker:
+            $9.ElectricityResolution.ELECTRICITY_RESOLUTION_UNSPECIFIED,
+        valueOf: $9.ElectricityResolution.valueOf,
+        enumValues: $9.ElectricityResolution.values)
+    ..aOB(4, _omitFieldNames ? '' : 'liveGiven')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BuildingElectricityDisclosure clone() =>
+      BuildingElectricityDisclosure()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BuildingElectricityDisclosure copyWith(
+          void Function(BuildingElectricityDisclosure) updates) =>
+      super.copyWith(
+              (message) => updates(message as BuildingElectricityDisclosure))
+          as BuildingElectricityDisclosure;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static BuildingElectricityDisclosure create() =>
+      BuildingElectricityDisclosure._();
+  @$core.override
+  BuildingElectricityDisclosure createEmptyInstance() => create();
+  static $pb.PbList<BuildingElectricityDisclosure> createRepeated() =>
+      $pb.PbList<BuildingElectricityDisclosure>();
+  @$core.pragma('dart2js:noInline')
+  static BuildingElectricityDisclosure getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<BuildingElectricityDisclosure>(create);
+  static BuildingElectricityDisclosure? _defaultInstance;
+
+  /// Whether the meter is a common area's: false, the building's own.
+  @$pb.TagNumber(1)
+  $core.bool get commonArea => $_getBF(0);
+  @$pb.TagNumber(1)
+  set commonArea($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCommonArea() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCommonArea() => $_clearField(1);
+
+  /// As answered (heating.v1.ElectricityMeter.includes_homes): unset, not answered, which the
+  /// gateway reads as true.
+  @$pb.TagNumber(2)
+  $core.bool get includesHomes => $_getBF(1);
+  @$pb.TagNumber(2)
+  set includesHomes($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasIncludesHomes() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearIncludesHomes() => $_clearField(2);
+
+  /// The finest resolution the meter's readings over time are given at now, to the property owner
+  /// and the gateway administrators who reach it: DAY, HOUR, or RAW where every resolution is
+  /// given. By the answer and the homes the building holds now, so it changes with either.
+  @$pb.TagNumber(3)
+  $9.ElectricityResolution get finestResolution => $_getN(2);
+  @$pb.TagNumber(3)
+  set finestResolution($9.ElectricityResolution value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasFinestResolution() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearFinestResolution() => $_clearField(3);
+
+  /// Whether its live power, energy and current are given to anyone: false while its readings
+  /// over time are given coarsely (HOMES INSIDE).
+  @$pb.TagNumber(4)
+  $core.bool get liveGiven => $_getBF(3);
+  @$pb.TagNumber(4)
+  set liveGiven($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasLiveGiven() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearLiveGiven() => $_clearField(4);
 }
 
 /// One kind of party with service reach of a home, and what it sees there. Every service
@@ -5549,9 +5676,11 @@ class PutComfortLoad extends $pb.GeneratedMessage {
 /// Creates a space's electricity meter (empty meter_id) or replaces one; as PutHeatingPlant, and
 /// as heating.v1 ELECTRICITY METERS says. Refused as INVALID_REQUEST with metadata "reason"
 /// "METER_SPACE" for a space that is not an apartment, a top-level space or a common area,
-/// "NO_ENDPOINT" for endpoint_id 0, and "PHASES" for a list of phases it does not allow. A
-/// replacement may name another space, device or endpoint: the readings kept stay with the space
-/// they were kept for (heating.v1.SpaceElectricity).
+/// "NO_ENDPOINT" for endpoint_id 0, "PHASES" for a list of phases it does not allow, and
+/// "INCLUDES_HOMES" for includes_homes set on a home's meter. A replacement may name another
+/// space, device or endpoint: the readings kept stay with the space they were kept for
+/// (heating.v1.SpaceElectricity). A replacement that changes includes_homes alone corrects the
+/// answer (heating.v1 ELECTRICITY METERS, HOMES INSIDE) and begins no new run of the counters.
 class PutElectricityMeter extends $pb.GeneratedMessage {
   factory PutElectricityMeter({
     $9.ElectricityMeter? meter,
@@ -5614,8 +5743,10 @@ class PutElectricityMeter extends $pb.GeneratedMessage {
 
 /// Reads a space's electricity at one resolution, answered with a heating.v1.SpaceElectricity.
 /// The range, clamping and paging are GetRoomHistory's. Unset resolution, and one the gateway does
-/// not give, it chooses as GetRoomHistory says among QUARTER_HOUR and HOUR alone: RAW is given
-/// only when asked for.
+/// not give, it chooses as GetRoomHistory says among QUARTER_HOUR and HOUR alone: RAW and DAY are
+/// given only when asked for. Where heating.v1.SpaceElectricity (HOMES INSIDE) gives a building's
+/// or a common area's samples more coarsely, a finer resolution, asked for or chosen, is answered
+/// at the finest it allows.
 ///
 /// Who is given it is as heating.v1.SpaceElectricity (WHOSE) says, by what the space is now: a
 /// home's to its residents only, from the start of their current residency; a building's or a

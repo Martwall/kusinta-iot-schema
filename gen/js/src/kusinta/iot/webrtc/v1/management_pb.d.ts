@@ -15,8 +15,8 @@ import type { BuildingLimits, ClimateModeKind, ClimateSummaryPeriod, ComfortPref
 import type { ExchangeRate, ForecastCell, PriceInterval } from "../../planning/v1/planning_pb.js";
 import type { CancelHouseholdHandover, ClearClimateHistory, ConfirmHouseholdHandover, DemoteHouseholdAdmin, ExportHouseholdData, ListHouseholdHandovers, SetHomeName, StaffAppointment, StartHouseholdHandover } from "./household_pb.js";
 import type { BindingRef, CommissioningFact, CommissioningGrantRecord, HouseTemplate, TestKind, TestState } from "../../commissioning/v1/commissioning_pb.js";
-import type { ServiceSignal } from "../../access/v1/acl_pb.js";
 import type { ComfortLoad, ComfortWindow, ElectricityMeter, ElectricityResolution, EnergyPricePayer, FloorZone, HeatCurveApplyMode, HeatCurveAutomaticSavings, HeatCurveUpdateMode, HeatingCircuit, HeatingPlant, PriceRule, PriceRuleMode } from "../../heating/v1/heating_pb.js";
+import type { ServiceSignal } from "../../access/v1/acl_pb.js";
 import type { LinkedService } from "../../accountlink/v1/account_link_pb.js";
 import type { ApproveJoinRequest, CreateInvite, DenyJoinRequest, ListSpaceInvites, MarkInviteEmailSent, ResendInvite, RevokeInvite } from "./invite_pb.js";
 import type { AnswerPromotion, ListGatewayMembers, ListPromotionRequests, RemoveFromGateway, RequestPromotion, SetAccessUntil, SetMemberRole, SetOwnerOrganisation } from "./members_pb.js";
@@ -2082,6 +2082,17 @@ export declare type PrivacyDisclosure = Message<"kusinta.iot.webrtc.v1.PrivacyDi
    * @generated from field: repeated kusinta.iot.commissioning.v1.CommissioningGrantRecord commissioning_grants = 9;
    */
   commissioningGrants: CommissioningGrantRecord[];
+
+  /**
+   * Each electricity meter bound to the building this home lies in, or to a common area in it
+   * (heating.v1 ELECTRICITY METERS), with whether it is said to measure the homes and how finely
+   * its readings are therefore given (heating.v1.SpaceElectricity, HOMES INSIDE): a meter that
+   * measures the homes shows something of every household it measures. Empty where none is
+   * bound. Given to the home's residents only, as staff_appointments is.
+   *
+   * @generated from field: repeated kusinta.iot.webrtc.v1.BuildingElectricityDisclosure building_electricity = 10;
+   */
+  buildingElectricity: BuildingElectricityDisclosure[];
 };
 
 /**
@@ -2089,6 +2100,52 @@ export declare type PrivacyDisclosure = Message<"kusinta.iot.webrtc.v1.PrivacyDi
  * Use `create(PrivacyDisclosureSchema)` to create a new message.
  */
 export declare const PrivacyDisclosureSchema: GenMessage<PrivacyDisclosure>;
+
+/**
+ * One meter of a home's building, as told to the home's residents (PrivacyDisclosure). It names
+ * no device, reading or person.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.BuildingElectricityDisclosure
+ */
+export declare type BuildingElectricityDisclosure = Message<"kusinta.iot.webrtc.v1.BuildingElectricityDisclosure"> & {
+  /**
+   * Whether the meter is a common area's: false, the building's own.
+   *
+   * @generated from field: bool common_area = 1;
+   */
+  commonArea: boolean;
+
+  /**
+   * As answered (heating.v1.ElectricityMeter.includes_homes): unset, not answered, which the
+   * gateway reads as true.
+   *
+   * @generated from field: optional bool includes_homes = 2;
+   */
+  includesHomes?: boolean | undefined;
+
+  /**
+   * The finest resolution the meter's readings over time are given at now, to the property owner
+   * and the gateway administrators who reach it: DAY, HOUR, or RAW where every resolution is
+   * given. By the answer and the homes the building holds now, so it changes with either.
+   *
+   * @generated from field: kusinta.iot.heating.v1.ElectricityResolution finest_resolution = 3;
+   */
+  finestResolution: ElectricityResolution;
+
+  /**
+   * Whether its live power, energy and current are given to anyone: false while its readings
+   * over time are given coarsely (HOMES INSIDE).
+   *
+   * @generated from field: bool live_given = 4;
+   */
+  liveGiven: boolean;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.BuildingElectricityDisclosure.
+ * Use `create(BuildingElectricityDisclosureSchema)` to create a new message.
+ */
+export declare const BuildingElectricityDisclosureSchema: GenMessage<BuildingElectricityDisclosure>;
 
 /**
  * One kind of party with service reach of a home, and what it sees there. Every service
@@ -2444,9 +2501,11 @@ export declare const PutComfortLoadSchema: GenMessage<PutComfortLoad>;
  * Creates a space's electricity meter (empty meter_id) or replaces one; as PutHeatingPlant, and
  * as heating.v1 ELECTRICITY METERS says. Refused as INVALID_REQUEST with metadata "reason"
  * "METER_SPACE" for a space that is not an apartment, a top-level space or a common area,
- * "NO_ENDPOINT" for endpoint_id 0, and "PHASES" for a list of phases it does not allow. A
- * replacement may name another space, device or endpoint: the readings kept stay with the space
- * they were kept for (heating.v1.SpaceElectricity).
+ * "NO_ENDPOINT" for endpoint_id 0, "PHASES" for a list of phases it does not allow, and
+ * "INCLUDES_HOMES" for includes_homes set on a home's meter. A replacement may name another
+ * space, device or endpoint: the readings kept stay with the space they were kept for
+ * (heating.v1.SpaceElectricity). A replacement that changes includes_homes alone corrects the
+ * answer (heating.v1 ELECTRICITY METERS, HOMES INSIDE) and begins no new run of the counters.
  *
  * @generated from message kusinta.iot.webrtc.v1.PutElectricityMeter
  */
@@ -2466,8 +2525,10 @@ export declare const PutElectricityMeterSchema: GenMessage<PutElectricityMeter>;
 /**
  * Reads a space's electricity at one resolution, answered with a heating.v1.SpaceElectricity.
  * The range, clamping and paging are GetRoomHistory's. Unset resolution, and one the gateway does
- * not give, it chooses as GetRoomHistory says among QUARTER_HOUR and HOUR alone: RAW is given
- * only when asked for.
+ * not give, it chooses as GetRoomHistory says among QUARTER_HOUR and HOUR alone: RAW and DAY are
+ * given only when asked for. Where heating.v1.SpaceElectricity (HOMES INSIDE) gives a building's
+ * or a common area's samples more coarsely, a finer resolution, asked for or chosen, is answered
+ * at the finest it allows.
  *
  * Who is given it is as heating.v1.SpaceElectricity (WHOSE) says, by what the space is now: a
  * home's to its residents only, from the start of their current residency; a building's or a
