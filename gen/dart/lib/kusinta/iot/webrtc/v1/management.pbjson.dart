@@ -2715,6 +2715,47 @@ final $typed_data.Uint8List gatewaySettingsDescriptor = $convert.base64Decode(
     'Cg9HYXRld2F5U2V0dGluZ3MSLgoTbWFrZXJfdGV4dF9sYW5ndWFnZRgBIAEoCVIRbWFrZXJUZX'
     'h0TGFuZ3VhZ2U=');
 
+@$core.Deprecated('Use getFloorBackupHoldsDescriptor instead')
+const GetFloorBackupHolds$json = {
+  '1': 'GetFloorBackupHolds',
+  '2': [
+    {
+      '1': 'home_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'homeId'
+    },
+  ],
+};
+
+/// Descriptor for `GetFloorBackupHolds`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getFloorBackupHoldsDescriptor = $convert.base64Decode(
+    'ChNHZXRGbG9vckJhY2t1cEhvbGRzEjkKB2hvbWVfaWQYASABKAsyIC5rdXNpbnRhLmlvdC5pZG'
+    'VudGl0eS52MS5TcGFjZUlkUgZob21lSWQ=');
+
+@$core.Deprecated('Use resetFloorBackupHoldDescriptor instead')
+const ResetFloorBackupHold$json = {
+  '1': 'ResetFloorBackupHold',
+  '2': [
+    {
+      '1': 'home_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'homeId'
+    },
+    {'1': 'zone_id', '3': 2, '4': 1, '5': 9, '10': 'zoneId'},
+  ],
+};
+
+/// Descriptor for `ResetFloorBackupHold`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List resetFloorBackupHoldDescriptor = $convert.base64Decode(
+    'ChRSZXNldEZsb29yQmFja3VwSG9sZBI5Cgdob21lX2lkGAEgASgLMiAua3VzaW50YS5pb3QuaW'
+    'RlbnRpdHkudjEuU3BhY2VJZFIGaG9tZUlkEhcKB3pvbmVfaWQYAiABKAlSBnpvbmVJZA==');
+
 @$core.Deprecated('Use managementRequestDescriptor instead')
 const ManagementRequest$json = {
   '1': 'ManagementRequest',
@@ -3611,6 +3652,24 @@ const ManagementRequest$json = {
       '9': 0,
       '10': 'setMakerTextLanguage'
     },
+    {
+      '1': 'get_floor_backup_holds',
+      '3': 100,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.GetFloorBackupHolds',
+      '9': 0,
+      '10': 'getFloorBackupHolds'
+    },
+    {
+      '1': 'reset_floor_backup_hold',
+      '3': 101,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.ResetFloorBackupHold',
+      '9': 0,
+      '10': 'resetFloorBackupHold'
+    },
   ],
   '8': [
     {'1': 'request'},
@@ -3786,4 +3845,8 @@ final $typed_data.Uint8List managementRequestDescriptor = $convert.base64Decode(
     'aW5ncxhiIAEoCzIpLmt1c2ludGEuaW90LndlYnJ0Yy52MS5HZXRHYXRld2F5U2V0dGluZ3NIAF'
     'ISZ2V0R2F0ZXdheVNldHRpbmdzEmQKF3NldF9tYWtlcl90ZXh0X2xhbmd1YWdlGGMgASgLMisu'
     'a3VzaW50YS5pb3Qud2VicnRjLnYxLlNldE1ha2VyVGV4dExhbmd1YWdlSABSFHNldE1ha2VyVG'
-    'V4dExhbmd1YWdlQgkKB3JlcXVlc3Q=');
+    'V4dExhbmd1YWdlEmEKFmdldF9mbG9vcl9iYWNrdXBfaG9sZHMYZCABKAsyKi5rdXNpbnRhLmlv'
+    'dC53ZWJydGMudjEuR2V0Rmxvb3JCYWNrdXBIb2xkc0gAUhNnZXRGbG9vckJhY2t1cEhvbGRzEm'
+    'QKF3Jlc2V0X2Zsb29yX2JhY2t1cF9ob2xkGGUgASgLMisua3VzaW50YS5pb3Qud2VicnRjLnYx'
+    'LlJlc2V0Rmxvb3JCYWNrdXBIb2xkSABSFHJlc2V0Rmxvb3JCYWNrdXBIb2xkQgkKB3JlcXVlc3'
+    'Q=');

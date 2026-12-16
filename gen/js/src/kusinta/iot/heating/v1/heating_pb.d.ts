@@ -3311,6 +3311,83 @@ export declare type SpaceElectricity = Message<"kusinta.iot.heating.v1.SpaceElec
 export declare const SpaceElectricitySchema: GenMessage<SpaceElectricity>;
 
 /**
+ * FLOOR BACKUP HOLDS. A floor zone that the floor time share (PRICE_RULE_FLOOR_TIME_SHARE) keeps
+ * losing is held on on/off control, the backup, for a time the gateway states, before the share
+ * is tried again: its control room fell back (climate.v1.CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD,
+ * COMFORT_FALLBACK_WARM) on several local days running. A hold of this kind is a maintenance
+ * finding. The share is right for the floor, so a zone that cannot be held by it usually has a
+ * cause a person can fix: the floor's construction or build period answered wrong
+ * (commissioning.v1 "floor.construction"), an actuator that sticks, a zone short of supply, or a
+ * control room whose sensor is in the wrong place. A shorter hold, to the end of a local day
+ * after a second fallback in it, is not listed: it ends by itself before anyone could act.
+ *
+ * WHO SEES IT. A home's holds are given to the home's household admins and to a technician under
+ * a commissioning grant that covers the home (commissioning.v1, GRANTS), while the grant runs:
+ * those who answer and fix a home's heating. Not to its other residents, who are told through
+ * their rooms' reasons (COMFORT_FALLBACK_COLD, COMFORT_FALLBACK_WARM) instead; not to service,
+ * the property owner or the gateway administrators who do not hold such a grant. A hold names
+ * its zones and its end, and nothing else: never the room's temperature, its target, a reading,
+ * whether the room ran cold or warm, how many fallbacks there were, or when. Those tell how the
+ * household's room has been.
+ *
+ * RESET. Whoever is given a home's holds may end one (webrtc.v1 ResetFloorBackupHold), once the
+ * cause is fixed or to try the share again: the zone's control room is heated by share again at
+ * once, as when a hold ends by itself, and the fallbacks before the reset no longer count toward
+ * a hold. Recorded with its maker, their role and its time. It needs no undo: a zone that keeps
+ * falling back is held again by itself. The plant's own switch (PRICE_RULE_FLOOR_TIME_SHARE)
+ * is not changed.
+ *
+ * A hold is of a control room: zones whose control room is one are held, and reset, together.
+ *
+ * @generated from message kusinta.iot.heating.v1.FloorBackupHold
+ */
+export declare type FloorBackupHold = Message<"kusinta.iot.heating.v1.FloorBackupHold"> & {
+  /**
+   * The zones held (FloorZone.zone_id): those whose control room is one.
+   *
+   * @generated from field: repeated string zone_ids = 1;
+   */
+  zoneIds: string[];
+
+  /**
+   * When the share is to be tried again, unless the hold is reset first.
+   *
+   * @generated from field: google.protobuf.Timestamp until = 2;
+   */
+  until?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.FloorBackupHold.
+ * Use `create(FloorBackupHoldSchema)` to create a new message.
+ */
+export declare const FloorBackupHoldSchema: GenMessage<FloorBackupHold>;
+
+/**
+ * A home's floor backup holds standing now (FLOOR BACKUP HOLDS). Empty where none stands: a hold
+ * is listed no longer than it holds.
+ *
+ * @generated from message kusinta.iot.heating.v1.FloorBackupHolds
+ */
+export declare type FloorBackupHolds = Message<"kusinta.iot.heating.v1.FloorBackupHolds"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId home_id = 1;
+   */
+  homeId?: SpaceId | undefined;
+
+  /**
+   * @generated from field: repeated kusinta.iot.heating.v1.FloorBackupHold holds = 2;
+   */
+  holds: FloorBackupHold[];
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.FloorBackupHolds.
+ * Use `create(FloorBackupHoldsSchema)` to create a new message.
+ */
+export declare const FloorBackupHoldsSchema: GenMessage<FloorBackupHolds>;
+
+/**
  * @generated from enum kusinta.iot.heating.v1.HeatSourceKind
  */
 export enum HeatSourceKind {

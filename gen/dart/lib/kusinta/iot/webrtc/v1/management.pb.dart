@@ -8680,6 +8680,154 @@ class GatewaySettings extends $pb.GeneratedMessage {
   void clearMakerTextLanguage() => $_clearField(1);
 }
 
+/// Reads a home's floor backup holds (heating.v1 FLOOR BACKUP HOLDS), answered with
+/// heating.v1.FloorBackupHolds. Only those heating.v1 FLOOR BACKUP HOLDS (WHO SEES IT) names: the
+/// home's household admins, and a technician under a commissioning grant that covers the home
+/// while it runs. Anyone else, a home that does not exist, and a home_id that is not an
+/// apartment, are refused as NOT_ENTITLED with the same metadata. Unset home_id is refused as
+/// INVALID_REQUEST with metadata {"reason": "home_id"}.
+class GetFloorBackupHolds extends $pb.GeneratedMessage {
+  factory GetFloorBackupHolds({
+    $0.SpaceId? homeId,
+  }) {
+    final result = create();
+    if (homeId != null) result.homeId = homeId;
+    return result;
+  }
+
+  GetFloorBackupHolds._();
+
+  factory GetFloorBackupHolds.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory GetFloorBackupHolds.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetFloorBackupHolds',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOM<$0.SpaceId>(1, _omitFieldNames ? '' : 'homeId',
+        subBuilder: $0.SpaceId.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetFloorBackupHolds clone() => GetFloorBackupHolds()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetFloorBackupHolds copyWith(void Function(GetFloorBackupHolds) updates) =>
+      super.copyWith((message) => updates(message as GetFloorBackupHolds))
+          as GetFloorBackupHolds;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static GetFloorBackupHolds create() => GetFloorBackupHolds._();
+  @$core.override
+  GetFloorBackupHolds createEmptyInstance() => create();
+  static $pb.PbList<GetFloorBackupHolds> createRepeated() =>
+      $pb.PbList<GetFloorBackupHolds>();
+  @$core.pragma('dart2js:noInline')
+  static GetFloorBackupHolds getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetFloorBackupHolds>(create);
+  static GetFloorBackupHolds? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.SpaceId get homeId => $_getN(0);
+  @$pb.TagNumber(1)
+  set homeId($0.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasHomeId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearHomeId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.SpaceId ensureHomeId() => $_ensure(0);
+}
+
+/// Ends the floor backup hold of a zone's control room (heating.v1 FLOOR BACKUP HOLDS, RESET),
+/// answered with the home's heating.v1.FloorBackupHolds as they then stand. Who may: as
+/// GetFloorBackupHolds; anyone else, and a home or a zone that does not exist or is not the
+/// home's, are refused as NOT_ENTITLED with the same metadata. Unset home_id or an empty zone_id
+/// are refused as INVALID_REQUEST with metadata {"reason": "home_id"} or {"reason": "zone_id"}.
+/// A zone whose control room is not held is answered as the holds stand, and nothing is
+/// recorded: a reset sent twice, or after the hold ended by itself, changes nothing.
+class ResetFloorBackupHold extends $pb.GeneratedMessage {
+  factory ResetFloorBackupHold({
+    $0.SpaceId? homeId,
+    $core.String? zoneId,
+  }) {
+    final result = create();
+    if (homeId != null) result.homeId = homeId;
+    if (zoneId != null) result.zoneId = zoneId;
+    return result;
+  }
+
+  ResetFloorBackupHold._();
+
+  factory ResetFloorBackupHold.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ResetFloorBackupHold.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ResetFloorBackupHold',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOM<$0.SpaceId>(1, _omitFieldNames ? '' : 'homeId',
+        subBuilder: $0.SpaceId.create)
+    ..aOS(2, _omitFieldNames ? '' : 'zoneId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ResetFloorBackupHold clone() =>
+      ResetFloorBackupHold()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ResetFloorBackupHold copyWith(void Function(ResetFloorBackupHold) updates) =>
+      super.copyWith((message) => updates(message as ResetFloorBackupHold))
+          as ResetFloorBackupHold;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ResetFloorBackupHold create() => ResetFloorBackupHold._();
+  @$core.override
+  ResetFloorBackupHold createEmptyInstance() => create();
+  static $pb.PbList<ResetFloorBackupHold> createRepeated() =>
+      $pb.PbList<ResetFloorBackupHold>();
+  @$core.pragma('dart2js:noInline')
+  static ResetFloorBackupHold getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ResetFloorBackupHold>(create);
+  static ResetFloorBackupHold? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.SpaceId get homeId => $_getN(0);
+  @$pb.TagNumber(1)
+  set homeId($0.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasHomeId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearHomeId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.SpaceId ensureHomeId() => $_ensure(0);
+
+  /// A zone of the hold (FloorBackupHold.zone_ids): the hold of its control room ends, for every
+  /// zone it holds.
+  @$pb.TagNumber(2)
+  $core.String get zoneId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set zoneId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasZoneId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearZoneId() => $_clearField(2);
+}
+
 enum ManagementRequest_Request {
   createSpace,
   updateSpace,
@@ -8780,6 +8928,8 @@ enum ManagementRequest_Request {
   getSpaceElectricity,
   getGatewaySettings,
   setMakerTextLanguage,
+  getFloorBackupHolds,
+  resetFloorBackupHold,
   notSet
 }
 
@@ -8885,6 +9035,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
     GetSpaceElectricity? getSpaceElectricity,
     GetGatewaySettings? getGatewaySettings,
     SetMakerTextLanguage? setMakerTextLanguage,
+    GetFloorBackupHolds? getFloorBackupHolds,
+    ResetFloorBackupHold? resetFloorBackupHold,
   }) {
     final result = create();
     if (createSpace != null) result.createSpace = createSpace;
@@ -9034,6 +9186,10 @@ class ManagementRequest extends $pb.GeneratedMessage {
       result.getGatewaySettings = getGatewaySettings;
     if (setMakerTextLanguage != null)
       result.setMakerTextLanguage = setMakerTextLanguage;
+    if (getFloorBackupHolds != null)
+      result.getFloorBackupHolds = getFloorBackupHolds;
+    if (resetFloorBackupHold != null)
+      result.resetFloorBackupHold = resetFloorBackupHold;
     return result;
   }
 
@@ -9147,6 +9303,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
     97: ManagementRequest_Request.getSpaceElectricity,
     98: ManagementRequest_Request.getGatewaySettings,
     99: ManagementRequest_Request.setMakerTextLanguage,
+    100: ManagementRequest_Request.getFloorBackupHolds,
+    101: ManagementRequest_Request.resetFloorBackupHold,
     0: ManagementRequest_Request.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -9253,7 +9411,9 @@ class ManagementRequest extends $pb.GeneratedMessage {
       96,
       97,
       98,
-      99
+      99,
+      100,
+      101
     ])
     ..aOM<CreateSpace>(1, _omitFieldNames ? '' : 'createSpace',
         subBuilder: CreateSpace.create)
@@ -9487,6 +9647,12 @@ class ManagementRequest extends $pb.GeneratedMessage {
     ..aOM<SetMakerTextLanguage>(
         99, _omitFieldNames ? '' : 'setMakerTextLanguage',
         subBuilder: SetMakerTextLanguage.create)
+    ..aOM<GetFloorBackupHolds>(
+        100, _omitFieldNames ? '' : 'getFloorBackupHolds',
+        subBuilder: GetFloorBackupHolds.create)
+    ..aOM<ResetFloorBackupHold>(
+        101, _omitFieldNames ? '' : 'resetFloorBackupHold',
+        subBuilder: ResetFloorBackupHold.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -10656,6 +10822,30 @@ class ManagementRequest extends $pb.GeneratedMessage {
   void clearSetMakerTextLanguage() => $_clearField(99);
   @$pb.TagNumber(99)
   SetMakerTextLanguage ensureSetMakerTextLanguage() => $_ensure(98);
+
+  /// A home's floor zones held on their backup control; see heating.v1 FLOOR BACKUP HOLDS.
+  @$pb.TagNumber(100)
+  GetFloorBackupHolds get getFloorBackupHolds => $_getN(99);
+  @$pb.TagNumber(100)
+  set getFloorBackupHolds(GetFloorBackupHolds value) => $_setField(100, value);
+  @$pb.TagNumber(100)
+  $core.bool hasGetFloorBackupHolds() => $_has(99);
+  @$pb.TagNumber(100)
+  void clearGetFloorBackupHolds() => $_clearField(100);
+  @$pb.TagNumber(100)
+  GetFloorBackupHolds ensureGetFloorBackupHolds() => $_ensure(99);
+
+  @$pb.TagNumber(101)
+  ResetFloorBackupHold get resetFloorBackupHold => $_getN(100);
+  @$pb.TagNumber(101)
+  set resetFloorBackupHold(ResetFloorBackupHold value) =>
+      $_setField(101, value);
+  @$pb.TagNumber(101)
+  $core.bool hasResetFloorBackupHold() => $_has(100);
+  @$pb.TagNumber(101)
+  void clearResetFloorBackupHold() => $_clearField(101);
+  @$pb.TagNumber(101)
+  ResetFloorBackupHold ensureResetFloorBackupHold() => $_ensure(100);
 }
 
 const $core.bool _omitFieldNames =
