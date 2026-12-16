@@ -3282,28 +3282,52 @@ export declare const ElectricitySampleSchema: GenMessage<ElectricitySample>;
  * trimmed; so is a RAW sample before it. The gateway leaves out every sample the recipient may
  * not read before it sends the answer.
  *
- * HOMES INSIDE. A building's or a common area's samples are given more coarsely while its meter
- * may measure homes (ElectricityMeter.includes_homes true, or unanswered), by how many homes
- * the building it lies in holds when it is read:
- *   * fewer than 3 homes: DAY alone;
- *   * 3 homes or more: HOUR at the finest, never QUARTER_HOUR or RAW.
- * A meter answered false, and a building that holds no home, are given at every resolution. A
- * request for a resolution finer than allowed is answered at the finest allowed, and
- * SpaceElectricity.resolution says which; the gateway chooses among those allowed alone.
+ * HOMES INSIDE. A building's or a common area's samples, while its meter may measure homes
+ * (ElectricityMeter.includes_homes true, or unanswered), are given to each reader by the other
+ * homes in the building it lies in: the homes it holds other than any the reader lives in. A
+ * reader is given:
+ *   * every resolution, where the building holds no other home: none at all, or only the
+ *     reader's own, whose samples are then theirs from the start of their current residency in
+ *     it, as a home's meter's are, so that no one reads a household before their own;
+ *   * otherwise by the other homes lived in, a home being lived in while anyone holds a
+ *     residency in it (a membership as access.v1.MEMBERSHIP_RELATION_RESIDENT):
+ *       - 3 or more: HOUR at the finest, never QUARTER_HOUR or RAW;
+ *       - 2: DAY alone;
+ *       - 1 or none: nothing over time. A day's total of one household is a record of when it
+ *         was at home, and a home with no residency may still be lived in by a household that
+ *         has no members, so a building whose other homes hold no residency is never given
+ *         more.
+ * A meter answered false gives every resolution, as below.
  *
- * The answer and the count as they stand when the samples are read rule all of them, those made
- * before either changed included: an answer changed to false gives the samples kept from before
- * it at every resolution, and one changed back takes that away again. Nothing is kept more
- * coarsely than it was recorded, so a corrected answer loses nothing. A space with no meter
- * bound, its samples kept from a meter since removed, is read as unanswered.
+ * Each resolution so given reaches back only as far as it was given unbroken, so that a change
+ * of the answer or of the homes lived in never opens samples recorded before it:
+ *   * every resolution, through a false answer: from when the current false answer was put
+ *     (ElectricityMeter.includes_homes), never across an answer of true or unanswered, even one
+ *     since changed. A meter bound anew answered false gives it from its binding;
+ *   * HOUR, through the homes lived in: from when the other homes lived in last rose to 3;
+ *   * DAY: from when they last rose to 2;
+ * each never later than a finer one's. How many were lived in at a past moment is told from the
+ * residencies the gateway keeps; one it no longer keeps counts as none, so the reach errs short,
+ * never long. A sample, or a bucket, that begins before the start of the reach of its resolution
+ * is left out, never trimmed, as one before the start of what the recipient may read is.
  *
- * The same holds live: while a space's samples are given coarsely, the power, energy and
- * current its meter's device reports live, on every endpoint of the device and not only those
- * the meter names (active power, the energy counters, active current), are given to no one, in
- * the device's state as read and in its property reports as they come: the phases of a reader
- * add up to its total, named or not. Its other properties, whether it is reachable and its
- * status are given as any device's in its place. A meter answered false, and a home's meter,
- * are given live as any device's.
+ * Fewer homes lived in, or an answer changed to true, coarsens at once, all samples alike.
+ * Nothing is kept more coarsely than it was recorded, so a corrected answer loses nothing that
+ * it would give. A space with no meter bound, its samples kept from a meter since removed, is
+ * read as unanswered.
+ *
+ * A request for a resolution finer than the reader is given is answered at the finest given,
+ * and SpaceElectricity.resolution says which; the gateway chooses among those given alone. A
+ * reader given nothing over time is answered at DAY with no samples, covered_from and
+ * covered_to both now, so the answer looks the same whether or not anything is kept.
+ *
+ * Live: while a space's meter may measure homes, and the building it lies in holds any home,
+ * the power, energy and current its meter's device reports live, on every endpoint of the device
+ * and not only those the meter names (active power, the energy counters, active current), are
+ * given to no one, in the device's state as read and in its property reports as they come: the
+ * phases of a reader add up to its total, named or not. Its other properties, whether it is
+ * reachable and its status are given as any device's in its place. A meter answered false, and a
+ * home's meter, are given live as any device's.
  *
  * WIPES. A home's samples, every resolution, are erased with its climate history: at the
  * home's wipe (webrtc.v1 household.proto, WIPE), at its household's ClearClimateHistory, after

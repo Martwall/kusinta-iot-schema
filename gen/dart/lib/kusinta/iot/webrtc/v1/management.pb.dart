@@ -4875,9 +4875,13 @@ class BuildingElectricityDisclosure extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   void clearIncludesHomes() => $_clearField(2);
 
-  /// The finest resolution the meter's readings over time are given at now, to the property owner
-  /// and the gateway administrators who reach it: DAY, HOUR, or RAW where every resolution is
-  /// given. By the answer and the homes the building holds now, so it changes with either.
+  /// The finest resolution its readings over time are given at now to the property owner and the
+  /// gateway administrators who reach it and live in none of the building's homes: RAW where every
+  /// resolution is given, HOUR, DAY, or UNSPECIFIED where nothing over time is given. By the
+  /// answer and the homes lived in now (heating.v1.SpaceElectricity, HOMES INSIDE), so it changes
+  /// with either. One of them who lives in the building is given no more of the other homes than
+  /// this; in a building whose only home is this one, one who lives here is given every
+  /// resolution, from their own residency on.
   @$pb.TagNumber(3)
   $9.ElectricityResolution get finestResolution => $_getN(2);
   @$pb.TagNumber(3)
@@ -4887,8 +4891,8 @@ class BuildingElectricityDisclosure extends $pb.GeneratedMessage {
   @$pb.TagNumber(3)
   void clearFinestResolution() => $_clearField(3);
 
-  /// Whether its live power, energy and current are given to anyone: false while its readings
-  /// over time are given coarsely (HOMES INSIDE).
+  /// Whether its live power, energy and current are given to anyone: false while its meter may
+  /// measure the homes (HOMES INSIDE).
   @$pb.TagNumber(4)
   $core.bool get liveGiven => $_getBF(3);
   @$pb.TagNumber(4)
