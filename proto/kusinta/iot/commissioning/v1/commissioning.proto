@@ -415,6 +415,22 @@ option optimize_for = SPEED;
 //       installer under a commissioning grant puts the home's answer as for any fact about a
 //       home. Every resident of a home is given the answer in force for it, the building's or the home's, so that a
 //       wrong one can be questioned. BUILDING; OPTIONAL; STATED, INSPECTED, DERIVED.
+//   "home.build_period"  string; a home, or a building. The period whose energy standard the
+//       home meets now: when it was built, or, where it was insulated to a newer standard since,
+//       when that was done. From: "before_1960", "1960_1990", "1990_2010", "after_2010".
+//       Unanswered: unknown. It sets the heat loss the floor control's estimate of a zone's
+//       steady share starts from (heating.v1 PRICE_RULE_FLOOR_TIME_SHARE), read with
+//       "home.ventilation", whose heat recovery lowers that loss; the zone's own running then
+//       corrects the estimate. Never required, and never asked as a setup question about a
+//       room. An installer's answer replaces a household's, as for every key a household answers
+//       (HOUSE FACTS AND HOUSEHOLD DATA).
+//       Also a fact of a building, a space outside homes: there the owner organisation answers
+//       (OWNER_ORGANISATION), STATED or INSPECTED, as one answer for the homes of a building
+//       built to one standard. A home with no answer of its own in force reads the building's;
+//       where the home has one, the home's is the one read, whatever the building's, since a
+//       home may have been insulated on its own. Every resident of a home is given the answer
+//       read for it, the building's or the home's, so that a wrong one can be questioned.
+//       BUILDING; OPTIONAL; STATED, INSPECTED.
 //   "home.own_grid_subscription"  bool; a home. Whether the home has its own connection to
 //       the electricity grid, billed to the household by the grid operator. False: it is on
 //       the building's shared connection, which the owner organisation answers for.
