@@ -7325,12 +7325,13 @@ class ElectricitySample extends $pb.GeneratedMessage {
 /// coarsely than it was recorded, so a corrected answer loses nothing. A space with no meter
 /// bound, its samples kept from a meter since removed, is read as unanswered.
 ///
-/// The same holds live: while a space's samples are given coarsely, its meter's live power,
-/// energy and current (device.v1 properties of endpoint_id and of each of phase_endpoint_ids:
-/// active power, the energy counters, active current) are given to no one, in the device's
-/// state as read and in its property reports as they come. Its other properties, whether it is
-/// reachable and its status are given as any device's in its place. A meter answered false,
-/// and a home's meter, are given live as any device's.
+/// The same holds live: while a space's samples are given coarsely, the power, energy and
+/// current its meter's device reports live, on every endpoint of the device and not only those
+/// the meter names (active power, the energy counters, active current), are given to no one, in
+/// the device's state as read and in its property reports as they come: the phases of a reader
+/// add up to its total, named or not. Its other properties, whether it is reachable and its
+/// status are given as any device's in its place. A meter answered false, and a home's meter,
+/// are given live as any device's.
 ///
 /// WIPES. A home's samples, every resolution, are erased with its climate history: at the
 /// home's wipe (webrtc.v1 household.proto, WIPE), at its household's ClearClimateHistory, after
@@ -7436,7 +7437,7 @@ class SpaceElectricity extends $pb.GeneratedMessage {
   @$pb.TagNumber(3)
   $pb.PbList<ElectricitySample> get samples => $_getList(2);
 
-  /// RAW, QUARTER_HOUR or HOUR. An app labels and plots them by this, never by the resolution it
+  /// RAW, QUARTER_HOUR, HOUR or DAY. An app labels and plots them by this, never by the resolution it
   /// asked for.
   @$pb.TagNumber(4)
   ElectricityResolution get resolution => $_getN(3);

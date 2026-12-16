@@ -4776,18 +4776,19 @@ class PrivacyDisclosure extends $pb.GeneratedMessage {
   $pb.PbList<$8.CommissioningGrantRecord> get commissioningGrants =>
       $_getList(6);
 
-  /// Each electricity meter bound to the building this home lies in, or to a common area in it
-  /// (heating.v1 ELECTRICITY METERS), with whether it is said to measure the homes and how finely
-  /// its readings are therefore given (heating.v1.SpaceElectricity, HOMES INSIDE): a meter that
-  /// measures the homes shows something of every household it measures. Empty where none is
-  /// bound. Given to the home's residents only, as staff_appointments is.
+  /// Each space of the building this home lies in — the building itself, or a common area in it —
+  /// that has an electricity meter bound (heating.v1 ELECTRICITY METERS) or keeps electricity from
+  /// one since removed, with whether its meter is said to measure the homes and how finely its
+  /// readings are therefore given (heating.v1.SpaceElectricity, HOMES INSIDE): a meter that
+  /// measures the homes shows something of every household it measures. Empty where there is
+  /// none. Given to the home's residents only, as staff_appointments is.
   @$pb.TagNumber(10)
   $pb.PbList<BuildingElectricityDisclosure> get buildingElectricity =>
       $_getList(7);
 }
 
-/// One meter of a home's building, as told to the home's residents (PrivacyDisclosure). It names
-/// no device, reading or person.
+/// One metered space of a home's building, as told to the home's residents (PrivacyDisclosure).
+/// It names no device, reading or person.
 class BuildingElectricityDisclosure extends $pb.GeneratedMessage {
   factory BuildingElectricityDisclosure({
     $core.bool? commonArea,
@@ -4853,7 +4854,7 @@ class BuildingElectricityDisclosure extends $pb.GeneratedMessage {
       $pb.GeneratedMessage.$_defaultFor<BuildingElectricityDisclosure>(create);
   static BuildingElectricityDisclosure? _defaultInstance;
 
-  /// Whether the meter is a common area's: false, the building's own.
+  /// Whether the space is a common area: false, the building itself.
   @$pb.TagNumber(1)
   $core.bool get commonArea => $_getBF(0);
   @$pb.TagNumber(1)
@@ -4864,7 +4865,7 @@ class BuildingElectricityDisclosure extends $pb.GeneratedMessage {
   void clearCommonArea() => $_clearField(1);
 
   /// As answered (heating.v1.ElectricityMeter.includes_homes): unset, not answered, which the
-  /// gateway reads as true.
+  /// gateway reads as true; unset too for electricity kept with no meter bound now.
   @$pb.TagNumber(2)
   $core.bool get includesHomes => $_getBF(1);
   @$pb.TagNumber(2)

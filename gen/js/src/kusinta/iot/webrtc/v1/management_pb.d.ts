@@ -2084,11 +2084,12 @@ export declare type PrivacyDisclosure = Message<"kusinta.iot.webrtc.v1.PrivacyDi
   commissioningGrants: CommissioningGrantRecord[];
 
   /**
-   * Each electricity meter bound to the building this home lies in, or to a common area in it
-   * (heating.v1 ELECTRICITY METERS), with whether it is said to measure the homes and how finely
-   * its readings are therefore given (heating.v1.SpaceElectricity, HOMES INSIDE): a meter that
-   * measures the homes shows something of every household it measures. Empty where none is
-   * bound. Given to the home's residents only, as staff_appointments is.
+   * Each space of the building this home lies in — the building itself, or a common area in it —
+   * that has an electricity meter bound (heating.v1 ELECTRICITY METERS) or keeps electricity from
+   * one since removed, with whether its meter is said to measure the homes and how finely its
+   * readings are therefore given (heating.v1.SpaceElectricity, HOMES INSIDE): a meter that
+   * measures the homes shows something of every household it measures. Empty where there is
+   * none. Given to the home's residents only, as staff_appointments is.
    *
    * @generated from field: repeated kusinta.iot.webrtc.v1.BuildingElectricityDisclosure building_electricity = 10;
    */
@@ -2102,14 +2103,14 @@ export declare type PrivacyDisclosure = Message<"kusinta.iot.webrtc.v1.PrivacyDi
 export declare const PrivacyDisclosureSchema: GenMessage<PrivacyDisclosure>;
 
 /**
- * One meter of a home's building, as told to the home's residents (PrivacyDisclosure). It names
- * no device, reading or person.
+ * One metered space of a home's building, as told to the home's residents (PrivacyDisclosure).
+ * It names no device, reading or person.
  *
  * @generated from message kusinta.iot.webrtc.v1.BuildingElectricityDisclosure
  */
 export declare type BuildingElectricityDisclosure = Message<"kusinta.iot.webrtc.v1.BuildingElectricityDisclosure"> & {
   /**
-   * Whether the meter is a common area's: false, the building's own.
+   * Whether the space is a common area: false, the building itself.
    *
    * @generated from field: bool common_area = 1;
    */
@@ -2117,7 +2118,7 @@ export declare type BuildingElectricityDisclosure = Message<"kusinta.iot.webrtc.
 
   /**
    * As answered (heating.v1.ElectricityMeter.includes_homes): unset, not answered, which the
-   * gateway reads as true.
+   * gateway reads as true; unset too for electricity kept with no meter bound now.
    *
    * @generated from field: optional bool includes_homes = 2;
    */

@@ -3297,12 +3297,13 @@ export declare const ElectricitySampleSchema: GenMessage<ElectricitySample>;
  * coarsely than it was recorded, so a corrected answer loses nothing. A space with no meter
  * bound, its samples kept from a meter since removed, is read as unanswered.
  *
- * The same holds live: while a space's samples are given coarsely, its meter's live power,
- * energy and current (device.v1 properties of endpoint_id and of each of phase_endpoint_ids:
- * active power, the energy counters, active current) are given to no one, in the device's
- * state as read and in its property reports as they come. Its other properties, whether it is
- * reachable and its status are given as any device's in its place. A meter answered false,
- * and a home's meter, are given live as any device's.
+ * The same holds live: while a space's samples are given coarsely, the power, energy and
+ * current its meter's device reports live, on every endpoint of the device and not only those
+ * the meter names (active power, the energy counters, active current), are given to no one, in
+ * the device's state as read and in its property reports as they come: the phases of a reader
+ * add up to its total, named or not. Its other properties, whether it is reachable and its
+ * status are given as any device's in its place. A meter answered false, and a home's meter,
+ * are given live as any device's.
  *
  * WIPES. A home's samples, every resolution, are erased with its climate history: at the
  * home's wipe (webrtc.v1 household.proto, WIPE), at its household's ClearClimateHistory, after
@@ -3331,7 +3332,7 @@ export declare type SpaceElectricity = Message<"kusinta.iot.heating.v1.SpaceElec
   samples: ElectricitySample[];
 
   /**
-   * RAW, QUARTER_HOUR or HOUR. An app labels and plots them by this, never by the resolution it
+   * RAW, QUARTER_HOUR, HOUR or DAY. An app labels and plots them by this, never by the resolution it
    * asked for.
    *
    * @generated from field: kusinta.iot.heating.v1.ElectricityResolution resolution = 4;
@@ -4554,8 +4555,12 @@ export enum ElectricityResolution {
   /**
    * Day buckets: the building's local date (space.v1.Space.time_zone), from local midnight to
    * the next, so 23 or 25 hours on a day the clocks change; while the building's time zone is
-   * not known, the UTC date. Each is made of the hours that begin in it, once every one of them
-   * is made, and so never given before the day ends. Kept as long as its hours are.
+   * not known, the UTC date. Cut from the hours kept when read, by the time zone in force then,
+   * so one answer's days never overlap, and a change of time zone recuts every day. A day is
+   * made of the hours that begin in it, and given once its last hour has been made (an hour
+   * that holds nothing, in a gap or while no meter was bound, counts as made): never before it
+   * ends. A day of whose hours none holds anything is left out. Given as long as its hours are
+   * kept.
    *
    * @generated from enum value: ELECTRICITY_RESOLUTION_DAY = 4;
    */
