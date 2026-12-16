@@ -7,7 +7,7 @@ import type { Message } from "@bufbuild/protobuf";
 import type { ConnectorId, DeviceId, SpaceId } from "../../identity/v1/identity_pb.js";
 import type { AttributeRef } from "../../access/v1/acl_pb.js";
 import type { Space } from "../../space/v1/space_pb.js";
-import type { BuildingPlanning, BuildingRoomLimits, DayAheadPrices, ManagementAck, ManagementRequest, PrivacyDisclosure, ProvisionedDevices, SpaceAddress, SpaceTree } from "./management_pb.js";
+import type { BuildingPlanning, BuildingRoomLimits, DayAheadPrices, GatewaySettings, ManagementAck, ManagementRequest, PrivacyDisclosure, ProvisionedDevices, SpaceAddress, SpaceTree } from "./management_pb.js";
 import type { DeviceLink, DeviceLinkList } from "../../link/v1/link_pb.js";
 import type { ApartmentClimateSummary, ClimateMode, PlantHistory, RoomClimate, RoomClimateList, RoomHistory, RoomReasonSummary } from "../../climate/v1/climate_pb.js";
 import type { IssuedInvite, SpaceInvites } from "./invite_pb.js";
@@ -622,6 +622,14 @@ export declare type ManagementResult = Message<"kusinta.iot.webrtc.v1.Management
      */
     value: SpaceElectricity;
     case: "spaceElectricity";
+  } | {
+    /**
+     * get_gateway_settings, set_maker_text_language
+     *
+     * @generated from field: kusinta.iot.webrtc.v1.GatewaySettings gateway_settings = 41;
+     */
+    value: GatewaySettings;
+    case: "gatewaySettings";
   } | { case: undefined; value?: undefined };
 };
 

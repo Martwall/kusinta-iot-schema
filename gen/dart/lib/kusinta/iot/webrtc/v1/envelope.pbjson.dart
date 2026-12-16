@@ -656,6 +656,15 @@ const ManagementResult$json = {
       '9': 0,
       '10': 'spaceElectricity'
     },
+    {
+      '1': 'gateway_settings',
+      '3': 41,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.GatewaySettings',
+      '9': 0,
+      '10': 'gatewaySettings'
+    },
   ],
   '8': [
     {'1': 'result'},
@@ -724,7 +733,9 @@ final $typed_data.Uint8List managementResultDescriptor = $convert.base64Decode(
     'l0cxJbChNyb29tX3JlYXNvbl9zdW1tYXJ5GCcgASgLMikua3VzaW50YS5pb3QuY2xpbWF0ZS52'
     'MS5Sb29tUmVhc29uU3VtbWFyeUgAUhFyb29tUmVhc29uU3VtbWFyeRJXChFzcGFjZV9lbGVjdH'
     'JpY2l0eRgoIAEoCzIoLmt1c2ludGEuaW90LmhlYXRpbmcudjEuU3BhY2VFbGVjdHJpY2l0eUgA'
-    'UhBzcGFjZUVsZWN0cmljaXR5QggKBnJlc3VsdA==');
+    'UhBzcGFjZUVsZWN0cmljaXR5ElMKEGdhdGV3YXlfc2V0dGluZ3MYKSABKAsyJi5rdXNpbnRhLm'
+    'lvdC53ZWJydGMudjEuR2F0ZXdheVNldHRpbmdzSABSD2dhdGV3YXlTZXR0aW5nc0IICgZyZXN1'
+    'bHQ=');
 
 @$core.Deprecated('Use startPairingDescriptor instead')
 const StartPairing$json = {

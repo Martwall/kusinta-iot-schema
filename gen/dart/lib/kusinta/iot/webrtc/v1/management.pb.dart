@@ -8507,6 +8507,179 @@ class SetAssetOwner extends $pb.GeneratedMessage {
   $10.AssetOwner ensureAssetOwner() => $_ensure(1);
 }
 
+/// Reads the gateway's settings. Answered as GatewaySettings. From a holder of
+/// access.v1.ROLE_GATEWAY_ADMIN only; anyone else is refused as NOT_ENTITLED.
+class GetGatewaySettings extends $pb.GeneratedMessage {
+  factory GetGatewaySettings() => create();
+
+  GetGatewaySettings._();
+
+  factory GetGatewaySettings.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory GetGatewaySettings.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetGatewaySettings',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetGatewaySettings clone() => GetGatewaySettings()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetGatewaySettings copyWith(void Function(GetGatewaySettings) updates) =>
+      super.copyWith((message) => updates(message as GetGatewaySettings))
+          as GetGatewaySettings;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static GetGatewaySettings create() => GetGatewaySettings._();
+  @$core.override
+  GetGatewaySettings createEmptyInstance() => create();
+  static $pb.PbList<GetGatewaySettings> createRepeated() =>
+      $pb.PbList<GetGatewaySettings>();
+  @$core.pragma('dart2js:noInline')
+  static GetGatewaySettings getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetGatewaySettings>(create);
+  static GetGatewaySettings? _defaultInstance;
+}
+
+/// Sets, changes or clears the language the gateway asks makers' texts in
+/// (GatewaySettings.maker_text_language). Answered as GatewaySettings, as they now stand. From a
+/// holder of access.v1.ROLE_GATEWAY_ADMIN only; anyone else is refused as NOT_ENTITLED.
+///
+/// A language that is not a well-formed BCP 47 tag, is longer than 35 characters, or holds
+/// anything but ASCII letters, digits and hyphens, is refused as INVALID_REQUEST with metadata
+/// {"reason": "language"}, changing nothing. A gateway keeps a tag in its canonical case
+/// ("sv-se" is kept as "sv-SE"). A change reaches the connectors at once
+/// (connector.v1.CredentialsUpdate.maker_text_language), for every link they hold.
+class SetMakerTextLanguage extends $pb.GeneratedMessage {
+  factory SetMakerTextLanguage({
+    $core.String? language,
+  }) {
+    final result = create();
+    if (language != null) result.language = language;
+    return result;
+  }
+
+  SetMakerTextLanguage._();
+
+  factory SetMakerTextLanguage.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory SetMakerTextLanguage.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SetMakerTextLanguage',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'language')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetMakerTextLanguage clone() =>
+      SetMakerTextLanguage()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetMakerTextLanguage copyWith(void Function(SetMakerTextLanguage) updates) =>
+      super.copyWith((message) => updates(message as SetMakerTextLanguage))
+          as SetMakerTextLanguage;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static SetMakerTextLanguage create() => SetMakerTextLanguage._();
+  @$core.override
+  SetMakerTextLanguage createEmptyInstance() => create();
+  static $pb.PbList<SetMakerTextLanguage> createRepeated() =>
+      $pb.PbList<SetMakerTextLanguage>();
+  @$core.pragma('dart2js:noInline')
+  static SetMakerTextLanguage getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SetMakerTextLanguage>(create);
+  static SetMakerTextLanguage? _defaultInstance;
+
+  /// The tag, such as "sv-SE". Empty clears it, as GatewaySettings.maker_text_language says.
+  @$pb.TagNumber(1)
+  $core.String get language => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set language($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasLanguage() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearLanguage() => $_clearField(1);
+}
+
+/// The gateway's settings.
+class GatewaySettings extends $pb.GeneratedMessage {
+  factory GatewaySettings({
+    $core.String? makerTextLanguage,
+  }) {
+    final result = create();
+    if (makerTextLanguage != null) result.makerTextLanguage = makerTextLanguage;
+    return result;
+  }
+
+  GatewaySettings._();
+
+  factory GatewaySettings.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory GatewaySettings.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GatewaySettings',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'makerTextLanguage')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GatewaySettings clone() => GatewaySettings()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GatewaySettings copyWith(void Function(GatewaySettings) updates) =>
+      super.copyWith((message) => updates(message as GatewaySettings))
+          as GatewaySettings;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static GatewaySettings create() => GatewaySettings._();
+  @$core.override
+  GatewaySettings createEmptyInstance() => create();
+  static $pb.PbList<GatewaySettings> createRepeated() =>
+      $pb.PbList<GatewaySettings>();
+  @$core.pragma('dart2js:noInline')
+  static GatewaySettings getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GatewaySettings>(create);
+  static GatewaySettings? _defaultInstance;
+
+  /// The language the gateway asks makers' texts in (such as
+  /// device.v1.HeatSourceReadings.alarm_header), as a BCP 47 tag in its canonical case. Both
+  /// the household and service read the maker's texts in it; a client cannot translate them.
+  /// Empty: none is set, and they are asked for in "en-GB".
+  @$pb.TagNumber(1)
+  $core.String get makerTextLanguage => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set makerTextLanguage($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMakerTextLanguage() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMakerTextLanguage() => $_clearField(1);
+}
+
 enum ManagementRequest_Request {
   createSpace,
   updateSpace,
@@ -8605,6 +8778,8 @@ enum ManagementRequest_Request {
   getRoomReasonSummary,
   putElectricityMeter,
   getSpaceElectricity,
+  getGatewaySettings,
+  setMakerTextLanguage,
   notSet
 }
 
@@ -8708,6 +8883,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
     GetRoomReasonSummary? getRoomReasonSummary,
     PutElectricityMeter? putElectricityMeter,
     GetSpaceElectricity? getSpaceElectricity,
+    GetGatewaySettings? getGatewaySettings,
+    SetMakerTextLanguage? setMakerTextLanguage,
   }) {
     final result = create();
     if (createSpace != null) result.createSpace = createSpace;
@@ -8853,6 +9030,10 @@ class ManagementRequest extends $pb.GeneratedMessage {
       result.putElectricityMeter = putElectricityMeter;
     if (getSpaceElectricity != null)
       result.getSpaceElectricity = getSpaceElectricity;
+    if (getGatewaySettings != null)
+      result.getGatewaySettings = getGatewaySettings;
+    if (setMakerTextLanguage != null)
+      result.setMakerTextLanguage = setMakerTextLanguage;
     return result;
   }
 
@@ -8964,6 +9145,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
     95: ManagementRequest_Request.getRoomReasonSummary,
     96: ManagementRequest_Request.putElectricityMeter,
     97: ManagementRequest_Request.getSpaceElectricity,
+    98: ManagementRequest_Request.getGatewaySettings,
+    99: ManagementRequest_Request.setMakerTextLanguage,
     0: ManagementRequest_Request.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -9068,7 +9251,9 @@ class ManagementRequest extends $pb.GeneratedMessage {
       94,
       95,
       96,
-      97
+      97,
+      98,
+      99
     ])
     ..aOM<CreateSpace>(1, _omitFieldNames ? '' : 'createSpace',
         subBuilder: CreateSpace.create)
@@ -9297,6 +9482,11 @@ class ManagementRequest extends $pb.GeneratedMessage {
         subBuilder: PutElectricityMeter.create)
     ..aOM<GetSpaceElectricity>(97, _omitFieldNames ? '' : 'getSpaceElectricity',
         subBuilder: GetSpaceElectricity.create)
+    ..aOM<GetGatewaySettings>(98, _omitFieldNames ? '' : 'getGatewaySettings',
+        subBuilder: GetGatewaySettings.create)
+    ..aOM<SetMakerTextLanguage>(
+        99, _omitFieldNames ? '' : 'setMakerTextLanguage',
+        subBuilder: SetMakerTextLanguage.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -10443,6 +10633,29 @@ class ManagementRequest extends $pb.GeneratedMessage {
   void clearGetSpaceElectricity() => $_clearField(97);
   @$pb.TagNumber(97)
   GetSpaceElectricity ensureGetSpaceElectricity() => $_ensure(96);
+
+  /// The gateway's own settings; see GATEWAY SETTINGS.
+  @$pb.TagNumber(98)
+  GetGatewaySettings get getGatewaySettings => $_getN(97);
+  @$pb.TagNumber(98)
+  set getGatewaySettings(GetGatewaySettings value) => $_setField(98, value);
+  @$pb.TagNumber(98)
+  $core.bool hasGetGatewaySettings() => $_has(97);
+  @$pb.TagNumber(98)
+  void clearGetGatewaySettings() => $_clearField(98);
+  @$pb.TagNumber(98)
+  GetGatewaySettings ensureGetGatewaySettings() => $_ensure(97);
+
+  @$pb.TagNumber(99)
+  SetMakerTextLanguage get setMakerTextLanguage => $_getN(98);
+  @$pb.TagNumber(99)
+  set setMakerTextLanguage(SetMakerTextLanguage value) => $_setField(99, value);
+  @$pb.TagNumber(99)
+  $core.bool hasSetMakerTextLanguage() => $_has(98);
+  @$pb.TagNumber(99)
+  void clearSetMakerTextLanguage() => $_clearField(99);
+  @$pb.TagNumber(99)
+  SetMakerTextLanguage ensureSetMakerTextLanguage() => $_ensure(98);
 }
 
 const $core.bool _omitFieldNames =

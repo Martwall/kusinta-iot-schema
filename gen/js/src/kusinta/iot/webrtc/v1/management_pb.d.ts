@@ -3672,6 +3672,72 @@ export declare type SetAssetOwner = Message<"kusinta.iot.webrtc.v1.SetAssetOwner
 export declare const SetAssetOwnerSchema: GenMessage<SetAssetOwner>;
 
 /**
+ * Reads the gateway's settings. Answered as GatewaySettings. From a holder of
+ * access.v1.ROLE_GATEWAY_ADMIN only; anyone else is refused as NOT_ENTITLED.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.GetGatewaySettings
+ */
+export declare type GetGatewaySettings = Message<"kusinta.iot.webrtc.v1.GetGatewaySettings"> & {
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.GetGatewaySettings.
+ * Use `create(GetGatewaySettingsSchema)` to create a new message.
+ */
+export declare const GetGatewaySettingsSchema: GenMessage<GetGatewaySettings>;
+
+/**
+ * Sets, changes or clears the language the gateway asks makers' texts in
+ * (GatewaySettings.maker_text_language). Answered as GatewaySettings, as they now stand. From a
+ * holder of access.v1.ROLE_GATEWAY_ADMIN only; anyone else is refused as NOT_ENTITLED.
+ *
+ * A language that is not a well-formed BCP 47 tag, is longer than 35 characters, or holds
+ * anything but ASCII letters, digits and hyphens, is refused as INVALID_REQUEST with metadata
+ * {"reason": "language"}, changing nothing. A gateway keeps a tag in its canonical case
+ * ("sv-se" is kept as "sv-SE"). A change reaches the connectors at once
+ * (connector.v1.CredentialsUpdate.maker_text_language), for every link they hold.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.SetMakerTextLanguage
+ */
+export declare type SetMakerTextLanguage = Message<"kusinta.iot.webrtc.v1.SetMakerTextLanguage"> & {
+  /**
+   * The tag, such as "sv-SE". Empty clears it, as GatewaySettings.maker_text_language says.
+   *
+   * @generated from field: string language = 1;
+   */
+  language: string;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.SetMakerTextLanguage.
+ * Use `create(SetMakerTextLanguageSchema)` to create a new message.
+ */
+export declare const SetMakerTextLanguageSchema: GenMessage<SetMakerTextLanguage>;
+
+/**
+ * The gateway's settings.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.GatewaySettings
+ */
+export declare type GatewaySettings = Message<"kusinta.iot.webrtc.v1.GatewaySettings"> & {
+  /**
+   * The language the gateway asks makers' texts in (such as
+   * device.v1.HeatSourceReadings.alarm_header), as a BCP 47 tag in its canonical case. Both
+   * the household and service read the maker's texts in it; a client cannot translate them.
+   * Empty: none is set, and they are asked for in "en-GB".
+   *
+   * @generated from field: string maker_text_language = 1;
+   */
+  makerTextLanguage: string;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.GatewaySettings.
+ * Use `create(GatewaySettingsSchema)` to create a new message.
+ */
+export declare const GatewaySettingsSchema: GenMessage<GatewaySettings>;
+
+/**
  * @generated from message kusinta.iot.webrtc.v1.ManagementRequest
  */
 export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.ManagementRequest"> & {
@@ -4304,6 +4370,20 @@ export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.Managemen
      */
     value: GetSpaceElectricity;
     case: "getSpaceElectricity";
+  } | {
+    /**
+     * The gateway's own settings; see GATEWAY SETTINGS.
+     *
+     * @generated from field: kusinta.iot.webrtc.v1.GetGatewaySettings get_gateway_settings = 98;
+     */
+    value: GetGatewaySettings;
+    case: "getGatewaySettings";
+  } | {
+    /**
+     * @generated from field: kusinta.iot.webrtc.v1.SetMakerTextLanguage set_maker_text_language = 99;
+     */
+    value: SetMakerTextLanguage;
+    case: "setMakerTextLanguage";
   } | { case: undefined; value?: undefined };
 };
 

@@ -299,7 +299,8 @@ class ConnectorInfo extends $pb.GeneratedMessage {
 /// in calls to that service's own API.
 ///
 /// Sent after every refresh, at least five minutes before the previous token's expires_at,
-/// and for a link made while the session is up. After a handshake, every live link arrives
+/// for a link made while the session is up, and for every live link at once when the
+/// gateway's maker_text_language changes. After a handshake, every live link arrives
 /// in one CredentialsSnapshot instead.
 ///
 /// Once expires_at plus 60 seconds of clock skew passes without a newer token, or the
@@ -428,10 +429,13 @@ class CredentialsUpdate extends $pb.GeneratedMessage {
 
   /// The language the connector asks the service for the maker's texts in (such as
   /// device.v1.HeatSourceReadings.alarm_header), and for nothing else, as a BCP 47 tag
-  /// ("sv-SE"): the gateway's own, set by whoever administers it, the same for every link it
-  /// holds. A building's setting, never a person's: it says nothing of a household, and both
-  /// the household and service read the maker's texts in it. Empty: none is set, and the
-  /// connector asks in "en-GB".
+  /// ("sv-SE"): the gateway's own (webrtc.v1.GatewaySettings.maker_text_language), set by its
+  /// administrators, the same for every link it holds. The gateway's setting, never a person's:
+  /// it says nothing of a household, and both the household and service read the maker's texts
+  /// in it. Residents and service can tell the language from the texts they are shown, which is
+  /// harmless, since it says nothing of a person. Empty: none is set, and the connector asks in
+  /// "en-GB". When it changes, a connector asks again for the texts it holds, in the new
+  /// language, at its next read and within the service's rate limits.
   @$pb.TagNumber(5)
   $core.String get makerTextLanguage => $_getSZ(4);
   @$pb.TagNumber(5)

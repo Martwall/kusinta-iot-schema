@@ -2674,6 +2674,47 @@ final $typed_data.Uint8List setAssetOwnerDescriptor = $convert.base64Decode(
     'R5LnYxLkRldmljZUlkUghkZXZpY2VJZBJCCgthc3NldF9vd25lchgCIAEoCzIhLmt1c2ludGEu'
     'aW90LmNvbW1vbi52MS5Bc3NldE93bmVyUgphc3NldE93bmVy');
 
+@$core.Deprecated('Use getGatewaySettingsDescriptor instead')
+const GetGatewaySettings$json = {
+  '1': 'GetGatewaySettings',
+};
+
+/// Descriptor for `GetGatewaySettings`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getGatewaySettingsDescriptor =
+    $convert.base64Decode('ChJHZXRHYXRld2F5U2V0dGluZ3M=');
+
+@$core.Deprecated('Use setMakerTextLanguageDescriptor instead')
+const SetMakerTextLanguage$json = {
+  '1': 'SetMakerTextLanguage',
+  '2': [
+    {'1': 'language', '3': 1, '4': 1, '5': 9, '10': 'language'},
+  ],
+};
+
+/// Descriptor for `SetMakerTextLanguage`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List setMakerTextLanguageDescriptor =
+    $convert.base64Decode(
+        'ChRTZXRNYWtlclRleHRMYW5ndWFnZRIaCghsYW5ndWFnZRgBIAEoCVIIbGFuZ3VhZ2U=');
+
+@$core.Deprecated('Use gatewaySettingsDescriptor instead')
+const GatewaySettings$json = {
+  '1': 'GatewaySettings',
+  '2': [
+    {
+      '1': 'maker_text_language',
+      '3': 1,
+      '4': 1,
+      '5': 9,
+      '10': 'makerTextLanguage'
+    },
+  ],
+};
+
+/// Descriptor for `GatewaySettings`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List gatewaySettingsDescriptor = $convert.base64Decode(
+    'Cg9HYXRld2F5U2V0dGluZ3MSLgoTbWFrZXJfdGV4dF9sYW5ndWFnZRgBIAEoCVIRbWFrZXJUZX'
+    'h0TGFuZ3VhZ2U=');
+
 @$core.Deprecated('Use managementRequestDescriptor instead')
 const ManagementRequest$json = {
   '1': 'ManagementRequest',
@@ -3552,6 +3593,24 @@ const ManagementRequest$json = {
       '9': 0,
       '10': 'getSpaceElectricity'
     },
+    {
+      '1': 'get_gateway_settings',
+      '3': 98,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.GetGatewaySettings',
+      '9': 0,
+      '10': 'getGatewaySettings'
+    },
+    {
+      '1': 'set_maker_text_language',
+      '3': 99,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.SetMakerTextLanguage',
+      '9': 0,
+      '10': 'setMakerTextLanguage'
+    },
   ],
   '8': [
     {'1': 'request'},
@@ -3723,4 +3782,8 @@ final $typed_data.Uint8List managementRequestDescriptor = $convert.base64Decode(
     'dW1tYXJ5EmAKFXB1dF9lbGVjdHJpY2l0eV9tZXRlchhgIAEoCzIqLmt1c2ludGEuaW90LndlYn'
     'J0Yy52MS5QdXRFbGVjdHJpY2l0eU1ldGVySABSE3B1dEVsZWN0cmljaXR5TWV0ZXISYAoVZ2V0'
     'X3NwYWNlX2VsZWN0cmljaXR5GGEgASgLMioua3VzaW50YS5pb3Qud2VicnRjLnYxLkdldFNwYW'
-    'NlRWxlY3RyaWNpdHlIAFITZ2V0U3BhY2VFbGVjdHJpY2l0eUIJCgdyZXF1ZXN0');
+    'NlRWxlY3RyaWNpdHlIAFITZ2V0U3BhY2VFbGVjdHJpY2l0eRJdChRnZXRfZ2F0ZXdheV9zZXR0'
+    'aW5ncxhiIAEoCzIpLmt1c2ludGEuaW90LndlYnJ0Yy52MS5HZXRHYXRld2F5U2V0dGluZ3NIAF'
+    'ISZ2V0R2F0ZXdheVNldHRpbmdzEmQKF3NldF9tYWtlcl90ZXh0X2xhbmd1YWdlGGMgASgLMisu'
+    'a3VzaW50YS5pb3Qud2VicnRjLnYxLlNldE1ha2VyVGV4dExhbmd1YWdlSABSFHNldE1ha2VyVG'
+    'V4dExhbmd1YWdlQgkKB3JlcXVlc3Q=');
