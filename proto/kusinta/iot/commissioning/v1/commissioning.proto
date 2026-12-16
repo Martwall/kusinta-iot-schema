@@ -573,8 +573,11 @@ option optimize_for = SPEED;
 //     the test is judged by (TEST_KIND_ZONE_EFFECT) and the circuit's return probe, from the
 //     test's start to its end and none from before or after;
 //   * the photos a household shares for commissioning, those it shares and only while the
-//     grant is active.
-// It NEVER covers a home's history (room history, climate summaries), savings or comfort
+//     grant is active;
+//   * on a home, its floor backup holds (heating.v1 FLOOR BACKUP HOLDS): which zones are held
+//     and until when, nothing more, and resetting one.
+// Save that a floor zone is held, it NEVER covers a home's history (room history, climate
+// summaries), savings or comfort
 // settings (targets, inner limits, modes, comfort-load windows, FACT_TOPIC_COMFORT), its device
 // events, nor who lives there. Outside what it covers the installer sees a home as service, as
 // before.

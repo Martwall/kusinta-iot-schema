@@ -2067,7 +2067,8 @@ export enum ClimateExplanationKind {
    * states, or until that hold is reset (heating.v1 FLOOR BACKUP HOLDS). Subjects: FLOOR_ZONE only. ends_at: when it is to be heated by share again, where
    * the gateway has set a time; unset while it waits for the room. Given to a home's residents
    * only, never to a recipient under a commissioning grant (VISIBILITY): it tells how the
-   * household's room has been.
+   * household's room has been. A technician under a grant is told only that a zone is held, and
+   * until when (heating.v1 FLOOR BACKUP HOLDS).
    *
    * @generated from enum value: CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD = 20;
    */

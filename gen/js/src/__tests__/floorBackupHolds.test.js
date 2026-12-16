@@ -9,7 +9,7 @@ import { FloorBackupHoldSchema } from '../kusinta/iot/heating/v1/heating_pb.js'
 /**
  * A request through the wire and back.
  *
- * @param {import('../kusinta/iot/webrtc/v1/management_pb.js').ManagementRequest['request']} request
+ * @param {import('@bufbuild/protobuf').MessageInitShape<typeof ManagementRequestSchema>['request']} request
  */
 const roundTrip = (request) =>
   fromBinary(
