@@ -3701,8 +3701,7 @@ export declare const GetGatewaySettingsSchema: GenMessage<GetGatewaySettings>;
  */
 export declare type SetMakerTextLanguage = Message<"kusinta.iot.webrtc.v1.SetMakerTextLanguage"> & {
   /**
-   * The tag, such as "sv-SE". Empty clears it: none is set, and makers' texts are asked for
-   * in "en-GB".
+   * The tag, such as "sv-SE". Empty clears it, as GatewaySettings.maker_text_language says.
    *
    * @generated from field: string language = 1;
    */
@@ -4373,6 +4372,8 @@ export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.Managemen
     case: "getSpaceElectricity";
   } | {
     /**
+     * The gateway's own settings; see GATEWAY SETTINGS.
+     *
      * @generated from field: kusinta.iot.webrtc.v1.GetGatewaySettings get_gateway_settings = 98;
      */
     value: GetGatewaySettings;

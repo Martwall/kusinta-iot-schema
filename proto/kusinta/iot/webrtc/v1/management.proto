@@ -2168,8 +2168,7 @@ message GetGatewaySettings {}
 // ("sv-se" is kept as "sv-SE"). A change reaches the connectors at once
 // (connector.v1.CredentialsUpdate.maker_text_language), for every link they hold.
 message SetMakerTextLanguage {
-  // The tag, such as "sv-SE". Empty clears it: none is set, and makers' texts are asked for
-  // in "en-GB".
+  // The tag, such as "sv-SE". Empty clears it, as GatewaySettings.maker_text_language says.
   string language = 1;
 }
 
@@ -2303,6 +2302,7 @@ message ManagementRequest {
     // A space's electricity meter and its readings; see heating.v1 ELECTRICITY METERS.
     PutElectricityMeter put_electricity_meter = 96;
     GetSpaceElectricity get_space_electricity = 97;
+    // The gateway's own settings; see GATEWAY SETTINGS.
     GetGatewaySettings get_gateway_settings = 98;
     SetMakerTextLanguage set_maker_text_language = 99;
   }

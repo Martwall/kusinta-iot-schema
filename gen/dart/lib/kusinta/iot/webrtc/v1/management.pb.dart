@@ -8607,8 +8607,7 @@ class SetMakerTextLanguage extends $pb.GeneratedMessage {
       $pb.GeneratedMessage.$_defaultFor<SetMakerTextLanguage>(create);
   static SetMakerTextLanguage? _defaultInstance;
 
-  /// The tag, such as "sv-SE". Empty clears it: none is set, and makers' texts are asked for
-  /// in "en-GB".
+  /// The tag, such as "sv-SE". Empty clears it, as GatewaySettings.maker_text_language says.
   @$pb.TagNumber(1)
   $core.String get language => $_getSZ(0);
   @$pb.TagNumber(1)
@@ -10635,6 +10634,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(97)
   GetSpaceElectricity ensureGetSpaceElectricity() => $_ensure(96);
 
+  /// The gateway's own settings; see GATEWAY SETTINGS.
   @$pb.TagNumber(98)
   GetGatewaySettings get getGatewaySettings => $_getN(97);
   @$pb.TagNumber(98)
