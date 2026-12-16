@@ -7419,6 +7419,175 @@ class SpaceElectricity extends $pb.GeneratedMessage {
   $3.Timestamp ensureCoveredTo() => $_ensure(5);
 }
 
+/// FLOOR BACKUP HOLDS. A floor zone that the floor time share (PRICE_RULE_FLOOR_TIME_SHARE) keeps
+/// losing is held on on/off control, the backup, for a time the gateway states, before the share
+/// is tried again: its control room fell back (climate.v1.CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD,
+/// COMFORT_FALLBACK_WARM) on several local days running. A hold of this kind is a maintenance
+/// finding. The share is right for the floor, so a zone that cannot be held by it usually has a
+/// cause a person can fix: the floor's construction or build period answered wrong
+/// (commissioning.v1 "floor.construction"), an actuator that sticks, a zone short of supply, or a
+/// control room whose sensor is in the wrong place. A shorter hold, to the end of a local day
+/// after a second fallback in it, is not listed: it ends by itself before anyone could act.
+///
+/// WHO SEES IT. A home's holds are given to the home's household admins and to a technician under
+/// a commissioning grant that covers the home (commissioning.v1, GRANTS), while the grant runs:
+/// those who answer and fix a home's heating. Not to its other residents, who are told through
+/// their rooms' reasons (COMFORT_FALLBACK_COLD, COMFORT_FALLBACK_WARM) instead; not to service,
+/// the property owner or the gateway administrators who do not hold such a grant. A hold names
+/// its zones and its end, and nothing else: never the room's temperature, its target, a reading,
+/// whether the room ran cold or warm, or how many fallbacks there were. That the zone is held,
+/// and from its end about when the hold began, is all it tells of how the household's room has
+/// been: what those who fix the home's heating act on. For a technician it is the one part of a
+/// home's history a commissioning grant covers (commissioning.v1, GRANTS).
+///
+/// RESET. Whoever is given a home's holds may end one (webrtc.v1 ResetFloorBackupHold), once the
+/// cause is fixed or to try the share again: the zone's control room is heated by share again at
+/// once, as when a hold ends by itself, and the fallbacks before the reset no longer count toward
+/// a hold. Recorded with its maker, their role and its time: a record of what was done, kept by
+/// the gateway and given to no one through this schema. It is removed with the home's wipe
+/// (webrtc.v1 household.proto, WIPE), as the fallbacks it ended are; at its maker's erasure it is
+/// kept, naming them no more. A reset needs no undo: a zone that keeps falling back is held again
+/// by itself. The plant's own switch (PRICE_RULE_FLOOR_TIME_SHARE)
+/// is not changed.
+///
+/// A hold is of a control room: zones whose control room is one are held, and reset, together.
+class FloorBackupHold extends $pb.GeneratedMessage {
+  factory FloorBackupHold({
+    $core.Iterable<$core.String>? zoneIds,
+    $3.Timestamp? until,
+  }) {
+    final result = create();
+    if (zoneIds != null) result.zoneIds.addAll(zoneIds);
+    if (until != null) result.until = until;
+    return result;
+  }
+
+  FloorBackupHold._();
+
+  factory FloorBackupHold.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory FloorBackupHold.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'FloorBackupHold',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..pPS(1, _omitFieldNames ? '' : 'zoneIds')
+    ..aOM<$3.Timestamp>(2, _omitFieldNames ? '' : 'until',
+        subBuilder: $3.Timestamp.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FloorBackupHold clone() => FloorBackupHold()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FloorBackupHold copyWith(void Function(FloorBackupHold) updates) =>
+      super.copyWith((message) => updates(message as FloorBackupHold))
+          as FloorBackupHold;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FloorBackupHold create() => FloorBackupHold._();
+  @$core.override
+  FloorBackupHold createEmptyInstance() => create();
+  static $pb.PbList<FloorBackupHold> createRepeated() =>
+      $pb.PbList<FloorBackupHold>();
+  @$core.pragma('dart2js:noInline')
+  static FloorBackupHold getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<FloorBackupHold>(create);
+  static FloorBackupHold? _defaultInstance;
+
+  /// The zones held (FloorZone.zone_id): those whose control room is one.
+  @$pb.TagNumber(1)
+  $pb.PbList<$core.String> get zoneIds => $_getList(0);
+
+  /// When the share is to be tried again, unless the hold is reset first.
+  @$pb.TagNumber(2)
+  $3.Timestamp get until => $_getN(1);
+  @$pb.TagNumber(2)
+  set until($3.Timestamp value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasUntil() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUntil() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $3.Timestamp ensureUntil() => $_ensure(1);
+}
+
+/// A home's floor backup holds standing now (FLOOR BACKUP HOLDS). Empty where none stands: a hold
+/// is listed no longer than it holds.
+class FloorBackupHolds extends $pb.GeneratedMessage {
+  factory FloorBackupHolds({
+    $0.SpaceId? homeId,
+    $core.Iterable<FloorBackupHold>? holds,
+  }) {
+    final result = create();
+    if (homeId != null) result.homeId = homeId;
+    if (holds != null) result.holds.addAll(holds);
+    return result;
+  }
+
+  FloorBackupHolds._();
+
+  factory FloorBackupHolds.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory FloorBackupHolds.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'FloorBackupHolds',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..aOM<$0.SpaceId>(1, _omitFieldNames ? '' : 'homeId',
+        subBuilder: $0.SpaceId.create)
+    ..pc<FloorBackupHold>(2, _omitFieldNames ? '' : 'holds', $pb.PbFieldType.PM,
+        subBuilder: FloorBackupHold.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FloorBackupHolds clone() => FloorBackupHolds()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FloorBackupHolds copyWith(void Function(FloorBackupHolds) updates) =>
+      super.copyWith((message) => updates(message as FloorBackupHolds))
+          as FloorBackupHolds;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FloorBackupHolds create() => FloorBackupHolds._();
+  @$core.override
+  FloorBackupHolds createEmptyInstance() => create();
+  static $pb.PbList<FloorBackupHolds> createRepeated() =>
+      $pb.PbList<FloorBackupHolds>();
+  @$core.pragma('dart2js:noInline')
+  static FloorBackupHolds getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<FloorBackupHolds>(create);
+  static FloorBackupHolds? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.SpaceId get homeId => $_getN(0);
+  @$pb.TagNumber(1)
+  set homeId($0.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasHomeId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearHomeId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.SpaceId ensureHomeId() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<FloorBackupHold> get holds => $_getList(1);
+}
+
 const $core.bool _omitFieldNames =
     $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames =

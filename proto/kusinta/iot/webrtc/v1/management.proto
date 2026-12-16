@@ -2181,6 +2181,31 @@ message GatewaySettings {
   string maker_text_language = 1;
 }
 
+// Reads a home's floor backup holds (heating.v1 FLOOR BACKUP HOLDS), answered with
+// heating.v1.FloorBackupHolds. Only those heating.v1 FLOOR BACKUP HOLDS (WHO SEES IT) names: the
+// home's household admins, and a technician under a commissioning grant that covers the home
+// while it runs. Anyone else, a home that does not exist, and a home_id that is not an
+// apartment, are refused as NOT_ENTITLED with the same metadata. Unset home_id is refused as
+// INVALID_REQUEST with metadata {"reason": "home_id"}.
+message GetFloorBackupHolds {
+  kusinta.iot.identity.v1.SpaceId home_id = 1;
+}
+
+// Ends the floor backup hold of a zone's control room (heating.v1 FLOOR BACKUP HOLDS, RESET),
+// answered with the home's heating.v1.FloorBackupHolds as they then stand. Who may: as
+// GetFloorBackupHolds; anyone else, and a home or a zone that does not exist or is not the
+// home's, are refused as NOT_ENTITLED with the same metadata. Unset home_id or an empty zone_id
+// are refused as INVALID_REQUEST with metadata {"reason": "home_id"} or {"reason": "zone_id"}.
+// A zone whose control room is not held is answered as the holds stand, and nothing is
+// recorded: a reset sent twice, or after the hold ended by itself, changes nothing.
+message ResetFloorBackupHold {
+  kusinta.iot.identity.v1.SpaceId home_id = 1;
+
+  // A zone of the hold (FloorBackupHold.zone_ids): the hold of its control room ends, for every
+  // zone it holds.
+  string zone_id = 2;
+}
+
 message ManagementRequest {
   oneof request {
     CreateSpace create_space = 1;
@@ -2305,5 +2330,8 @@ message ManagementRequest {
     // The gateway's own settings; see GATEWAY SETTINGS.
     GetGatewaySettings get_gateway_settings = 98;
     SetMakerTextLanguage set_maker_text_language = 99;
+    // A home's floor zones held on their backup control; see heating.v1 FLOOR BACKUP HOLDS.
+    GetFloorBackupHolds get_floor_backup_holds = 100;
+    ResetFloorBackupHold reset_floor_backup_hold = 101;
   }
 }

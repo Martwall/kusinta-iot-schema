@@ -1114,3 +1114,19 @@ class SpaceElectricity(_message.Message):
     covered_from: _timestamp_pb2.Timestamp
     covered_to: _timestamp_pb2.Timestamp
     def __init__(self, space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., kept_from: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., samples: _Optional[_Iterable[_Union[ElectricitySample, _Mapping]]] = ..., resolution: _Optional[_Union[ElectricityResolution, str]] = ..., covered_from: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., covered_to: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class FloorBackupHold(_message.Message):
+    __slots__ = ("zone_ids", "until")
+    ZONE_IDS_FIELD_NUMBER: _ClassVar[int]
+    UNTIL_FIELD_NUMBER: _ClassVar[int]
+    zone_ids: _containers.RepeatedScalarFieldContainer[str]
+    until: _timestamp_pb2.Timestamp
+    def __init__(self, zone_ids: _Optional[_Iterable[str]] = ..., until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class FloorBackupHolds(_message.Message):
+    __slots__ = ("home_id", "holds")
+    HOME_ID_FIELD_NUMBER: _ClassVar[int]
+    HOLDS_FIELD_NUMBER: _ClassVar[int]
+    home_id: _identity_pb2.SpaceId
+    holds: _containers.RepeatedCompositeFieldContainer[FloorBackupHold]
+    def __init__(self, home_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., holds: _Optional[_Iterable[_Union[FloorBackupHold, _Mapping]]] = ...) -> None: ...

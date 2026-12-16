@@ -665,6 +665,15 @@ const ManagementResult$json = {
       '9': 0,
       '10': 'gatewaySettings'
     },
+    {
+      '1': 'floor_backup_holds',
+      '3': 42,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.FloorBackupHolds',
+      '9': 0,
+      '10': 'floorBackupHolds'
+    },
   ],
   '8': [
     {'1': 'result'},
@@ -734,8 +743,9 @@ final $typed_data.Uint8List managementResultDescriptor = $convert.base64Decode(
     'MS5Sb29tUmVhc29uU3VtbWFyeUgAUhFyb29tUmVhc29uU3VtbWFyeRJXChFzcGFjZV9lbGVjdH'
     'JpY2l0eRgoIAEoCzIoLmt1c2ludGEuaW90LmhlYXRpbmcudjEuU3BhY2VFbGVjdHJpY2l0eUgA'
     'UhBzcGFjZUVsZWN0cmljaXR5ElMKEGdhdGV3YXlfc2V0dGluZ3MYKSABKAsyJi5rdXNpbnRhLm'
-    'lvdC53ZWJydGMudjEuR2F0ZXdheVNldHRpbmdzSABSD2dhdGV3YXlTZXR0aW5nc0IICgZyZXN1'
-    'bHQ=');
+    'lvdC53ZWJydGMudjEuR2F0ZXdheVNldHRpbmdzSABSD2dhdGV3YXlTZXR0aW5ncxJYChJmbG9v'
+    'cl9iYWNrdXBfaG9sZHMYKiABKAsyKC5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkZsb29yQmFja3'
+    'VwSG9sZHNIAFIQZmxvb3JCYWNrdXBIb2xkc0IICgZyZXN1bHQ=');
 
 @$core.Deprecated('Use startPairingDescriptor instead')
 const StartPairing$json = {

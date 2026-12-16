@@ -396,14 +396,15 @@ class ClimateExplanationKind extends $pb.ProtobufEnum {
 
   /// The zone is under on/off control, the backup, because the room that steers it ran too
   /// cold while heated by share: further below its target, for longer, than the gateway lets
-  /// the share try (the edges no wider than the room's comfort band, ComfortPreference, THE
-  /// BAND). Not where the zone was fully on throughout, since on/off would heat it no more.
+  /// the share try (fixed edges from the target in force, never narrowed by the room's comfort
+  /// band, ComfortPreference, THE BAND). Not where the zone was fully on throughout, since on/off would heat it no more.
   /// Once the room is back near its target, the zone is heated by share again (TIME_SHARE),
   /// unless it has fallen back too often, when it stays on on/off for a time the gateway
-  /// states. Subjects: FLOOR_ZONE only. ends_at: when it is to be heated by share again, where
+  /// states, or until that hold is reset (heating.v1 FLOOR BACKUP HOLDS). Subjects: FLOOR_ZONE only. ends_at: when it is to be heated by share again, where
   /// the gateway has set a time; unset while it waits for the room. Given to a home's residents
   /// only, never to a recipient under a commissioning grant (VISIBILITY): it tells how the
-  /// household's room has been.
+  /// household's room has been. A technician under a grant is told only that a zone is held, and
+  /// until when (heating.v1 FLOOR BACKUP HOLDS).
   static const ClimateExplanationKind
       CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD = ClimateExplanationKind._(
           20,

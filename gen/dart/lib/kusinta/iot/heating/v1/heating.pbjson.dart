@@ -3392,3 +3392,53 @@ final $typed_data.Uint8List spaceElectricityDescriptor = $convert.base64Decode(
     '9sdXRpb24SPQoMY292ZXJlZF9mcm9tGAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFt'
     'cFILY292ZXJlZEZyb20SOQoKY292ZXJlZF90bxgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW'
     '1lc3RhbXBSCWNvdmVyZWRUbw==');
+
+@$core.Deprecated('Use floorBackupHoldDescriptor instead')
+const FloorBackupHold$json = {
+  '1': 'FloorBackupHold',
+  '2': [
+    {'1': 'zone_ids', '3': 1, '4': 3, '5': 9, '10': 'zoneIds'},
+    {
+      '1': 'until',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'until'
+    },
+  ],
+};
+
+/// Descriptor for `FloorBackupHold`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List floorBackupHoldDescriptor = $convert.base64Decode(
+    'Cg9GbG9vckJhY2t1cEhvbGQSGQoIem9uZV9pZHMYASADKAlSB3pvbmVJZHMSMAoFdW50aWwYAi'
+    'ABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUgV1bnRpbA==');
+
+@$core.Deprecated('Use floorBackupHoldsDescriptor instead')
+const FloorBackupHolds$json = {
+  '1': 'FloorBackupHolds',
+  '2': [
+    {
+      '1': 'home_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'homeId'
+    },
+    {
+      '1': 'holds',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.FloorBackupHold',
+      '10': 'holds'
+    },
+  ],
+};
+
+/// Descriptor for `FloorBackupHolds`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List floorBackupHoldsDescriptor = $convert.base64Decode(
+    'ChBGbG9vckJhY2t1cEhvbGRzEjkKB2hvbWVfaWQYASABKAsyIC5rdXNpbnRhLmlvdC5pZGVudG'
+    'l0eS52MS5TcGFjZUlkUgZob21lSWQSPQoFaG9sZHMYAiADKAsyJy5rdXNpbnRhLmlvdC5oZWF0'
+    'aW5nLnYxLkZsb29yQmFja3VwSG9sZFIFaG9sZHM=');

@@ -3738,6 +3738,61 @@ export declare type GatewaySettings = Message<"kusinta.iot.webrtc.v1.GatewaySett
 export declare const GatewaySettingsSchema: GenMessage<GatewaySettings>;
 
 /**
+ * Reads a home's floor backup holds (heating.v1 FLOOR BACKUP HOLDS), answered with
+ * heating.v1.FloorBackupHolds. Only those heating.v1 FLOOR BACKUP HOLDS (WHO SEES IT) names: the
+ * home's household admins, and a technician under a commissioning grant that covers the home
+ * while it runs. Anyone else, a home that does not exist, and a home_id that is not an
+ * apartment, are refused as NOT_ENTITLED with the same metadata. Unset home_id is refused as
+ * INVALID_REQUEST with metadata {"reason": "home_id"}.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.GetFloorBackupHolds
+ */
+export declare type GetFloorBackupHolds = Message<"kusinta.iot.webrtc.v1.GetFloorBackupHolds"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId home_id = 1;
+   */
+  homeId?: SpaceId | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.GetFloorBackupHolds.
+ * Use `create(GetFloorBackupHoldsSchema)` to create a new message.
+ */
+export declare const GetFloorBackupHoldsSchema: GenMessage<GetFloorBackupHolds>;
+
+/**
+ * Ends the floor backup hold of a zone's control room (heating.v1 FLOOR BACKUP HOLDS, RESET),
+ * answered with the home's heating.v1.FloorBackupHolds as they then stand. Who may: as
+ * GetFloorBackupHolds; anyone else, and a home or a zone that does not exist or is not the
+ * home's, are refused as NOT_ENTITLED with the same metadata. Unset home_id or an empty zone_id
+ * are refused as INVALID_REQUEST with metadata {"reason": "home_id"} or {"reason": "zone_id"}.
+ * A zone whose control room is not held is answered as the holds stand, and nothing is
+ * recorded: a reset sent twice, or after the hold ended by itself, changes nothing.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.ResetFloorBackupHold
+ */
+export declare type ResetFloorBackupHold = Message<"kusinta.iot.webrtc.v1.ResetFloorBackupHold"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId home_id = 1;
+   */
+  homeId?: SpaceId | undefined;
+
+  /**
+   * A zone of the hold (FloorBackupHold.zone_ids): the hold of its control room ends, for every
+   * zone it holds.
+   *
+   * @generated from field: string zone_id = 2;
+   */
+  zoneId: string;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.ResetFloorBackupHold.
+ * Use `create(ResetFloorBackupHoldSchema)` to create a new message.
+ */
+export declare const ResetFloorBackupHoldSchema: GenMessage<ResetFloorBackupHold>;
+
+/**
  * @generated from message kusinta.iot.webrtc.v1.ManagementRequest
  */
 export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.ManagementRequest"> & {
@@ -4384,6 +4439,20 @@ export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.Managemen
      */
     value: SetMakerTextLanguage;
     case: "setMakerTextLanguage";
+  } | {
+    /**
+     * A home's floor zones held on their backup control; see heating.v1 FLOOR BACKUP HOLDS.
+     *
+     * @generated from field: kusinta.iot.webrtc.v1.GetFloorBackupHolds get_floor_backup_holds = 100;
+     */
+    value: GetFloorBackupHolds;
+    case: "getFloorBackupHolds";
+  } | {
+    /**
+     * @generated from field: kusinta.iot.webrtc.v1.ResetFloorBackupHold reset_floor_backup_hold = 101;
+     */
+    value: ResetFloorBackupHold;
+    case: "resetFloorBackupHold";
   } | { case: undefined; value?: undefined };
 };
 
