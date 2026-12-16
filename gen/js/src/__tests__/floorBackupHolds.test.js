@@ -46,10 +46,10 @@ describe('floor backup holds', () => {
         value: {
           homeId: { value: 'home-1' },
           holds: [
-            create(FloorBackupHoldSchema, {
+            {
               zoneIds: ['zone-1', 'zone-2'],
               until: timestampFromMs(1_800_000_000_000),
-            }),
+            },
           ],
         },
       },
