@@ -152,8 +152,9 @@ export declare type HeatingPlant = Message<"kusinta.iot.heating.v1.HeatingPlant"
    * Every price rule the gateway runs for this plant, each once, with its mode as it stands:
    * the latest change of each (PriceRuleChange), OFF included. A rule not listed is one the
    * gateway does not run for this plant, and a client offers no switch for it. A rule whose mode
-   * was never set is listed in the mode it started in — OFF, or SHADOW as the rollout note under
-   * PRICE RULES (WHO SWITCHES THEM) says — with at, set_by_role and set_by unset.
+   * was never set is listed in the mode it started in — OFF, SHADOW as the rollout note under
+   * PRICE RULES (WHO SWITCHES THEM) says, or LIVE for PRICE_RULE_FLOOR_TIME_SHARE — with at,
+   * set_by_role and set_by unset.
    *
    * Read-only: set with webrtc.v1.SetPriceRuleMode, never in a put, which keeps them and ignores
    * them, and does not bump revision. Sent to whoever is given the plant, set_by as
@@ -926,8 +927,8 @@ export declare type PriceRuleChange = Message<"kusinta.iot.heating.v1.PriceRuleC
    * The role its setter acted in: ROLE_RESIDENT for a household admin of the home,
    * ROLE_TECHNICIAN for an installer under a commissioning grant, otherwise ROLE_PROPERTY_OWNER
    * where they hold it, else ROLE_GATEWAY_ADMIN. UNSPECIFIED, with set_by unset, for a change the
-   * gateway made itself: a home's wipe taking a LIVE rule back to SHADOW (webrtc.v1
-   * household.proto, WIPE).
+   * gateway made itself: a home's wipe taking a LIVE rule back to SHADOW, or
+   * PRICE_RULE_FLOOR_TIME_SHARE back to LIVE (webrtc.v1 household.proto, WIPE).
    *
    * @generated from field: kusinta.iot.access.v1.Role set_by_role = 5;
    */
@@ -3479,6 +3480,16 @@ export enum PriceRule {
    * the gateway is gone — never held off. A window open in the control room holds the
    * zone off, and a price rule that drives the zone (PRICE_RULE_FLOOR_PRE_HEAT, LIVE) decides it
    * over the share while it does. Holds no input of the plant: not a blocking rule.
+   *
+   * It is the gateway's floor control: run for every plant in a home that has a floor zone on
+   * one of its floor circuits, whatever its source (heating.v1.HeatSourceKind) and whether or
+   * not the gateway steers the heat source, and started LIVE (PRICE RULES, WHO SWITCHES THEM).
+   * A zone's share is held from its first day: before the zone's own running says what share
+   * holds its room, the gateway starts from an estimate for the floor's construction
+   * (commissioning.v1 "floor.construction"), and the error closes the rest. A control room that
+   * runs too cold or too warm under the share for longer than the gateway lets it try puts its
+   * zones under on/off control, the backup, until it is back near its target
+   * (climate.v1.CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD, COMFORT_FALLBACK_WARM).
    *
    * @generated from enum value: PRICE_RULE_FLOOR_TIME_SHARE = 4;
    */

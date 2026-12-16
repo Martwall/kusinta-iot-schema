@@ -156,6 +156,16 @@ class PriceRule extends $pb.ProtobufEnum {
   /// the gateway is gone — never held off. A window open in the control room holds the
   /// zone off, and a price rule that drives the zone (PRICE_RULE_FLOOR_PRE_HEAT, LIVE) decides it
   /// over the share while it does. Holds no input of the plant: not a blocking rule.
+  ///
+  /// It is the gateway's floor control: run for every plant in a home that has a floor zone on
+  /// one of its floor circuits, whatever its source (heating.v1.HeatSourceKind) and whether or
+  /// not the gateway steers the heat source, and started LIVE (PRICE RULES, WHO SWITCHES THEM).
+  /// A zone's share is held from its first day: before the zone's own running says what share
+  /// holds its room, the gateway starts from an estimate for the floor's construction
+  /// (commissioning.v1 "floor.construction"), and the error closes the rest. A control room that
+  /// runs too cold or too warm under the share for longer than the gateway lets it try puts its
+  /// zones under on/off control, the backup, until it is back near its target
+  /// (climate.v1.CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD, COMFORT_FALLBACK_WARM).
   static const PriceRule PRICE_RULE_FLOOR_TIME_SHARE =
       PriceRule._(4, _omitEnumNames ? '' : 'PRICE_RULE_FLOOR_TIME_SHARE');
 

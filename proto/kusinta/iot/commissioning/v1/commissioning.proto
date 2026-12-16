@@ -263,7 +263,8 @@ option optimize_for = SPEED;
 // of the feature, or of HomeSetup, that needs it. After each key's meaning: its FactTopic; its
 // Necessity, with the Feature for FOR_FEATURE; and the evidence it takes, any other refused,
 // DRAWING marking a key a house template may answer (TEMPLATES). A room key is asked of every
-// room of the home, save "room.electric_towel_heater", asked by the room's type; a plant key
+// room of the home, save "room.electric_towel_heater", asked by the room's type; a floor zone
+// key of every floor zone of the home's heating records (heating.v1.FloorZone); a plant key
 // of a plant the home's heating records hold whose source is a heat pump
 // (heating.v1.HeatingPlant.source), save "plant.located_in", asked of every plant;
 // "home.grid_operator" and "home.main_fuse_amperes" only while "home.own_grid_subscription"
@@ -326,6 +327,20 @@ option optimize_for = SPEED;
 //       unknown, read as true. A room with no outside wall (an inner bathroom, a core room) may
 //       couple only weakly to outdoors without its model being refused as
 //       MODEL_FIT_GAP_NOT_PHYSICAL. ROOMS; OPTIONAL; STATED, INSPECTED.
+//   "floor.construction"  string; a floor zone. How the floor its pipes lie in is built, from:
+//       "concrete_slab" (pipes cast in a concrete slab or a thick screed: heavy, slow to warm
+//       and to cool), "wooden_joist_plates" (pipes in grooved boards or between wooden joists,
+//       under metal heat-spreader plates: light, quick, giving less heat per degree),
+//       "dry_system" (pipes in thin pre-formed boards or a thin screed laid on a floor: in
+//       between). Asked of the zone rather than of its circuit, since one manifold may feed
+//       floors built differently: a ground-floor slab and an upper storey's joists, a tiled wet
+//       room. It sets the estimate the zone's share starts from, and how far ahead the zone's
+//       heating is timed, until the zone's own running says better (heating.v1
+//       PRICE_RULE_FLOOR_TIME_SHARE). Unanswered or unknown: the gateway starts from its most
+//       cautious estimate, timing the zone as the slowest floor, and the zone's error closes the
+//       rest. A floor zone outside homes is answered by the owner
+//       organisation, as other facts about spaces outside homes are. FLOOR_HEATING; OPTIONAL;
+//       STATED, INSPECTED.
 //   "plant.heat_pump_brand"  string; a plant. The brand on the heat pump's nameplate, from:
 //       "nibe", "thermia", "ivt", "ctc", "bosch", "daikin", "mitsubishi_electric",
 //       "panasonic", "toshiba", "fujitsu", "lg", "samsung", "vaillant", "viessmann",
@@ -400,6 +415,24 @@ option optimize_for = SPEED;
 //       installer under a commissioning grant puts the home's answer as for any fact about a
 //       home. Every resident of a home is given the answer in force for it, the building's or the home's, so that a
 //       wrong one can be questioned. BUILDING; OPTIONAL; STATED, INSPECTED, DERIVED.
+//   "home.build_period"  string; a home, or a building. The period whose energy standard the
+//       home meets now: when it was built, or, where it was insulated to a newer standard since,
+//       when that was done. From: "before_1960", "1960_1990", "1990_2010", "after_2010".
+//       Unanswered: unknown. It sets the heat loss the floor control's estimate of a zone's
+//       steady share starts from (heating.v1 PRICE_RULE_FLOOR_TIME_SHARE), read with
+//       "home.ventilation", whose heat recovery lowers that loss; the zone's own running then
+//       corrects the estimate. Never required, and never asked as a setup question about a
+//       room. An installer's answer replaces a household's, as for every key a household answers
+//       (HOUSE FACTS AND HOUSEHOLD DATA).
+//       Also a fact of a building, a space outside homes: there the owner organisation answers
+//       (OWNER_ORGANISATION), STATED or INSPECTED, as one answer for the homes of a building
+//       built to one standard. A home with no answer of its own in force reads the building's;
+//       where the home has one, the home's is the one read, whatever the building's, since a
+//       home may have been insulated on its own. Every resident of a home is given the answer
+//       read for it, the building's or the home's, so that a wrong one can be questioned. The
+//       owner organisation is given neither a home's own answer nor whether one stands over the
+//       building's.
+//       BUILDING; OPTIONAL; STATED, INSPECTED.
 //   "home.own_grid_subscription"  bool; a home. Whether the home has its own connection to
 //       the electricity grid, billed to the household by the grid operator. False: it is on
 //       the building's shared connection, which the owner organisation answers for.

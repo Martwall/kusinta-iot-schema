@@ -327,7 +327,11 @@ option optimize_for = SPEED;
 // drives nothing, its blocks under way ending as RULE_SWITCHED, and each such change is recorded
 // as the gateway's own (heating.v1.PriceRuleChange, no setter) — the one entry of the record that
 // the wipe leaves. A rule OFF or in SHADOW stays as it is. The next household's household admins
-// put a rule LIVE again if they choose.
+// put a rule LIVE again if they choose. The one exception is heating.v1.PRICE_RULE_FLOOR_TIME_SHARE,
+// how the gateway steers floor zones rather than a lever of the heat source: the household's
+// choice of on/off control for them does not pass on either, so in the same step it is set to
+// LIVE, the mode it starts in (heating.v1 PRICE RULES, WHO SWITCHES THEM), recorded the same way,
+// where it is OFF or in SHADOW, and stays LIVE where it is.
 // Every room of the home is renamed in the step as GatewayDeleted renames spaces ("Room 1",
 // "Room 2"), and its description cleared. The apartment's own name, which the property owner
 // gave it (space.v1.Space.name), is the building's identifier and is not touched.

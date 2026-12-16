@@ -74,6 +74,8 @@ class ClimateExplanationKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     CLIMATE_EXPLANATION_KIND_KEPT_ON_FOR_PUMP: _ClassVar[ClimateExplanationKind]
     CLIMATE_EXPLANATION_KIND_AT_REST_NOT_DRIVEN: _ClassVar[ClimateExplanationKind]
     CLIMATE_EXPLANATION_KIND_WINDOW_OPEN: _ClassVar[ClimateExplanationKind]
+    CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD: _ClassVar[ClimateExplanationKind]
+    CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_WARM: _ClassVar[ClimateExplanationKind]
 
 class ClimateExplanationSubject(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -151,6 +153,8 @@ CLIMATE_EXPLANATION_KIND_ZONE_TEST: ClimateExplanationKind
 CLIMATE_EXPLANATION_KIND_KEPT_ON_FOR_PUMP: ClimateExplanationKind
 CLIMATE_EXPLANATION_KIND_AT_REST_NOT_DRIVEN: ClimateExplanationKind
 CLIMATE_EXPLANATION_KIND_WINDOW_OPEN: ClimateExplanationKind
+CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD: ClimateExplanationKind
+CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_WARM: ClimateExplanationKind
 CLIMATE_EXPLANATION_SUBJECT_UNSPECIFIED: ClimateExplanationSubject
 CLIMATE_EXPLANATION_SUBJECT_ROOM: ClimateExplanationSubject
 CLIMATE_EXPLANATION_SUBJECT_FLOOR_ZONE: ClimateExplanationSubject
