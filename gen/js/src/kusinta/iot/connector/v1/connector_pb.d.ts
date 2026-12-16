@@ -165,7 +165,8 @@ export declare const ConnectorInfoSchema: GenMessage<ConnectorInfo>;
  * in calls to that service's own API.
  *
  * Sent after every refresh, at least five minutes before the previous token's expires_at,
- * and for a link made while the session is up. After a handshake, every live link arrives
+ * for a link made while the session is up, and for every live link at once when the
+ * gateway's maker_text_language changes. After a handshake, every live link arrives
  * in one CredentialsSnapshot instead.
  *
  * Once expires_at plus 60 seconds of clock skew passes without a newer token, or the
@@ -222,7 +223,8 @@ export declare type CredentialsUpdate = Message<"kusinta.iot.connector.v1.Creden
    * ("sv-SE"): the gateway's own (webrtc.v1.GatewaySettings.maker_text_language), set by its
    * administrators, the same for every link it holds. A building's setting, never a person's: it says nothing of a household, and both
    * the household and service read the maker's texts in it. Empty: none is set, and the
-   * connector asks in "en-GB".
+   * connector asks in "en-GB". When it changes, a connector asks again at once for the texts
+   * it holds, in the new language.
    *
    * @generated from field: string maker_text_language = 5;
    */
