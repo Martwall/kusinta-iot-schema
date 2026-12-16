@@ -263,9 +263,9 @@ export const ClimateExplanationKindSchema = /*@__PURE__*/
  *   * a home's residents receive every kind, for the rooms of their home;
  *   * a recipient who is not a resident of the home and holds a commissioning grant on it
  *     (commissioning.v1 CommissioningGrant) receives only ZONE_TEST, TIME_SHARE, ON_OFF_NO_MODEL,
- *     COMFORT_FALLBACK_COLD, COMFORT_FALLBACK_WARM, AT_REST_NOT_DRIVEN, KEPT_ON_FOR_PUMP and
- *     NO_READING, each with the FLOOR_ZONE subject alone: how the zones it commissions are driven, never why the
- *     household's rooms are where they are;
+ *     AT_REST_NOT_DRIVEN, KEPT_ON_FOR_PUMP and NO_READING, each with the FLOOR_ZONE subject
+ *     alone: how the zones it commissions are driven, never why the household's rooms are
+ *     where they are;
  *   * service roles receive none (RoomClimate.state_withheld).
  * Outside homes, a room's explanations go to whoever is sent its climate. A kind added
  * later is given to a recipient holding a commissioning grant only where its comment says

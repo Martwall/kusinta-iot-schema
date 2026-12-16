@@ -598,9 +598,9 @@ enum RoomPlanning {
 //   * a home's residents receive every kind, for the rooms of their home;
 //   * a recipient who is not a resident of the home and holds a commissioning grant on it
 //     (commissioning.v1 CommissioningGrant) receives only ZONE_TEST, TIME_SHARE, ON_OFF_NO_MODEL,
-//     COMFORT_FALLBACK_COLD, COMFORT_FALLBACK_WARM, AT_REST_NOT_DRIVEN, KEPT_ON_FOR_PUMP and
-//     NO_READING, each with the FLOOR_ZONE subject alone: how the zones it commissions are driven, never why the
-//     household's rooms are where they are;
+//     AT_REST_NOT_DRIVEN, KEPT_ON_FOR_PUMP and NO_READING, each with the FLOOR_ZONE subject
+//     alone: how the zones it commissions are driven, never why the household's rooms are
+//     where they are;
 //   * service roles receive none (RoomClimate.state_withheld).
 // Outside homes, a room's explanations go to whoever is sent its climate. A kind added
 // later is given to a recipient holding a commissioning grant only where its comment says
@@ -700,13 +700,15 @@ enum ClimateExplanationKind {
   // Once the room is back near its target, the zone is heated by share again (TIME_SHARE),
   // unless it has fallen back too often, when it stays on on/off for a time the gateway
   // states. Subjects: FLOOR_ZONE only. ends_at: when it is to be heated by share again, where
-  // the gateway has set a time; unset while it waits for the room.
+  // the gateway has set a time; unset while it waits for the room. Given to a home's residents
+  // only, never to a recipient under a commissioning grant (VISIBILITY): it tells how the
+  // household's room has been.
   CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD = 20;
 
   // As COMFORT_FALLBACK_COLD, for a room that ran too warm while heated by share: further
   // above its target, for longer, than the gateway lets the share try, after the zone had
   // heated it. Over-target time with the zone not heating is free heat, and does not count.
-  // Subjects: FLOOR_ZONE only. ends_at: as COMFORT_FALLBACK_COLD.
+  // Subjects: FLOOR_ZONE only. ends_at, and who is given it: as COMFORT_FALLBACK_COLD.
   CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_WARM = 21;
 }
 
