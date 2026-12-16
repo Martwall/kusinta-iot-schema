@@ -2147,6 +2147,41 @@ message SetAssetOwner {
   kusinta.iot.common.v1.AssetOwner asset_owner = 2;
 }
 
+// GATEWAY SETTINGS. Settings of the gateway as a whole, not of any space in it: each is the
+// same for every building, home and link the gateway holds. Read with GetGatewaySettings and
+// each changed by a request of its own, so that each setting's entitlement is stated with it.
+//
+// Not household data: a setting says nothing of a household and nothing of it outlives a
+// resident, so a household's handover keeps it and no erasure removes it.
+
+// Reads the gateway's settings. Answered as GatewaySettings. From a holder of
+// access.v1.ROLE_GATEWAY_ADMIN only; anyone else is refused as NOT_ENTITLED.
+message GetGatewaySettings {}
+
+// Sets, changes or clears the language the gateway asks makers' texts in
+// (GatewaySettings.maker_text_language). Answered as GatewaySettings, as they now stand. From a
+// holder of access.v1.ROLE_GATEWAY_ADMIN only; anyone else is refused as NOT_ENTITLED.
+//
+// A language that is not a well-formed BCP 47 tag, is longer than 35 characters, or holds
+// anything but ASCII letters, digits and hyphens, is refused as INVALID_REQUEST with metadata
+// {"reason": "language"}, changing nothing. A gateway keeps a tag in its canonical case
+// ("sv-se" is kept as "sv-SE"). A change reaches the connectors at once
+// (connector.v1.CredentialsUpdate.maker_text_language), for every link they hold.
+message SetMakerTextLanguage {
+  // The tag, such as "sv-SE". Empty clears it: none is set, and makers' texts are asked for
+  // in "en-GB".
+  string language = 1;
+}
+
+// The gateway's settings.
+message GatewaySettings {
+  // The language the gateway asks makers' texts in (such as
+  // device.v1.HeatSourceReadings.alarm_header), as a BCP 47 tag in its canonical case. Both
+  // the household and service read the maker's texts in it; a client cannot translate them.
+  // Empty: none is set, and they are asked for in "en-GB".
+  string maker_text_language = 1;
+}
+
 message ManagementRequest {
   oneof request {
     CreateSpace create_space = 1;
@@ -2268,5 +2303,7 @@ message ManagementRequest {
     // A space's electricity meter and its readings; see heating.v1 ELECTRICITY METERS.
     PutElectricityMeter put_electricity_meter = 96;
     GetSpaceElectricity get_space_electricity = 97;
+    GetGatewaySettings get_gateway_settings = 98;
+    SetMakerTextLanguage set_maker_text_language = 99;
   }
 }

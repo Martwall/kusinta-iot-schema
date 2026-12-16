@@ -245,6 +245,8 @@ message ManagementResult {
     kusinta.iot.climate.v1.RoomReasonSummary room_reason_summary = 39;
     // get_space_electricity
     kusinta.iot.heating.v1.SpaceElectricity space_electricity = 40;
+    // get_gateway_settings, set_maker_text_language
+    GatewaySettings gateway_settings = 41;
   }
 }
 

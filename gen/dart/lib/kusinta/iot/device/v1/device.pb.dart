@@ -1553,9 +1553,11 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
   /// always the text of the alarm alarm_code names now: whenever alarm_code changes, a
   /// connector sends the new alarm's text, or a null value for this and alarm_description
   /// where it has none or could not fetch it, so that no earlier alarm's text stays beside a
-  /// new code. A connector sends it, and alarm_description, with the same time as the
-  /// alarm_code they belong to, so that a consumer pairs them by it and drops a text whose time
-  /// is older than alarm_code's. A connector may withhold the text for a maker's information
+  /// new code. A connector sends it, and alarm_description, with the same time
+  /// (PropertyUpdate.timestamp) as the alarm_code they belong to, and sends them again whenever
+  /// it sends alarm_code, an unchanged code included. A consumer pairs them by that time: it
+  /// takes the time of the alarm_code it holds from every alarm_code it is sent, and drops a
+  /// text whose time differs from it. A connector may withhold the text for a maker's information
   /// messages, sending null as for an alarm without one. A gateway keeps only the current text,
   /// no history of it.
   /// Service is given it, with alarm_description, as webrtc.v1.ServiceStatus.fault_text.
