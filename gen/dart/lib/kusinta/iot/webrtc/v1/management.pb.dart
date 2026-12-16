@@ -4891,8 +4891,8 @@ class BuildingElectricityDisclosure extends $pb.GeneratedMessage {
   @$pb.TagNumber(3)
   void clearFinestResolution() => $_clearField(3);
 
-  /// Whether its live power, energy and current are given to anyone: false while its meter may
-  /// measure the homes (HOMES INSIDE).
+  /// Whether its live power, energy, current and voltage are given to anyone: false while its
+  /// meter may measure the homes (HOMES INSIDE).
   @$pb.TagNumber(4)
   $core.bool get liveGiven => $_getBF(3);
   @$pb.TagNumber(4)

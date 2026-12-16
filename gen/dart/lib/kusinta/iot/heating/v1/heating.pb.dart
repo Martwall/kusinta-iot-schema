@@ -7350,12 +7350,14 @@ class ElectricitySample extends $pb.GeneratedMessage {
 /// covered_to both now, so the answer looks the same whether or not anything is kept.
 ///
 /// Live: while a space's meter may measure homes, and the building it lies in holds any home,
-/// the power, energy and current its meter's device reports live, on every endpoint of the device
-/// and not only those the meter names (active power, the energy counters, active current), are
-/// given to no one, in the device's state as read and in its property reports as they come: the
-/// phases of a reader add up to its total, named or not. Its other properties, whether it is
-/// reachable and its status are given as any device's in its place. A meter answered false, and a
-/// home's meter, are given live as any device's.
+/// the power, energy, current and voltage its meter's device reports live, on every endpoint of
+/// the device and not only those the meter names (active power, the energy counters, active
+/// current, voltage), are given to no one, in the device's state as read and in its property
+/// reports as they come: the phases of a reader add up to its total, named or not, and a
+/// voltage sags with the load drawn. So is any property it reports without naming the cluster
+/// it belongs to, and when its state last changed. Its other properties, whether it is
+/// reachable and its status are given as any device's in its place. A meter answered false, and
+/// a home's meter, are given live as any device's.
 ///
 /// WIPES. A home's samples, every resolution, are erased with its climate history: at the
 /// home's wipe (webrtc.v1 household.proto, WIPE), at its household's ClearClimateHistory, after

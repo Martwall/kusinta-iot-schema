@@ -1314,8 +1314,8 @@ message BuildingElectricityDisclosure {
   // resolution, from their own residency on.
   kusinta.iot.heating.v1.ElectricityResolution finest_resolution = 3;
 
-  // Whether its live power, energy and current are given to anyone: false while its meter may
-  // measure the homes (HOMES INSIDE).
+  // Whether its live power, energy, current and voltage are given to anyone: false while its
+  // meter may measure the homes (HOMES INSIDE).
   bool live_given = 4;
 }
 

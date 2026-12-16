@@ -2138,8 +2138,8 @@ export declare type BuildingElectricityDisclosure = Message<"kusinta.iot.webrtc.
   finestResolution: ElectricityResolution;
 
   /**
-   * Whether its live power, energy and current are given to anyone: false while its meter may
-   * measure the homes (HOMES INSIDE).
+   * Whether its live power, energy, current and voltage are given to anyone: false while its
+   * meter may measure the homes (HOMES INSIDE).
    *
    * @generated from field: bool live_given = 4;
    */
