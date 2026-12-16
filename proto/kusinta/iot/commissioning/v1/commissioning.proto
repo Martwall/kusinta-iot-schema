@@ -429,7 +429,9 @@ option optimize_for = SPEED;
 //       built to one standard. A home with no answer of its own in force reads the building's;
 //       where the home has one, the home's is the one read, whatever the building's, since a
 //       home may have been insulated on its own. Every resident of a home is given the answer
-//       read for it, the building's or the home's, so that a wrong one can be questioned.
+//       read for it, the building's or the home's, so that a wrong one can be questioned. The
+//       owner organisation is given neither a home's own answer nor whether one stands over the
+//       building's.
 //       BUILDING; OPTIONAL; STATED, INSPECTED.
 //   "home.own_grid_subscription"  bool; a home. Whether the home has its own connection to
 //       the electricity grid, billed to the household by the grid operator. False: it is on
