@@ -263,7 +263,8 @@ option optimize_for = SPEED;
 // of the feature, or of HomeSetup, that needs it. After each key's meaning: its FactTopic; its
 // Necessity, with the Feature for FOR_FEATURE; and the evidence it takes, any other refused,
 // DRAWING marking a key a house template may answer (TEMPLATES). A room key is asked of every
-// room of the home, save "room.electric_towel_heater", asked by the room's type; a plant key
+// room of the home, save "room.electric_towel_heater", asked by the room's type; a floor zone
+// key of every floor zone of the home's heating records (heating.v1.FloorZone); a plant key
 // of a plant the home's heating records hold whose source is a heat pump
 // (heating.v1.HeatingPlant.source), save "plant.located_in", asked of every plant;
 // "home.grid_operator" and "home.main_fuse_amperes" only while "home.own_grid_subscription"
@@ -326,6 +327,20 @@ option optimize_for = SPEED;
 //       unknown, read as true. A room with no outside wall (an inner bathroom, a core room) may
 //       couple only weakly to outdoors without its model being refused as
 //       MODEL_FIT_GAP_NOT_PHYSICAL. ROOMS; OPTIONAL; STATED, INSPECTED.
+//   "floor.construction"  string; a floor zone. How the floor its pipes lie in is built, from:
+//       "concrete_slab" (pipes cast in a concrete slab or a thick screed: heavy, slow to warm
+//       and to cool), "wooden_joist_plates" (pipes in grooved boards or between wooden joists,
+//       under metal heat-spreader plates: light, quick, giving less heat per degree),
+//       "dry_system" (pipes in thin pre-formed boards or a thin screed laid on a floor: in
+//       between). Asked of the zone rather than of its circuit, since one manifold may feed
+//       floors built differently: a ground-floor slab and an upper storey's joists, a tiled wet
+//       room. It sets the estimate the zone's share starts from, and how far ahead the zone's
+//       heating is timed, until the zone's own running says better (heating.v1
+//       PRICE_RULE_FLOOR_TIME_SHARE). Unanswered or unknown: the gateway starts from its most
+//       cautious estimate, timing the zone as the slowest floor, and the zone's error closes the
+//       rest. A floor zone outside homes is answered by the owner
+//       organisation, as other facts about spaces outside homes are. FLOOR_HEATING; OPTIONAL;
+//       STATED, INSPECTED.
 //   "plant.heat_pump_brand"  string; a plant. The brand on the heat pump's nameplate, from:
 //       "nibe", "thermia", "ivt", "ctc", "bosch", "daikin", "mitsubishi_electric",
 //       "panasonic", "toshiba", "fujitsu", "lg", "samsung", "vaillant", "viessmann",

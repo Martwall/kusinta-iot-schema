@@ -250,9 +250,9 @@ class RoomPlanning extends $pb.ProtobufEnum {
 ///   * a home's residents receive every kind, for the rooms of their home;
 ///   * a recipient who is not a resident of the home and holds a commissioning grant on it
 ///     (commissioning.v1 CommissioningGrant) receives only ZONE_TEST, TIME_SHARE, ON_OFF_NO_MODEL,
-///     AT_REST_NOT_DRIVEN, KEPT_ON_FOR_PUMP and NO_READING, each with the FLOOR_ZONE subject
-///     alone: how the zones it commissions are driven, never why the household's rooms are
-///     where they are;
+///     COMFORT_FALLBACK_COLD, COMFORT_FALLBACK_WARM, AT_REST_NOT_DRIVEN, KEPT_ON_FOR_PUMP and
+///     NO_READING, each with the FLOOR_ZONE subject alone: how the zones it commissions are driven, never why the
+///     household's rooms are where they are;
 ///   * service roles receive none (RoomClimate.state_withheld).
 /// Outside homes, a room's explanations go to whoever is sent its climate. A kind added
 /// later is given to a recipient holding a commissioning grant only where its comment says
@@ -361,8 +361,9 @@ class ClimateExplanationKind extends $pb.ProtobufEnum {
               ? ''
               : 'CLIMATE_EXPLANATION_KIND_HELD_OFF_ABOVE_TARGET');
 
-  /// The zone is under on/off control because no model of it is trusted yet; once one is,
-  /// it may be heated by share (TIME_SHARE). Subjects: FLOOR_ZONE only. ends_at: unset.
+  /// The zone is under on/off control because its share cannot be worked out: the outdoor
+  /// temperature or the water supplied to it is not known. Once both are, it is heated by
+  /// share (TIME_SHARE). Subjects: FLOOR_ZONE only. ends_at: unset.
   static const ClimateExplanationKind CLIMATE_EXPLANATION_KIND_ON_OFF_NO_MODEL =
       ClimateExplanationKind._(
           15, _omitEnumNames ? '' : 'CLIMATE_EXPLANATION_KIND_ON_OFF_NO_MODEL');
@@ -393,6 +394,32 @@ class ClimateExplanationKind extends $pb.ProtobufEnum {
       ClimateExplanationKind._(
           19, _omitEnumNames ? '' : 'CLIMATE_EXPLANATION_KIND_WINDOW_OPEN');
 
+  /// The zone is under on/off control, the backup, because the room that steers it ran too
+  /// cold while heated by share: further below its target, for longer, than the gateway lets
+  /// the share try (the edges no wider than the room's comfort band, ComfortPreference, THE
+  /// BAND). Not where the zone was fully on throughout, since on/off would heat it no more.
+  /// Once the room is back near its target, the zone is heated by share again (TIME_SHARE),
+  /// unless it has fallen back too often, when it stays on on/off for a time the gateway
+  /// states. Subjects: FLOOR_ZONE only. ends_at: when it is to be heated by share again, where
+  /// the gateway has set a time; unset while it waits for the room.
+  static const ClimateExplanationKind
+      CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD = ClimateExplanationKind._(
+          20,
+          _omitEnumNames
+              ? ''
+              : 'CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD');
+
+  /// As COMFORT_FALLBACK_COLD, for a room that ran too warm while heated by share: further
+  /// above its target, for longer, than the gateway lets the share try, after the zone had
+  /// heated it. Over-target time with the zone not heating is free heat, and does not count.
+  /// Subjects: FLOOR_ZONE only. ends_at: as COMFORT_FALLBACK_COLD.
+  static const ClimateExplanationKind
+      CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_WARM = ClimateExplanationKind._(
+          21,
+          _omitEnumNames
+              ? ''
+              : 'CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_WARM');
+
   static const $core.List<ClimateExplanationKind> values =
       <ClimateExplanationKind>[
     CLIMATE_EXPLANATION_KIND_UNSPECIFIED,
@@ -415,10 +442,12 @@ class ClimateExplanationKind extends $pb.ProtobufEnum {
     CLIMATE_EXPLANATION_KIND_KEPT_ON_FOR_PUMP,
     CLIMATE_EXPLANATION_KIND_AT_REST_NOT_DRIVEN,
     CLIMATE_EXPLANATION_KIND_WINDOW_OPEN,
+    CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD,
+    CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_WARM,
   ];
 
   static final $core.List<ClimateExplanationKind?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 19);
+      $pb.ProtobufEnum.$_initByValueList(values, 21);
   static ClimateExplanationKind? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
