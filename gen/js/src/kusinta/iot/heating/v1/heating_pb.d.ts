@@ -2683,9 +2683,10 @@ export declare type HeatCurveSuggestion = Message<"kusinta.iot.heating.v1.HeatCu
   handOver?: HeatCurveHandOver | undefined;
 
   /**
-   * Set on a step of the shift up that sets back a step down applied within the last 14 days,
-   * a room having fallen below its comfort band at its current target since (STEP DOWN): made
-   * at once, outside the grouping (UPDATES), and told as such.
+   * Set on a suggestion that sets back an apply lowering the supply within the last 14 days, a
+   * zone having been starved since (STEP DOWN): the curve before that apply, a SHIFT where the
+   * apply set the shift alone and a CURVE otherwise. Made at once, outside the grouping
+   * (UPDATES), and told as such.
    *
    * @generated from field: bool step_back = 12;
    */

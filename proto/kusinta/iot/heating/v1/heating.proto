@@ -1816,10 +1816,12 @@ message HeatCurveViews {
 // correction:
 //   * ONGOING: a suggestion that lowers the curve is made, and noticed, no sooner than the
 //     gateway's interval (such as two weeks) after the last lowering suggestion made (its
-//     suggestion_id minted) or the last apply of the preview, whichever is later: a new curve
-//     in force restarts it, and so does that lowering set back, by a revert of its apply or by
-//     an applied step back (STEP DOWN), the rooms having said no to it; making a raise or a
-//     step back does not. Changes found meanwhile are grouped into the next; one found within
+//     suggestion_id minted), the last raise for comfort made or applied (a step back among
+//     them, STEP DOWN), a revert of a lowering's apply, or the last apply of the preview,
+//     whichever is later: a new curve in force restarts it, and so does a household saying no
+//     to a lower curve or its rooms asking for more, so that a house near the edge is not
+//     offered a lower curve and a higher one by turns. Changes found meanwhile are grouped
+//     into the next; one found within
 //     the interval waits (NoSuggestionReason UPDATE_HELD), and HeatCurveView.next_proposal_at
 //     is when the interval ends;
 //   * ONCE_PER_SEASON: a suggestion that lowers the curve waits for the end of the heating
@@ -1850,10 +1852,22 @@ message HeatCurveViews {
 // STEP DOWN. A step down of the shift is held where the margin between the curve in force and
 // what the rooms need shrinks toward the cold beyond noise (its least-squares trend over the
 // outdoor temperatures seen), as a step down would cut it first where it is thinnest. For 14
-// days after a step down is applied, a room below its comfort band at its current target is
-// answered at once with a step back (HeatCurveSuggestion.step_back). Applied, the step back
-// restarts the interval lower curves wait (UPDATES), as a revert of the step down would, so
-// that the step down is not suggested again at once.
+// days after an apply that lowered the supply at some outdoor temperature (a lower shift, a
+// lower numbered curve, an own curve's point or the lowest supply set lower, or a change whose
+// effect cannot be told), a zone the plant heats starved since is answered at once with a step
+// back (HeatCurveSuggestion.step_back): the curve before that apply. Starved is the same
+// judgement the living curve's evidence uses, against the room's target and not its comfort
+// band: its emitters given all they can take (valves wide open, a floor zone fully on, whatever
+// controls it) for at least the time its construction takes to respond, and its room short and
+// not warming; or a floor zone at least 95 % on over its latest 18 hours judged within two
+// days and its room's mean over them below its target by more than a sensor's step (fewer
+// hours judged: no verdict). Time another control held the room (pre-heat, a price rule, a
+// block, an open window, a test), and the recovery after it or after its target was raised,
+// does not count; a recovery ends once the room is within a sensor's step of its target, or
+// after at most the time its construction takes to settle. Where a setting that apply wrote no
+// longer reads as written, a change made at the heat source since, no step back is given. Made,
+// and again applied, the step back restarts the interval lower curves wait (UPDATES), so that
+// the lower curve is not suggested again at once.
 //
 // OUTDOOR READING (HeatCurveView.outdoor_reading). Whether the heat source's own outdoor
 // reading rises above the weather, as an outdoor sensor does in direct sun, or in air that
@@ -2162,9 +2176,10 @@ message HeatCurveSuggestion {
   // anyone the hand-over is not given to.
   HeatCurveHandOver hand_over = 11;
 
-  // Set on a step of the shift up that sets back a step down applied within the last 14 days,
-  // a room having fallen below its comfort band at its current target since (STEP DOWN): made
-  // at once, outside the grouping (UPDATES), and told as such.
+  // Set on a suggestion that sets back an apply lowering the supply within the last 14 days, a
+  // zone having been starved since (STEP DOWN): the curve before that apply, a SHIFT where the
+  // apply set the shift alone and a CURVE otherwise. Made at once, outside the grouping
+  // (UPDATES), and told as such.
   bool step_back = 12;
 
   // Set on a suggestion made at the end of a heating season from the firm bands, to apply
