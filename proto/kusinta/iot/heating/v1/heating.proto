@@ -1859,12 +1859,13 @@ message HeatCurveViews {
 // judgement the living curve's evidence uses, against the room's target and not its comfort
 // band: its emitters given all they can take (valves wide open, a floor zone fully on, whatever
 // controls it) for at least the time its construction takes to respond, and its room short and
-// not warming; or a floor zone at least 95 % on over a day and its room short over it. Time
-// another control held the room (pre-heat, a price rule, an open window, a test) does not
-// count. Where a setting that apply wrote no longer reads as written, a change made at the
-// heat source since, no step back is given. Made, and again applied, the step back restarts
-// the interval lower curves wait (UPDATES), so that the lower curve is not suggested again at
-// once.
+// not warming; or a floor zone at least 95 % on over a day and its room's mean over that day
+// below its target by more than a sensor's step. Time another control held the room
+// (pre-heat, a price rule, a block, an open window, a test), and the recovery after it or
+// after its target was raised, does not count. Where a setting that apply wrote no longer
+// reads as written, a change made at the heat source since, no step back is given. Made, and
+// again applied, the step back restarts the interval lower curves wait (UPDATES), so that the
+// lower curve is not suggested again at once.
 //
 // OUTDOOR READING (HeatCurveView.outdoor_reading). Whether the heat source's own outdoor
 // reading rises above the weather, as an outdoor sensor does in direct sun, or in air that
