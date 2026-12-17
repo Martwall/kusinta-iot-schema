@@ -266,6 +266,75 @@ def test_a_room_question_names_the_room_and_the_key_to_ask_next():
     assert (question.room_id.value, question.fact_key) == ("room-1", "room.ventilation")
 
 
+def test_an_open_plan_question_names_the_rooms_it_asks_about():
+    profile = c.CommissioningProfile(
+        fit_questions=[
+            c.FitQuestion(
+                room_id=identity_pb2.SpaceId(value="kitchen"),
+                fact_key="room.open_to",
+                open_to_candidates=[identity_pb2.SpaceId(value="living-room")],
+            )
+        ]
+    )
+
+    question = _round_trip(profile).fit_questions[0]
+    assert [room.value for room in question.open_to_candidates] == ["living-room"]
+
+
+def test_an_open_plan_advice_round_trips_its_rooms_zones_and_hand_over():
+    advice = c.OpenPlanAdvice(
+        advice_id="advice-1",
+        room_ids=[identity_pb2.SpaceId(value="kitchen"), identity_pb2.SpaceId(value="living-room")],
+        zone_ids=["zone-kitchen", "zone-living-room"],
+        deferred=True,
+        hand_over=c.OpenPlanAdviceHandOver(technician=identity_pb2.UserId(value="tech-1")),
+    )
+
+    decoded = _round_trip(c.CommissioningProfile(open_plan_advice=[advice])).open_plan_advice[0]
+    assert (decoded.advice_id, list(decoded.zone_ids), decoded.deferred, decoded.hand_over.technician.value) == (
+        "advice-1",
+        ["zone-kitchen", "zone-living-room"],
+        True,
+        "tech-1",
+    )
+
+
+def test_an_open_plan_advice_carries_no_reading_nor_how_closely_rooms_followed():
+    assert set(c.OpenPlanAdvice.DESCRIPTOR.fields_by_name) == {
+        "advice_id",
+        "room_ids",
+        "zone_ids",
+        "deferred",
+        "hand_over",
+    }
+
+
+def test_a_home_setup_carries_no_open_plan_advice():
+    assert not any("advice" in name for name in c.HomeSetup.DESCRIPTOR.fields_by_name)
+
+
+def test_an_open_plan_advice_is_put_aside_and_brought_back_by_one_request():
+    request = management_pb2.ManagementRequest(
+        defer_open_plan_advice=management_pb2.DeferOpenPlanAdvice(
+            home_id=identity_pb2.SpaceId(value="home-1"), advice_id="advice-1", withdraw=True
+        )
+    )
+
+    assert _round_trip(request).defer_open_plan_advice.withdraw is True
+
+
+def test_an_open_plan_advice_is_handed_over_and_withdrawn_by_one_request():
+    request = management_pb2.ManagementRequest(
+        hand_open_plan_advice=management_pb2.HandOpenPlanAdvice(
+            home_id=identity_pb2.SpaceId(value="home-1"),
+            advice_id="advice-1",
+            technician=identity_pb2.UserId(value="tech-1"),
+        )
+    )
+
+    assert _round_trip(request).hand_open_plan_advice.technician.value == "tech-1"
+
+
 def test_a_home_setup_round_trips_whether_a_fit_question_is_open():
     result = envelope_pb2.ManagementResult(
         home_setups=c.HomeSetups(

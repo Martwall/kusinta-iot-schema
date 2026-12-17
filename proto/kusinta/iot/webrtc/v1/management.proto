@@ -2242,6 +2242,45 @@ message ResetFloorBackupHold {
   string zone_id = 2;
 }
 
+// Puts an open plan's advice aside, or withdraws that (commissioning.v1 OPEN PLAN, NOT NOW),
+// answered with the home's commissioning.v1.CommissioningProfile as ListCommissioning gives it to
+// the caller. Only a household admin of the home (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN);
+// anyone else, and a home that does not exist, are refused as NOT_ENTITLED with the same
+// metadata. Unset home_id or an empty advice_id are refused as INVALID_REQUEST with metadata
+// {"reason": "home_id"} or {"reason": "advice_id"}. An advice_id that is not one of the home's
+// advices as they stand is refused as FAILED_PRECONDITION with metadata
+// {"reason": "advice_changed"}, save a withdraw, which changes nothing and is answered as it
+// stands. Putting aside an advice put aside, and withdrawing where none is, change nothing.
+message DeferOpenPlanAdvice {
+  kusinta.iot.identity.v1.SpaceId home_id = 1;
+
+  // The advice, as the profile gave it (commissioning.v1.OpenPlanAdvice.advice_id).
+  string advice_id = 2;
+
+  // false puts it aside; true withdraws that, so that the advice is shown again.
+  bool withdraw = 3;
+}
+
+// Hands an open plan's advice to a technician, or withdraws the hand-over (commissioning.v1 OPEN
+// PLAN, HAND-OVER), answered with the home's commissioning.v1.CommissioningProfile as
+// ListCommissioning gives it to the caller. Entitled and refused as DeferOpenPlanAdvice is,
+// advice_changed included; and refused as FAILED_PRECONDITION with metadata
+// {"reason": "technician_not_granted"} where the technician holds no active commissioning grant
+// covering the home. Handing it to the technician it is handed to, and withdrawing a hand-over
+// that is not there, change nothing and are answered as it stands.
+message HandOpenPlanAdvice {
+  kusinta.iot.identity.v1.SpaceId home_id = 1;
+
+  // The advice, as the profile gave it (commissioning.v1.OpenPlanAdvice.advice_id).
+  string advice_id = 2;
+
+  // The technician it is handed to. Ignored with withdraw.
+  kusinta.iot.identity.v1.UserId technician = 3;
+
+  // Withdraws the hand-over: the advice is handed to no one.
+  bool withdraw = 4;
+}
+
 message ManagementRequest {
   oneof request {
     CreateSpace create_space = 1;
@@ -2369,5 +2408,8 @@ message ManagementRequest {
     // A home's floor zones held on their backup control; see heating.v1 FLOOR BACKUP HOLDS.
     GetFloorBackupHolds get_floor_backup_holds = 100;
     ResetFloorBackupHold reset_floor_backup_hold = 101;
+    // An open plan's advice put aside or handed to a technician; see commissioning.v1 OPEN PLAN.
+    DeferOpenPlanAdvice defer_open_plan_advice = 102;
+    HandOpenPlanAdvice hand_open_plan_advice = 103;
   }
 }

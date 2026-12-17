@@ -1916,6 +1916,7 @@ class CommissioningProfile extends $pb.GeneratedMessage {
     $core.Iterable<ModelFit>? modelFits,
     $core.bool? priceRuleReadinessWithheld,
     $core.Iterable<FitQuestion>? fitQuestions,
+    $core.Iterable<OpenPlanAdvice>? openPlanAdvice,
   }) {
     final result = create();
     if (spaceId != null) result.spaceId = spaceId;
@@ -1928,6 +1929,7 @@ class CommissioningProfile extends $pb.GeneratedMessage {
     if (priceRuleReadinessWithheld != null)
       result.priceRuleReadinessWithheld = priceRuleReadinessWithheld;
     if (fitQuestions != null) result.fitQuestions.addAll(fitQuestions);
+    if (openPlanAdvice != null) result.openPlanAdvice.addAll(openPlanAdvice);
     return result;
   }
 
@@ -1965,6 +1967,9 @@ class CommissioningProfile extends $pb.GeneratedMessage {
     ..pc<FitQuestion>(
         10, _omitFieldNames ? '' : 'fitQuestions', $pb.PbFieldType.PM,
         subBuilder: FitQuestion.create)
+    ..pc<OpenPlanAdvice>(
+        11, _omitFieldNames ? '' : 'openPlanAdvice', $pb.PbFieldType.PM,
+        subBuilder: OpenPlanAdvice.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2056,6 +2061,11 @@ class CommissioningProfile extends $pb.GeneratedMessage {
   /// (needs_withheld). Empty for a space that is not a home.
   @$pb.TagNumber(10)
   $pb.PbList<FitQuestion> get fitQuestions => $_getList(8);
+
+  /// For a home, the advice for each of its open plans that has one (OPEN PLAN): given and
+  /// withheld as fit_questions are. Empty for a space that is not a home.
+  @$pb.TagNumber(11)
+  $pb.PbList<OpenPlanAdvice> get openPlanAdvice => $_getList(9);
 }
 
 enum ModelFit_Subject { roomId, floorZoneId, notSet }
@@ -2178,15 +2188,18 @@ class ModelFit extends $pb.GeneratedMessage {
   void clearGap() => $_clearField(4);
 }
 
-/// The next setup question about one room (ASK ON REFUSAL).
+/// The next setup question about one room (ASK ON REFUSAL, OPEN PLAN).
 class FitQuestion extends $pb.GeneratedMessage {
   factory FitQuestion({
     $1.SpaceId? roomId,
     $core.String? factKey,
+    $core.Iterable<$1.SpaceId>? openToCandidates,
   }) {
     final result = create();
     if (roomId != null) result.roomId = roomId;
     if (factKey != null) result.factKey = factKey;
+    if (openToCandidates != null)
+      result.openToCandidates.addAll(openToCandidates);
     return result;
   }
 
@@ -2207,6 +2220,9 @@ class FitQuestion extends $pb.GeneratedMessage {
     ..aOM<$1.SpaceId>(1, _omitFieldNames ? '' : 'roomId',
         subBuilder: $1.SpaceId.create)
     ..aOS(2, _omitFieldNames ? '' : 'factKey')
+    ..pc<$1.SpaceId>(
+        3, _omitFieldNames ? '' : 'openToCandidates', $pb.PbFieldType.PM,
+        subBuilder: $1.SpaceId.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2250,6 +2266,230 @@ class FitQuestion extends $pb.GeneratedMessage {
   $core.bool hasFactKey() => $_has(1);
   @$pb.TagNumber(2)
   void clearFactKey() => $_clearField(2);
+
+  /// For a "room.open_to" question OPEN PLAN asks, the rooms of the home it asks whether this
+  /// room is open to, each once: asked as "is it open to these?", the answer still the room's
+  /// full list. Empty for a question ASK ON REFUSAL asks, which names none.
+  @$pb.TagNumber(3)
+  $pb.PbList<$1.SpaceId> get openToCandidates => $_getList(2);
+}
+
+/// An open plan's advice (OPEN PLAN): its rooms share their air, so its floor zones are better
+/// steered from one sensor than each from its own. Given while all of these hold: the plan holds
+/// the control room of a zone OPEN PLAN's cause holds for, with a room the cause holds for with it;
+/// two or more floor zones heat the plan's rooms, each with its control room in the plan; and those
+/// control rooms are not all one. It closes, for every reader, when any of these ends: the zones'
+/// fits are no longer refused or the readings no longer follow (the cause goes), the answer that
+/// makes the plan is changed or taken back, or the zones come to share one control room in the
+/// plan. Where a single zone heats the plan beside rooms heated otherwise (radiators), the room is
+/// still asked, and no advice is given.
+///
+/// WHO SEES IT. Given, with fit_questions, to the home's household admins and to an installer under
+/// a commissioning grant on the home (GRANTS); withheld from everyone else as fit_questions are
+/// (CommissioningProfile.needs_withheld). The client words it for its reader: the household admin
+/// with a way on (an installer, sending it on as text, or later), the installer as what to check
+/// and where the sensor might sit. Whoever is sent it on as text is sent the advice and the rooms'
+/// names alone: no reading, and not why the gateway asked. The owner organisation and the gateway's
+/// administrators get only HomeSetup.fit_question_open, which the advice never sets.
+///
+/// NOT NOW (webrtc.v1.DeferOpenPlanAdvice). The household admin may put an advice aside; it stays
+/// put aside for its advice_id, and is brought back by withdrawing that. Given to the home's
+/// household admins alone: the installer is given the advice either way.
+///
+/// HAND-OVER (webrtc.v1.HandOpenPlanAdvice). The household admin may hand an advice to one
+/// technician who holds an active commissioning grant covering the home, as a heat curve
+/// suggestion is handed (heating.v1 HEAT CURVE, HAND-OVER): one at a time, handing it to another
+/// replaces the first, and withdrawing it is its correction. It ends with its advice (closed, or a
+/// new advice_id), and when the technician's grant ends, as if withdrawn. Given to the home's
+/// household admins and to the technician it names; to anyone else the advice is given without it.
+///
+/// Putting aside and handing over are the household's: a household handover, and the home's wipe,
+/// end both, so that an advice that stays open is the new household's afresh.
+class OpenPlanAdvice extends $pb.GeneratedMessage {
+  factory OpenPlanAdvice({
+    $core.String? adviceId,
+    $core.Iterable<$1.SpaceId>? roomIds,
+    $core.Iterable<$core.String>? zoneIds,
+    $core.bool? deferred,
+    OpenPlanAdviceHandOver? handOver,
+  }) {
+    final result = create();
+    if (adviceId != null) result.adviceId = adviceId;
+    if (roomIds != null) result.roomIds.addAll(roomIds);
+    if (zoneIds != null) result.zoneIds.addAll(zoneIds);
+    if (deferred != null) result.deferred = deferred;
+    if (handOver != null) result.handOver = handOver;
+    return result;
+  }
+
+  OpenPlanAdvice._();
+
+  factory OpenPlanAdvice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory OpenPlanAdvice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'OpenPlanAdvice',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.commissioning.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'adviceId')
+    ..pc<$1.SpaceId>(2, _omitFieldNames ? '' : 'roomIds', $pb.PbFieldType.PM,
+        subBuilder: $1.SpaceId.create)
+    ..pPS(3, _omitFieldNames ? '' : 'zoneIds')
+    ..aOB(4, _omitFieldNames ? '' : 'deferred')
+    ..aOM<OpenPlanAdviceHandOver>(5, _omitFieldNames ? '' : 'handOver',
+        subBuilder: OpenPlanAdviceHandOver.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  OpenPlanAdvice clone() => OpenPlanAdvice()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  OpenPlanAdvice copyWith(void Function(OpenPlanAdvice) updates) =>
+      super.copyWith((message) => updates(message as OpenPlanAdvice))
+          as OpenPlanAdvice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static OpenPlanAdvice create() => OpenPlanAdvice._();
+  @$core.override
+  OpenPlanAdvice createEmptyInstance() => create();
+  static $pb.PbList<OpenPlanAdvice> createRepeated() =>
+      $pb.PbList<OpenPlanAdvice>();
+  @$core.pragma('dart2js:noInline')
+  static OpenPlanAdvice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<OpenPlanAdvice>(create);
+  static OpenPlanAdvice? _defaultInstance;
+
+  /// The advice, as long as its rooms and zones stay as they are: a new id when either changes,
+  /// and an advice under a new id is neither put aside nor handed over. Opaque.
+  @$pb.TagNumber(1)
+  $core.String get adviceId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set adviceId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasAdviceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearAdviceId() => $_clearField(1);
+
+  /// The plan's rooms, every one "room.open_to" joins in it, in the order the gateway lists the
+  /// home's rooms: those heated otherwise, or with no sensor, included.
+  @$pb.TagNumber(2)
+  $pb.PbList<$1.SpaceId> get roomIds => $_getList(1);
+
+  /// The floor zones heating the plan's rooms, each with its control room in the plan
+  /// (heating.v1 FloorZone.zone_id), two or more.
+  @$pb.TagNumber(3)
+  $pb.PbList<$core.String> get zoneIds => $_getList(2);
+
+  /// Set while put aside (NOT NOW). Given to the home's household admins alone; false for anyone
+  /// else.
+  @$pb.TagNumber(4)
+  $core.bool get deferred => $_getBF(3);
+  @$pb.TagNumber(4)
+  set deferred($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasDeferred() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearDeferred() => $_clearField(4);
+
+  /// To whom it is handed, where it is (HAND-OVER). Unset where it is not, and to anyone the
+  /// hand-over is not given to.
+  @$pb.TagNumber(5)
+  OpenPlanAdviceHandOver get handOver => $_getN(4);
+  @$pb.TagNumber(5)
+  set handOver(OpenPlanAdviceHandOver value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasHandOver() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearHandOver() => $_clearField(5);
+  @$pb.TagNumber(5)
+  OpenPlanAdviceHandOver ensureHandOver() => $_ensure(4);
+}
+
+/// An open plan's advice handed to a technician (OPEN PLAN, HAND-OVER).
+class OpenPlanAdviceHandOver extends $pb.GeneratedMessage {
+  factory OpenPlanAdviceHandOver({
+    $1.UserId? technician,
+    $0.Timestamp? since,
+  }) {
+    final result = create();
+    if (technician != null) result.technician = technician;
+    if (since != null) result.since = since;
+    return result;
+  }
+
+  OpenPlanAdviceHandOver._();
+
+  factory OpenPlanAdviceHandOver.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory OpenPlanAdviceHandOver.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'OpenPlanAdviceHandOver',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.commissioning.v1'),
+      createEmptyInstance: create)
+    ..aOM<$1.UserId>(1, _omitFieldNames ? '' : 'technician',
+        subBuilder: $1.UserId.create)
+    ..aOM<$0.Timestamp>(2, _omitFieldNames ? '' : 'since',
+        subBuilder: $0.Timestamp.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  OpenPlanAdviceHandOver clone() =>
+      OpenPlanAdviceHandOver()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  OpenPlanAdviceHandOver copyWith(
+          void Function(OpenPlanAdviceHandOver) updates) =>
+      super.copyWith((message) => updates(message as OpenPlanAdviceHandOver))
+          as OpenPlanAdviceHandOver;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static OpenPlanAdviceHandOver create() => OpenPlanAdviceHandOver._();
+  @$core.override
+  OpenPlanAdviceHandOver createEmptyInstance() => create();
+  static $pb.PbList<OpenPlanAdviceHandOver> createRepeated() =>
+      $pb.PbList<OpenPlanAdviceHandOver>();
+  @$core.pragma('dart2js:noInline')
+  static OpenPlanAdviceHandOver getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<OpenPlanAdviceHandOver>(create);
+  static OpenPlanAdviceHandOver? _defaultInstance;
+
+  /// The technician, by the sub of their token.
+  @$pb.TagNumber(1)
+  $1.UserId get technician => $_getN(0);
+  @$pb.TagNumber(1)
+  set technician($1.UserId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTechnician() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTechnician() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $1.UserId ensureTechnician() => $_ensure(0);
+
+  /// When it was handed to them.
+  @$pb.TagNumber(2)
+  $0.Timestamp get since => $_getN(1);
+  @$pb.TagNumber(2)
+  set since($0.Timestamp value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSince() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSince() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $0.Timestamp ensureSince() => $_ensure(1);
 }
 
 /// Whether a home is set up: every REQUIRED fact answered with a value at least once, and
@@ -2373,16 +2613,17 @@ class HomeSetup extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   void clearRoomsWithQuestions() => $_clearField(4);
 
-  /// Whether some room of the home has a fit question open (ASK ON REFUSAL;
-  /// CommissioningProfile.fit_questions), the same for every reader. Given to everyone the
+  /// Whether some room of the home has a fit question open (ASK ON REFUSAL, OPEN PLAN;
+  /// CommissioningProfile.fit_questions), the same for every reader. An open plan's advice never
+  /// sets it: once the household has answered, there is no question left to remind it of. Given to everyone the
   /// HomeSetup is given to, so that the owner organisation and the gateway's administrators, who
   /// cannot answer for a private home, can remind its household or hand it to an installer under
   /// a grant. Never which room, which key, how many, nor any answer. Apart from set_up and
   /// missing: a home set up may have one open, and it never makes a home not set up.
   ///
-  /// Unlike set_up, it follows the household's answers and the latest fits: it clears when the
-  /// last question is answered or a fit no longer holds a room up, and is set again when an
-  /// answer goes or a fit holds a room up again. So the owner organisation learns that a
+  /// Unlike set_up, it follows the household's answers, the latest fits and the readings OPEN
+  /// PLAN judges: it clears when the last question is answered or its cause no longer stands, and
+  /// is set again when an answer goes or a cause stands again. So the owner organisation learns that a
   /// question opened or closed, and when, but not why: not which answer, whether one was given,
   /// or what in the home changed. That is the service fact the flag exists to give, accepted
   /// so that a home whose heating cannot be tuned is not left unattended.

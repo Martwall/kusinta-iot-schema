@@ -879,6 +879,14 @@ export declare type CommissioningProfile = Message<"kusinta.iot.commissioning.v1
    * @generated from field: repeated kusinta.iot.commissioning.v1.FitQuestion fit_questions = 10;
    */
   fitQuestions: FitQuestion[];
+
+  /**
+   * For a home, the advice for each of its open plans that has one (OPEN PLAN): given and
+   * withheld as fit_questions are. Empty for a space that is not a home.
+   *
+   * @generated from field: repeated kusinta.iot.commissioning.v1.OpenPlanAdvice open_plan_advice = 11;
+   */
+  openPlanAdvice: OpenPlanAdvice[];
 };
 
 /**
@@ -938,7 +946,7 @@ export declare type ModelFit = Message<"kusinta.iot.commissioning.v1.ModelFit"> 
 export declare const ModelFitSchema: GenMessage<ModelFit>;
 
 /**
- * The next setup question about one room (ASK ON REFUSAL).
+ * The next setup question about one room (ASK ON REFUSAL, OPEN PLAN).
  *
  * @generated from message kusinta.iot.commissioning.v1.FitQuestion
  */
@@ -955,6 +963,15 @@ export declare type FitQuestion = Message<"kusinta.iot.commissioning.v1.FitQuest
    * @generated from field: string fact_key = 2;
    */
   factKey: string;
+
+  /**
+   * For a "room.open_to" question OPEN PLAN asks, the rooms of the home it asks whether this
+   * room is open to, each once: asked as "is it open to these?", the answer still the room's
+   * full list. Empty for a question ASK ON REFUSAL asks, which names none.
+   *
+   * @generated from field: repeated kusinta.iot.identity.v1.SpaceId open_to_candidates = 3;
+   */
+  openToCandidates: SpaceId[];
 };
 
 /**
@@ -962,6 +979,116 @@ export declare type FitQuestion = Message<"kusinta.iot.commissioning.v1.FitQuest
  * Use `create(FitQuestionSchema)` to create a new message.
  */
 export declare const FitQuestionSchema: GenMessage<FitQuestion>;
+
+/**
+ * An open plan's advice (OPEN PLAN): its rooms share their air, so its floor zones are better
+ * steered from one sensor than each from its own. Given while all of these hold: the plan holds
+ * the control room of a zone OPEN PLAN's cause holds for, with a room the cause holds for with it;
+ * two or more floor zones heat the plan's rooms, each with its control room in the plan; and those
+ * control rooms are not all one. It closes, for every reader, when any of these ends: the zones'
+ * fits are no longer refused or the readings no longer follow (the cause goes), the answer that
+ * makes the plan is changed or taken back, or the zones come to share one control room in the
+ * plan. Where a single zone heats the plan beside rooms heated otherwise (radiators), the room is
+ * still asked, and no advice is given.
+ *
+ * WHO SEES IT. Given, with fit_questions, to the home's household admins and to an installer under
+ * a commissioning grant on the home (GRANTS); withheld from everyone else as fit_questions are
+ * (CommissioningProfile.needs_withheld). The client words it for its reader: the household admin
+ * with a way on (an installer, sending it on as text, or later), the installer as what to check
+ * and where the sensor might sit. Whoever is sent it on as text is sent the advice and the rooms'
+ * names alone: no reading, and not why the gateway asked. The owner organisation and the gateway's
+ * administrators get only HomeSetup.fit_question_open, which the advice never sets.
+ *
+ * NOT NOW (webrtc.v1.DeferOpenPlanAdvice). The household admin may put an advice aside; it stays
+ * put aside for its advice_id, and is brought back by withdrawing that. Given to the home's
+ * household admins alone: the installer is given the advice either way.
+ *
+ * HAND-OVER (webrtc.v1.HandOpenPlanAdvice). The household admin may hand an advice to one
+ * technician who holds an active commissioning grant covering the home, as a heat curve
+ * suggestion is handed (heating.v1 HEAT CURVE, HAND-OVER): one at a time, handing it to another
+ * replaces the first, and withdrawing it is its correction. It ends with its advice (closed, or a
+ * new advice_id), and when the technician's grant ends, as if withdrawn. Given to the home's
+ * household admins and to the technician it names; to anyone else the advice is given without it.
+ *
+ * Putting aside and handing over are the household's: a household handover, and the home's wipe,
+ * end both, so that an advice that stays open is the new household's afresh.
+ *
+ * @generated from message kusinta.iot.commissioning.v1.OpenPlanAdvice
+ */
+export declare type OpenPlanAdvice = Message<"kusinta.iot.commissioning.v1.OpenPlanAdvice"> & {
+  /**
+   * The advice, as long as its rooms and zones stay as they are: a new id when either changes,
+   * and an advice under a new id is neither put aside nor handed over. Opaque.
+   *
+   * @generated from field: string advice_id = 1;
+   */
+  adviceId: string;
+
+  /**
+   * The plan's rooms, every one "room.open_to" joins in it, in the order the gateway lists the
+   * home's rooms: those heated otherwise, or with no sensor, included.
+   *
+   * @generated from field: repeated kusinta.iot.identity.v1.SpaceId room_ids = 2;
+   */
+  roomIds: SpaceId[];
+
+  /**
+   * The floor zones heating the plan's rooms, each with its control room in the plan
+   * (heating.v1 FloorZone.zone_id), two or more.
+   *
+   * @generated from field: repeated string zone_ids = 3;
+   */
+  zoneIds: string[];
+
+  /**
+   * Set while put aside (NOT NOW). Given to the home's household admins alone; false for anyone
+   * else.
+   *
+   * @generated from field: bool deferred = 4;
+   */
+  deferred: boolean;
+
+  /**
+   * To whom it is handed, where it is (HAND-OVER). Unset where it is not, and to anyone the
+   * hand-over is not given to.
+   *
+   * @generated from field: kusinta.iot.commissioning.v1.OpenPlanAdviceHandOver hand_over = 5;
+   */
+  handOver?: OpenPlanAdviceHandOver | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.commissioning.v1.OpenPlanAdvice.
+ * Use `create(OpenPlanAdviceSchema)` to create a new message.
+ */
+export declare const OpenPlanAdviceSchema: GenMessage<OpenPlanAdvice>;
+
+/**
+ * An open plan's advice handed to a technician (OPEN PLAN, HAND-OVER).
+ *
+ * @generated from message kusinta.iot.commissioning.v1.OpenPlanAdviceHandOver
+ */
+export declare type OpenPlanAdviceHandOver = Message<"kusinta.iot.commissioning.v1.OpenPlanAdviceHandOver"> & {
+  /**
+   * The technician, by the sub of their token.
+   *
+   * @generated from field: kusinta.iot.identity.v1.UserId technician = 1;
+   */
+  technician?: UserId | undefined;
+
+  /**
+   * When it was handed to them.
+   *
+   * @generated from field: google.protobuf.Timestamp since = 2;
+   */
+  since?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.commissioning.v1.OpenPlanAdviceHandOver.
+ * Use `create(OpenPlanAdviceHandOverSchema)` to create a new message.
+ */
+export declare const OpenPlanAdviceHandOverSchema: GenMessage<OpenPlanAdviceHandOver>;
 
 /**
  * Whether a home is set up: every REQUIRED fact answered with a value at least once, and
@@ -1017,16 +1144,17 @@ export declare type HomeSetup = Message<"kusinta.iot.commissioning.v1.HomeSetup"
   roomsWithQuestions?: number | undefined;
 
   /**
-   * Whether some room of the home has a fit question open (ASK ON REFUSAL;
-   * CommissioningProfile.fit_questions), the same for every reader. Given to everyone the
+   * Whether some room of the home has a fit question open (ASK ON REFUSAL, OPEN PLAN;
+   * CommissioningProfile.fit_questions), the same for every reader. An open plan's advice never
+   * sets it: once the household has answered, there is no question left to remind it of. Given to everyone the
    * HomeSetup is given to, so that the owner organisation and the gateway's administrators, who
    * cannot answer for a private home, can remind its household or hand it to an installer under
    * a grant. Never which room, which key, how many, nor any answer. Apart from set_up and
    * missing: a home set up may have one open, and it never makes a home not set up.
    *
-   * Unlike set_up, it follows the household's answers and the latest fits: it clears when the
-   * last question is answered or a fit no longer holds a room up, and is set again when an
-   * answer goes or a fit holds a room up again. So the owner organisation learns that a
+   * Unlike set_up, it follows the household's answers, the latest fits and the readings OPEN
+   * PLAN judges: it clears when the last question is answered or its cause no longer stands, and
+   * is set again when an answer goes or a cause stands again. So the owner organisation learns that a
    * question opened or closed, and when, but not why: not which answer, whether one was given,
    * or what in the home changed. That is the service fact the flag exists to give, accepted
    * so that a home whose heating cannot be tuned is not left unattended.
