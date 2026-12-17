@@ -1520,6 +1520,17 @@ class ComfortWindow extends $pb.GeneratedMessage {
 /// area's is given to, put and removed by the property owner and the gateway administrators who
 /// reach it. A caller who reaches a home as service is given none, and a request naming one is
 /// refused as NOT_ENTITLED. Who is given its readings over time is narrower (SpaceElectricity).
+///
+/// HOMES INSIDE. A building's or a common area's meter may also measure homes: a building's main
+/// meter often counts its homes' electricity with its own, and in a building of few homes that
+/// shows a household's day as plainly as a home's own meter does. Whoever puts such a meter is
+/// asked whether it does (includes_homes), and the answer decides how finely its readings are
+/// given, over time and live (SpaceElectricity, HOMES INSIDE). Unanswered is read as yes, never
+/// as no. The answer is told to the residents of the building's homes (webrtc.v1
+/// PrivacyDisclosure.building_electricity), so a wrong "no" is seen by the people it would
+/// expose, and they can ask for it to be corrected. It is changed as the meter is, by a put
+/// naming the meter (webrtc.v1 PutElectricityMeter); a put that changes it alone begins no new
+/// run of the counters (ElectricitySample.counter_segment).
 class ElectricityMeter extends $pb.GeneratedMessage {
   factory ElectricityMeter({
     $core.String? meterId,
@@ -1528,6 +1539,7 @@ class ElectricityMeter extends $pb.GeneratedMessage {
     $core.int? endpointId,
     $core.Iterable<$core.int>? phaseEndpointIds,
     $fixnum.Int64? revision,
+    $core.bool? includesHomes,
   }) {
     final result = create();
     if (meterId != null) result.meterId = meterId;
@@ -1537,6 +1549,7 @@ class ElectricityMeter extends $pb.GeneratedMessage {
     if (phaseEndpointIds != null)
       result.phaseEndpointIds.addAll(phaseEndpointIds);
     if (revision != null) result.revision = revision;
+    if (includesHomes != null) result.includesHomes = includesHomes;
     return result;
   }
 
@@ -1565,6 +1578,7 @@ class ElectricityMeter extends $pb.GeneratedMessage {
     ..a<$fixnum.Int64>(
         6, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOB(7, _omitFieldNames ? '' : 'includesHomes')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1653,6 +1667,19 @@ class ElectricityMeter extends $pb.GeneratedMessage {
   $core.bool hasRevision() => $_has(5);
   @$pb.TagNumber(6)
   void clearRevision() => $_clearField(6);
+
+  /// Whether the meter also measures one or more homes (HOMES INSIDE): true, it does; false, it
+  /// measures none; unset, not answered, which is read as true. For a building's or a common
+  /// area's meter only: set on a home's meter, it is refused as INVALID_REQUEST
+  /// "INCLUDES_HOMES", metadata "field" "includes_homes".
+  @$pb.TagNumber(7)
+  $core.bool get includesHomes => $_getBF(6);
+  @$pb.TagNumber(7)
+  set includesHomes($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasIncludesHomes() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearIncludesHomes() => $_clearField(7);
 }
 
 /// The heating records a caller may see under a space, in reply to ListHeating.
@@ -7188,7 +7215,7 @@ class ElectricitySample extends $pb.GeneratedMessage {
   /// The meter's total active power in milliwatts, negative on export: RAW, as read; a quarter
   /// hour, its readings' mean weighted by time, each reading counting from its time until the
   /// next reading or the bucket's end, and the bucket's time before its first reading not
-  /// counted; an hour, the mean of its quarter hours' means.
+  /// counted; an hour, the mean of its quarter hours' means; a day, the mean of its hours' means.
   @$pb.TagNumber(7)
   $fixnum.Int64 get powerMw => $_getI64(6);
   @$pb.TagNumber(7)
@@ -7198,7 +7225,8 @@ class ElectricitySample extends $pb.GeneratedMessage {
   @$pb.TagNumber(7)
   void clearPowerMw() => $_clearField(7);
 
-  /// A bucket only: the highest power read in it. An hour: the highest of its quarter hours'.
+  /// A quarter hour or an hour only: the highest power read in it; an hour, the highest of its
+  /// quarter hours'. Never for a day, which gives totals alone.
   @$pb.TagNumber(8)
   $fixnum.Int64 get powerMaxMw => $_getI64(7);
   @$pb.TagNumber(8)
@@ -7209,8 +7237,8 @@ class ElectricitySample extends $pb.GeneratedMessage {
   void clearPowerMaxMw() => $_clearField(8);
 
   /// Per phase, for a meter that names its phases: RAW, each phase's power; QUARTER_HOUR, each
-  /// phase's voltage and current. Empty for an hour. A phase the meter sent nothing for in the
-  /// sample is left out.
+  /// phase's voltage and current. Empty for an hour and a day. A phase the meter sent nothing for
+  /// in the sample is left out.
   @$pb.TagNumber(9)
   $pb.PbList<ElectricityPhase> get phases => $_getList(8);
 
@@ -7277,9 +7305,59 @@ class ElectricitySample extends $pb.GeneratedMessage {
 /// a commissioning grant, not by service, not by the property owner or the gateway
 /// administrators who do not live there: a home's electricity shows when someone is at home. A
 /// building's or a common area's samples are read by the property owner and the gateway
-/// administrators who reach the space. An hour, or a quarter hour, that begins before the start
-/// of what the recipient may read is left out, never trimmed; so is a RAW sample before it. The
-/// gateway leaves out every sample the recipient may not read before it sends the answer.
+/// administrators who reach the space, as finely as HOMES INSIDE allows. A day, an hour, or a
+/// quarter hour, that begins before the start of what the recipient may read is left out, never
+/// trimmed; so is a RAW sample before it. The gateway leaves out every sample the recipient may
+/// not read before it sends the answer.
+///
+/// HOMES INSIDE. A building's or a common area's samples, while its meter may measure homes
+/// (ElectricityMeter.includes_homes true, or unanswered), are given to each reader by the other
+/// homes in the building it lies in: the homes it holds other than any the reader lives in. A
+/// reader is given:
+///   * every resolution, where the building holds no other home: none at all, or only the
+///     reader's own, whose samples are then theirs from the start of their current residency in
+///     it, as a home's meter's are, so that no one reads a household before their own;
+///   * otherwise by the other homes lived in, a home being lived in while anyone holds a
+///     residency in it (a membership as access.v1.MEMBERSHIP_RELATION_RESIDENT):
+///       - 3 or more: HOUR at the finest, never QUARTER_HOUR or RAW;
+///       - 2: DAY alone;
+///       - 1 or none: nothing over time. A day's total of one household is a record of when it
+///         was at home, and a home with no residency may still be lived in by a household that
+///         has no members, so a building whose other homes hold no residency is never given
+///         more.
+/// A meter answered false gives every resolution, as below.
+///
+/// Each resolution so given reaches back only as far as it was given unbroken, so that a change
+/// of the answer or of the homes lived in never opens samples recorded before it:
+///   * every resolution, through a false answer: from when the current false answer was put
+///     (ElectricityMeter.includes_homes), never across an answer of true or unanswered, even one
+///     since changed. A meter bound anew answered false gives it from its binding;
+///   * HOUR, through the homes lived in: from when the other homes lived in last rose to 3;
+///   * DAY: from when they last rose to 2;
+/// each never later than a finer one's. How many were lived in at a past moment is told from the
+/// residencies the gateway keeps; one it no longer keeps counts as none, so the reach errs short,
+/// never long. A sample, or a bucket, that begins before the start of the reach of its resolution
+/// is left out, never trimmed, as one before the start of what the recipient may read is.
+///
+/// Fewer homes lived in, or an answer changed to true, coarsens at once, all samples alike.
+/// Nothing is kept more coarsely than it was recorded, so a corrected answer loses nothing that
+/// it would give. A space with no meter bound, its samples kept from a meter since removed, is
+/// read as unanswered.
+///
+/// A request for a resolution finer than the reader is given is answered at the finest given,
+/// and SpaceElectricity.resolution says which; the gateway chooses among those given alone. A
+/// reader given nothing over time is answered at DAY with no samples, covered_from and
+/// covered_to both now, so the answer looks the same whether or not anything is kept.
+///
+/// Live: while a space's meter may measure homes, and the building it lies in holds any home,
+/// the power, energy, current and voltage its meter's device reports live, on every endpoint of
+/// the device and not only those the meter names (active power, the energy counters, active
+/// current, voltage), are given to no one, in the device's state as read and in its property
+/// reports as they come: the phases of a reader add up to its total, named or not, and a
+/// voltage sags with the load drawn. So is any property it reports without naming the cluster
+/// it belongs to, and when its state last changed. Its other properties, whether it is
+/// reachable and its status are given as any device's in its place. A meter answered false, and
+/// a home's meter, are given live as any device's.
 ///
 /// WIPES. A home's samples, every resolution, are erased with its climate history: at the
 /// home's wipe (webrtc.v1 household.proto, WIPE), at its household's ClearClimateHistory, after
@@ -7385,7 +7463,7 @@ class SpaceElectricity extends $pb.GeneratedMessage {
   @$pb.TagNumber(3)
   $pb.PbList<ElectricitySample> get samples => $_getList(2);
 
-  /// RAW, QUARTER_HOUR or HOUR. An app labels and plots them by this, never by the resolution it
+  /// RAW, QUARTER_HOUR, HOUR or DAY. An app labels and plots them by this, never by the resolution it
   /// asked for.
   @$pb.TagNumber(4)
   ElectricityResolution get resolution => $_getN(3);

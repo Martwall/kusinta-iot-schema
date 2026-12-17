@@ -420,6 +420,7 @@ const ElectricityResolution$json = {
     {'1': 'ELECTRICITY_RESOLUTION_RAW', '2': 1},
     {'1': 'ELECTRICITY_RESOLUTION_QUARTER_HOUR', '2': 2},
     {'1': 'ELECTRICITY_RESOLUTION_HOUR', '2': 3},
+    {'1': 'ELECTRICITY_RESOLUTION_DAY', '2': 4},
   ],
 };
 
@@ -428,7 +429,7 @@ final $typed_data.Uint8List electricityResolutionDescriptor = $convert.base64Dec
     'ChVFbGVjdHJpY2l0eVJlc29sdXRpb24SJgoiRUxFQ1RSSUNJVFlfUkVTT0xVVElPTl9VTlNQRU'
     'NJRklFRBAAEh4KGkVMRUNUUklDSVRZX1JFU09MVVRJT05fUkFXEAESJwojRUxFQ1RSSUNJVFlf'
     'UkVTT0xVVElPTl9RVUFSVEVSX0hPVVIQAhIfChtFTEVDVFJJQ0lUWV9SRVNPTFVUSU9OX0hPVV'
-    'IQAw==');
+    'IQAxIeChpFTEVDVFJJQ0lUWV9SRVNPTFVUSU9OX0RBWRAE');
 
 @$core.Deprecated('Use deviceAttributeDescriptor instead')
 const DeviceAttribute$json = {
@@ -943,6 +944,18 @@ const ElectricityMeter$json = {
       '10': 'phaseEndpointIds'
     },
     {'1': 'revision', '3': 6, '4': 1, '5': 4, '10': 'revision'},
+    {
+      '1': 'includes_homes',
+      '3': 7,
+      '4': 1,
+      '5': 8,
+      '9': 0,
+      '10': 'includesHomes',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_includes_homes'},
   ],
 };
 
@@ -952,8 +965,9 @@ final $typed_data.Uint8List electricityMeterDescriptor = $convert.base64Decode(
     'lkGAIgASgLMiAua3VzaW50YS5pb3QuaWRlbnRpdHkudjEuU3BhY2VJZFIHc3BhY2VJZBI+Cglk'
     'ZXZpY2VfaWQYAyABKAsyIS5rdXNpbnRhLmlvdC5pZGVudGl0eS52MS5EZXZpY2VJZFIIZGV2aW'
     'NlSWQSHwoLZW5kcG9pbnRfaWQYBCABKA1SCmVuZHBvaW50SWQSLAoScGhhc2VfZW5kcG9pbnRf'
-    'aWRzGAUgAygNUhBwaGFzZUVuZHBvaW50SWRzEhoKCHJldmlzaW9uGAYgASgEUghyZXZpc2lvbg'
-    '==');
+    'aWRzGAUgAygNUhBwaGFzZUVuZHBvaW50SWRzEhoKCHJldmlzaW9uGAYgASgEUghyZXZpc2lvbh'
+    'IqCg5pbmNsdWRlc19ob21lcxgHIAEoCEgAUg1pbmNsdWRlc0hvbWVziAEBQhEKD19pbmNsdWRl'
+    'c19ob21lcw==');
 
 @$core.Deprecated('Use heatingLayoutDescriptor instead')
 const HeatingLayout$json = {

@@ -186,6 +186,7 @@ class ElectricityResolution(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     ELECTRICITY_RESOLUTION_RAW: _ClassVar[ElectricityResolution]
     ELECTRICITY_RESOLUTION_QUARTER_HOUR: _ClassVar[ElectricityResolution]
     ELECTRICITY_RESOLUTION_HOUR: _ClassVar[ElectricityResolution]
+    ELECTRICITY_RESOLUTION_DAY: _ClassVar[ElectricityResolution]
 HEAT_SOURCE_KIND_UNSPECIFIED: HeatSourceKind
 HEAT_SOURCE_KIND_EXHAUST_AIR_HEAT_PUMP: HeatSourceKind
 HEAT_SOURCE_KIND_GROUND_SOURCE_HEAT_PUMP: HeatSourceKind
@@ -290,6 +291,7 @@ ELECTRICITY_RESOLUTION_UNSPECIFIED: ElectricityResolution
 ELECTRICITY_RESOLUTION_RAW: ElectricityResolution
 ELECTRICITY_RESOLUTION_QUARTER_HOUR: ElectricityResolution
 ELECTRICITY_RESOLUTION_HOUR: ElectricityResolution
+ELECTRICITY_RESOLUTION_DAY: ElectricityResolution
 
 class DeviceAttribute(_message.Message):
     __slots__ = ("device_id", "attribute")
@@ -446,20 +448,22 @@ class ComfortWindow(_message.Message):
     def __init__(self, weekdays: _Optional[int] = ..., start_minute: _Optional[int] = ..., end_minute: _Optional[int] = ...) -> None: ...
 
 class ElectricityMeter(_message.Message):
-    __slots__ = ("meter_id", "space_id", "device_id", "endpoint_id", "phase_endpoint_ids", "revision")
+    __slots__ = ("meter_id", "space_id", "device_id", "endpoint_id", "phase_endpoint_ids", "revision", "includes_homes")
     METER_ID_FIELD_NUMBER: _ClassVar[int]
     SPACE_ID_FIELD_NUMBER: _ClassVar[int]
     DEVICE_ID_FIELD_NUMBER: _ClassVar[int]
     ENDPOINT_ID_FIELD_NUMBER: _ClassVar[int]
     PHASE_ENDPOINT_IDS_FIELD_NUMBER: _ClassVar[int]
     REVISION_FIELD_NUMBER: _ClassVar[int]
+    INCLUDES_HOMES_FIELD_NUMBER: _ClassVar[int]
     meter_id: str
     space_id: _identity_pb2.SpaceId
     device_id: _identity_pb2.DeviceId
     endpoint_id: int
     phase_endpoint_ids: _containers.RepeatedScalarFieldContainer[int]
     revision: int
-    def __init__(self, meter_id: _Optional[str] = ..., space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., device_id: _Optional[_Union[_identity_pb2.DeviceId, _Mapping]] = ..., endpoint_id: _Optional[int] = ..., phase_endpoint_ids: _Optional[_Iterable[int]] = ..., revision: _Optional[int] = ...) -> None: ...
+    includes_homes: bool
+    def __init__(self, meter_id: _Optional[str] = ..., space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., device_id: _Optional[_Union[_identity_pb2.DeviceId, _Mapping]] = ..., endpoint_id: _Optional[int] = ..., phase_endpoint_ids: _Optional[_Iterable[int]] = ..., revision: _Optional[int] = ..., includes_homes: _Optional[bool] = ...) -> None: ...
 
 class HeatingLayout(_message.Message):
     __slots__ = ("plants", "circuits", "floor_zones", "comfort_loads", "electricity_meters")

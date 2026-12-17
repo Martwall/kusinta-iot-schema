@@ -473,7 +473,7 @@ class SpaceAddress(_message.Message):
     def __init__(self, space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., address: _Optional[_Union[PostalAddress, _Mapping]] = ...) -> None: ...
 
 class PrivacyDisclosure(_message.Message):
-    __slots__ = ("space_id", "service_parties", "climate_summary_period", "owner_organisation_name", "names_withheld", "staff_appointments", "commissioning_grants")
+    __slots__ = ("space_id", "service_parties", "climate_summary_period", "owner_organisation_name", "names_withheld", "staff_appointments", "commissioning_grants", "building_electricity")
     SPACE_ID_FIELD_NUMBER: _ClassVar[int]
     SERVICE_PARTIES_FIELD_NUMBER: _ClassVar[int]
     CLIMATE_SUMMARY_PERIOD_FIELD_NUMBER: _ClassVar[int]
@@ -481,6 +481,7 @@ class PrivacyDisclosure(_message.Message):
     NAMES_WITHHELD_FIELD_NUMBER: _ClassVar[int]
     STAFF_APPOINTMENTS_FIELD_NUMBER: _ClassVar[int]
     COMMISSIONING_GRANTS_FIELD_NUMBER: _ClassVar[int]
+    BUILDING_ELECTRICITY_FIELD_NUMBER: _ClassVar[int]
     space_id: _identity_pb2.SpaceId
     service_parties: _containers.RepeatedCompositeFieldContainer[ServiceParty]
     climate_summary_period: _climate_pb2.ClimateSummaryPeriod
@@ -488,7 +489,20 @@ class PrivacyDisclosure(_message.Message):
     names_withheld: bool
     staff_appointments: _containers.RepeatedCompositeFieldContainer[_household_pb2.StaffAppointment]
     commissioning_grants: _containers.RepeatedCompositeFieldContainer[_commissioning_pb2.CommissioningGrantRecord]
-    def __init__(self, space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., service_parties: _Optional[_Iterable[_Union[ServiceParty, _Mapping]]] = ..., climate_summary_period: _Optional[_Union[_climate_pb2.ClimateSummaryPeriod, str]] = ..., owner_organisation_name: _Optional[str] = ..., names_withheld: _Optional[bool] = ..., staff_appointments: _Optional[_Iterable[_Union[_household_pb2.StaffAppointment, _Mapping]]] = ..., commissioning_grants: _Optional[_Iterable[_Union[_commissioning_pb2.CommissioningGrantRecord, _Mapping]]] = ...) -> None: ...
+    building_electricity: _containers.RepeatedCompositeFieldContainer[BuildingElectricityDisclosure]
+    def __init__(self, space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., service_parties: _Optional[_Iterable[_Union[ServiceParty, _Mapping]]] = ..., climate_summary_period: _Optional[_Union[_climate_pb2.ClimateSummaryPeriod, str]] = ..., owner_organisation_name: _Optional[str] = ..., names_withheld: _Optional[bool] = ..., staff_appointments: _Optional[_Iterable[_Union[_household_pb2.StaffAppointment, _Mapping]]] = ..., commissioning_grants: _Optional[_Iterable[_Union[_commissioning_pb2.CommissioningGrantRecord, _Mapping]]] = ..., building_electricity: _Optional[_Iterable[_Union[BuildingElectricityDisclosure, _Mapping]]] = ...) -> None: ...
+
+class BuildingElectricityDisclosure(_message.Message):
+    __slots__ = ("common_area", "includes_homes", "finest_resolution", "live_given")
+    COMMON_AREA_FIELD_NUMBER: _ClassVar[int]
+    INCLUDES_HOMES_FIELD_NUMBER: _ClassVar[int]
+    FINEST_RESOLUTION_FIELD_NUMBER: _ClassVar[int]
+    LIVE_GIVEN_FIELD_NUMBER: _ClassVar[int]
+    common_area: bool
+    includes_homes: bool
+    finest_resolution: _heating_pb2.ElectricityResolution
+    live_given: bool
+    def __init__(self, common_area: _Optional[bool] = ..., includes_homes: _Optional[bool] = ..., finest_resolution: _Optional[_Union[_heating_pb2.ElectricityResolution, str]] = ..., live_given: _Optional[bool] = ...) -> None: ...
 
 class ServiceParty(_message.Message):
     __slots__ = ("role", "signals", "names")
