@@ -8964,6 +8964,210 @@ class ResetFloorBackupHold extends $pb.GeneratedMessage {
   void clearZoneId() => $_clearField(2);
 }
 
+/// Puts an open plan's advice aside, or withdraws that (commissioning.v1 OPEN PLAN, NOT NOW),
+/// answered with the home's commissioning.v1.CommissioningProfile as ListCommissioning gives it to
+/// the caller. Only a household admin of the home (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN);
+/// anyone else, and a home that does not exist, are refused as NOT_ENTITLED with the same
+/// metadata. Unset home_id or an empty advice_id are refused as INVALID_REQUEST with metadata
+/// {"reason": "home_id"} or {"reason": "advice_id"}. An advice_id that is not one of the home's
+/// advices as they stand is refused as FAILED_PRECONDITION with metadata
+/// {"reason": "advice_changed"}, save a withdraw, which changes nothing and is answered as it
+/// stands. Putting aside an advice put aside, and withdrawing where none is, change nothing.
+class DeferOpenPlanAdvice extends $pb.GeneratedMessage {
+  factory DeferOpenPlanAdvice({
+    $0.SpaceId? homeId,
+    $core.String? adviceId,
+    $core.bool? withdraw,
+  }) {
+    final result = create();
+    if (homeId != null) result.homeId = homeId;
+    if (adviceId != null) result.adviceId = adviceId;
+    if (withdraw != null) result.withdraw = withdraw;
+    return result;
+  }
+
+  DeferOpenPlanAdvice._();
+
+  factory DeferOpenPlanAdvice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory DeferOpenPlanAdvice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DeferOpenPlanAdvice',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOM<$0.SpaceId>(1, _omitFieldNames ? '' : 'homeId',
+        subBuilder: $0.SpaceId.create)
+    ..aOS(2, _omitFieldNames ? '' : 'adviceId')
+    ..aOB(3, _omitFieldNames ? '' : 'withdraw')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeferOpenPlanAdvice clone() => DeferOpenPlanAdvice()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeferOpenPlanAdvice copyWith(void Function(DeferOpenPlanAdvice) updates) =>
+      super.copyWith((message) => updates(message as DeferOpenPlanAdvice))
+          as DeferOpenPlanAdvice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static DeferOpenPlanAdvice create() => DeferOpenPlanAdvice._();
+  @$core.override
+  DeferOpenPlanAdvice createEmptyInstance() => create();
+  static $pb.PbList<DeferOpenPlanAdvice> createRepeated() =>
+      $pb.PbList<DeferOpenPlanAdvice>();
+  @$core.pragma('dart2js:noInline')
+  static DeferOpenPlanAdvice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DeferOpenPlanAdvice>(create);
+  static DeferOpenPlanAdvice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.SpaceId get homeId => $_getN(0);
+  @$pb.TagNumber(1)
+  set homeId($0.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasHomeId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearHomeId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.SpaceId ensureHomeId() => $_ensure(0);
+
+  /// The advice, as the profile gave it (commissioning.v1.OpenPlanAdvice.advice_id).
+  @$pb.TagNumber(2)
+  $core.String get adviceId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set adviceId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAdviceId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAdviceId() => $_clearField(2);
+
+  /// false puts it aside; true withdraws that, so that the advice is shown again.
+  @$pb.TagNumber(3)
+  $core.bool get withdraw => $_getBF(2);
+  @$pb.TagNumber(3)
+  set withdraw($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasWithdraw() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearWithdraw() => $_clearField(3);
+}
+
+/// Hands an open plan's advice to a technician, or withdraws the hand-over (commissioning.v1 OPEN
+/// PLAN, HAND-OVER), answered with the home's commissioning.v1.CommissioningProfile as
+/// ListCommissioning gives it to the caller. Entitled and refused as DeferOpenPlanAdvice is,
+/// advice_changed included. Without withdraw, an unset technician is refused as INVALID_REQUEST
+/// with metadata {"reason": "technician"}, and one who holds no active commissioning grant
+/// covering the home as FAILED_PRECONDITION with metadata {"reason": "technician_not_granted"}. Handing it to the technician it is handed to, and withdrawing a hand-over
+/// that is not there, change nothing and are answered as it stands.
+class HandOpenPlanAdvice extends $pb.GeneratedMessage {
+  factory HandOpenPlanAdvice({
+    $0.SpaceId? homeId,
+    $core.String? adviceId,
+    $0.UserId? technician,
+    $core.bool? withdraw,
+  }) {
+    final result = create();
+    if (homeId != null) result.homeId = homeId;
+    if (adviceId != null) result.adviceId = adviceId;
+    if (technician != null) result.technician = technician;
+    if (withdraw != null) result.withdraw = withdraw;
+    return result;
+  }
+
+  HandOpenPlanAdvice._();
+
+  factory HandOpenPlanAdvice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory HandOpenPlanAdvice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'HandOpenPlanAdvice',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOM<$0.SpaceId>(1, _omitFieldNames ? '' : 'homeId',
+        subBuilder: $0.SpaceId.create)
+    ..aOS(2, _omitFieldNames ? '' : 'adviceId')
+    ..aOM<$0.UserId>(3, _omitFieldNames ? '' : 'technician',
+        subBuilder: $0.UserId.create)
+    ..aOB(4, _omitFieldNames ? '' : 'withdraw')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HandOpenPlanAdvice clone() => HandOpenPlanAdvice()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HandOpenPlanAdvice copyWith(void Function(HandOpenPlanAdvice) updates) =>
+      super.copyWith((message) => updates(message as HandOpenPlanAdvice))
+          as HandOpenPlanAdvice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static HandOpenPlanAdvice create() => HandOpenPlanAdvice._();
+  @$core.override
+  HandOpenPlanAdvice createEmptyInstance() => create();
+  static $pb.PbList<HandOpenPlanAdvice> createRepeated() =>
+      $pb.PbList<HandOpenPlanAdvice>();
+  @$core.pragma('dart2js:noInline')
+  static HandOpenPlanAdvice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<HandOpenPlanAdvice>(create);
+  static HandOpenPlanAdvice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.SpaceId get homeId => $_getN(0);
+  @$pb.TagNumber(1)
+  set homeId($0.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasHomeId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearHomeId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.SpaceId ensureHomeId() => $_ensure(0);
+
+  /// The advice, as the profile gave it (commissioning.v1.OpenPlanAdvice.advice_id).
+  @$pb.TagNumber(2)
+  $core.String get adviceId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set adviceId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAdviceId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAdviceId() => $_clearField(2);
+
+  /// The technician it is handed to. Ignored with withdraw.
+  @$pb.TagNumber(3)
+  $0.UserId get technician => $_getN(2);
+  @$pb.TagNumber(3)
+  set technician($0.UserId value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTechnician() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTechnician() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $0.UserId ensureTechnician() => $_ensure(2);
+
+  /// Withdraws the hand-over: the advice is handed to no one.
+  @$pb.TagNumber(4)
+  $core.bool get withdraw => $_getBF(3);
+  @$pb.TagNumber(4)
+  set withdraw($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasWithdraw() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearWithdraw() => $_clearField(4);
+}
+
 enum ManagementRequest_Request {
   createSpace,
   updateSpace,
@@ -9066,6 +9270,8 @@ enum ManagementRequest_Request {
   setMakerTextLanguage,
   getFloorBackupHolds,
   resetFloorBackupHold,
+  deferOpenPlanAdvice,
+  handOpenPlanAdvice,
   notSet
 }
 
@@ -9173,6 +9379,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
     SetMakerTextLanguage? setMakerTextLanguage,
     GetFloorBackupHolds? getFloorBackupHolds,
     ResetFloorBackupHold? resetFloorBackupHold,
+    DeferOpenPlanAdvice? deferOpenPlanAdvice,
+    HandOpenPlanAdvice? handOpenPlanAdvice,
   }) {
     final result = create();
     if (createSpace != null) result.createSpace = createSpace;
@@ -9326,6 +9534,10 @@ class ManagementRequest extends $pb.GeneratedMessage {
       result.getFloorBackupHolds = getFloorBackupHolds;
     if (resetFloorBackupHold != null)
       result.resetFloorBackupHold = resetFloorBackupHold;
+    if (deferOpenPlanAdvice != null)
+      result.deferOpenPlanAdvice = deferOpenPlanAdvice;
+    if (handOpenPlanAdvice != null)
+      result.handOpenPlanAdvice = handOpenPlanAdvice;
     return result;
   }
 
@@ -9441,6 +9653,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
     99: ManagementRequest_Request.setMakerTextLanguage,
     100: ManagementRequest_Request.getFloorBackupHolds,
     101: ManagementRequest_Request.resetFloorBackupHold,
+    102: ManagementRequest_Request.deferOpenPlanAdvice,
+    103: ManagementRequest_Request.handOpenPlanAdvice,
     0: ManagementRequest_Request.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -9549,7 +9763,9 @@ class ManagementRequest extends $pb.GeneratedMessage {
       98,
       99,
       100,
-      101
+      101,
+      102,
+      103
     ])
     ..aOM<CreateSpace>(1, _omitFieldNames ? '' : 'createSpace',
         subBuilder: CreateSpace.create)
@@ -9789,6 +10005,11 @@ class ManagementRequest extends $pb.GeneratedMessage {
     ..aOM<ResetFloorBackupHold>(
         101, _omitFieldNames ? '' : 'resetFloorBackupHold',
         subBuilder: ResetFloorBackupHold.create)
+    ..aOM<DeferOpenPlanAdvice>(
+        102, _omitFieldNames ? '' : 'deferOpenPlanAdvice',
+        subBuilder: DeferOpenPlanAdvice.create)
+    ..aOM<HandOpenPlanAdvice>(103, _omitFieldNames ? '' : 'handOpenPlanAdvice',
+        subBuilder: HandOpenPlanAdvice.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -10982,6 +11203,29 @@ class ManagementRequest extends $pb.GeneratedMessage {
   void clearResetFloorBackupHold() => $_clearField(101);
   @$pb.TagNumber(101)
   ResetFloorBackupHold ensureResetFloorBackupHold() => $_ensure(100);
+
+  /// An open plan's advice put aside or handed to a technician; see commissioning.v1 OPEN PLAN.
+  @$pb.TagNumber(102)
+  DeferOpenPlanAdvice get deferOpenPlanAdvice => $_getN(101);
+  @$pb.TagNumber(102)
+  set deferOpenPlanAdvice(DeferOpenPlanAdvice value) => $_setField(102, value);
+  @$pb.TagNumber(102)
+  $core.bool hasDeferOpenPlanAdvice() => $_has(101);
+  @$pb.TagNumber(102)
+  void clearDeferOpenPlanAdvice() => $_clearField(102);
+  @$pb.TagNumber(102)
+  DeferOpenPlanAdvice ensureDeferOpenPlanAdvice() => $_ensure(101);
+
+  @$pb.TagNumber(103)
+  HandOpenPlanAdvice get handOpenPlanAdvice => $_getN(102);
+  @$pb.TagNumber(103)
+  set handOpenPlanAdvice(HandOpenPlanAdvice value) => $_setField(103, value);
+  @$pb.TagNumber(103)
+  $core.bool hasHandOpenPlanAdvice() => $_has(102);
+  @$pb.TagNumber(103)
+  void clearHandOpenPlanAdvice() => $_clearField(103);
+  @$pb.TagNumber(103)
+  HandOpenPlanAdvice ensureHandOpenPlanAdvice() => $_ensure(102);
 }
 
 const $core.bool _omitFieldNames =

@@ -3859,6 +3859,91 @@ export declare type ResetFloorBackupHold = Message<"kusinta.iot.webrtc.v1.ResetF
 export declare const ResetFloorBackupHoldSchema: GenMessage<ResetFloorBackupHold>;
 
 /**
+ * Puts an open plan's advice aside, or withdraws that (commissioning.v1 OPEN PLAN, NOT NOW),
+ * answered with the home's commissioning.v1.CommissioningProfile as ListCommissioning gives it to
+ * the caller. Only a household admin of the home (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN);
+ * anyone else, and a home that does not exist, are refused as NOT_ENTITLED with the same
+ * metadata. Unset home_id or an empty advice_id are refused as INVALID_REQUEST with metadata
+ * {"reason": "home_id"} or {"reason": "advice_id"}. An advice_id that is not one of the home's
+ * advices as they stand is refused as FAILED_PRECONDITION with metadata
+ * {"reason": "advice_changed"}, save a withdraw, which changes nothing and is answered as it
+ * stands. Putting aside an advice put aside, and withdrawing where none is, change nothing.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.DeferOpenPlanAdvice
+ */
+export declare type DeferOpenPlanAdvice = Message<"kusinta.iot.webrtc.v1.DeferOpenPlanAdvice"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId home_id = 1;
+   */
+  homeId?: SpaceId | undefined;
+
+  /**
+   * The advice, as the profile gave it (commissioning.v1.OpenPlanAdvice.advice_id).
+   *
+   * @generated from field: string advice_id = 2;
+   */
+  adviceId: string;
+
+  /**
+   * false puts it aside; true withdraws that, so that the advice is shown again.
+   *
+   * @generated from field: bool withdraw = 3;
+   */
+  withdraw: boolean;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.DeferOpenPlanAdvice.
+ * Use `create(DeferOpenPlanAdviceSchema)` to create a new message.
+ */
+export declare const DeferOpenPlanAdviceSchema: GenMessage<DeferOpenPlanAdvice>;
+
+/**
+ * Hands an open plan's advice to a technician, or withdraws the hand-over (commissioning.v1 OPEN
+ * PLAN, HAND-OVER), answered with the home's commissioning.v1.CommissioningProfile as
+ * ListCommissioning gives it to the caller. Entitled and refused as DeferOpenPlanAdvice is,
+ * advice_changed included. Without withdraw, an unset technician is refused as INVALID_REQUEST
+ * with metadata {"reason": "technician"}, and one who holds no active commissioning grant
+ * covering the home as FAILED_PRECONDITION with metadata {"reason": "technician_not_granted"}. Handing it to the technician it is handed to, and withdrawing a hand-over
+ * that is not there, change nothing and are answered as it stands.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.HandOpenPlanAdvice
+ */
+export declare type HandOpenPlanAdvice = Message<"kusinta.iot.webrtc.v1.HandOpenPlanAdvice"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId home_id = 1;
+   */
+  homeId?: SpaceId | undefined;
+
+  /**
+   * The advice, as the profile gave it (commissioning.v1.OpenPlanAdvice.advice_id).
+   *
+   * @generated from field: string advice_id = 2;
+   */
+  adviceId: string;
+
+  /**
+   * The technician it is handed to. Ignored with withdraw.
+   *
+   * @generated from field: kusinta.iot.identity.v1.UserId technician = 3;
+   */
+  technician?: UserId | undefined;
+
+  /**
+   * Withdraws the hand-over: the advice is handed to no one.
+   *
+   * @generated from field: bool withdraw = 4;
+   */
+  withdraw: boolean;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.HandOpenPlanAdvice.
+ * Use `create(HandOpenPlanAdviceSchema)` to create a new message.
+ */
+export declare const HandOpenPlanAdviceSchema: GenMessage<HandOpenPlanAdvice>;
+
+/**
  * @generated from message kusinta.iot.webrtc.v1.ManagementRequest
  */
 export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.ManagementRequest"> & {
@@ -4519,6 +4604,20 @@ export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.Managemen
      */
     value: ResetFloorBackupHold;
     case: "resetFloorBackupHold";
+  } | {
+    /**
+     * An open plan's advice put aside or handed to a technician; see commissioning.v1 OPEN PLAN.
+     *
+     * @generated from field: kusinta.iot.webrtc.v1.DeferOpenPlanAdvice defer_open_plan_advice = 102;
+     */
+    value: DeferOpenPlanAdvice;
+    case: "deferOpenPlanAdvice";
+  } | {
+    /**
+     * @generated from field: kusinta.iot.webrtc.v1.HandOpenPlanAdvice hand_open_plan_advice = 103;
+     */
+    value: HandOpenPlanAdvice;
+    case: "handOpenPlanAdvice";
   } | { case: undefined; value?: undefined };
 };
 

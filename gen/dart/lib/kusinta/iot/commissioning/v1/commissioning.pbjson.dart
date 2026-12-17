@@ -1133,6 +1133,14 @@ const CommissioningProfile$json = {
       '6': '.kusinta.iot.commissioning.v1.FitQuestion',
       '10': 'fitQuestions'
     },
+    {
+      '1': 'open_plan_advice',
+      '3': 11,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.commissioning.v1.OpenPlanAdvice',
+      '10': 'openPlanAdvice'
+    },
   ],
   '9': [
     {'1': 5, '2': 6},
@@ -1153,7 +1161,9 @@ final $typed_data.Uint8List commissioningProfileDescriptor = $convert.base64Deco
     'LmNvbW1pc3Npb25pbmcudjEuTW9kZWxGaXRSCW1vZGVsRml0cxJBCh1wcmljZV9ydWxlX3JlYW'
     'RpbmVzc193aXRoaGVsZBgJIAEoCFIacHJpY2VSdWxlUmVhZGluZXNzV2l0aGhlbGQSTgoNZml0'
     'X3F1ZXN0aW9ucxgKIAMoCzIpLmt1c2ludGEuaW90LmNvbW1pc3Npb25pbmcudjEuRml0UXVlc3'
-    'Rpb25SDGZpdFF1ZXN0aW9uc0oECAUQBlILdGVtcGxhdGVfaWQ=');
+    'Rpb25SDGZpdFF1ZXN0aW9ucxJWChBvcGVuX3BsYW5fYWR2aWNlGAsgAygLMiwua3VzaW50YS5p'
+    'b3QuY29tbWlzc2lvbmluZy52MS5PcGVuUGxhbkFkdmljZVIOb3BlblBsYW5BZHZpY2VKBAgFEA'
+    'ZSC3RlbXBsYXRlX2lk');
 
 @$core.Deprecated('Use modelFitDescriptor instead')
 const ModelFit$json = {
@@ -1212,13 +1222,86 @@ const FitQuestion$json = {
       '10': 'roomId'
     },
     {'1': 'fact_key', '3': 2, '4': 1, '5': 9, '10': 'factKey'},
+    {
+      '1': 'open_to_candidates',
+      '3': 3,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'openToCandidates'
+    },
   ],
 };
 
 /// Descriptor for `FitQuestion`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List fitQuestionDescriptor = $convert.base64Decode(
     'CgtGaXRRdWVzdGlvbhI5Cgdyb29tX2lkGAEgASgLMiAua3VzaW50YS5pb3QuaWRlbnRpdHkudj'
-    'EuU3BhY2VJZFIGcm9vbUlkEhkKCGZhY3Rfa2V5GAIgASgJUgdmYWN0S2V5');
+    'EuU3BhY2VJZFIGcm9vbUlkEhkKCGZhY3Rfa2V5GAIgASgJUgdmYWN0S2V5Ek4KEm9wZW5fdG9f'
+    'Y2FuZGlkYXRlcxgDIAMoCzIgLmt1c2ludGEuaW90LmlkZW50aXR5LnYxLlNwYWNlSWRSEG9wZW'
+    '5Ub0NhbmRpZGF0ZXM=');
+
+@$core.Deprecated('Use openPlanAdviceDescriptor instead')
+const OpenPlanAdvice$json = {
+  '1': 'OpenPlanAdvice',
+  '2': [
+    {'1': 'advice_id', '3': 1, '4': 1, '5': 9, '10': 'adviceId'},
+    {
+      '1': 'room_ids',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'roomIds'
+    },
+    {'1': 'zone_ids', '3': 3, '4': 3, '5': 9, '10': 'zoneIds'},
+    {'1': 'deferred', '3': 4, '4': 1, '5': 8, '10': 'deferred'},
+    {
+      '1': 'hand_over',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.commissioning.v1.OpenPlanAdviceHandOver',
+      '10': 'handOver'
+    },
+  ],
+};
+
+/// Descriptor for `OpenPlanAdvice`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List openPlanAdviceDescriptor = $convert.base64Decode(
+    'Cg5PcGVuUGxhbkFkdmljZRIbCglhZHZpY2VfaWQYASABKAlSCGFkdmljZUlkEjsKCHJvb21faW'
+    'RzGAIgAygLMiAua3VzaW50YS5pb3QuaWRlbnRpdHkudjEuU3BhY2VJZFIHcm9vbUlkcxIZCgh6'
+    'b25lX2lkcxgDIAMoCVIHem9uZUlkcxIaCghkZWZlcnJlZBgEIAEoCFIIZGVmZXJyZWQSUQoJaG'
+    'FuZF9vdmVyGAUgASgLMjQua3VzaW50YS5pb3QuY29tbWlzc2lvbmluZy52MS5PcGVuUGxhbkFk'
+    'dmljZUhhbmRPdmVyUghoYW5kT3Zlcg==');
+
+@$core.Deprecated('Use openPlanAdviceHandOverDescriptor instead')
+const OpenPlanAdviceHandOver$json = {
+  '1': 'OpenPlanAdviceHandOver',
+  '2': [
+    {
+      '1': 'technician',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.UserId',
+      '10': 'technician'
+    },
+    {
+      '1': 'since',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'since'
+    },
+  ],
+};
+
+/// Descriptor for `OpenPlanAdviceHandOver`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List openPlanAdviceHandOverDescriptor = $convert.base64Decode(
+    'ChZPcGVuUGxhbkFkdmljZUhhbmRPdmVyEj8KCnRlY2huaWNpYW4YASABKAsyHy5rdXNpbnRhLm'
+    'lvdC5pZGVudGl0eS52MS5Vc2VySWRSCnRlY2huaWNpYW4SMAoFc2luY2UYAiABKAsyGi5nb29n'
+    'bGUucHJvdG9idWYuVGltZXN0YW1wUgVzaW5jZQ==');
 
 @$core.Deprecated('Use homeSetupDescriptor instead')
 const HomeSetup$json = {

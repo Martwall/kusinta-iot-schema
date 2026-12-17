@@ -2803,6 +2803,61 @@ final $typed_data.Uint8List resetFloorBackupHoldDescriptor = $convert.base64Deco
     'ChRSZXNldEZsb29yQmFja3VwSG9sZBI5Cgdob21lX2lkGAEgASgLMiAua3VzaW50YS5pb3QuaW'
     'RlbnRpdHkudjEuU3BhY2VJZFIGaG9tZUlkEhcKB3pvbmVfaWQYAiABKAlSBnpvbmVJZA==');
 
+@$core.Deprecated('Use deferOpenPlanAdviceDescriptor instead')
+const DeferOpenPlanAdvice$json = {
+  '1': 'DeferOpenPlanAdvice',
+  '2': [
+    {
+      '1': 'home_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'homeId'
+    },
+    {'1': 'advice_id', '3': 2, '4': 1, '5': 9, '10': 'adviceId'},
+    {'1': 'withdraw', '3': 3, '4': 1, '5': 8, '10': 'withdraw'},
+  ],
+};
+
+/// Descriptor for `DeferOpenPlanAdvice`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List deferOpenPlanAdviceDescriptor = $convert.base64Decode(
+    'ChNEZWZlck9wZW5QbGFuQWR2aWNlEjkKB2hvbWVfaWQYASABKAsyIC5rdXNpbnRhLmlvdC5pZG'
+    'VudGl0eS52MS5TcGFjZUlkUgZob21lSWQSGwoJYWR2aWNlX2lkGAIgASgJUghhZHZpY2VJZBIa'
+    'Cgh3aXRoZHJhdxgDIAEoCFIId2l0aGRyYXc=');
+
+@$core.Deprecated('Use handOpenPlanAdviceDescriptor instead')
+const HandOpenPlanAdvice$json = {
+  '1': 'HandOpenPlanAdvice',
+  '2': [
+    {
+      '1': 'home_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'homeId'
+    },
+    {'1': 'advice_id', '3': 2, '4': 1, '5': 9, '10': 'adviceId'},
+    {
+      '1': 'technician',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.UserId',
+      '10': 'technician'
+    },
+    {'1': 'withdraw', '3': 4, '4': 1, '5': 8, '10': 'withdraw'},
+  ],
+};
+
+/// Descriptor for `HandOpenPlanAdvice`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List handOpenPlanAdviceDescriptor = $convert.base64Decode(
+    'ChJIYW5kT3BlblBsYW5BZHZpY2USOQoHaG9tZV9pZBgBIAEoCzIgLmt1c2ludGEuaW90LmlkZW'
+    '50aXR5LnYxLlNwYWNlSWRSBmhvbWVJZBIbCglhZHZpY2VfaWQYAiABKAlSCGFkdmljZUlkEj8K'
+    'CnRlY2huaWNpYW4YAyABKAsyHy5rdXNpbnRhLmlvdC5pZGVudGl0eS52MS5Vc2VySWRSCnRlY2'
+    'huaWNpYW4SGgoId2l0aGRyYXcYBCABKAhSCHdpdGhkcmF3');
+
 @$core.Deprecated('Use managementRequestDescriptor instead')
 const ManagementRequest$json = {
   '1': 'ManagementRequest',
@@ -3717,6 +3772,24 @@ const ManagementRequest$json = {
       '9': 0,
       '10': 'resetFloorBackupHold'
     },
+    {
+      '1': 'defer_open_plan_advice',
+      '3': 102,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.DeferOpenPlanAdvice',
+      '9': 0,
+      '10': 'deferOpenPlanAdvice'
+    },
+    {
+      '1': 'hand_open_plan_advice',
+      '3': 103,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.HandOpenPlanAdvice',
+      '9': 0,
+      '10': 'handOpenPlanAdvice'
+    },
   ],
   '8': [
     {'1': 'request'},
@@ -3895,5 +3968,8 @@ final $typed_data.Uint8List managementRequestDescriptor = $convert.base64Decode(
     'V4dExhbmd1YWdlEmEKFmdldF9mbG9vcl9iYWNrdXBfaG9sZHMYZCABKAsyKi5rdXNpbnRhLmlv'
     'dC53ZWJydGMudjEuR2V0Rmxvb3JCYWNrdXBIb2xkc0gAUhNnZXRGbG9vckJhY2t1cEhvbGRzEm'
     'QKF3Jlc2V0X2Zsb29yX2JhY2t1cF9ob2xkGGUgASgLMisua3VzaW50YS5pb3Qud2VicnRjLnYx'
-    'LlJlc2V0Rmxvb3JCYWNrdXBIb2xkSABSFHJlc2V0Rmxvb3JCYWNrdXBIb2xkQgkKB3JlcXVlc3'
-    'Q=');
+    'LlJlc2V0Rmxvb3JCYWNrdXBIb2xkSABSFHJlc2V0Rmxvb3JCYWNrdXBIb2xkEmEKFmRlZmVyX2'
+    '9wZW5fcGxhbl9hZHZpY2UYZiABKAsyKi5rdXNpbnRhLmlvdC53ZWJydGMudjEuRGVmZXJPcGVu'
+    'UGxhbkFkdmljZUgAUhNkZWZlck9wZW5QbGFuQWR2aWNlEl4KFWhhbmRfb3Blbl9wbGFuX2Fkdm'
+    'ljZRhnIAEoCzIpLmt1c2ludGEuaW90LndlYnJ0Yy52MS5IYW5kT3BlblBsYW5BZHZpY2VIAFIS'
+    'aGFuZE9wZW5QbGFuQWR2aWNlQgkKB3JlcXVlc3Q=');
