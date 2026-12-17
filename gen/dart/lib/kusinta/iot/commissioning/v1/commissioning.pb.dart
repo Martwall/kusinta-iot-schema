@@ -2028,8 +2028,8 @@ class CommissioningProfile extends $pb.GeneratedMessage {
   @$pb.TagNumber(6)
   HouseTemplate ensureTemplate() => $_ensure(4);
 
-  /// Set when FeatureStatus.needs and fit_questions are left out for this caller, so that none
-  /// listed is not read as nothing missing.
+  /// Set when FeatureStatus.needs, fit_questions and open_plan_advice are left out for this
+  /// caller, so that none listed is not read as nothing missing.
   @$pb.TagNumber(7)
   $core.bool get needsWithheld => $_getBF(5);
   @$pb.TagNumber(7)

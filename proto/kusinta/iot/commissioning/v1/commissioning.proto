@@ -514,7 +514,8 @@ option optimize_for = SPEED;
 // never under a commissioning grant, and no installer answers it.
 //
 // Of the feature states, residents who are not a household admin are given the states
-// and the blocks, not the needs, nor the fit questions (CommissioningProfile.needs_withheld):
+// and the blocks, not the needs, nor the fit questions, nor an open plan's advice
+// (CommissioningProfile.needs_withheld):
 // the to-dos belong to whoever can answer them. "Don't know" from the household lists the
 // fact as a need for the installer.
 // A price rule's readiness (READINESS) is the exception: it is given to the home's residents
@@ -1221,8 +1222,8 @@ message CommissioningProfile {
   // The home's template, at its latest version. Unset: it follows none.
   HouseTemplate template = 6;
 
-  // Set when FeatureStatus.needs and fit_questions are left out for this caller, so that none
-  // listed is not read as nothing missing.
+  // Set when FeatureStatus.needs, fit_questions and open_plan_advice are left out for this
+  // caller, so that none listed is not read as nothing missing.
   bool needs_withheld = 7;
 
   // For a home, how well the gateway's model of each room and each floor zone in it predicts
@@ -1408,12 +1409,13 @@ message FitQuestion {
 //
 // The cause holds for a floor zone in a home (heating.v1 FloorZone) and another room of the same
 // home together, while both of these hold:
-//   * The zone's fit was refused on each of the last 3 days it was fitted, counting at most one
-//     fit a day, for a cause its room's air could explain: the fit came out not physical, at the
-//     edge of what is searched, or coupled too weakly to outdoors. A refusal for want of data, of
-//     enough change in the zone's running, of a supply or of the gateway's drive is not counted,
-//     and neither is one of a zone fitted, with or without its returns. A fit not refused ends
-//     the count; a restart that fits again the same day does not add to it.
+//   * The zone's fit was refused on 3 days, with no fit of it between, for a cause its room's air
+//     could explain: the fit came out not physical, at the edge of what is searched, or coupled
+//     too weakly to outdoors; at most one refusal counted a day, so that fits made again the same
+//     day, as at a restart, add nothing. A refusal for another cause (want of data, of enough
+//     change in the zone's running, of a supply, of the gateway's drive, or a return that no floor
+//     gives) neither counts nor ends the count. A fit made, with or without its returns, ends it,
+//     as does a change of the zone's heating or of its control room.
 //   * The other room's readings follow those of the zone's control room (heating.v1
 //     FloorZone.control_room_id) closely over the last 14 days: each room's quarter-hour
 //     readings less their centred mean over a few hours, correlated at least as strongly, over at
@@ -1439,8 +1441,9 @@ message FitQuestion {
 //   * The control room's answer in force is "don't know", and the other's has no value: nothing
 //     more is asked or advised.
 //   * Otherwise, the control room having no answer in force: it is asked "room.open_to",
-//     naming the other room among FitQuestion.open_to_candidates (every room the cause holds for
-//     with it, for every zone it controls).
+//     naming the other room among FitQuestion.open_to_candidates. The candidates are the rooms
+//     that reach this case with it, for every zone it controls; a room whose pair is settled by
+//     the cases above is not among them.
 // An answer given, changed or taken back is read at once, as ASK ON REFUSAL's are. A household
 // handover wipes a household's answer (TEMPLATES, HOUSE FACTS AND HOUSEHOLD DATA): the pair is
 // asked again while the cause holds, and an advice resting on that answer closes. One an

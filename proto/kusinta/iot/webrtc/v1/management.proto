@@ -2264,9 +2264,9 @@ message DeferOpenPlanAdvice {
 // Hands an open plan's advice to a technician, or withdraws the hand-over (commissioning.v1 OPEN
 // PLAN, HAND-OVER), answered with the home's commissioning.v1.CommissioningProfile as
 // ListCommissioning gives it to the caller. Entitled and refused as DeferOpenPlanAdvice is,
-// advice_changed included; and refused as FAILED_PRECONDITION with metadata
-// {"reason": "technician_not_granted"} where the technician holds no active commissioning grant
-// covering the home. Handing it to the technician it is handed to, and withdrawing a hand-over
+// advice_changed included. Without withdraw, an unset technician is refused as INVALID_REQUEST
+// with metadata {"reason": "technician"}, and one who holds no active commissioning grant
+// covering the home as FAILED_PRECONDITION with metadata {"reason": "technician_not_granted"}. Handing it to the technician it is handed to, and withdrawing a hand-over
 // that is not there, change nothing and are answered as it stands.
 message HandOpenPlanAdvice {
   kusinta.iot.identity.v1.SpaceId home_id = 1;

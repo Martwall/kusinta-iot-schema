@@ -847,8 +847,8 @@ export declare type CommissioningProfile = Message<"kusinta.iot.commissioning.v1
   template?: HouseTemplate | undefined;
 
   /**
-   * Set when FeatureStatus.needs and fit_questions are left out for this caller, so that none
-   * listed is not read as nothing missing.
+   * Set when FeatureStatus.needs, fit_questions and open_plan_advice are left out for this
+   * caller, so that none listed is not read as nothing missing.
    *
    * @generated from field: bool needs_withheld = 7;
    */
