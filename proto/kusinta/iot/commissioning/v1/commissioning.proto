@@ -576,8 +576,11 @@ option optimize_for = SPEED;
 //   * the photos a household shares for commissioning, those it shares and only while the
 //     grant is active;
 //   * on a home, its floor backup holds (heating.v1 FLOOR BACKUP HOLDS): which zones are held
-//     and until when, nothing more, and resetting one.
-// Save that a floor zone is held, it NEVER covers a home's history (room history, climate
+//     and until when, nothing more, and resetting one;
+//   * on a home, its fit questions and open plans' advice (ASK ON REFUSAL, OPEN PLAN): which
+//     rooms are asked about or advised on, never a reading, nor how closely the readings
+//     followed.
+// Save that a floor zone is held, and the questions and advice above, it NEVER covers a home's history (room history, climate
 // summaries), savings or comfort
 // settings (targets, inner limits, modes, comfort-load windows, FACT_TOPIC_COMFORT), its device
 // events, nor who lives there. Outside what it covers the installer sees a home as service, as
