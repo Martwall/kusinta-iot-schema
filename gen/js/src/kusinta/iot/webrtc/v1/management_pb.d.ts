@@ -3148,9 +3148,9 @@ export declare const DeclineHeatCurveSchema: GenMessage<DeclineHeatCurve>;
  * as it stands. Keeping a kept finding again keeps it from then, as a new household's keep;
  * withdrawing where none is kept changes nothing.
  *
- * @generated from message kusinta.iot.webrtc.v1.KeepHotWaterMode
+ * @generated from message kusinta.iot.webrtc.v1.KeepHotWaterAddOnFinding
  */
-export declare type KeepHotWaterMode = Message<"kusinta.iot.webrtc.v1.KeepHotWaterMode"> & {
+export declare type KeepHotWaterAddOnFinding = Message<"kusinta.iot.webrtc.v1.KeepHotWaterAddOnFinding"> & {
   /**
    * @generated from field: string plant_id = 1;
    */
@@ -3173,10 +3173,10 @@ export declare type KeepHotWaterMode = Message<"kusinta.iot.webrtc.v1.KeepHotWat
 };
 
 /**
- * Describes the message kusinta.iot.webrtc.v1.KeepHotWaterMode.
- * Use `create(KeepHotWaterModeSchema)` to create a new message.
+ * Describes the message kusinta.iot.webrtc.v1.KeepHotWaterAddOnFinding.
+ * Use `create(KeepHotWaterAddOnFindingSchema)` to create a new message.
  */
-export declare const KeepHotWaterModeSchema: GenMessage<KeepHotWaterMode>;
+export declare const KeepHotWaterAddOnFindingSchema: GenMessage<KeepHotWaterAddOnFinding>;
 
 /**
  * Sets a plant's automatic savings on or off (heating.v1 HEAT CURVE, AUTOMATIC SAVINGS),
@@ -4664,13 +4664,13 @@ export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.Managemen
     case: "handOpenPlanAdvice";
   } | {
     /**
-     * Keeping a heat source's hot-water mode the add-on finishes charges in; see heating.v1 HEAT
-     * CURVE, HOT-WATER ADD-ON.
+     * Keeping a heat source's hot-water settings as they are against its add-on finding; see
+     * heating.v1 HEAT CURVE, HOT-WATER ADD-ON.
      *
-     * @generated from field: kusinta.iot.webrtc.v1.KeepHotWaterMode keep_hot_water_mode = 104;
+     * @generated from field: kusinta.iot.webrtc.v1.KeepHotWaterAddOnFinding keep_hot_water_add_on_finding = 104;
      */
-    value: KeepHotWaterMode;
-    case: "keepHotWaterMode";
+    value: KeepHotWaterAddOnFinding;
+    case: "keepHotWaterAddOnFinding";
   } | { case: undefined; value?: undefined };
 };
 

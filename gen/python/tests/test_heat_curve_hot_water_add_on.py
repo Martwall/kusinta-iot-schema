@@ -8,8 +8,10 @@ These assert the decisions the shape encodes:
     when it counted
   * the finding is one of a closed list, its numbers fixed: none, the add-on joining at the start,
     the stop above what the compressor reaches
-  * what the compressor reached may be absent, or a lower bound; a lower mode with its stop may be
-    absent
+  * charges where the compressor reached the stop by itself are counted, as evidence against the
+    stop finding
+  * what the compressor reached may be absent, or taken while still rising; a lower mode with its
+    stop may be absent
   * the finding carries no reading of a quarter hour, no charge's time and no person
   * keeping the heat source as it is is one request, and so is bringing the finding back
 """
@@ -77,17 +79,23 @@ def test_a_finding_says_what_the_charges_say():
     )
 
 
-def test_a_compressor_level_may_be_a_lower_bound():
+def test_a_compressor_level_may_be_taken_while_still_rising():
     finding = heating_pb2.HeatCurveHotWaterAddOn(
-        compressor_reached_centidegrees=4600, compressor_reached_lower_bound=True
+        compressor_reached_centidegrees=4600, compressor_reached_still_rising=True
     )
 
     decoded = _round_trip(finding)
 
     assert (
         decoded.compressor_reached_centidegrees,
-        decoded.compressor_reached_lower_bound,
+        decoded.compressor_reached_still_rising,
     ) == (4600, True)
+
+
+def test_a_finding_counts_the_charges_the_compressor_brought_to_the_stop_alone():
+    finding = heating_pb2.HeatCurveHotWaterAddOn(charges_stop_reached_alone=3)
+
+    assert _round_trip(finding).charges_stop_reached_alone == 3
 
 
 def test_a_finding_without_a_compressor_level_has_none():
@@ -143,8 +151,9 @@ def test_a_finding_carries_no_quarter_hour_no_charge_time_and_no_person():
         "charges",
         "charges_with_add_on",
         "charges_add_on_from_start",
+        "charges_stop_reached_alone",
         "compressor_reached_centidegrees",
-        "compressor_reached_lower_bound",
+        "compressor_reached_still_rising",
         "finding",
         "lower_mode",
         "lower_mode_stop_centidegrees",
@@ -156,12 +165,12 @@ def test_a_finding_carries_no_quarter_hour_no_charge_time_and_no_person():
 
 def test_the_heat_source_is_kept_and_the_finding_brought_back_by_one_request():
     request = management_pb2.ManagementRequest(
-        keep_hot_water_mode=management_pb2.KeepHotWaterMode(
+        keep_hot_water_add_on_finding=management_pb2.KeepHotWaterAddOnFinding(
             plant_id="plant-1", finding_id="finding-1", withdraw=True
         )
     )
 
-    decoded = _round_trip(request).keep_hot_water_mode
+    decoded = _round_trip(request).keep_hot_water_add_on_finding
 
     assert (decoded.plant_id, decoded.finding_id, decoded.withdraw) == (
         "plant-1",

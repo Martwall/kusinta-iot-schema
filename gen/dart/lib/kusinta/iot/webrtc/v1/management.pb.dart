@@ -7094,8 +7094,8 @@ class DeclineHeatCurve extends $pb.GeneratedMessage {
 /// metadata {"reason": "finding_changed"}, save a withdraw, which changes nothing and is answered
 /// as it stands. Keeping a kept finding again keeps it from then, as a new household's keep;
 /// withdrawing where none is kept changes nothing.
-class KeepHotWaterMode extends $pb.GeneratedMessage {
-  factory KeepHotWaterMode({
+class KeepHotWaterAddOnFinding extends $pb.GeneratedMessage {
+  factory KeepHotWaterAddOnFinding({
     $core.String? plantId,
     $core.String? findingId,
     $core.bool? withdraw,
@@ -7107,17 +7107,17 @@ class KeepHotWaterMode extends $pb.GeneratedMessage {
     return result;
   }
 
-  KeepHotWaterMode._();
+  KeepHotWaterAddOnFinding._();
 
-  factory KeepHotWaterMode.fromBuffer($core.List<$core.int> data,
+  factory KeepHotWaterAddOnFinding.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromBuffer(data, registry);
-  factory KeepHotWaterMode.fromJson($core.String json,
+  factory KeepHotWaterAddOnFinding.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'KeepHotWaterMode',
+      _omitMessageNames ? '' : 'KeepHotWaterAddOnFinding',
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
       createEmptyInstance: create)
@@ -7127,25 +7127,27 @@ class KeepHotWaterMode extends $pb.GeneratedMessage {
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  KeepHotWaterMode clone() => KeepHotWaterMode()..mergeFromMessage(this);
+  KeepHotWaterAddOnFinding clone() =>
+      KeepHotWaterAddOnFinding()..mergeFromMessage(this);
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  KeepHotWaterMode copyWith(void Function(KeepHotWaterMode) updates) =>
-      super.copyWith((message) => updates(message as KeepHotWaterMode))
-          as KeepHotWaterMode;
+  KeepHotWaterAddOnFinding copyWith(
+          void Function(KeepHotWaterAddOnFinding) updates) =>
+      super.copyWith((message) => updates(message as KeepHotWaterAddOnFinding))
+          as KeepHotWaterAddOnFinding;
 
   @$core.override
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
-  static KeepHotWaterMode create() => KeepHotWaterMode._();
+  static KeepHotWaterAddOnFinding create() => KeepHotWaterAddOnFinding._();
   @$core.override
-  KeepHotWaterMode createEmptyInstance() => create();
-  static $pb.PbList<KeepHotWaterMode> createRepeated() =>
-      $pb.PbList<KeepHotWaterMode>();
+  KeepHotWaterAddOnFinding createEmptyInstance() => create();
+  static $pb.PbList<KeepHotWaterAddOnFinding> createRepeated() =>
+      $pb.PbList<KeepHotWaterAddOnFinding>();
   @$core.pragma('dart2js:noInline')
-  static KeepHotWaterMode getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<KeepHotWaterMode>(create);
-  static KeepHotWaterMode? _defaultInstance;
+  static KeepHotWaterAddOnFinding getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<KeepHotWaterAddOnFinding>(create);
+  static KeepHotWaterAddOnFinding? _defaultInstance;
 
   @$pb.TagNumber(1)
   $core.String get plantId => $_getSZ(0);
@@ -9368,7 +9370,7 @@ enum ManagementRequest_Request {
   resetFloorBackupHold,
   deferOpenPlanAdvice,
   handOpenPlanAdvice,
-  keepHotWaterMode,
+  keepHotWaterAddOnFinding,
   notSet
 }
 
@@ -9478,7 +9480,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
     ResetFloorBackupHold? resetFloorBackupHold,
     DeferOpenPlanAdvice? deferOpenPlanAdvice,
     HandOpenPlanAdvice? handOpenPlanAdvice,
-    KeepHotWaterMode? keepHotWaterMode,
+    KeepHotWaterAddOnFinding? keepHotWaterAddOnFinding,
   }) {
     final result = create();
     if (createSpace != null) result.createSpace = createSpace;
@@ -9636,7 +9638,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
       result.deferOpenPlanAdvice = deferOpenPlanAdvice;
     if (handOpenPlanAdvice != null)
       result.handOpenPlanAdvice = handOpenPlanAdvice;
-    if (keepHotWaterMode != null) result.keepHotWaterMode = keepHotWaterMode;
+    if (keepHotWaterAddOnFinding != null)
+      result.keepHotWaterAddOnFinding = keepHotWaterAddOnFinding;
     return result;
   }
 
@@ -9754,7 +9757,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
     101: ManagementRequest_Request.resetFloorBackupHold,
     102: ManagementRequest_Request.deferOpenPlanAdvice,
     103: ManagementRequest_Request.handOpenPlanAdvice,
-    104: ManagementRequest_Request.keepHotWaterMode,
+    104: ManagementRequest_Request.keepHotWaterAddOnFinding,
     0: ManagementRequest_Request.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -10111,8 +10114,9 @@ class ManagementRequest extends $pb.GeneratedMessage {
         subBuilder: DeferOpenPlanAdvice.create)
     ..aOM<HandOpenPlanAdvice>(103, _omitFieldNames ? '' : 'handOpenPlanAdvice',
         subBuilder: HandOpenPlanAdvice.create)
-    ..aOM<KeepHotWaterMode>(104, _omitFieldNames ? '' : 'keepHotWaterMode',
-        subBuilder: KeepHotWaterMode.create)
+    ..aOM<KeepHotWaterAddOnFinding>(
+        104, _omitFieldNames ? '' : 'keepHotWaterAddOnFinding',
+        subBuilder: KeepHotWaterAddOnFinding.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -11330,18 +11334,19 @@ class ManagementRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(103)
   HandOpenPlanAdvice ensureHandOpenPlanAdvice() => $_ensure(102);
 
-  /// Keeping a heat source's hot-water mode the add-on finishes charges in; see heating.v1 HEAT
-  /// CURVE, HOT-WATER ADD-ON.
+  /// Keeping a heat source's hot-water settings as they are against its add-on finding; see
+  /// heating.v1 HEAT CURVE, HOT-WATER ADD-ON.
   @$pb.TagNumber(104)
-  KeepHotWaterMode get keepHotWaterMode => $_getN(103);
+  KeepHotWaterAddOnFinding get keepHotWaterAddOnFinding => $_getN(103);
   @$pb.TagNumber(104)
-  set keepHotWaterMode(KeepHotWaterMode value) => $_setField(104, value);
+  set keepHotWaterAddOnFinding(KeepHotWaterAddOnFinding value) =>
+      $_setField(104, value);
   @$pb.TagNumber(104)
-  $core.bool hasKeepHotWaterMode() => $_has(103);
+  $core.bool hasKeepHotWaterAddOnFinding() => $_has(103);
   @$pb.TagNumber(104)
-  void clearKeepHotWaterMode() => $_clearField(104);
+  void clearKeepHotWaterAddOnFinding() => $_clearField(104);
   @$pb.TagNumber(104)
-  KeepHotWaterMode ensureKeepHotWaterMode() => $_ensure(103);
+  KeepHotWaterAddOnFinding ensureKeepHotWaterAddOnFinding() => $_ensure(103);
 }
 
 const $core.bool _omitFieldNames =

@@ -2570,8 +2570,15 @@ const HeatCurveHotWaterAddOn$json = {
       '10': 'chargesAddOnFromStart'
     },
     {
-      '1': 'compressor_reached_centidegrees',
+      '1': 'charges_stop_reached_alone',
       '3': 6,
+      '4': 1,
+      '5': 13,
+      '10': 'chargesStopReachedAlone'
+    },
+    {
+      '1': 'compressor_reached_centidegrees',
+      '3': 7,
       '4': 1,
       '5': 17,
       '9': 0,
@@ -2579,15 +2586,15 @@ const HeatCurveHotWaterAddOn$json = {
       '17': true
     },
     {
-      '1': 'compressor_reached_lower_bound',
-      '3': 7,
+      '1': 'compressor_reached_still_rising',
+      '3': 8,
       '4': 1,
       '5': 8,
-      '10': 'compressorReachedLowerBound'
+      '10': 'compressorReachedStillRising'
     },
     {
       '1': 'finding',
-      '3': 8,
+      '3': 9,
       '4': 1,
       '5': 14,
       '6': '.kusinta.iot.heating.v1.HeatCurveHotWaterAddOnFinding',
@@ -2595,7 +2602,7 @@ const HeatCurveHotWaterAddOn$json = {
     },
     {
       '1': 'lower_mode',
-      '3': 9,
+      '3': 10,
       '4': 1,
       '5': 14,
       '6': '.kusinta.iot.device.v1.HotWaterComfortMode',
@@ -2603,7 +2610,7 @@ const HeatCurveHotWaterAddOn$json = {
     },
     {
       '1': 'lower_mode_stop_centidegrees',
-      '3': 10,
+      '3': 11,
       '4': 1,
       '5': 17,
       '9': 1,
@@ -2612,14 +2619,14 @@ const HeatCurveHotWaterAddOn$json = {
     },
     {
       '1': 'counted_from',
-      '3': 11,
+      '3': 12,
       '4': 1,
       '5': 11,
       '6': '.google.protobuf.Timestamp',
       '10': 'countedFrom'
     },
-    {'1': 'finding_id', '3': 12, '4': 1, '5': 9, '10': 'findingId'},
-    {'1': 'kept', '3': 13, '4': 1, '5': 8, '10': 'kept'},
+    {'1': 'finding_id', '3': 13, '4': 1, '5': 9, '10': 'findingId'},
+    {'1': 'kept', '3': 14, '4': 1, '5': 8, '10': 'kept'},
   ],
   '8': [
     {'1': '_compressor_reached_centidegrees'},
@@ -2633,17 +2640,18 @@ final $typed_data.Uint8List heatCurveHotWaterAddOnDescriptor = $convert.base64De
     'ZpY2UudjEuSG90V2F0ZXJDb21mb3J0TW9kZVIEbW9kZRIrChFzdG9wX2NlbnRpZGVncmVlcxgC'
     'IAEoEVIQc3RvcENlbnRpZGVncmVlcxIYCgdjaGFyZ2VzGAMgASgNUgdjaGFyZ2VzEi0KE2NoYX'
     'JnZXNfd2l0aF9hZGRfb24YBCABKA1SEGNoYXJnZXNXaXRoQWRkT24SOAoZY2hhcmdlc19hZGRf'
-    'b25fZnJvbV9zdGFydBgFIAEoDVIVY2hhcmdlc0FkZE9uRnJvbVN0YXJ0EksKH2NvbXByZXNzb3'
-    'JfcmVhY2hlZF9jZW50aWRlZ3JlZXMYBiABKBFIAFIdY29tcHJlc3NvclJlYWNoZWRDZW50aWRl'
-    'Z3JlZXOIAQESQwoeY29tcHJlc3Nvcl9yZWFjaGVkX2xvd2VyX2JvdW5kGAcgASgIUhtjb21wcm'
-    'Vzc29yUmVhY2hlZExvd2VyQm91bmQSTwoHZmluZGluZxgIIAEoDjI1Lmt1c2ludGEuaW90Lmhl'
-    'YXRpbmcudjEuSGVhdEN1cnZlSG90V2F0ZXJBZGRPbkZpbmRpbmdSB2ZpbmRpbmcSSQoKbG93ZX'
-    'JfbW9kZRgJIAEoDjIqLmt1c2ludGEuaW90LmRldmljZS52MS5Ib3RXYXRlckNvbWZvcnRNb2Rl'
-    'Uglsb3dlck1vZGUSRAocbG93ZXJfbW9kZV9zdG9wX2NlbnRpZGVncmVlcxgKIAEoEUgBUhlsb3'
-    'dlck1vZGVTdG9wQ2VudGlkZWdyZWVziAEBEj0KDGNvdW50ZWRfZnJvbRgLIAEoCzIaLmdvb2ds'
-    'ZS5wcm90b2J1Zi5UaW1lc3RhbXBSC2NvdW50ZWRGcm9tEh0KCmZpbmRpbmdfaWQYDCABKAlSCW'
-    'ZpbmRpbmdJZBISCgRrZXB0GA0gASgIUgRrZXB0QiIKIF9jb21wcmVzc29yX3JlYWNoZWRfY2Vu'
-    'dGlkZWdyZWVzQh8KHV9sb3dlcl9tb2RlX3N0b3BfY2VudGlkZWdyZWVz');
+    'b25fZnJvbV9zdGFydBgFIAEoDVIVY2hhcmdlc0FkZE9uRnJvbVN0YXJ0EjsKGmNoYXJnZXNfc3'
+    'RvcF9yZWFjaGVkX2Fsb25lGAYgASgNUhdjaGFyZ2VzU3RvcFJlYWNoZWRBbG9uZRJLCh9jb21w'
+    'cmVzc29yX3JlYWNoZWRfY2VudGlkZWdyZWVzGAcgASgRSABSHWNvbXByZXNzb3JSZWFjaGVkQ2'
+    'VudGlkZWdyZWVziAEBEkUKH2NvbXByZXNzb3JfcmVhY2hlZF9zdGlsbF9yaXNpbmcYCCABKAhS'
+    'HGNvbXByZXNzb3JSZWFjaGVkU3RpbGxSaXNpbmcSTwoHZmluZGluZxgJIAEoDjI1Lmt1c2ludG'
+    'EuaW90LmhlYXRpbmcudjEuSGVhdEN1cnZlSG90V2F0ZXJBZGRPbkZpbmRpbmdSB2ZpbmRpbmcS'
+    'SQoKbG93ZXJfbW9kZRgKIAEoDjIqLmt1c2ludGEuaW90LmRldmljZS52MS5Ib3RXYXRlckNvbW'
+    'ZvcnRNb2RlUglsb3dlck1vZGUSRAocbG93ZXJfbW9kZV9zdG9wX2NlbnRpZGVncmVlcxgLIAEo'
+    'EUgBUhlsb3dlck1vZGVTdG9wQ2VudGlkZWdyZWVziAEBEj0KDGNvdW50ZWRfZnJvbRgMIAEoCz'
+    'IaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBSC2NvdW50ZWRGcm9tEh0KCmZpbmRpbmdfaWQY'
+    'DSABKAlSCWZpbmRpbmdJZBISCgRrZXB0GA4gASgIUgRrZXB0QiIKIF9jb21wcmVzc29yX3JlYW'
+    'NoZWRfY2VudGlkZWdyZWVzQh8KHV9sb3dlcl9tb2RlX3N0b3BfY2VudGlkZWdyZWVz');
 
 @$core.Deprecated('Use heatingSeasonDescriptor instead')
 const HeatingSeason$json = {

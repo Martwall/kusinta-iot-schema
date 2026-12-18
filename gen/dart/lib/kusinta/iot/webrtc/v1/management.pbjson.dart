@@ -2285,9 +2285,9 @@ final $typed_data.Uint8List declineHeatCurveDescriptor = $convert.base64Decode(
     'ChBEZWNsaW5lSGVhdEN1cnZlEhkKCHBsYW50X2lkGAEgASgJUgdwbGFudElkEiMKDXN1Z2dlc3'
     'Rpb25faWQYAiABKAlSDHN1Z2dlc3Rpb25JZBIaCgh3aXRoZHJhdxgDIAEoCFIId2l0aGRyYXc=');
 
-@$core.Deprecated('Use keepHotWaterModeDescriptor instead')
-const KeepHotWaterMode$json = {
-  '1': 'KeepHotWaterMode',
+@$core.Deprecated('Use keepHotWaterAddOnFindingDescriptor instead')
+const KeepHotWaterAddOnFinding$json = {
+  '1': 'KeepHotWaterAddOnFinding',
   '2': [
     {'1': 'plant_id', '3': 1, '4': 1, '5': 9, '10': 'plantId'},
     {'1': 'finding_id', '3': 2, '4': 1, '5': 9, '10': 'findingId'},
@@ -2295,10 +2295,11 @@ const KeepHotWaterMode$json = {
   ],
 };
 
-/// Descriptor for `KeepHotWaterMode`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List keepHotWaterModeDescriptor = $convert.base64Decode(
-    'ChBLZWVwSG90V2F0ZXJNb2RlEhkKCHBsYW50X2lkGAEgASgJUgdwbGFudElkEh0KCmZpbmRpbm'
-    'dfaWQYAiABKAlSCWZpbmRpbmdJZBIaCgh3aXRoZHJhdxgDIAEoCFIId2l0aGRyYXc=');
+/// Descriptor for `KeepHotWaterAddOnFinding`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List keepHotWaterAddOnFindingDescriptor = $convert.base64Decode(
+    'ChhLZWVwSG90V2F0ZXJBZGRPbkZpbmRpbmcSGQoIcGxhbnRfaWQYASABKAlSB3BsYW50SWQSHQ'
+    'oKZmluZGluZ19pZBgCIAEoCVIJZmluZGluZ0lkEhoKCHdpdGhkcmF3GAMgASgIUgh3aXRoZHJh'
+    'dw==');
 
 @$core.Deprecated('Use setHeatCurveAutomaticSavingsDescriptor instead')
 const SetHeatCurveAutomaticSavings$json = {
@@ -3806,13 +3807,13 @@ const ManagementRequest$json = {
       '10': 'handOpenPlanAdvice'
     },
     {
-      '1': 'keep_hot_water_mode',
+      '1': 'keep_hot_water_add_on_finding',
       '3': 104,
       '4': 1,
       '5': 11,
-      '6': '.kusinta.iot.webrtc.v1.KeepHotWaterMode',
+      '6': '.kusinta.iot.webrtc.v1.KeepHotWaterAddOnFinding',
       '9': 0,
-      '10': 'keepHotWaterMode'
+      '10': 'keepHotWaterAddOnFinding'
     },
   ],
   '8': [
@@ -3996,6 +3997,6 @@ final $typed_data.Uint8List managementRequestDescriptor = $convert.base64Decode(
     '9wZW5fcGxhbl9hZHZpY2UYZiABKAsyKi5rdXNpbnRhLmlvdC53ZWJydGMudjEuRGVmZXJPcGVu'
     'UGxhbkFkdmljZUgAUhNkZWZlck9wZW5QbGFuQWR2aWNlEl4KFWhhbmRfb3Blbl9wbGFuX2Fkdm'
     'ljZRhnIAEoCzIpLmt1c2ludGEuaW90LndlYnJ0Yy52MS5IYW5kT3BlblBsYW5BZHZpY2VIAFIS'
-    'aGFuZE9wZW5QbGFuQWR2aWNlElgKE2tlZXBfaG90X3dhdGVyX21vZGUYaCABKAsyJy5rdXNpbn'
-    'RhLmlvdC53ZWJydGMudjEuS2VlcEhvdFdhdGVyTW9kZUgAUhBrZWVwSG90V2F0ZXJNb2RlQgkK'
-    'B3JlcXVlc3Q=');
+    'aGFuZE9wZW5QbGFuQWR2aWNlEnIKHWtlZXBfaG90X3dhdGVyX2FkZF9vbl9maW5kaW5nGGggAS'
+    'gLMi8ua3VzaW50YS5pb3Qud2VicnRjLnYxLktlZXBIb3RXYXRlckFkZE9uRmluZGluZ0gAUhhr'
+    'ZWVwSG90V2F0ZXJBZGRPbkZpbmRpbmdCCQoHcmVxdWVzdA==');

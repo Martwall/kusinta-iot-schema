@@ -2465,25 +2465,34 @@ export declare type HeatCurveHotWaterAddOn = Message<"kusinta.iot.heating.v1.Hea
   chargesAddOnFromStart: number;
 
   /**
-   * What the compressor reached alone (HOT-WATER ADD-ON), or at least reached where
-   * compressor_reached_lower_bound. Unset where neither is known.
+   * Of the charges counted, those the add-on drew in none of whose charging sensor came within the
+   * gateway's margin of the stop: the compressor reached the stop by itself (HOT-WATER ADD-ON).
    *
-   * @generated from field: optional sint32 compressor_reached_centidegrees = 6;
+   * @generated from field: uint32 charges_stop_reached_alone = 6;
+   */
+  chargesStopReachedAlone: number;
+
+  /**
+   * Where the compressor levelled off by itself before the add-on joined (HOT-WATER ADD-ON), or,
+   * where compressor_reached_still_rising, what it had reached by then. Unset where neither is
+   * known.
+   *
+   * @generated from field: optional sint32 compressor_reached_centidegrees = 7;
    */
   compressorReachedCentidegrees?: number | undefined;
 
   /**
-   * Whether compressor_reached_centidegrees is a lower bound: taken while the charging sensor was
-   * still rising, never what a charge reached.
+   * Whether compressor_reached_centidegrees was taken while the charging sensor was still rising:
+   * the compressor reached at least that, and may have gone on. Never a plateau.
    *
-   * @generated from field: bool compressor_reached_lower_bound = 7;
+   * @generated from field: bool compressor_reached_still_rising = 8;
    */
-  compressorReachedLowerBound: boolean;
+  compressorReachedStillRising: boolean;
 
   /**
    * What the charges say (HOT-WATER ADD-ON). UNSPECIFIED: no finding.
    *
-   * @generated from field: kusinta.iot.heating.v1.HeatCurveHotWaterAddOnFinding finding = 8;
+   * @generated from field: kusinta.iot.heating.v1.HeatCurveHotWaterAddOnFinding finding = 9;
    */
   finding: HeatCurveHotWaterAddOnFinding;
 
@@ -2492,28 +2501,28 @@ export declare type HeatCurveHotWaterAddOn = Message<"kusinta.iot.heating.v1.Hea
    * stop is the highest at or below compressor_reached_centidegrees: judged by its stop, never by
    * its name. Unspecified otherwise.
    *
-   * @generated from field: kusinta.iot.device.v1.HotWaterComfortMode lower_mode = 9;
+   * @generated from field: kusinta.iot.device.v1.HotWaterComfortMode lower_mode = 10;
    */
   lowerMode: HotWaterComfortMode;
 
   /**
    * lower_mode's charge stop. Unset where lower_mode is unspecified.
    *
-   * @generated from field: optional sint32 lower_mode_stop_centidegrees = 10;
+   * @generated from field: optional sint32 lower_mode_stop_centidegrees = 11;
    */
   lowerModeStopCentidegrees?: number | undefined;
 
   /**
    * From when the charges are counted (HOT-WATER ADD-ON).
    *
-   * @generated from field: google.protobuf.Timestamp counted_from = 11;
+   * @generated from field: google.protobuf.Timestamp counted_from = 12;
    */
   countedFrom?: Timestamp | undefined;
 
   /**
    * With a finding, the finding, for as long as it stands (KEPT). Empty otherwise. Opaque.
    *
-   * @generated from field: string finding_id = 12;
+   * @generated from field: string finding_id = 13;
    */
   findingId: string;
 
@@ -2521,7 +2530,7 @@ export declare type HeatCurveHotWaterAddOn = Message<"kusinta.iot.heating.v1.Hea
    * Set while the heat source is kept as it is against the finding (KEPT). Given to those who may
    * keep it alone; false for anyone else.
    *
-   * @generated from field: bool kept = 13;
+   * @generated from field: bool kept = 14;
    */
   kept: boolean;
 };
@@ -4149,8 +4158,8 @@ export enum HeatCurveHotWaterAddOnFinding {
   JOINS_AT_START = 1,
 
   /**
-   * The mode in force stops above what the compressor reached by itself: the add-on joined the
-   * charges.
+   * The mode in force stops above where the compressor levelled off by itself: the add-on joined
+   * the charges.
    *
    * @generated from enum value: HEAT_CURVE_HOT_WATER_ADD_ON_FINDING_STOP_ABOVE_COMPRESSOR = 2;
    */
