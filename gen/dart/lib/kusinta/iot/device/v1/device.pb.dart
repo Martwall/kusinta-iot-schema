@@ -804,6 +804,13 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
     $core.int? compressorModuleAlarmCode,
     $core.String? alarmHeader,
     $core.String? alarmDescription,
+    $core.int? hotWaterComfortMode,
+    $core.int? hotWaterEconomyStartCentidegrees,
+    $core.int? hotWaterEconomyStopCentidegrees,
+    $core.int? hotWaterNormalStartCentidegrees,
+    $core.int? hotWaterNormalStopCentidegrees,
+    $core.int? hotWaterLuxuryStartCentidegrees,
+    $core.int? hotWaterLuxuryStopCentidegrees,
   }) {
     final result = create();
     if (outdoorCentidegrees != null)
@@ -885,6 +892,21 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
       result.compressorModuleAlarmCode = compressorModuleAlarmCode;
     if (alarmHeader != null) result.alarmHeader = alarmHeader;
     if (alarmDescription != null) result.alarmDescription = alarmDescription;
+    if (hotWaterComfortMode != null)
+      result.hotWaterComfortMode = hotWaterComfortMode;
+    if (hotWaterEconomyStartCentidegrees != null)
+      result.hotWaterEconomyStartCentidegrees =
+          hotWaterEconomyStartCentidegrees;
+    if (hotWaterEconomyStopCentidegrees != null)
+      result.hotWaterEconomyStopCentidegrees = hotWaterEconomyStopCentidegrees;
+    if (hotWaterNormalStartCentidegrees != null)
+      result.hotWaterNormalStartCentidegrees = hotWaterNormalStartCentidegrees;
+    if (hotWaterNormalStopCentidegrees != null)
+      result.hotWaterNormalStopCentidegrees = hotWaterNormalStopCentidegrees;
+    if (hotWaterLuxuryStartCentidegrees != null)
+      result.hotWaterLuxuryStartCentidegrees = hotWaterLuxuryStartCentidegrees;
+    if (hotWaterLuxuryStopCentidegrees != null)
+      result.hotWaterLuxuryStopCentidegrees = hotWaterLuxuryStopCentidegrees;
     return result;
   }
 
@@ -1003,6 +1025,22 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
         $pb.PbFieldType.OU3)
     ..aOS(42, _omitFieldNames ? '' : 'alarmHeader')
     ..aOS(43, _omitFieldNames ? '' : 'alarmDescription')
+    ..a<$core.int>(
+        44, _omitFieldNames ? '' : 'hotWaterComfortMode', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        45,
+        _omitFieldNames ? '' : 'hotWaterEconomyStartCentidegrees',
+        $pb.PbFieldType.OS3)
+    ..a<$core.int>(46, _omitFieldNames ? '' : 'hotWaterEconomyStopCentidegrees',
+        $pb.PbFieldType.OS3)
+    ..a<$core.int>(47, _omitFieldNames ? '' : 'hotWaterNormalStartCentidegrees',
+        $pb.PbFieldType.OS3)
+    ..a<$core.int>(48, _omitFieldNames ? '' : 'hotWaterNormalStopCentidegrees',
+        $pb.PbFieldType.OS3)
+    ..a<$core.int>(49, _omitFieldNames ? '' : 'hotWaterLuxuryStartCentidegrees',
+        $pb.PbFieldType.OS3)
+    ..a<$core.int>(50, _omitFieldNames ? '' : 'hotWaterLuxuryStopCentidegrees',
+        $pb.PbFieldType.OS3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1583,6 +1621,98 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
   $core.bool hasAlarmDescription() => $_has(42);
   @$pb.TagNumber(43)
   void clearAlarmDescription() => $_clearField(43);
+
+  /// The comfort mode its hot water is set to (HotWaterComfortMode), as its number: how much hot
+  /// water it keeps ready, by the temperatures it charges its tank between (the start and stop
+  /// of each mode below). The mode in force now, as the heat source reports it current, whether
+  /// set by hand or by a schedule of its own; never a temporary raise above it for some hours,
+  /// which a connector never sends as a change of mode. A maker's code whose meaning the
+  /// connector does not know is sent as none, never a guess. Absent for a heat source without a tank, or
+  /// that does not state it.
+  @$pb.TagNumber(44)
+  $core.int get hotWaterComfortMode => $_getIZ(43);
+  @$pb.TagNumber(44)
+  set hotWaterComfortMode($core.int value) => $_setUnsignedInt32(43, value);
+  @$pb.TagNumber(44)
+  $core.bool hasHotWaterComfortMode() => $_has(43);
+  @$pb.TagNumber(44)
+  void clearHotWaterComfortMode() => $_clearField(44);
+
+  /// The temperature at its charging sensor (hot_water_charging_centidegrees) at or below which
+  /// it starts a hot-water charge while its comfort mode is economy, as set at the heat source.
+  /// The level the heat source compares that one sensor's reading with as it reads it, not a
+  /// tank average or a level between start and stop. The five fields after it are the same for
+  /// the stop in economy and the start and stop in normal and luxury. Each is sent whatever mode
+  /// is set, like periodic_increase_interval_days, so a consumer can tell what a change of mode
+  /// would do. Absent for a heat source without a tank, for a mode it does not offer, and for a
+  /// level the maker states at another sensor or as an offset from another level the connector
+  /// does not read. Where the maker states a level and a hysteresis below it, and the connector
+  /// reads both, the start sent is the level less the hysteresis.
+  @$pb.TagNumber(45)
+  $core.int get hotWaterEconomyStartCentidegrees => $_getIZ(44);
+  @$pb.TagNumber(45)
+  set hotWaterEconomyStartCentidegrees($core.int value) =>
+      $_setSignedInt32(44, value);
+  @$pb.TagNumber(45)
+  $core.bool hasHotWaterEconomyStartCentidegrees() => $_has(44);
+  @$pb.TagNumber(45)
+  void clearHotWaterEconomyStartCentidegrees() => $_clearField(45);
+
+  /// The temperature at its charging sensor at or above which it stops a hot-water charge while its
+  /// comfort mode is economy, as set at the heat source.
+  @$pb.TagNumber(46)
+  $core.int get hotWaterEconomyStopCentidegrees => $_getIZ(45);
+  @$pb.TagNumber(46)
+  set hotWaterEconomyStopCentidegrees($core.int value) =>
+      $_setSignedInt32(45, value);
+  @$pb.TagNumber(46)
+  $core.bool hasHotWaterEconomyStopCentidegrees() => $_has(45);
+  @$pb.TagNumber(46)
+  void clearHotWaterEconomyStopCentidegrees() => $_clearField(46);
+
+  /// The charge start, as above, while its comfort mode is normal.
+  @$pb.TagNumber(47)
+  $core.int get hotWaterNormalStartCentidegrees => $_getIZ(46);
+  @$pb.TagNumber(47)
+  set hotWaterNormalStartCentidegrees($core.int value) =>
+      $_setSignedInt32(46, value);
+  @$pb.TagNumber(47)
+  $core.bool hasHotWaterNormalStartCentidegrees() => $_has(46);
+  @$pb.TagNumber(47)
+  void clearHotWaterNormalStartCentidegrees() => $_clearField(47);
+
+  /// The charge stop, as above, while its comfort mode is normal.
+  @$pb.TagNumber(48)
+  $core.int get hotWaterNormalStopCentidegrees => $_getIZ(47);
+  @$pb.TagNumber(48)
+  set hotWaterNormalStopCentidegrees($core.int value) =>
+      $_setSignedInt32(47, value);
+  @$pb.TagNumber(48)
+  $core.bool hasHotWaterNormalStopCentidegrees() => $_has(47);
+  @$pb.TagNumber(48)
+  void clearHotWaterNormalStopCentidegrees() => $_clearField(48);
+
+  /// The charge start, as above, while its comfort mode is luxury.
+  @$pb.TagNumber(49)
+  $core.int get hotWaterLuxuryStartCentidegrees => $_getIZ(48);
+  @$pb.TagNumber(49)
+  set hotWaterLuxuryStartCentidegrees($core.int value) =>
+      $_setSignedInt32(48, value);
+  @$pb.TagNumber(49)
+  $core.bool hasHotWaterLuxuryStartCentidegrees() => $_has(48);
+  @$pb.TagNumber(49)
+  void clearHotWaterLuxuryStartCentidegrees() => $_clearField(49);
+
+  /// The charge stop, as above, while its comfort mode is luxury.
+  @$pb.TagNumber(50)
+  $core.int get hotWaterLuxuryStopCentidegrees => $_getIZ(49);
+  @$pb.TagNumber(50)
+  set hotWaterLuxuryStopCentidegrees($core.int value) =>
+      $_setSignedInt32(49, value);
+  @$pb.TagNumber(50)
+  $core.bool hasHotWaterLuxuryStopCentidegrees() => $_has(49);
+  @$pb.TagNumber(50)
+  void clearHotWaterLuxuryStopCentidegrees() => $_clearField(50);
 }
 
 /// What a device needs before it works as it should, as its connector judges it from the

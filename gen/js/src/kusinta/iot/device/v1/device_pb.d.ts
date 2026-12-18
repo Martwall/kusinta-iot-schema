@@ -816,6 +816,71 @@ export declare type HeatSourceReadings = Message<"kusinta.iot.device.v1.HeatSour
    * @generated from field: optional sint32 periodic_increase_stop_centidegrees = 37;
    */
   periodicIncreaseStopCentidegrees?: number | undefined;
+
+  /**
+   * The comfort mode its hot water is set to (HotWaterComfortMode), as its number: how much hot
+   * water it keeps ready, by the temperatures it charges its tank between (the start and stop
+   * of each mode below). The mode in force now, as the heat source reports it current, whether
+   * set by hand or by a schedule of its own; never a temporary raise above it for some hours,
+   * which a connector never sends as a change of mode. A maker's code whose meaning the
+   * connector does not know is sent as none, never a guess. Absent for a heat source without a tank, or
+   * that does not state it.
+   *
+   * @generated from field: optional uint32 hot_water_comfort_mode = 44;
+   */
+  hotWaterComfortMode?: number | undefined;
+
+  /**
+   * The temperature at its charging sensor (hot_water_charging_centidegrees) at or below which
+   * it starts a hot-water charge while its comfort mode is economy, as set at the heat source.
+   * The level the heat source compares that one sensor's reading with as it reads it, not a
+   * tank average or a level between start and stop. The five fields after it are the same for
+   * the stop in economy and the start and stop in normal and luxury. Each is sent whatever mode
+   * is set, like periodic_increase_interval_days, so a consumer can tell what a change of mode
+   * would do. Absent for a heat source without a tank, for a mode it does not offer, and for a
+   * level the maker states at another sensor or as an offset from another level the connector
+   * does not read. Where the maker states a level and a hysteresis below it, and the connector
+   * reads both, the start sent is the level less the hysteresis.
+   *
+   * @generated from field: optional sint32 hot_water_economy_start_centidegrees = 45;
+   */
+  hotWaterEconomyStartCentidegrees?: number | undefined;
+
+  /**
+   * The temperature at its charging sensor at or above which it stops a hot-water charge while its
+   * comfort mode is economy, as set at the heat source.
+   *
+   * @generated from field: optional sint32 hot_water_economy_stop_centidegrees = 46;
+   */
+  hotWaterEconomyStopCentidegrees?: number | undefined;
+
+  /**
+   * The charge start, as above, while its comfort mode is normal.
+   *
+   * @generated from field: optional sint32 hot_water_normal_start_centidegrees = 47;
+   */
+  hotWaterNormalStartCentidegrees?: number | undefined;
+
+  /**
+   * The charge stop, as above, while its comfort mode is normal.
+   *
+   * @generated from field: optional sint32 hot_water_normal_stop_centidegrees = 48;
+   */
+  hotWaterNormalStopCentidegrees?: number | undefined;
+
+  /**
+   * The charge start, as above, while its comfort mode is luxury.
+   *
+   * @generated from field: optional sint32 hot_water_luxury_start_centidegrees = 49;
+   */
+  hotWaterLuxuryStartCentidegrees?: number | undefined;
+
+  /**
+   * The charge stop, as above, while its comfort mode is luxury.
+   *
+   * @generated from field: optional sint32 hot_water_luxury_stop_centidegrees = 50;
+   */
+  hotWaterLuxuryStopCentidegrees?: number | undefined;
 };
 
 /**
@@ -1025,6 +1090,62 @@ export enum HeatSourceOperatingMode {
  * Describes the enum kusinta.iot.device.v1.HeatSourceOperatingMode.
  */
 export declare const HeatSourceOperatingModeSchema: GenEnum<HeatSourceOperatingMode>;
+
+/**
+ * The value set of HeatSourceReadings.hot_water_comfort_mode, as the named constants for its
+ * numbers. Most makers offer such a choice under names of their own (a small, medium and large
+ * amount; economy, normal and comfort): a connector maps the lowest of three fixed levels onto
+ * economy, the middle onto normal and the highest onto luxury. One fixed level is normal. Of
+ * two, the lower is economy and the higher normal. Of four or more, the lowest is economy, the
+ * maker's default, else the middle one, normal, and the highest luxury, and any other is OTHER,
+ * as is a choice that is no fixed level (an adaptive mode that picks its own temperatures, say).
+ * A mode the maker does not offer has no start or stop sent. The names are positions among a
+ * maker's levels, not the same comfort across makers: a consumer judges a mode by the start and
+ * stop sent for it, never by its name.
+ *
+ * @generated from enum kusinta.iot.device.v1.HotWaterComfortMode
+ */
+export enum HotWaterComfortMode {
+  /**
+   * Never sent; an unreported mode is an absent field.
+   *
+   * @generated from enum value: HOT_WATER_COMFORT_MODE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * The least hot water kept ready, charged to the lowest temperatures: the most efficient.
+   *
+   * @generated from enum value: HOT_WATER_COMFORT_MODE_ECONOMY = 1;
+   */
+  ECONOMY = 1,
+
+  /**
+   * The middle level.
+   *
+   * @generated from enum value: HOT_WATER_COMFORT_MODE_NORMAL = 2;
+   */
+  NORMAL = 2,
+
+  /**
+   * The most hot water kept ready, charged to the highest temperatures.
+   *
+   * @generated from enum value: HOT_WATER_COMFORT_MODE_LUXURY = 3;
+   */
+  LUXURY = 3,
+
+  /**
+   * A mode none of the above names; no start or stop above is in force for it.
+   *
+   * @generated from enum value: HOT_WATER_COMFORT_MODE_OTHER = 4;
+   */
+  OTHER = 4,
+}
+
+/**
+ * Describes the enum kusinta.iot.device.v1.HotWaterComfortMode.
+ */
+export declare const HotWaterComfortModeSchema: GenEnum<HotWaterComfortMode>;
 
 /**
  * The value set of HeatSourceReadings.compressor_state, as the named constants for its
