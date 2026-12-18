@@ -58,6 +58,25 @@ final $typed_data.Uint8List heatSourceOperatingModeDescriptor = $convert.base64D
     '9QRVJBVElOR19NT0RFX0FERF9PTl9PTkxZEAMSJAogSEVBVF9TT1VSQ0VfT1BFUkFUSU5HX01P'
     'REVfT1RIRVIQBA==');
 
+@$core.Deprecated('Use hotWaterComfortModeDescriptor instead')
+const HotWaterComfortMode$json = {
+  '1': 'HotWaterComfortMode',
+  '2': [
+    {'1': 'HOT_WATER_COMFORT_MODE_UNSPECIFIED', '2': 0},
+    {'1': 'HOT_WATER_COMFORT_MODE_ECONOMY', '2': 1},
+    {'1': 'HOT_WATER_COMFORT_MODE_NORMAL', '2': 2},
+    {'1': 'HOT_WATER_COMFORT_MODE_LUXURY', '2': 3},
+    {'1': 'HOT_WATER_COMFORT_MODE_OTHER', '2': 4},
+  ],
+};
+
+/// Descriptor for `HotWaterComfortMode`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List hotWaterComfortModeDescriptor = $convert.base64Decode(
+    'ChNIb3RXYXRlckNvbWZvcnRNb2RlEiYKIkhPVF9XQVRFUl9DT01GT1JUX01PREVfVU5TUEVDSU'
+    'ZJRUQQABIiCh5IT1RfV0FURVJfQ09NRk9SVF9NT0RFX0VDT05PTVkQARIhCh1IT1RfV0FURVJf'
+    'Q09NRk9SVF9NT0RFX05PUk1BTBACEiEKHUhPVF9XQVRFUl9DT01GT1JUX01PREVfTFVYVVJZEA'
+    'MSIAocSE9UX1dBVEVSX0NPTUZPUlRfTU9ERV9PVEhFUhAE');
+
 @$core.Deprecated('Use compressorStateDescriptor instead')
 const CompressorState$json = {
   '1': 'CompressorState',
@@ -917,6 +936,76 @@ const HeatSourceReadings$json = {
       '10': 'periodicIncreaseStopCentidegrees',
       '17': true
     },
+    {
+      '1': 'hot_water_comfort_mode',
+      '3': 44,
+      '4': 1,
+      '5': 13,
+      '8': {},
+      '9': 43,
+      '10': 'hotWaterComfortMode',
+      '17': true
+    },
+    {
+      '1': 'hot_water_economy_start_centidegrees',
+      '3': 45,
+      '4': 1,
+      '5': 17,
+      '8': {},
+      '9': 44,
+      '10': 'hotWaterEconomyStartCentidegrees',
+      '17': true
+    },
+    {
+      '1': 'hot_water_economy_stop_centidegrees',
+      '3': 46,
+      '4': 1,
+      '5': 17,
+      '8': {},
+      '9': 45,
+      '10': 'hotWaterEconomyStopCentidegrees',
+      '17': true
+    },
+    {
+      '1': 'hot_water_normal_start_centidegrees',
+      '3': 47,
+      '4': 1,
+      '5': 17,
+      '8': {},
+      '9': 46,
+      '10': 'hotWaterNormalStartCentidegrees',
+      '17': true
+    },
+    {
+      '1': 'hot_water_normal_stop_centidegrees',
+      '3': 48,
+      '4': 1,
+      '5': 17,
+      '8': {},
+      '9': 47,
+      '10': 'hotWaterNormalStopCentidegrees',
+      '17': true
+    },
+    {
+      '1': 'hot_water_luxury_start_centidegrees',
+      '3': 49,
+      '4': 1,
+      '5': 17,
+      '8': {},
+      '9': 48,
+      '10': 'hotWaterLuxuryStartCentidegrees',
+      '17': true
+    },
+    {
+      '1': 'hot_water_luxury_stop_centidegrees',
+      '3': 50,
+      '4': 1,
+      '5': 17,
+      '8': {},
+      '9': 49,
+      '10': 'hotWaterLuxuryStopCentidegrees',
+      '17': true
+    },
   ],
   '7': {},
   '8': [
@@ -963,6 +1052,13 @@ const HeatSourceReadings$json = {
     {'1': '_periodic_increase_enabled'},
     {'1': '_periodic_increase_interval_days'},
     {'1': '_periodic_increase_stop_centidegrees'},
+    {'1': '_hot_water_comfort_mode'},
+    {'1': '_hot_water_economy_start_centidegrees'},
+    {'1': '_hot_water_economy_stop_centidegrees'},
+    {'1': '_hot_water_normal_start_centidegrees'},
+    {'1': '_hot_water_normal_stop_centidegrees'},
+    {'1': '_hot_water_luxury_start_centidegrees'},
+    {'1': '_hot_water_luxury_stop_centidegrees'},
   ],
 };
 
@@ -1044,30 +1140,50 @@ final $typed_data.Uint8List heatSourceReadingsDescriptor = $convert.base64Decode
     'RheXPQtRgFSClSHHBlcmlvZGljSW5jcmVhc2VJbnRlcnZhbERheXOIAQESfwojcGVyaW9kaWNf'
     'aW5jcmVhc2Vfc3RvcF9jZW50aWRlZ3JlZXMYJSABKBFCK6K1GCNwZXJpb2RpY19pbmNyZWFzZV'
     '9zdG9wX2NlbnRpZGVncmVlc9C1GAVIKlIgcGVyaW9kaWNJbmNyZWFzZVN0b3BDZW50aWRlZ3Jl'
-    'ZXOIAQE6F6q1GBNrdXNpbnRhLmhlYXRfc291cmNlQhcKFV9vdXRkb29yX2NlbnRpZGVncmVlc0'
-    'IWChRfc3VwcGx5X2NlbnRpZGVncmVlc0IWChRfcmV0dXJuX2NlbnRpZGVncmVlc0IdChtfaG90'
-    'X3dhdGVyX3RvcF9jZW50aWRlZ3JlZXNCIgogX2hvdF93YXRlcl9jaGFyZ2luZ19jZW50aWRlZ3'
-    'JlZXNCIQofX2NhbGN1bGF0ZWRfc3VwcGx5X2NlbnRpZGVncmVlc0IMCgpfcHJvZHVjaW5nQhMK'
-    'EV9jb21wcmVzc29yX3N0YXRlQhMKEV9jb21wcmVzc29yX3BoYXNlQhQKEl9jb21wcmVzc29yX3'
-    'N0YXJ0c0IdChtfY29tcHJlc3Nvcl9vcGVyYXRpbmdfaG91cnNCJwolX2NvbXByZXNzb3JfaG90'
-    'X3dhdGVyX29wZXJhdGluZ19ob3Vyc0IRCg9fZGVncmVlX21pbnV0ZXNCDwoNX2FsYXJtX2FjdG'
-    'l2ZUINCgtfYWxhcm1fY29kZUIPCg1fYWxhcm1faGVhZGVyQhQKEl9hbGFybV9kZXNjcmlwdGlv'
-    'bkIfCh1fY29tcHJlc3Nvcl9tb2R1bGVfYWxhcm1fY29kZUIUChJfYWRkX29uX2hlYXRfd2F0dH'
-    'NCFAoSX2FkZF9vbl9oZWF0X3N0YXRlQiIKIF9hZGRfb25faGVhdF9tZWRpdW1fY2VudGlkZWdy'
-    'ZWVzQh0KG19leHRlcm5hbF9hZGp1c3RtZW50X2FjdGl2ZUIRCg9fb3BlcmF0aW5nX21vZGVCJA'
-    'oiX2hlYXRpbmdfc3RvcF9vdXRkb29yX2NlbnRpZGVncmVlc0IjCiFfYWRkX29uX3N0b3Bfb3V0'
-    'ZG9vcl9jZW50aWRlZ3JlZXNCFwoVX291dGRvb3JfZmlsdGVyX2hvdXJzQhMKEV9hZGRfb25fbW'
-    'F4X3dhdHRzQhUKE19vd25fY3VydmVfaW5fZm9yY2VCEAoOX2hlYXRpbmdfY3VydmVCFwoVX2hl'
-    'YXRpbmdfY3VydmVfb2Zmc2V0QhoKGF9taW5fc3VwcGx5X2NlbnRpZGVncmVlc0IoCiZfb3duX2'
-    'N1cnZlX3N1cHBseV9wbHVzXzMwX2NlbnRpZGVncmVlc0IoCiZfb3duX2N1cnZlX3N1cHBseV9w'
-    'bHVzXzIwX2NlbnRpZGVncmVlc0IoCiZfb3duX2N1cnZlX3N1cHBseV9wbHVzXzEwX2NlbnRpZG'
-    'VncmVlc0IiCiBfb3duX2N1cnZlX3N1cHBseV8wX2NlbnRpZGVncmVlc0IpCidfb3duX2N1cnZl'
-    'X3N1cHBseV9taW51c18xMF9jZW50aWRlZ3JlZXNCKQonX293bl9jdXJ2ZV9zdXBwbHlfbWludX'
-    'NfMjBfY2VudGlkZWdyZWVzQikKJ19vd25fY3VydmVfc3VwcGx5X21pbnVzXzMwX2NlbnRpZGVn'
-    'cmVlc0IjCiFfY3VydmVfcG9pbnRfb3V0ZG9vcl9jZW50aWRlZ3JlZXNCIgogX2N1cnZlX3BvaW'
-    '50X29mZnNldF9jZW50aWRlZ3JlZXNCHAoaX3BlcmlvZGljX2luY3JlYXNlX2VuYWJsZWRCIgog'
-    'X3BlcmlvZGljX2luY3JlYXNlX2ludGVydmFsX2RheXNCJgokX3BlcmlvZGljX2luY3JlYXNlX3'
-    'N0b3BfY2VudGlkZWdyZWVz');
+    'ZXOIAQESWAoWaG90X3dhdGVyX2NvbWZvcnRfbW9kZRgsIAEoDUIeorUYFmhvdF93YXRlcl9jb2'
+    '1mb3J0X21vZGXQtRgFSCtSE2hvdFdhdGVyQ29tZm9ydE1vZGWIAQESgQEKJGhvdF93YXRlcl9l'
+    'Y29ub215X3N0YXJ0X2NlbnRpZGVncmVlcxgtIAEoEUIsorUYJGhvdF93YXRlcl9lY29ub215X3'
+    'N0YXJ0X2NlbnRpZGVncmVlc9C1GAVILFIgaG90V2F0ZXJFY29ub215U3RhcnRDZW50aWRlZ3Jl'
+    'ZXOIAQESfgojaG90X3dhdGVyX2Vjb25vbXlfc3RvcF9jZW50aWRlZ3JlZXMYLiABKBFCK6K1GC'
+    'Nob3Rfd2F0ZXJfZWNvbm9teV9zdG9wX2NlbnRpZGVncmVlc9C1GAVILVIfaG90V2F0ZXJFY29u'
+    'b215U3RvcENlbnRpZGVncmVlc4gBARJ+CiNob3Rfd2F0ZXJfbm9ybWFsX3N0YXJ0X2NlbnRpZG'
+    'VncmVlcxgvIAEoEUIrorUYI2hvdF93YXRlcl9ub3JtYWxfc3RhcnRfY2VudGlkZWdyZWVz0LUY'
+    'BUguUh9ob3RXYXRlck5vcm1hbFN0YXJ0Q2VudGlkZWdyZWVziAEBEnsKImhvdF93YXRlcl9ub3'
+    'JtYWxfc3RvcF9jZW50aWRlZ3JlZXMYMCABKBFCKqK1GCJob3Rfd2F0ZXJfbm9ybWFsX3N0b3Bf'
+    'Y2VudGlkZWdyZWVz0LUYBUgvUh5ob3RXYXRlck5vcm1hbFN0b3BDZW50aWRlZ3JlZXOIAQESfg'
+    'ojaG90X3dhdGVyX2x1eHVyeV9zdGFydF9jZW50aWRlZ3JlZXMYMSABKBFCK6K1GCNob3Rfd2F0'
+    'ZXJfbHV4dXJ5X3N0YXJ0X2NlbnRpZGVncmVlc9C1GAVIMFIfaG90V2F0ZXJMdXh1cnlTdGFydE'
+    'NlbnRpZGVncmVlc4gBARJ7CiJob3Rfd2F0ZXJfbHV4dXJ5X3N0b3BfY2VudGlkZWdyZWVzGDIg'
+    'ASgRQiqitRgiaG90X3dhdGVyX2x1eHVyeV9zdG9wX2NlbnRpZGVncmVlc9C1GAVIMVIeaG90V2'
+    'F0ZXJMdXh1cnlTdG9wQ2VudGlkZWdyZWVziAEBOheqtRgTa3VzaW50YS5oZWF0X3NvdXJjZUIX'
+    'ChVfb3V0ZG9vcl9jZW50aWRlZ3JlZXNCFgoUX3N1cHBseV9jZW50aWRlZ3JlZXNCFgoUX3JldH'
+    'Vybl9jZW50aWRlZ3JlZXNCHQobX2hvdF93YXRlcl90b3BfY2VudGlkZWdyZWVzQiIKIF9ob3Rf'
+    'd2F0ZXJfY2hhcmdpbmdfY2VudGlkZWdyZWVzQiEKH19jYWxjdWxhdGVkX3N1cHBseV9jZW50aW'
+    'RlZ3JlZXNCDAoKX3Byb2R1Y2luZ0ITChFfY29tcHJlc3Nvcl9zdGF0ZUITChFfY29tcHJlc3Nv'
+    'cl9waGFzZUIUChJfY29tcHJlc3Nvcl9zdGFydHNCHQobX2NvbXByZXNzb3Jfb3BlcmF0aW5nX2'
+    'hvdXJzQicKJV9jb21wcmVzc29yX2hvdF93YXRlcl9vcGVyYXRpbmdfaG91cnNCEQoPX2RlZ3Jl'
+    'ZV9taW51dGVzQg8KDV9hbGFybV9hY3RpdmVCDQoLX2FsYXJtX2NvZGVCDwoNX2FsYXJtX2hlYW'
+    'RlckIUChJfYWxhcm1fZGVzY3JpcHRpb25CHwodX2NvbXByZXNzb3JfbW9kdWxlX2FsYXJtX2Nv'
+    'ZGVCFAoSX2FkZF9vbl9oZWF0X3dhdHRzQhQKEl9hZGRfb25faGVhdF9zdGF0ZUIiCiBfYWRkX2'
+    '9uX2hlYXRfbWVkaXVtX2NlbnRpZGVncmVlc0IdChtfZXh0ZXJuYWxfYWRqdXN0bWVudF9hY3Rp'
+    'dmVCEQoPX29wZXJhdGluZ19tb2RlQiQKIl9oZWF0aW5nX3N0b3Bfb3V0ZG9vcl9jZW50aWRlZ3'
+    'JlZXNCIwohX2FkZF9vbl9zdG9wX291dGRvb3JfY2VudGlkZWdyZWVzQhcKFV9vdXRkb29yX2Zp'
+    'bHRlcl9ob3Vyc0ITChFfYWRkX29uX21heF93YXR0c0IVChNfb3duX2N1cnZlX2luX2ZvcmNlQh'
+    'AKDl9oZWF0aW5nX2N1cnZlQhcKFV9oZWF0aW5nX2N1cnZlX29mZnNldEIaChhfbWluX3N1cHBs'
+    'eV9jZW50aWRlZ3JlZXNCKAomX293bl9jdXJ2ZV9zdXBwbHlfcGx1c18zMF9jZW50aWRlZ3JlZX'
+    'NCKAomX293bl9jdXJ2ZV9zdXBwbHlfcGx1c18yMF9jZW50aWRlZ3JlZXNCKAomX293bl9jdXJ2'
+    'ZV9zdXBwbHlfcGx1c18xMF9jZW50aWRlZ3JlZXNCIgogX293bl9jdXJ2ZV9zdXBwbHlfMF9jZW'
+    '50aWRlZ3JlZXNCKQonX293bl9jdXJ2ZV9zdXBwbHlfbWludXNfMTBfY2VudGlkZWdyZWVzQikK'
+    'J19vd25fY3VydmVfc3VwcGx5X21pbnVzXzIwX2NlbnRpZGVncmVlc0IpCidfb3duX2N1cnZlX3'
+    'N1cHBseV9taW51c18zMF9jZW50aWRlZ3JlZXNCIwohX2N1cnZlX3BvaW50X291dGRvb3JfY2Vu'
+    'dGlkZWdyZWVzQiIKIF9jdXJ2ZV9wb2ludF9vZmZzZXRfY2VudGlkZWdyZWVzQhwKGl9wZXJpb2'
+    'RpY19pbmNyZWFzZV9lbmFibGVkQiIKIF9wZXJpb2RpY19pbmNyZWFzZV9pbnRlcnZhbF9kYXlz'
+    'QiYKJF9wZXJpb2RpY19pbmNyZWFzZV9zdG9wX2NlbnRpZGVncmVlc0IZChdfaG90X3dhdGVyX2'
+    'NvbWZvcnRfbW9kZUInCiVfaG90X3dhdGVyX2Vjb25vbXlfc3RhcnRfY2VudGlkZWdyZWVzQiYK'
+    'JF9ob3Rfd2F0ZXJfZWNvbm9teV9zdG9wX2NlbnRpZGVncmVlc0ImCiRfaG90X3dhdGVyX25vcm'
+    '1hbF9zdGFydF9jZW50aWRlZ3JlZXNCJQojX2hvdF93YXRlcl9ub3JtYWxfc3RvcF9jZW50aWRl'
+    'Z3JlZXNCJgokX2hvdF93YXRlcl9sdXh1cnlfc3RhcnRfY2VudGlkZWdyZWVzQiUKI19ob3Rfd2'
+    'F0ZXJfbHV4dXJ5X3N0b3BfY2VudGlkZWdyZWVz');
 
 @$core.Deprecated('Use deviceAttentionDescriptor instead')
 const DeviceAttention$json = {

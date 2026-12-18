@@ -992,6 +992,45 @@ def test_heat_source_fields_carry_the_published_attribute_names():
     ]
 
 
+def test_hot_water_comfort_mode_fields_carry_the_published_attribute_names():
+    assert [
+        _heat_source_attribute("hot_water_comfort_mode"),
+        _heat_source_attribute("hot_water_economy_start_centidegrees"),
+        _heat_source_attribute("hot_water_economy_stop_centidegrees"),
+        _heat_source_attribute("hot_water_normal_start_centidegrees"),
+        _heat_source_attribute("hot_water_normal_stop_centidegrees"),
+        _heat_source_attribute("hot_water_luxury_start_centidegrees"),
+        _heat_source_attribute("hot_water_luxury_stop_centidegrees"),
+    ] == [
+        "hot_water_comfort_mode",
+        "hot_water_economy_start_centidegrees",
+        "hot_water_economy_stop_centidegrees",
+        "hot_water_normal_start_centidegrees",
+        "hot_water_normal_stop_centidegrees",
+        "hot_water_luxury_start_centidegrees",
+        "hot_water_luxury_stop_centidegrees",
+    ]
+
+
+def test_hot_water_comfort_mode_travels_as_a_number_with_presence():
+    """uint32 like every enum-valued reading, so an unreported mode is an absent field."""
+    field = device_pb2.HeatSourceReadings.DESCRIPTOR.fields_by_name["hot_water_comfort_mode"]
+    assert (field.type, field.has_presence) == (
+        google_descriptor_pb2.FieldDescriptorProto.TYPE_UINT32,
+        True,
+    )
+
+
+def test_hot_water_comfort_mode_numbers_are_the_wire_contract():
+    assert (
+        device_pb2.HOT_WATER_COMFORT_MODE_UNSPECIFIED,
+        device_pb2.HOT_WATER_COMFORT_MODE_ECONOMY,
+        device_pb2.HOT_WATER_COMFORT_MODE_NORMAL,
+        device_pb2.HOT_WATER_COMFORT_MODE_LUXURY,
+        device_pb2.HOT_WATER_COMFORT_MODE_OTHER,
+    ) == (0, 1, 2, 3, 4)
+
+
 def test_heat_source_readings_are_read_and_report_only():
     """A heat source is steered through its plant's control inputs, never by writing these."""
     capabilities = {

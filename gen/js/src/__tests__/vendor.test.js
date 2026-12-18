@@ -11,6 +11,7 @@ import {
   EndpointSchema,
   HeatSourceProduction,
   HeatSourceReadingsSchema,
+  HotWaterComfortMode,
   RadioLinkSchema,
   RadioQuality,
 } from '../kusinta/iot/device/v1/device_pb.js'
@@ -226,6 +227,46 @@ describe('HeatSourceReadings', () => {
       CompressorState.RUNNING,
       CompressorState.STOPPING,
     ]).toEqual([0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4])
+  })
+
+  it('carries the hot-water comfort mode and the start and stop of each mode', () => {
+    const readings = create(HeatSourceReadingsSchema, {
+      hotWaterComfortMode: HotWaterComfortMode.ECONOMY,
+      hotWaterEconomyStartCentidegrees: 4200,
+      hotWaterEconomyStopCentidegrees: 4800,
+      hotWaterNormalStartCentidegrees: 4600,
+      hotWaterNormalStopCentidegrees: 5200,
+      hotWaterLuxuryStartCentidegrees: 5000,
+      hotWaterLuxuryStopCentidegrees: 5600,
+    })
+    const decoded = fromBinary(HeatSourceReadingsSchema, toBinary(HeatSourceReadingsSchema, readings))
+    expect([
+      decoded.hotWaterComfortMode,
+      decoded.hotWaterEconomyStartCentidegrees,
+      decoded.hotWaterEconomyStopCentidegrees,
+      decoded.hotWaterNormalStartCentidegrees,
+      decoded.hotWaterNormalStopCentidegrees,
+      decoded.hotWaterLuxuryStartCentidegrees,
+      decoded.hotWaterLuxuryStopCentidegrees,
+    ]).toEqual([HotWaterComfortMode.ECONOMY, 4200, 4800, 4600, 5200, 5000, 5600])
+  })
+
+  it('leaves an unreported hot-water comfort mode absent, never economy', () => {
+    const decoded = fromBinary(
+      HeatSourceReadingsSchema,
+      toBinary(HeatSourceReadingsSchema, create(HeatSourceReadingsSchema, { hotWaterNormalStopCentidegrees: 5200 })),
+    )
+    expect([decoded.hotWaterComfortMode, decoded.hotWaterNormalStopCentidegrees]).toEqual([undefined, 5200])
+  })
+
+  it('pins the hot-water comfort mode numbers that travel on the wire', () => {
+    expect([
+      HotWaterComfortMode.UNSPECIFIED,
+      HotWaterComfortMode.ECONOMY,
+      HotWaterComfortMode.NORMAL,
+      HotWaterComfortMode.LUXURY,
+      HotWaterComfortMode.OTHER,
+    ]).toEqual([0, 1, 2, 3, 4])
   })
 
   it('travels as a vendor update with an int value', () => {

@@ -34,6 +34,14 @@ class HeatSourceOperatingMode(int, metaclass=_enum_type_wrapper.EnumTypeWrapper)
     HEAT_SOURCE_OPERATING_MODE_ADD_ON_ONLY: _ClassVar[HeatSourceOperatingMode]
     HEAT_SOURCE_OPERATING_MODE_OTHER: _ClassVar[HeatSourceOperatingMode]
 
+class HotWaterComfortMode(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    HOT_WATER_COMFORT_MODE_UNSPECIFIED: _ClassVar[HotWaterComfortMode]
+    HOT_WATER_COMFORT_MODE_ECONOMY: _ClassVar[HotWaterComfortMode]
+    HOT_WATER_COMFORT_MODE_NORMAL: _ClassVar[HotWaterComfortMode]
+    HOT_WATER_COMFORT_MODE_LUXURY: _ClassVar[HotWaterComfortMode]
+    HOT_WATER_COMFORT_MODE_OTHER: _ClassVar[HotWaterComfortMode]
+
 class CompressorState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     COMPRESSOR_STATE_UNSPECIFIED: _ClassVar[CompressorState]
@@ -75,6 +83,11 @@ HEAT_SOURCE_OPERATING_MODE_AUTOMATIC: HeatSourceOperatingMode
 HEAT_SOURCE_OPERATING_MODE_MANUAL: HeatSourceOperatingMode
 HEAT_SOURCE_OPERATING_MODE_ADD_ON_ONLY: HeatSourceOperatingMode
 HEAT_SOURCE_OPERATING_MODE_OTHER: HeatSourceOperatingMode
+HOT_WATER_COMFORT_MODE_UNSPECIFIED: HotWaterComfortMode
+HOT_WATER_COMFORT_MODE_ECONOMY: HotWaterComfortMode
+HOT_WATER_COMFORT_MODE_NORMAL: HotWaterComfortMode
+HOT_WATER_COMFORT_MODE_LUXURY: HotWaterComfortMode
+HOT_WATER_COMFORT_MODE_OTHER: HotWaterComfortMode
 COMPRESSOR_STATE_UNSPECIFIED: CompressorState
 COMPRESSOR_STATE_STOPPED: CompressorState
 COMPRESSOR_STATE_STARTING: CompressorState
@@ -167,7 +180,7 @@ class Device(_message.Message):
     def __init__(self, descriptor: _Optional[_Union[_descriptor_pb2.DeviceDescriptor, _Mapping]] = ..., endpoints: _Optional[_Iterable[_Union[Endpoint, _Mapping]]] = ..., min_write_interval_seconds: _Optional[int] = ..., max_write_delay_seconds: _Optional[int] = ..., last_seen: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., last_updated: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class HeatSourceReadings(_message.Message):
-    __slots__ = ("outdoor_centidegrees", "supply_centidegrees", "return_centidegrees", "hot_water_top_centidegrees", "hot_water_charging_centidegrees", "calculated_supply_centidegrees", "producing", "compressor_state", "compressor_phase", "compressor_starts", "compressor_operating_hours", "compressor_hot_water_operating_hours", "degree_minutes", "alarm_active", "alarm_code", "alarm_header", "alarm_description", "compressor_module_alarm_code", "add_on_heat_watts", "add_on_heat_state", "add_on_heat_medium_centidegrees", "external_adjustment_active", "operating_mode", "heating_stop_outdoor_centidegrees", "add_on_stop_outdoor_centidegrees", "outdoor_filter_hours", "add_on_max_watts", "own_curve_in_force", "heating_curve", "heating_curve_offset", "min_supply_centidegrees", "own_curve_supply_plus_30_centidegrees", "own_curve_supply_plus_20_centidegrees", "own_curve_supply_plus_10_centidegrees", "own_curve_supply_0_centidegrees", "own_curve_supply_minus_10_centidegrees", "own_curve_supply_minus_20_centidegrees", "own_curve_supply_minus_30_centidegrees", "curve_point_outdoor_centidegrees", "curve_point_offset_centidegrees", "periodic_increase_enabled", "periodic_increase_interval_days", "periodic_increase_stop_centidegrees")
+    __slots__ = ("outdoor_centidegrees", "supply_centidegrees", "return_centidegrees", "hot_water_top_centidegrees", "hot_water_charging_centidegrees", "calculated_supply_centidegrees", "producing", "compressor_state", "compressor_phase", "compressor_starts", "compressor_operating_hours", "compressor_hot_water_operating_hours", "degree_minutes", "alarm_active", "alarm_code", "alarm_header", "alarm_description", "compressor_module_alarm_code", "add_on_heat_watts", "add_on_heat_state", "add_on_heat_medium_centidegrees", "external_adjustment_active", "operating_mode", "heating_stop_outdoor_centidegrees", "add_on_stop_outdoor_centidegrees", "outdoor_filter_hours", "add_on_max_watts", "own_curve_in_force", "heating_curve", "heating_curve_offset", "min_supply_centidegrees", "own_curve_supply_plus_30_centidegrees", "own_curve_supply_plus_20_centidegrees", "own_curve_supply_plus_10_centidegrees", "own_curve_supply_0_centidegrees", "own_curve_supply_minus_10_centidegrees", "own_curve_supply_minus_20_centidegrees", "own_curve_supply_minus_30_centidegrees", "curve_point_outdoor_centidegrees", "curve_point_offset_centidegrees", "periodic_increase_enabled", "periodic_increase_interval_days", "periodic_increase_stop_centidegrees", "hot_water_comfort_mode", "hot_water_economy_start_centidegrees", "hot_water_economy_stop_centidegrees", "hot_water_normal_start_centidegrees", "hot_water_normal_stop_centidegrees", "hot_water_luxury_start_centidegrees", "hot_water_luxury_stop_centidegrees")
     OUTDOOR_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
     SUPPLY_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
     RETURN_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
@@ -211,6 +224,13 @@ class HeatSourceReadings(_message.Message):
     PERIODIC_INCREASE_ENABLED_FIELD_NUMBER: _ClassVar[int]
     PERIODIC_INCREASE_INTERVAL_DAYS_FIELD_NUMBER: _ClassVar[int]
     PERIODIC_INCREASE_STOP_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
+    HOT_WATER_COMFORT_MODE_FIELD_NUMBER: _ClassVar[int]
+    HOT_WATER_ECONOMY_START_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
+    HOT_WATER_ECONOMY_STOP_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
+    HOT_WATER_NORMAL_START_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
+    HOT_WATER_NORMAL_STOP_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
+    HOT_WATER_LUXURY_START_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
+    HOT_WATER_LUXURY_STOP_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
     outdoor_centidegrees: int
     supply_centidegrees: int
     return_centidegrees: int
@@ -254,7 +274,14 @@ class HeatSourceReadings(_message.Message):
     periodic_increase_enabled: bool
     periodic_increase_interval_days: int
     periodic_increase_stop_centidegrees: int
-    def __init__(self, outdoor_centidegrees: _Optional[int] = ..., supply_centidegrees: _Optional[int] = ..., return_centidegrees: _Optional[int] = ..., hot_water_top_centidegrees: _Optional[int] = ..., hot_water_charging_centidegrees: _Optional[int] = ..., calculated_supply_centidegrees: _Optional[int] = ..., producing: _Optional[int] = ..., compressor_state: _Optional[int] = ..., compressor_phase: _Optional[int] = ..., compressor_starts: _Optional[int] = ..., compressor_operating_hours: _Optional[int] = ..., compressor_hot_water_operating_hours: _Optional[int] = ..., degree_minutes: _Optional[int] = ..., alarm_active: _Optional[bool] = ..., alarm_code: _Optional[int] = ..., alarm_header: _Optional[str] = ..., alarm_description: _Optional[str] = ..., compressor_module_alarm_code: _Optional[int] = ..., add_on_heat_watts: _Optional[int] = ..., add_on_heat_state: _Optional[int] = ..., add_on_heat_medium_centidegrees: _Optional[int] = ..., external_adjustment_active: _Optional[bool] = ..., operating_mode: _Optional[int] = ..., heating_stop_outdoor_centidegrees: _Optional[int] = ..., add_on_stop_outdoor_centidegrees: _Optional[int] = ..., outdoor_filter_hours: _Optional[int] = ..., add_on_max_watts: _Optional[int] = ..., own_curve_in_force: _Optional[bool] = ..., heating_curve: _Optional[int] = ..., heating_curve_offset: _Optional[int] = ..., min_supply_centidegrees: _Optional[int] = ..., own_curve_supply_plus_30_centidegrees: _Optional[int] = ..., own_curve_supply_plus_20_centidegrees: _Optional[int] = ..., own_curve_supply_plus_10_centidegrees: _Optional[int] = ..., own_curve_supply_0_centidegrees: _Optional[int] = ..., own_curve_supply_minus_10_centidegrees: _Optional[int] = ..., own_curve_supply_minus_20_centidegrees: _Optional[int] = ..., own_curve_supply_minus_30_centidegrees: _Optional[int] = ..., curve_point_outdoor_centidegrees: _Optional[int] = ..., curve_point_offset_centidegrees: _Optional[int] = ..., periodic_increase_enabled: _Optional[bool] = ..., periodic_increase_interval_days: _Optional[int] = ..., periodic_increase_stop_centidegrees: _Optional[int] = ...) -> None: ...
+    hot_water_comfort_mode: int
+    hot_water_economy_start_centidegrees: int
+    hot_water_economy_stop_centidegrees: int
+    hot_water_normal_start_centidegrees: int
+    hot_water_normal_stop_centidegrees: int
+    hot_water_luxury_start_centidegrees: int
+    hot_water_luxury_stop_centidegrees: int
+    def __init__(self, outdoor_centidegrees: _Optional[int] = ..., supply_centidegrees: _Optional[int] = ..., return_centidegrees: _Optional[int] = ..., hot_water_top_centidegrees: _Optional[int] = ..., hot_water_charging_centidegrees: _Optional[int] = ..., calculated_supply_centidegrees: _Optional[int] = ..., producing: _Optional[int] = ..., compressor_state: _Optional[int] = ..., compressor_phase: _Optional[int] = ..., compressor_starts: _Optional[int] = ..., compressor_operating_hours: _Optional[int] = ..., compressor_hot_water_operating_hours: _Optional[int] = ..., degree_minutes: _Optional[int] = ..., alarm_active: _Optional[bool] = ..., alarm_code: _Optional[int] = ..., alarm_header: _Optional[str] = ..., alarm_description: _Optional[str] = ..., compressor_module_alarm_code: _Optional[int] = ..., add_on_heat_watts: _Optional[int] = ..., add_on_heat_state: _Optional[int] = ..., add_on_heat_medium_centidegrees: _Optional[int] = ..., external_adjustment_active: _Optional[bool] = ..., operating_mode: _Optional[int] = ..., heating_stop_outdoor_centidegrees: _Optional[int] = ..., add_on_stop_outdoor_centidegrees: _Optional[int] = ..., outdoor_filter_hours: _Optional[int] = ..., add_on_max_watts: _Optional[int] = ..., own_curve_in_force: _Optional[bool] = ..., heating_curve: _Optional[int] = ..., heating_curve_offset: _Optional[int] = ..., min_supply_centidegrees: _Optional[int] = ..., own_curve_supply_plus_30_centidegrees: _Optional[int] = ..., own_curve_supply_plus_20_centidegrees: _Optional[int] = ..., own_curve_supply_plus_10_centidegrees: _Optional[int] = ..., own_curve_supply_0_centidegrees: _Optional[int] = ..., own_curve_supply_minus_10_centidegrees: _Optional[int] = ..., own_curve_supply_minus_20_centidegrees: _Optional[int] = ..., own_curve_supply_minus_30_centidegrees: _Optional[int] = ..., curve_point_outdoor_centidegrees: _Optional[int] = ..., curve_point_offset_centidegrees: _Optional[int] = ..., periodic_increase_enabled: _Optional[bool] = ..., periodic_increase_interval_days: _Optional[int] = ..., periodic_increase_stop_centidegrees: _Optional[int] = ..., hot_water_comfort_mode: _Optional[int] = ..., hot_water_economy_start_centidegrees: _Optional[int] = ..., hot_water_economy_stop_centidegrees: _Optional[int] = ..., hot_water_normal_start_centidegrees: _Optional[int] = ..., hot_water_normal_stop_centidegrees: _Optional[int] = ..., hot_water_luxury_start_centidegrees: _Optional[int] = ..., hot_water_luxury_stop_centidegrees: _Optional[int] = ...) -> None: ...
 
 class DeviceAttention(_message.Message):
     __slots__ = ("attention_reason",)

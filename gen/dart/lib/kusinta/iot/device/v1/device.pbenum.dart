@@ -125,6 +125,56 @@ class HeatSourceOperatingMode extends $pb.ProtobufEnum {
   const HeatSourceOperatingMode._(super.value, super.name);
 }
 
+/// The value set of HeatSourceReadings.hot_water_comfort_mode, as the named constants for its
+/// numbers. Most makers offer such a choice under names of their own (a small, medium and large
+/// amount; economy, normal and comfort): a connector maps the lowest of three fixed levels onto
+/// economy, the middle onto normal and the highest onto luxury. Of two fixed levels, the lower
+/// is economy and the higher normal. Of four or more, the lowest is economy, the maker's default
+/// normal and the highest luxury, and any other is OTHER, as is a choice that is no fixed level
+/// (an adaptive mode that picks its own temperatures, say). A mode the maker does not offer has
+/// no start or stop sent.
+class HotWaterComfortMode extends $pb.ProtobufEnum {
+  /// Never sent; an unreported mode is an absent field.
+  static const HotWaterComfortMode HOT_WATER_COMFORT_MODE_UNSPECIFIED =
+      HotWaterComfortMode._(
+          0, _omitEnumNames ? '' : 'HOT_WATER_COMFORT_MODE_UNSPECIFIED');
+
+  /// The least hot water kept ready, charged to the lowest temperatures: the most efficient.
+  static const HotWaterComfortMode HOT_WATER_COMFORT_MODE_ECONOMY =
+      HotWaterComfortMode._(
+          1, _omitEnumNames ? '' : 'HOT_WATER_COMFORT_MODE_ECONOMY');
+
+  /// The middle level.
+  static const HotWaterComfortMode HOT_WATER_COMFORT_MODE_NORMAL =
+      HotWaterComfortMode._(
+          2, _omitEnumNames ? '' : 'HOT_WATER_COMFORT_MODE_NORMAL');
+
+  /// The most hot water kept ready, charged to the highest temperatures.
+  static const HotWaterComfortMode HOT_WATER_COMFORT_MODE_LUXURY =
+      HotWaterComfortMode._(
+          3, _omitEnumNames ? '' : 'HOT_WATER_COMFORT_MODE_LUXURY');
+
+  /// A mode none of the above names; no start or stop above is in force for it.
+  static const HotWaterComfortMode HOT_WATER_COMFORT_MODE_OTHER =
+      HotWaterComfortMode._(
+          4, _omitEnumNames ? '' : 'HOT_WATER_COMFORT_MODE_OTHER');
+
+  static const $core.List<HotWaterComfortMode> values = <HotWaterComfortMode>[
+    HOT_WATER_COMFORT_MODE_UNSPECIFIED,
+    HOT_WATER_COMFORT_MODE_ECONOMY,
+    HOT_WATER_COMFORT_MODE_NORMAL,
+    HOT_WATER_COMFORT_MODE_LUXURY,
+    HOT_WATER_COMFORT_MODE_OTHER,
+  ];
+
+  static final $core.List<HotWaterComfortMode?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
+  static HotWaterComfortMode? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const HotWaterComfortMode._(super.value, super.name);
+}
+
 /// The value set of HeatSourceReadings.compressor_state, as the named constants for its
 /// numbers. Starting and stopping are kept apart from running and stopped: while a compressor
 /// starts, the heat it makes has not yet reached the supply, and readings then are not yet what
