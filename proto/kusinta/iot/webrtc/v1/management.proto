@@ -1885,6 +1885,29 @@ message DeclineHeatCurve {
   bool withdraw = 3;
 }
 
+// Keeps the heat source as it is against its hot-water add-on finding, or withdraws that
+// (heating.v1 HEAT CURVE, HOT-WATER ADD-ON, KEPT), answered with
+// heating.v1.HeatCurveViews: the plant's view, as GetHeatCurveView by plant_id gives it. Only a
+// home's plant's household admins (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN), and a plant
+// outside homes' owner organisation: the property owner and the gateway's administrators who reach
+// its space. Anyone else, an installer under a grant included, and a plant that does not exist,
+// are refused as NOT_ENTITLED with the same metadata. An empty plant_id or finding_id is refused
+// as INVALID_REQUEST with metadata {"reason": "plant_id"} or {"reason": "finding_id"}. A
+// finding_id that is not the plant's finding as it stands is refused as FAILED_PRECONDITION with
+// metadata {"reason": "finding_changed"}, save a withdraw, which changes nothing and is answered
+// as it stands. Keeping a kept finding again keeps it from then, as a new household's keep;
+// withdrawing where none is kept changes nothing.
+message KeepHotWaterAddOnFinding {
+  string plant_id = 1;
+
+  // The finding, as the view gave it (heating.v1.HeatCurveHotWaterAddOn.finding_id).
+  string finding_id = 2;
+
+  // false keeps the heat source as it is; true withdraws that, so that the finding is told
+  // again.
+  bool withdraw = 3;
+}
+
 // Sets a plant's automatic savings on or off (heating.v1 HEAT CURVE, AUTOMATIC SAVINGS),
 // answered with heating.v1.HeatCurveViews as ApplyHeatCurve is. Entitled and refused as
 // ApplyHeatCurve is; automatic_savings UNSPECIFIED is refused as INVALID_REQUEST with metadata
@@ -2411,5 +2434,8 @@ message ManagementRequest {
     // An open plan's advice put aside or handed to a technician; see commissioning.v1 OPEN PLAN.
     DeferOpenPlanAdvice defer_open_plan_advice = 102;
     HandOpenPlanAdvice hand_open_plan_advice = 103;
+    // Keeping a heat source's hot-water settings as they are against its add-on finding; see
+    // heating.v1 HEAT CURVE, HOT-WATER ADD-ON.
+    KeepHotWaterAddOnFinding keep_hot_water_add_on_finding = 104;
   }
 }

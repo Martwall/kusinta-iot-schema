@@ -236,7 +236,8 @@ message ManagementResult {
     // get_energy_price_adder, set_energy_price_adder
     kusinta.iot.heating.v1.EnergyPriceAdder energy_price_adder = 35;
     // get_heat_curve_view, apply_heat_curve, decline_heat_curve,
-    // set_heat_curve_automatic_savings, hand_heat_curve_suggestion
+    // set_heat_curve_automatic_savings, hand_heat_curve_suggestion,
+    // set_heat_curve_update_mode, keep_hot_water_add_on_finding
     kusinta.iot.heating.v1.HeatCurveViews heat_curve_views = 36;
     ProvisionedDevices provisioned_devices = 37; // list_provisioned_devices
     // get_building_room_limits, set_building_room_limits

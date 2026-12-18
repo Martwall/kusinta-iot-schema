@@ -11,7 +11,7 @@ import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Role } from "../../access/v1/roles_pb.js";
 import type { ClimateExplanationKind } from "../../climate/v1/climate_pb.js";
 import type { ExchangeRate } from "../../planning/v1/planning_pb.js";
-import type { HeatSourceReadings } from "../../device/v1/device_pb.js";
+import type { HeatSourceReadings, HotWaterComfortMode } from "../../device/v1/device_pb.js";
 
 /**
  * Describes the file kusinta/iot/heating/v1/heating.proto.
@@ -2177,6 +2177,14 @@ export declare type HeatCurveView = Message<"kusinta.iot.heating.v1.HeatCurveVie
    * @generated from field: kusinta.iot.heating.v1.HeatCurveOutdoorReading outdoor_reading = 23;
    */
   outdoorReading?: HeatCurveOutdoorReading | undefined;
+
+  /**
+   * The add-on heat in the hot-water charges (HOT-WATER ADD-ON). Unset where it is not judged,
+   * and where figures are withheld.
+   *
+   * @generated from field: kusinta.iot.heating.v1.HeatCurveHotWaterAddOn hot_water_add_on = 24;
+   */
+  hotWaterAddOn?: HeatCurveHotWaterAddOn | undefined;
 };
 
 /**
@@ -2414,6 +2422,124 @@ export declare type HeatCurveOutdoorReading = Message<"kusinta.iot.heating.v1.He
  * Use `create(HeatCurveOutdoorReadingSchema)` to create a new message.
  */
 export declare const HeatCurveOutdoorReadingSchema: GenMessage<HeatCurveOutdoorReading>;
+
+/**
+ * The add-on heat in a heat source's hot-water charges (HOT-WATER ADD-ON).
+ *
+ * @generated from message kusinta.iot.heating.v1.HeatCurveHotWaterAddOn
+ */
+export declare type HeatCurveHotWaterAddOn = Message<"kusinta.iot.heating.v1.HeatCurveHotWaterAddOn"> & {
+  /**
+   * The comfort mode in force, as the heat source states it.
+   *
+   * @generated from field: kusinta.iot.device.v1.HotWaterComfortMode mode = 1;
+   */
+  mode: HotWaterComfortMode;
+
+  /**
+   * That mode's charge stop, as the heat source states it.
+   *
+   * @generated from field: sint32 stop_centidegrees = 2;
+   */
+  stopCentidegrees: number;
+
+  /**
+   * The hot-water charges counted since counted_from.
+   *
+   * @generated from field: uint32 charges = 3;
+   */
+  charges: number;
+
+  /**
+   * Of those, the charges the add-on drew in.
+   *
+   * @generated from field: uint32 charges_with_add_on = 4;
+   */
+  chargesWithAddOn: number;
+
+  /**
+   * Of those, the charges the add-on drew in from their first quarter hour.
+   *
+   * @generated from field: uint32 charges_add_on_from_start = 5;
+   */
+  chargesAddOnFromStart: number;
+
+  /**
+   * Of the charges counted, those the add-on drew in none of whose charging sensor came within the
+   * gateway's margin of the stop: the compressor reached the stop by itself (HOT-WATER ADD-ON).
+   *
+   * @generated from field: uint32 charges_stop_reached_alone = 6;
+   */
+  chargesStopReachedAlone: number;
+
+  /**
+   * Where the compressor levelled off by itself before the add-on joined (HOT-WATER ADD-ON), or,
+   * where compressor_reached_still_rising, what it had reached by then. Unset where neither is
+   * known.
+   *
+   * @generated from field: optional sint32 compressor_reached_centidegrees = 7;
+   */
+  compressorReachedCentidegrees?: number | undefined;
+
+  /**
+   * Whether compressor_reached_centidegrees was taken while the charging sensor was still rising:
+   * the compressor reached at least that, and may have gone on. Never a plateau.
+   *
+   * @generated from field: bool compressor_reached_still_rising = 8;
+   */
+  compressorReachedStillRising: boolean;
+
+  /**
+   * What the charges say (HOT-WATER ADD-ON). UNSPECIFIED: no finding.
+   *
+   * @generated from field: kusinta.iot.heating.v1.HeatCurveHotWaterAddOnFinding finding = 9;
+   */
+  finding: HeatCurveHotWaterAddOnFinding;
+
+  /**
+   * With STOP_ABOVE_COMPRESSOR, the stated mode other than the one in force, never OTHER, whose
+   * stop is the highest at or below compressor_reached_centidegrees: judged by its stop, never by
+   * its name. Unspecified otherwise.
+   *
+   * @generated from field: kusinta.iot.device.v1.HotWaterComfortMode lower_mode = 10;
+   */
+  lowerMode: HotWaterComfortMode;
+
+  /**
+   * lower_mode's charge stop. Unset where lower_mode is unspecified.
+   *
+   * @generated from field: optional sint32 lower_mode_stop_centidegrees = 11;
+   */
+  lowerModeStopCentidegrees?: number | undefined;
+
+  /**
+   * From when the charges are counted (HOT-WATER ADD-ON).
+   *
+   * @generated from field: google.protobuf.Timestamp counted_from = 12;
+   */
+  countedFrom?: Timestamp | undefined;
+
+  /**
+   * With a finding, the finding, for as long as it stands (KEPT). Empty otherwise. Opaque.
+   *
+   * @generated from field: string finding_id = 13;
+   */
+  findingId: string;
+
+  /**
+   * Set while the heat source is kept as it is against the finding (KEPT). Given to those who may
+   * keep it alone; false for anyone else.
+   *
+   * @generated from field: bool kept = 14;
+   */
+  kept: boolean;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.HeatCurveHotWaterAddOn.
+ * Use `create(HeatCurveHotWaterAddOnSchema)` to create a new message.
+ */
+export declare const HeatCurveHotWaterAddOnSchema: GenMessage<HeatCurveHotWaterAddOn>;
 
 /**
  * A plant's heating season as it stands (HEATING SEASON).
@@ -4007,6 +4133,43 @@ export enum HeatingSeasonBasis {
  * Describes the enum kusinta.iot.heating.v1.HeatingSeasonBasis.
  */
 export declare const HeatingSeasonBasisSchema: GenEnum<HeatingSeasonBasis>;
+
+/**
+ * What a heat source's hot-water charges say of its add-on heat (HOT-WATER ADD-ON). A closed
+ * list that grows only by a release of this schema.
+ *
+ * @generated from enum kusinta.iot.heating.v1.HeatCurveHotWaterAddOnFinding
+ */
+export enum HeatCurveHotWaterAddOnFinding {
+  /**
+   * No finding: the add-on runs in too few of the charges, or nothing explains it. Also a finding
+   * this client's schema does not know: a client then says nothing of it unless asked.
+   *
+   * @generated from enum value: HEAT_CURVE_HOT_WATER_ADD_ON_FINDING_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * The add-on ran from the start of most charges: the heat source's own settings for its add-on
+   * in hot-water charging decide that, not the mode's stop.
+   *
+   * @generated from enum value: HEAT_CURVE_HOT_WATER_ADD_ON_FINDING_JOINS_AT_START = 1;
+   */
+  JOINS_AT_START = 1,
+
+  /**
+   * The mode in force stops above where the compressor levelled off by itself: the add-on joined
+   * the charges.
+   *
+   * @generated from enum value: HEAT_CURVE_HOT_WATER_ADD_ON_FINDING_STOP_ABOVE_COMPRESSOR = 2;
+   */
+  STOP_ABOVE_COMPRESSOR = 2,
+}
+
+/**
+ * Describes the enum kusinta.iot.heating.v1.HeatCurveHotWaterAddOnFinding.
+ */
+export declare const HeatCurveHotWaterAddOnFindingSchema: GenEnum<HeatCurveHotWaterAddOnFinding>;
 
 /**
  * A plant's automatic savings setting (AUTOMATIC SAVINGS). A closed list that grows only by a

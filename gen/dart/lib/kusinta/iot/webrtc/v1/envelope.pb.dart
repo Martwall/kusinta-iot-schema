@@ -1487,7 +1487,8 @@ class ManagementResult extends $pb.GeneratedMessage {
   $8.EnergyPriceAdder ensureEnergyPriceAdder() => $_ensure(34);
 
   /// get_heat_curve_view, apply_heat_curve, decline_heat_curve,
-  /// set_heat_curve_automatic_savings, hand_heat_curve_suggestion
+  /// set_heat_curve_automatic_savings, hand_heat_curve_suggestion,
+  /// set_heat_curve_update_mode, keep_hot_water_add_on_finding
   @$pb.TagNumber(36)
   $8.HeatCurveViews get heatCurveViews => $_getN(35);
   @$pb.TagNumber(36)

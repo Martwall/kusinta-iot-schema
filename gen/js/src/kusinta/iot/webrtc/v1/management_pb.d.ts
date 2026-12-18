@@ -3135,6 +3135,50 @@ export declare type DeclineHeatCurve = Message<"kusinta.iot.webrtc.v1.DeclineHea
 export declare const DeclineHeatCurveSchema: GenMessage<DeclineHeatCurve>;
 
 /**
+ * Keeps the heat source as it is against its hot-water add-on finding, or withdraws that
+ * (heating.v1 HEAT CURVE, HOT-WATER ADD-ON, KEPT), answered with
+ * heating.v1.HeatCurveViews: the plant's view, as GetHeatCurveView by plant_id gives it. Only a
+ * home's plant's household admins (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN), and a plant
+ * outside homes' owner organisation: the property owner and the gateway's administrators who reach
+ * its space. Anyone else, an installer under a grant included, and a plant that does not exist,
+ * are refused as NOT_ENTITLED with the same metadata. An empty plant_id or finding_id is refused
+ * as INVALID_REQUEST with metadata {"reason": "plant_id"} or {"reason": "finding_id"}. A
+ * finding_id that is not the plant's finding as it stands is refused as FAILED_PRECONDITION with
+ * metadata {"reason": "finding_changed"}, save a withdraw, which changes nothing and is answered
+ * as it stands. Keeping a kept finding again keeps it from then, as a new household's keep;
+ * withdrawing where none is kept changes nothing.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.KeepHotWaterAddOnFinding
+ */
+export declare type KeepHotWaterAddOnFinding = Message<"kusinta.iot.webrtc.v1.KeepHotWaterAddOnFinding"> & {
+  /**
+   * @generated from field: string plant_id = 1;
+   */
+  plantId: string;
+
+  /**
+   * The finding, as the view gave it (heating.v1.HeatCurveHotWaterAddOn.finding_id).
+   *
+   * @generated from field: string finding_id = 2;
+   */
+  findingId: string;
+
+  /**
+   * false keeps the heat source as it is; true withdraws that, so that the finding is told
+   * again.
+   *
+   * @generated from field: bool withdraw = 3;
+   */
+  withdraw: boolean;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.KeepHotWaterAddOnFinding.
+ * Use `create(KeepHotWaterAddOnFindingSchema)` to create a new message.
+ */
+export declare const KeepHotWaterAddOnFindingSchema: GenMessage<KeepHotWaterAddOnFinding>;
+
+/**
  * Sets a plant's automatic savings on or off (heating.v1 HEAT CURVE, AUTOMATIC SAVINGS),
  * answered with heating.v1.HeatCurveViews as ApplyHeatCurve is. Entitled and refused as
  * ApplyHeatCurve is; automatic_savings UNSPECIFIED is refused as INVALID_REQUEST with metadata
@@ -4618,6 +4662,15 @@ export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.Managemen
      */
     value: HandOpenPlanAdvice;
     case: "handOpenPlanAdvice";
+  } | {
+    /**
+     * Keeping a heat source's hot-water settings as they are against its add-on finding; see
+     * heating.v1 HEAT CURVE, HOT-WATER ADD-ON.
+     *
+     * @generated from field: kusinta.iot.webrtc.v1.KeepHotWaterAddOnFinding keep_hot_water_add_on_finding = 104;
+     */
+    value: KeepHotWaterAddOnFinding;
+    case: "keepHotWaterAddOnFinding";
   } | { case: undefined; value?: undefined };
 };
 
