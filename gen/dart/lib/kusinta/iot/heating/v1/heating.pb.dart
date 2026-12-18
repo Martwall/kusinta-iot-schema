@@ -5528,8 +5528,9 @@ class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
   void clearChargesWithAddOn() => $_clearField(4);
 
   /// The median of the compressor's level in the charges the add-on drew in: the charging
-  /// sensor's quarter-hour mean before the add-on joined. Unset where in none of them the
-  /// compressor ran a quarter hour before the add-on drew.
+  /// sensor's quarter-hour mean in the charge's last quarter hour before the add-on drew. Unset
+  /// where no such charge has one, as where the add-on drew from each charge's first quarter
+  /// hour.
   @$pb.TagNumber(5)
   $core.int get compressorReachedCentidegrees => $_getIZ(4);
   @$pb.TagNumber(5)
@@ -5550,8 +5551,9 @@ class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
   @$pb.TagNumber(6)
   void clearFinishesCharges() => $_clearField(6);
 
-  /// With finishes_charges, the heat source's lower mode with the highest stop at or below
-  /// compressor_reached_centidegrees, where it states one. Unspecified otherwise.
+  /// With finishes_charges, the stated mode other than the one in force, never OTHER, whose stop
+  /// is the highest at or below compressor_reached_centidegrees: judged by its stop, never by its
+  /// name. Unspecified otherwise, and where compressor_reached_centidegrees is unset.
   @$pb.TagNumber(7)
   $5.HotWaterComfortMode get lowerMode => $_getN(6);
   @$pb.TagNumber(7)
@@ -5571,8 +5573,7 @@ class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
   @$pb.TagNumber(8)
   void clearLowerModeStopCentidegrees() => $_clearField(8);
 
-  /// From when the charges are counted: the later of the window's start and the last change of
-  /// the mode in force or of its stop.
+  /// From when the charges are counted (HOT-WATER ADD-ON).
   @$pb.TagNumber(9)
   $3.Timestamp get countedFrom => $_getN(8);
   @$pb.TagNumber(9)
@@ -5584,8 +5585,8 @@ class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
   @$pb.TagNumber(9)
   $3.Timestamp ensureCountedFrom() => $_ensure(8);
 
-  /// With finishes_charges, the finding, for as long as the mode in force and its levels stay as
-  /// they are and it stays judged so (KEPT). Empty otherwise. Opaque.
+  /// With finishes_charges, the finding, for as long as it stands (KEPT). Empty otherwise.
+  /// Opaque.
   @$pb.TagNumber(10)
   $core.String get findingId => $_getSZ(9);
   @$pb.TagNumber(10)

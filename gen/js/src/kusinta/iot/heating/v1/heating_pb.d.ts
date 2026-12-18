@@ -2459,8 +2459,9 @@ export declare type HeatCurveHotWaterAddOn = Message<"kusinta.iot.heating.v1.Hea
 
   /**
    * The median of the compressor's level in the charges the add-on drew in: the charging
-   * sensor's quarter-hour mean before the add-on joined. Unset where in none of them the
-   * compressor ran a quarter hour before the add-on drew.
+   * sensor's quarter-hour mean in the charge's last quarter hour before the add-on drew. Unset
+   * where no such charge has one, as where the add-on drew from each charge's first quarter
+   * hour.
    *
    * @generated from field: optional sint32 compressor_reached_centidegrees = 5;
    */
@@ -2474,8 +2475,9 @@ export declare type HeatCurveHotWaterAddOn = Message<"kusinta.iot.heating.v1.Hea
   finishesCharges: boolean;
 
   /**
-   * With finishes_charges, the heat source's lower mode with the highest stop at or below
-   * compressor_reached_centidegrees, where it states one. Unspecified otherwise.
+   * With finishes_charges, the stated mode other than the one in force, never OTHER, whose stop
+   * is the highest at or below compressor_reached_centidegrees: judged by its stop, never by its
+   * name. Unspecified otherwise, and where compressor_reached_centidegrees is unset.
    *
    * @generated from field: kusinta.iot.device.v1.HotWaterComfortMode lower_mode = 7;
    */
@@ -2489,16 +2491,15 @@ export declare type HeatCurveHotWaterAddOn = Message<"kusinta.iot.heating.v1.Hea
   lowerModeStopCentidegrees?: number | undefined;
 
   /**
-   * From when the charges are counted: the later of the window's start and the last change of
-   * the mode in force or of its stop.
+   * From when the charges are counted (HOT-WATER ADD-ON).
    *
    * @generated from field: google.protobuf.Timestamp counted_from = 9;
    */
   countedFrom?: Timestamp | undefined;
 
   /**
-   * With finishes_charges, the finding, for as long as the mode in force and its levels stay as
-   * they are and it stays judged so (KEPT). Empty otherwise. Opaque.
+   * With finishes_charges, the finding, for as long as it stands (KEPT). Empty otherwise.
+   * Opaque.
    *
    * @generated from field: string finding_id = 10;
    */

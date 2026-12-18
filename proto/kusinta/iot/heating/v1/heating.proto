@@ -1906,27 +1906,32 @@ message HeatCurveViews {
 // quarter hours: each hot-water charge the gateway marks (a run of quarter hours in which the heat
 // source reported hot water, or the gateway detected a charge of its tank, as WHAT IT SHOWS), the
 // add-on's draw (add_on_heat_watts) and the charging sensor's quarter-hour mean
-// (hot_water_charging_centidegrees). Charges are counted from the later of the window's start and
-// the last change of the mode in force or of its stop (counted_from). Left out: a charge inside
-// the heat source's own periodic increase, where it states when that runs, and a charge whose
+// (hot_water_charging_centidegrees). Charges are counted from the latest of the window's start,
+// the last change of the mode in force or of its start or stop, and, for a home's plant, its
+// household's start, its last Clear history and its wipe (counted_from). Left out: a charge inside
+// the heat source's own periodic increase, where its schedule is known (reported or answered,
+// commissioning.v1 PERIODIC INCREASE), and a charge whose
 // charging sensor rose above the mode's stop by more than the gateway's margin (such as 2 °C), as
 // a periodic increase or a temporary raise does. In each charge the add-on drew in, the
 // compressor's level is the charging sensor's mean in the charge's last quarter hour before the
-// add-on drew, where it has one; compressor_reached_centidegrees is their median. The add-on is
-// judged to finish the charges (finishes_charges) where at least the gateway's number of charges
-// are counted (such as seven), the add-on drew in at least its share of them (such as half), and
-// the compressor's level lies at least its margin (such as 1 °C) below the stop. Quarter-hour
+// add-on drew, where it has one; compressor_reached_centidegrees is their median, unset where no
+// charge has one. The add-on is judged to finish the charges (finishes_charges) where at least the
+// gateway's number of charges are counted (such as seven), the add-on drew in at least its share
+// of them (such as half), and compressor_reached_centidegrees is set and lies at least its margin
+// (such as 1 °C) below the stop; false otherwise. Quarter-hour
 // means lie below the instant levels the heat source acts on, so these margins are the gateway's
 // and never the maker's settings. Not given, and nothing said, where the heat source states no
 // comfort mode, or OTHER, or no stop for it, does not report its add-on's draw, has no charge the
 // gateway can mark, or where fewer than the gateway's number of charges are counted.
 //
 // It is advice, never a condition, as OUTDOOR READING is: nothing waits on it and the gateway
-// never sets a mode. A client says which mode is in force and where it stops, what the
-// compressor reached and that the add-on did the rest, and, where the heat source has a lower
-// mode that stops at or below what the compressor reached (lower_mode), that mode and its stop.
-// Which mode to run is the household's choice, made at the heat source. Given with the figures
-// (WHO SEES IT): left out where they are withheld. Household hot-water data, as the readings it
+// never sets a mode. With finishes_charges, a client says which mode is in force and where it
+// stops, what the compressor reached and that the add-on did the rest, and, where the heat source
+// has another mode that stops at or below what the compressor reached (lower_mode), that mode and
+// its stop. Without it, a client says nothing of it unless asked. Which mode to run is the
+// household's choice, made at the heat source. Given with the figures (WHO SEES IT): left out
+// where they are withheld. A client of anyone who may not keep the mode (KEPT) shows it where it
+// is asked for alone, never as a notice. Household hot-water data, as the readings it
 // is made from. A home's plant counts no quarter hour from before its household's start, its last
 // Clear history or its wipe, as its bands do.
 //
@@ -1934,10 +1939,13 @@ message HeatCurveViews {
 // in a home its household admins, and for a plant outside homes its owner organisation, may keep
 // the mode in force: the finding is then given with kept set, and a client shows it where it is
 // asked for, never calling for attention elsewhere. It stays kept for its finding_id, and is
-// brought back by withdrawing that. A new finding_id is not kept: the mode in force or its levels
-// changed, or the finding was no longer judged so and is again. kept is given to those who may
-// keep it alone; false for anyone else. Keeping is the household's: a household handover, a new
-// household's residency and the home's wipe end it, as they clear a decline (SUGGESTION).
+// brought back by withdrawing that. A finding_id stands while the mode in force and its start and
+// stop stay as they are and the add-on is not judged otherwise: one given without
+// finishes_charges ends it, while one not given at all (too few charges counted, as after a
+// change) does not. A new finding_id is not kept. kept is given to those who may keep it alone;
+// false for anyone else. For a plant in a home, keeping is the household's: the home's wipe and a
+// new household's residency in it end it, as they clear a decline (SUGGESTION). For a plant
+// outside homes it ends when withdrawn or with its finding_id.
 
 // A plant's update mode (UPDATES). A closed list that grows only by a release of this schema.
 enum HeatCurveUpdateMode {
@@ -2002,26 +2010,27 @@ message HeatCurveHotWaterAddOn {
   uint32 charges_with_add_on = 4;
 
   // The median of the compressor's level in the charges the add-on drew in: the charging
-  // sensor's quarter-hour mean before the add-on joined. Unset where in none of them the
-  // compressor ran a quarter hour before the add-on drew.
+  // sensor's quarter-hour mean in the charge's last quarter hour before the add-on drew. Unset
+  // where no such charge has one, as where the add-on drew from each charge's first quarter
+  // hour.
   optional sint32 compressor_reached_centidegrees = 5;
 
   // Whether the add-on is judged to finish the charges.
   bool finishes_charges = 6;
 
-  // With finishes_charges, the heat source's lower mode with the highest stop at or below
-  // compressor_reached_centidegrees, where it states one. Unspecified otherwise.
+  // With finishes_charges, the stated mode other than the one in force, never OTHER, whose stop
+  // is the highest at or below compressor_reached_centidegrees: judged by its stop, never by its
+  // name. Unspecified otherwise, and where compressor_reached_centidegrees is unset.
   kusinta.iot.device.v1.HotWaterComfortMode lower_mode = 7;
 
   // lower_mode's charge stop. Unset where lower_mode is unspecified.
   optional sint32 lower_mode_stop_centidegrees = 8;
 
-  // From when the charges are counted: the later of the window's start and the last change of
-  // the mode in force or of its stop.
+  // From when the charges are counted (HOT-WATER ADD-ON).
   google.protobuf.Timestamp counted_from = 9;
 
-  // With finishes_charges, the finding, for as long as the mode in force and its levels stay as
-  // they are and it stays judged so (KEPT). Empty otherwise. Opaque.
+  // With finishes_charges, the finding, for as long as it stands (KEPT). Empty otherwise.
+  // Opaque.
   string finding_id = 10;
 
   // Set while the mode is kept (KEPT). Given to those who may keep it alone; false for anyone
