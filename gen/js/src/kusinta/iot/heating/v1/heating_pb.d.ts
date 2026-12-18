@@ -11,7 +11,7 @@ import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Role } from "../../access/v1/roles_pb.js";
 import type { ClimateExplanationKind } from "../../climate/v1/climate_pb.js";
 import type { ExchangeRate } from "../../planning/v1/planning_pb.js";
-import type { HeatSourceReadings } from "../../device/v1/device_pb.js";
+import type { HeatSourceReadings, HotWaterComfortMode } from "../../device/v1/device_pb.js";
 
 /**
  * Describes the file kusinta/iot/heating/v1/heating.proto.
@@ -2177,6 +2177,14 @@ export declare type HeatCurveView = Message<"kusinta.iot.heating.v1.HeatCurveVie
    * @generated from field: kusinta.iot.heating.v1.HeatCurveOutdoorReading outdoor_reading = 23;
    */
   outdoorReading?: HeatCurveOutdoorReading | undefined;
+
+  /**
+   * The add-on heat finishing the hot-water charges (HOT-WATER ADD-ON). Unset where it is not
+   * judged, and where figures are withheld.
+   *
+   * @generated from field: kusinta.iot.heating.v1.HeatCurveHotWaterAddOn hot_water_add_on = 24;
+   */
+  hotWaterAddOn?: HeatCurveHotWaterAddOn | undefined;
 };
 
 /**
@@ -2414,6 +2422,102 @@ export declare type HeatCurveOutdoorReading = Message<"kusinta.iot.heating.v1.He
  * Use `create(HeatCurveOutdoorReadingSchema)` to create a new message.
  */
 export declare const HeatCurveOutdoorReadingSchema: GenMessage<HeatCurveOutdoorReading>;
+
+/**
+ * The add-on heat finishing a heat source's hot-water charges (HOT-WATER ADD-ON).
+ *
+ * @generated from message kusinta.iot.heating.v1.HeatCurveHotWaterAddOn
+ */
+export declare type HeatCurveHotWaterAddOn = Message<"kusinta.iot.heating.v1.HeatCurveHotWaterAddOn"> & {
+  /**
+   * The comfort mode in force, as the heat source states it.
+   *
+   * @generated from field: kusinta.iot.device.v1.HotWaterComfortMode mode = 1;
+   */
+  mode: HotWaterComfortMode;
+
+  /**
+   * That mode's charge stop, as the heat source states it.
+   *
+   * @generated from field: sint32 stop_centidegrees = 2;
+   */
+  stopCentidegrees: number;
+
+  /**
+   * The hot-water charges counted since counted_from.
+   *
+   * @generated from field: uint32 charges = 3;
+   */
+  charges: number;
+
+  /**
+   * Of those, the charges the add-on drew in.
+   *
+   * @generated from field: uint32 charges_with_add_on = 4;
+   */
+  chargesWithAddOn: number;
+
+  /**
+   * The median of the compressor's level in the charges the add-on drew in: the charging
+   * sensor's quarter-hour mean before the add-on joined. Unset where in none of them the
+   * compressor ran a quarter hour before the add-on drew.
+   *
+   * @generated from field: optional sint32 compressor_reached_centidegrees = 5;
+   */
+  compressorReachedCentidegrees?: number | undefined;
+
+  /**
+   * Whether the add-on is judged to finish the charges.
+   *
+   * @generated from field: bool finishes_charges = 6;
+   */
+  finishesCharges: boolean;
+
+  /**
+   * With finishes_charges, the heat source's lower mode with the highest stop at or below
+   * compressor_reached_centidegrees, where it states one. Unspecified otherwise.
+   *
+   * @generated from field: kusinta.iot.device.v1.HotWaterComfortMode lower_mode = 7;
+   */
+  lowerMode: HotWaterComfortMode;
+
+  /**
+   * lower_mode's charge stop. Unset where lower_mode is unspecified.
+   *
+   * @generated from field: optional sint32 lower_mode_stop_centidegrees = 8;
+   */
+  lowerModeStopCentidegrees?: number | undefined;
+
+  /**
+   * From when the charges are counted: the later of the window's start and the last change of
+   * the mode in force or of its stop.
+   *
+   * @generated from field: google.protobuf.Timestamp counted_from = 9;
+   */
+  countedFrom?: Timestamp | undefined;
+
+  /**
+   * With finishes_charges, the finding, for as long as the mode in force and its levels stay as
+   * they are and it stays judged so (KEPT). Empty otherwise. Opaque.
+   *
+   * @generated from field: string finding_id = 10;
+   */
+  findingId: string;
+
+  /**
+   * Set while the mode is kept (KEPT). Given to those who may keep it alone; false for anyone
+   * else.
+   *
+   * @generated from field: bool kept = 11;
+   */
+  kept: boolean;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.HeatCurveHotWaterAddOn.
+ * Use `create(HeatCurveHotWaterAddOnSchema)` to create a new message.
+ */
+export declare const HeatCurveHotWaterAddOnSchema: GenMessage<HeatCurveHotWaterAddOn>;
 
 /**
  * A plant's heating season as it stands (HEATING SEASON).

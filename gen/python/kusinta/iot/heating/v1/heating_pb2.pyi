@@ -776,7 +776,7 @@ class HeatCurveAddOnSide(_message.Message):
     def __init__(self, days: _Optional[int] = ..., add_on_running_permille: _Optional[int] = ..., add_on_wh_per_day: _Optional[int] = ...) -> None: ...
 
 class HeatCurveView(_message.Message):
-    __slots__ = ("plant_id", "plant_name", "window_from", "window_to", "bands", "threshold_permille", "opening_percentile", "curve_settings", "curve_settings_changed_at", "figures_withheld", "optimised", "suggestion", "last_applied", "automatic_savings", "room_target_suggestions", "history", "no_suggestion_reason", "compressor_wear", "preview", "update_mode", "season", "next_proposal_at", "outdoor_reading")
+    __slots__ = ("plant_id", "plant_name", "window_from", "window_to", "bands", "threshold_permille", "opening_percentile", "curve_settings", "curve_settings_changed_at", "figures_withheld", "optimised", "suggestion", "last_applied", "automatic_savings", "room_target_suggestions", "history", "no_suggestion_reason", "compressor_wear", "preview", "update_mode", "season", "next_proposal_at", "outdoor_reading", "hot_water_add_on")
     PLANT_ID_FIELD_NUMBER: _ClassVar[int]
     PLANT_NAME_FIELD_NUMBER: _ClassVar[int]
     WINDOW_FROM_FIELD_NUMBER: _ClassVar[int]
@@ -800,6 +800,7 @@ class HeatCurveView(_message.Message):
     SEASON_FIELD_NUMBER: _ClassVar[int]
     NEXT_PROPOSAL_AT_FIELD_NUMBER: _ClassVar[int]
     OUTDOOR_READING_FIELD_NUMBER: _ClassVar[int]
+    HOT_WATER_ADD_ON_FIELD_NUMBER: _ClassVar[int]
     plant_id: str
     plant_name: str
     window_from: _timestamp_pb2.Timestamp
@@ -823,7 +824,8 @@ class HeatCurveView(_message.Message):
     season: HeatingSeason
     next_proposal_at: _timestamp_pb2.Timestamp
     outdoor_reading: HeatCurveOutdoorReading
-    def __init__(self, plant_id: _Optional[str] = ..., plant_name: _Optional[str] = ..., window_from: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., window_to: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., bands: _Optional[_Iterable[_Union[HeatCurveBand, _Mapping]]] = ..., threshold_permille: _Optional[int] = ..., opening_percentile: _Optional[int] = ..., curve_settings: _Optional[_Union[_device_pb2.HeatSourceReadings, _Mapping]] = ..., curve_settings_changed_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., figures_withheld: _Optional[bool] = ..., optimised: _Optional[_Union[HeatCurveOptimised, _Mapping]] = ..., suggestion: _Optional[_Union[HeatCurveSuggestion, _Mapping]] = ..., last_applied: _Optional[_Union[HeatCurveApplied, _Mapping]] = ..., automatic_savings: _Optional[_Union[HeatCurveAutomaticSavings, str]] = ..., room_target_suggestions: _Optional[_Iterable[_Union[HeatCurveRoomTargetSuggestion, _Mapping]]] = ..., history: _Optional[_Iterable[_Union[HeatCurveHistoryEntry, _Mapping]]] = ..., no_suggestion_reason: _Optional[_Union[HeatCurveNoSuggestionReason, str]] = ..., compressor_wear: _Optional[_Union[CompressorWear, _Mapping]] = ..., preview: _Optional[_Union[HeatCurvePreview, _Mapping]] = ..., update_mode: _Optional[_Union[HeatCurveUpdateMode, str]] = ..., season: _Optional[_Union[HeatingSeason, _Mapping]] = ..., next_proposal_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., outdoor_reading: _Optional[_Union[HeatCurveOutdoorReading, _Mapping]] = ...) -> None: ...
+    hot_water_add_on: HeatCurveHotWaterAddOn
+    def __init__(self, plant_id: _Optional[str] = ..., plant_name: _Optional[str] = ..., window_from: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., window_to: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., bands: _Optional[_Iterable[_Union[HeatCurveBand, _Mapping]]] = ..., threshold_permille: _Optional[int] = ..., opening_percentile: _Optional[int] = ..., curve_settings: _Optional[_Union[_device_pb2.HeatSourceReadings, _Mapping]] = ..., curve_settings_changed_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., figures_withheld: _Optional[bool] = ..., optimised: _Optional[_Union[HeatCurveOptimised, _Mapping]] = ..., suggestion: _Optional[_Union[HeatCurveSuggestion, _Mapping]] = ..., last_applied: _Optional[_Union[HeatCurveApplied, _Mapping]] = ..., automatic_savings: _Optional[_Union[HeatCurveAutomaticSavings, str]] = ..., room_target_suggestions: _Optional[_Iterable[_Union[HeatCurveRoomTargetSuggestion, _Mapping]]] = ..., history: _Optional[_Iterable[_Union[HeatCurveHistoryEntry, _Mapping]]] = ..., no_suggestion_reason: _Optional[_Union[HeatCurveNoSuggestionReason, str]] = ..., compressor_wear: _Optional[_Union[CompressorWear, _Mapping]] = ..., preview: _Optional[_Union[HeatCurvePreview, _Mapping]] = ..., update_mode: _Optional[_Union[HeatCurveUpdateMode, str]] = ..., season: _Optional[_Union[HeatingSeason, _Mapping]] = ..., next_proposal_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., outdoor_reading: _Optional[_Union[HeatCurveOutdoorReading, _Mapping]] = ..., hot_water_add_on: _Optional[_Union[HeatCurveHotWaterAddOn, _Mapping]] = ...) -> None: ...
 
 class CompressorWear(_message.Message):
     __slots__ = ("days", "lifetime_run_length_minutes", "short_cycling")
@@ -886,6 +888,32 @@ class HeatCurveOutdoorReading(_message.Message):
     largest_lift_centidegrees: int
     quarters_left_out: int
     def __init__(self, lifted: _Optional[bool] = ..., lifted_dates: _Optional[_Iterable[str]] = ..., largest_lift_centidegrees: _Optional[int] = ..., quarters_left_out: _Optional[int] = ...) -> None: ...
+
+class HeatCurveHotWaterAddOn(_message.Message):
+    __slots__ = ("mode", "stop_centidegrees", "charges", "charges_with_add_on", "compressor_reached_centidegrees", "finishes_charges", "lower_mode", "lower_mode_stop_centidegrees", "counted_from", "finding_id", "kept")
+    MODE_FIELD_NUMBER: _ClassVar[int]
+    STOP_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
+    CHARGES_FIELD_NUMBER: _ClassVar[int]
+    CHARGES_WITH_ADD_ON_FIELD_NUMBER: _ClassVar[int]
+    COMPRESSOR_REACHED_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
+    FINISHES_CHARGES_FIELD_NUMBER: _ClassVar[int]
+    LOWER_MODE_FIELD_NUMBER: _ClassVar[int]
+    LOWER_MODE_STOP_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
+    COUNTED_FROM_FIELD_NUMBER: _ClassVar[int]
+    FINDING_ID_FIELD_NUMBER: _ClassVar[int]
+    KEPT_FIELD_NUMBER: _ClassVar[int]
+    mode: _device_pb2.HotWaterComfortMode
+    stop_centidegrees: int
+    charges: int
+    charges_with_add_on: int
+    compressor_reached_centidegrees: int
+    finishes_charges: bool
+    lower_mode: _device_pb2.HotWaterComfortMode
+    lower_mode_stop_centidegrees: int
+    counted_from: _timestamp_pb2.Timestamp
+    finding_id: str
+    kept: bool
+    def __init__(self, mode: _Optional[_Union[_device_pb2.HotWaterComfortMode, str]] = ..., stop_centidegrees: _Optional[int] = ..., charges: _Optional[int] = ..., charges_with_add_on: _Optional[int] = ..., compressor_reached_centidegrees: _Optional[int] = ..., finishes_charges: _Optional[bool] = ..., lower_mode: _Optional[_Union[_device_pb2.HotWaterComfortMode, str]] = ..., lower_mode_stop_centidegrees: _Optional[int] = ..., counted_from: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., finding_id: _Optional[str] = ..., kept: _Optional[bool] = ...) -> None: ...
 
 class HeatingSeason(_message.Message):
     __slots__ = ("in_season", "since", "basis")

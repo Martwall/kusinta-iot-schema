@@ -1566,6 +1566,10 @@ message HeatCurveView {
   // The heat source's outdoor reading set against the weather (OUTDOOR READING). Unset where it
   // is not judged, and where figures are withheld.
   HeatCurveOutdoorReading outdoor_reading = 23;
+
+  // The add-on heat finishing the hot-water charges (HOT-WATER ADD-ON). Unset where it is not
+  // judged, and where figures are withheld.
+  HeatCurveHotWaterAddOn hot_water_add_on = 24;
 }
 
 // How hard a heat source's compressor works (COMPRESSOR WEAR).
@@ -1895,6 +1899,46 @@ message HeatCurveViews {
 // plant counts no quarter hour from before its household's start, its last Clear history or its
 // wipe, as its bands do.
 
+// HOT-WATER ADD-ON (HeatCurveView.hot_water_add_on). Whether the heat source's electric add-on
+// heat finishes its hot-water charges because the comfort mode in force stops above what its
+// compressor reaches alone. Judged from the heat source's settings
+// (device.v1.HeatSourceReadings.hot_water_comfort_mode and that mode's stop) and the window's
+// quarter hours: each hot-water charge the gateway marks (a run of quarter hours in which the heat
+// source reported hot water, or the gateway detected a charge of its tank, as WHAT IT SHOWS), the
+// add-on's draw (add_on_heat_watts) and the charging sensor's quarter-hour mean
+// (hot_water_charging_centidegrees). Charges are counted from the later of the window's start and
+// the last change of the mode in force or of its stop (counted_from). Left out: a charge inside
+// the heat source's own periodic increase, where it states when that runs, and a charge whose
+// charging sensor rose above the mode's stop by more than the gateway's margin (such as 2 °C), as
+// a periodic increase or a temporary raise does. In each charge the add-on drew in, the
+// compressor's level is the charging sensor's mean in the charge's last quarter hour before the
+// add-on drew, where it has one; compressor_reached_centidegrees is their median. The add-on is
+// judged to finish the charges (finishes_charges) where at least the gateway's number of charges
+// are counted (such as seven), the add-on drew in at least its share of them (such as half), and
+// the compressor's level lies at least its margin (such as 1 °C) below the stop. Quarter-hour
+// means lie below the instant levels the heat source acts on, so these margins are the gateway's
+// and never the maker's settings. Not given, and nothing said, where the heat source states no
+// comfort mode, or OTHER, or no stop for it, does not report its add-on's draw, has no charge the
+// gateway can mark, or where fewer than the gateway's number of charges are counted.
+//
+// It is advice, never a condition, as OUTDOOR READING is: nothing waits on it and the gateway
+// never sets a mode. A client says which mode is in force and where it stops, what the
+// compressor reached and that the add-on did the rest, and, where the heat source has a lower
+// mode that stops at or below what the compressor reached (lower_mode), that mode and its stop.
+// Which mode to run is the household's choice, made at the heat source. Given with the figures
+// (WHO SEES IT): left out where they are withheld. Household hot-water data, as the readings it
+// is made from. A home's plant counts no quarter hour from before its household's start, its last
+// Clear history or its wipe, as its bands do.
+//
+// KEPT (webrtc.v1.KeepHotWaterMode). A household may run the higher mode on purpose. For a plant
+// in a home its household admins, and for a plant outside homes its owner organisation, may keep
+// the mode in force: the finding is then given with kept set, and a client shows it where it is
+// asked for, never calling for attention elsewhere. It stays kept for its finding_id, and is
+// brought back by withdrawing that. A new finding_id is not kept: the mode in force or its levels
+// changed, or the finding was no longer judged so and is again. kept is given to those who may
+// keep it alone; false for anyone else. Keeping is the household's: a household handover, a new
+// household's residency and the home's wipe end it, as they clear a decline (SUGGESTION).
+
 // A plant's update mode (UPDATES). A closed list that grows only by a release of this schema.
 enum HeatCurveUpdateMode {
   // Not given, as where figures are withheld; never a setting.
@@ -1941,6 +1985,48 @@ message HeatCurveOutdoorReading {
   // How many of the window's quarter hours (HeatCurveView.window_from, window_to) were left out
   // of the bands as lifted.
   uint32 quarters_left_out = 4;
+}
+
+// The add-on heat finishing a heat source's hot-water charges (HOT-WATER ADD-ON).
+message HeatCurveHotWaterAddOn {
+  // The comfort mode in force, as the heat source states it.
+  kusinta.iot.device.v1.HotWaterComfortMode mode = 1;
+
+  // That mode's charge stop, as the heat source states it.
+  sint32 stop_centidegrees = 2;
+
+  // The hot-water charges counted since counted_from.
+  uint32 charges = 3;
+
+  // Of those, the charges the add-on drew in.
+  uint32 charges_with_add_on = 4;
+
+  // The median of the compressor's level in the charges the add-on drew in: the charging
+  // sensor's quarter-hour mean before the add-on joined. Unset where in none of them the
+  // compressor ran a quarter hour before the add-on drew.
+  optional sint32 compressor_reached_centidegrees = 5;
+
+  // Whether the add-on is judged to finish the charges.
+  bool finishes_charges = 6;
+
+  // With finishes_charges, the heat source's lower mode with the highest stop at or below
+  // compressor_reached_centidegrees, where it states one. Unspecified otherwise.
+  kusinta.iot.device.v1.HotWaterComfortMode lower_mode = 7;
+
+  // lower_mode's charge stop. Unset where lower_mode is unspecified.
+  optional sint32 lower_mode_stop_centidegrees = 8;
+
+  // From when the charges are counted: the later of the window's start and the last change of
+  // the mode in force or of its stop.
+  google.protobuf.Timestamp counted_from = 9;
+
+  // With finishes_charges, the finding, for as long as the mode in force and its levels stay as
+  // they are and it stays judged so (KEPT). Empty otherwise. Opaque.
+  string finding_id = 10;
+
+  // Set while the mode is kept (KEPT). Given to those who may keep it alone; false for anyone
+  // else.
+  bool kept = 11;
 }
 
 // A plant's heating season as it stands (HEATING SEASON).

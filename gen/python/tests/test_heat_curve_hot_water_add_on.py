@@ -1,0 +1,122 @@
+"""Contract tests for the add-on heat finishing a heat source's hot-water charges.
+
+These assert the decisions the shape encodes:
+
+  * a view may carry no finding, as where nothing can be judged or figures are withheld
+  * the finding names the comfort mode in force and its stop, the charges counted and those the
+    add-on drew in, what the compressor reached, and from when it counted
+  * what the compressor reached, and a lower mode with its stop, may each be absent
+  * the finding carries no reading of a quarter hour, no charge's time and no person
+  * keeping the mode is one request, and so is bringing the finding back
+"""
+
+from kusinta.iot.device.v1 import device_pb2
+from kusinta.iot.heating.v1 import heating_pb2
+from kusinta.iot.webrtc.v1 import management_pb2
+
+
+def _round_trip(message):
+    decoded = type(message)()
+    decoded.ParseFromString(message.SerializeToString())
+    return decoded
+
+
+def test_a_view_without_a_hot_water_add_on_finding_has_none():
+    decoded = _round_trip(heating_pb2.HeatCurveView(plant_id="plant-1"))
+
+    assert not decoded.HasField("hot_water_add_on")
+
+
+def test_a_finding_names_the_mode_in_force_and_its_stop():
+    finding = heating_pb2.HeatCurveHotWaterAddOn(
+        mode=device_pb2.HOT_WATER_COMFORT_MODE_NORMAL, stop_centidegrees=5200
+    )
+
+    decoded = _round_trip(finding)
+
+    assert (decoded.mode, decoded.stop_centidegrees) == (
+        device_pb2.HOT_WATER_COMFORT_MODE_NORMAL,
+        5200,
+    )
+
+
+def test_a_finding_counts_the_charges_and_those_the_add_on_drew_in():
+    finding = heating_pb2.HeatCurveHotWaterAddOn(charges=12, charges_with_add_on=9)
+
+    decoded = _round_trip(finding)
+
+    assert (decoded.charges, decoded.charges_with_add_on) == (12, 9)
+
+
+def test_a_finding_without_a_compressor_level_has_none():
+    decoded = _round_trip(heating_pb2.HeatCurveHotWaterAddOn(charges=8))
+
+    assert not decoded.HasField("compressor_reached_centidegrees")
+
+
+def test_a_finding_gives_what_the_compressor_reached():
+    finding = heating_pb2.HeatCurveHotWaterAddOn(compressor_reached_centidegrees=4850)
+
+    assert _round_trip(finding).compressor_reached_centidegrees == 4850
+
+
+def test_a_finding_without_a_lower_mode_has_no_lower_stop():
+    decoded = _round_trip(heating_pb2.HeatCurveHotWaterAddOn(finishes_charges=True))
+
+    assert (decoded.lower_mode, decoded.HasField("lower_mode_stop_centidegrees")) == (
+        device_pb2.HOT_WATER_COMFORT_MODE_UNSPECIFIED,
+        False,
+    )
+
+
+def test_a_finding_names_a_lower_mode_and_its_stop():
+    finding = heating_pb2.HeatCurveHotWaterAddOn(
+        lower_mode=device_pb2.HOT_WATER_COMFORT_MODE_ECONOMY, lower_mode_stop_centidegrees=4800
+    )
+
+    decoded = _round_trip(finding)
+
+    assert (decoded.lower_mode, decoded.lower_mode_stop_centidegrees) == (
+        device_pb2.HOT_WATER_COMFORT_MODE_ECONOMY,
+        4800,
+    )
+
+
+def test_a_kept_finding_says_so_with_its_id():
+    finding = heating_pb2.HeatCurveHotWaterAddOn(finding_id="finding-1", kept=True)
+
+    decoded = _round_trip(finding)
+
+    assert (decoded.finding_id, decoded.kept) == ("finding-1", True)
+
+
+def test_a_finding_carries_no_quarter_hour_no_charge_time_and_no_person():
+    assert set(heating_pb2.HeatCurveHotWaterAddOn.DESCRIPTOR.fields_by_name) == {
+        "mode",
+        "stop_centidegrees",
+        "charges",
+        "charges_with_add_on",
+        "compressor_reached_centidegrees",
+        "finishes_charges",
+        "lower_mode",
+        "lower_mode_stop_centidegrees",
+        "counted_from",
+        "finding_id",
+        "kept",
+    }
+
+
+def test_the_mode_is_kept_and_the_finding_brought_back_by_one_request():
+    request = management_pb2.ManagementRequest(
+        keep_hot_water_mode=management_pb2.KeepHotWaterMode(
+            plant_id="plant-1", finding_id="finding-1", withdraw=True
+        )
+    )
+
+    decoded = _round_trip(request).keep_hot_water_mode
+
+    assert (decoded.plant_id, decoded.finding_id, decoded.withdraw) == (
+        "plant-1",
+        "finding-1",
+        True,
+    )

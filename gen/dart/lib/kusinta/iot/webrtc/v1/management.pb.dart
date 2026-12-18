@@ -7082,6 +7082,100 @@ class DeclineHeatCurve extends $pb.GeneratedMessage {
   void clearWithdraw() => $_clearField(3);
 }
 
+/// Keeps the hot-water mode in force where the add-on is judged to finish its charges, or
+/// withdraws that (heating.v1 HEAT CURVE, HOT-WATER ADD-ON, KEPT), answered with
+/// heating.v1.HeatCurveViews: the plant's view, as GetHeatCurveView by plant_id gives it. Only a
+/// home's plant's household admins (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN), and a plant
+/// outside homes' owner organisation: the property owner and the gateway's administrators who reach
+/// its space. Anyone else, an installer under a grant included, and a plant that does not exist,
+/// are refused as NOT_ENTITLED with the same metadata. An empty plant_id or finding_id is refused
+/// as INVALID_REQUEST with metadata {"reason": "plant_id"} or {"reason": "finding_id"}. A
+/// finding_id that is not the plant's finding as it stands is refused as FAILED_PRECONDITION with
+/// metadata {"reason": "finding_changed"}, save a withdraw, which changes nothing and is answered
+/// as it stands. Keeping a kept finding, and withdrawing where none is kept, change nothing.
+class KeepHotWaterMode extends $pb.GeneratedMessage {
+  factory KeepHotWaterMode({
+    $core.String? plantId,
+    $core.String? findingId,
+    $core.bool? withdraw,
+  }) {
+    final result = create();
+    if (plantId != null) result.plantId = plantId;
+    if (findingId != null) result.findingId = findingId;
+    if (withdraw != null) result.withdraw = withdraw;
+    return result;
+  }
+
+  KeepHotWaterMode._();
+
+  factory KeepHotWaterMode.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory KeepHotWaterMode.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'KeepHotWaterMode',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'plantId')
+    ..aOS(2, _omitFieldNames ? '' : 'findingId')
+    ..aOB(3, _omitFieldNames ? '' : 'withdraw')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  KeepHotWaterMode clone() => KeepHotWaterMode()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  KeepHotWaterMode copyWith(void Function(KeepHotWaterMode) updates) =>
+      super.copyWith((message) => updates(message as KeepHotWaterMode))
+          as KeepHotWaterMode;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static KeepHotWaterMode create() => KeepHotWaterMode._();
+  @$core.override
+  KeepHotWaterMode createEmptyInstance() => create();
+  static $pb.PbList<KeepHotWaterMode> createRepeated() =>
+      $pb.PbList<KeepHotWaterMode>();
+  @$core.pragma('dart2js:noInline')
+  static KeepHotWaterMode getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<KeepHotWaterMode>(create);
+  static KeepHotWaterMode? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get plantId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set plantId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPlantId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPlantId() => $_clearField(1);
+
+  /// The finding, as the view gave it (heating.v1.HeatCurveHotWaterAddOn.finding_id).
+  @$pb.TagNumber(2)
+  $core.String get findingId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set findingId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFindingId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFindingId() => $_clearField(2);
+
+  /// false keeps the mode; true withdraws that, so that the finding is told again.
+  @$pb.TagNumber(3)
+  $core.bool get withdraw => $_getBF(2);
+  @$pb.TagNumber(3)
+  set withdraw($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasWithdraw() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearWithdraw() => $_clearField(3);
+}
+
 /// Sets a plant's automatic savings on or off (heating.v1 HEAT CURVE, AUTOMATIC SAVINGS),
 /// answered with heating.v1.HeatCurveViews as ApplyHeatCurve is. Entitled and refused as
 /// ApplyHeatCurve is; automatic_savings UNSPECIFIED is refused as INVALID_REQUEST with metadata
@@ -9272,6 +9366,7 @@ enum ManagementRequest_Request {
   resetFloorBackupHold,
   deferOpenPlanAdvice,
   handOpenPlanAdvice,
+  keepHotWaterMode,
   notSet
 }
 
@@ -9381,6 +9476,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
     ResetFloorBackupHold? resetFloorBackupHold,
     DeferOpenPlanAdvice? deferOpenPlanAdvice,
     HandOpenPlanAdvice? handOpenPlanAdvice,
+    KeepHotWaterMode? keepHotWaterMode,
   }) {
     final result = create();
     if (createSpace != null) result.createSpace = createSpace;
@@ -9538,6 +9634,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
       result.deferOpenPlanAdvice = deferOpenPlanAdvice;
     if (handOpenPlanAdvice != null)
       result.handOpenPlanAdvice = handOpenPlanAdvice;
+    if (keepHotWaterMode != null) result.keepHotWaterMode = keepHotWaterMode;
     return result;
   }
 
@@ -9655,6 +9752,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
     101: ManagementRequest_Request.resetFloorBackupHold,
     102: ManagementRequest_Request.deferOpenPlanAdvice,
     103: ManagementRequest_Request.handOpenPlanAdvice,
+    104: ManagementRequest_Request.keepHotWaterMode,
     0: ManagementRequest_Request.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -9765,7 +9863,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
       100,
       101,
       102,
-      103
+      103,
+      104
     ])
     ..aOM<CreateSpace>(1, _omitFieldNames ? '' : 'createSpace',
         subBuilder: CreateSpace.create)
@@ -10010,6 +10109,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
         subBuilder: DeferOpenPlanAdvice.create)
     ..aOM<HandOpenPlanAdvice>(103, _omitFieldNames ? '' : 'handOpenPlanAdvice',
         subBuilder: HandOpenPlanAdvice.create)
+    ..aOM<KeepHotWaterMode>(104, _omitFieldNames ? '' : 'keepHotWaterMode',
+        subBuilder: KeepHotWaterMode.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -11226,6 +11327,19 @@ class ManagementRequest extends $pb.GeneratedMessage {
   void clearHandOpenPlanAdvice() => $_clearField(103);
   @$pb.TagNumber(103)
   HandOpenPlanAdvice ensureHandOpenPlanAdvice() => $_ensure(102);
+
+  /// Keeping a heat source's hot-water mode the add-on finishes charges in; see heating.v1 HEAT
+  /// CURVE, HOT-WATER ADD-ON.
+  @$pb.TagNumber(104)
+  KeepHotWaterMode get keepHotWaterMode => $_getN(103);
+  @$pb.TagNumber(104)
+  set keepHotWaterMode(KeepHotWaterMode value) => $_setField(104, value);
+  @$pb.TagNumber(104)
+  $core.bool hasKeepHotWaterMode() => $_has(103);
+  @$pb.TagNumber(104)
+  void clearKeepHotWaterMode() => $_clearField(104);
+  @$pb.TagNumber(104)
+  KeepHotWaterMode ensureKeepHotWaterMode() => $_ensure(103);
 }
 
 const $core.bool _omitFieldNames =
