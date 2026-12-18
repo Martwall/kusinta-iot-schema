@@ -1624,9 +1624,10 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
 
   /// The comfort mode its hot water is set to (HotWaterComfortMode), as its number: how much hot
   /// water it keeps ready, by the temperatures it charges its tank between (the start and stop
-  /// of each mode below). The mode as set, not a temporary raise above it for some hours, which
-  /// a connector never sends as a change of mode. A maker's code whose meaning the connector
-  /// does not know is sent as none, never a guess. Absent for a heat source without a tank, or
+  /// of each mode below). The mode in force now, as the heat source reports it current, whether
+  /// set by hand or by a schedule of its own; never a temporary raise above it for some hours,
+  /// which a connector never sends as a change of mode. A maker's code whose meaning the
+  /// connector does not know is sent as none, never a guess. Absent for a heat source without a tank, or
   /// that does not state it.
   @$pb.TagNumber(44)
   $core.int get hotWaterComfortMode => $_getIZ(43);
@@ -1645,7 +1646,8 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
   /// is set, like periodic_increase_interval_days, so a consumer can tell what a change of mode
   /// would do. Absent for a heat source without a tank, for a mode it does not offer, and for a
   /// level the maker states at another sensor or as an offset from another level the connector
-  /// does not read.
+  /// does not read. Where the maker states a level and a hysteresis below it, and the connector
+  /// reads both, the start sent is the level less the hysteresis.
   @$pb.TagNumber(45)
   $core.int get hotWaterEconomyStartCentidegrees => $_getIZ(44);
   @$pb.TagNumber(45)

@@ -128,11 +128,13 @@ class HeatSourceOperatingMode extends $pb.ProtobufEnum {
 /// The value set of HeatSourceReadings.hot_water_comfort_mode, as the named constants for its
 /// numbers. Most makers offer such a choice under names of their own (a small, medium and large
 /// amount; economy, normal and comfort): a connector maps the lowest of three fixed levels onto
-/// economy, the middle onto normal and the highest onto luxury. Of two fixed levels, the lower
-/// is economy and the higher normal. Of four or more, the lowest is economy, the maker's default
-/// normal and the highest luxury, and any other is OTHER, as is a choice that is no fixed level
-/// (an adaptive mode that picks its own temperatures, say). A mode the maker does not offer has
-/// no start or stop sent.
+/// economy, the middle onto normal and the highest onto luxury. One fixed level is normal. Of
+/// two, the lower is economy and the higher normal. Of four or more, the lowest is economy, the
+/// maker's default, else the middle one, normal, and the highest luxury, and any other is OTHER,
+/// as is a choice that is no fixed level (an adaptive mode that picks its own temperatures, say).
+/// A mode the maker does not offer has no start or stop sent. The names are positions among a
+/// maker's levels, not the same comfort across makers: a consumer judges a mode by the start and
+/// stop sent for it, never by its name.
 class HotWaterComfortMode extends $pb.ProtobufEnum {
   /// Never sent; an unreported mode is an absent field.
   static const HotWaterComfortMode HOT_WATER_COMFORT_MODE_UNSPECIFIED =
