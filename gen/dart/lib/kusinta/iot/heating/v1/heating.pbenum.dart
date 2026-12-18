@@ -513,8 +513,8 @@ class HeatCurveHotWaterAddOnFinding extends $pb.ProtobufEnum {
               ? ''
               : 'HEAT_CURVE_HOT_WATER_ADD_ON_FINDING_UNSPECIFIED');
 
-  /// The add-on joins from the start of most charges: a setting of the heat source's own for its
-  /// add-on in hot water decides that, not the mode's stop.
+  /// The add-on ran from the start of most charges: the heat source's own settings for its add-on
+  /// in hot-water charging decide that, not the mode's stop.
   static const HeatCurveHotWaterAddOnFinding
       HEAT_CURVE_HOT_WATER_ADD_ON_FINDING_JOINS_AT_START =
       HeatCurveHotWaterAddOnFinding._(
@@ -523,7 +523,8 @@ class HeatCurveHotWaterAddOnFinding extends $pb.ProtobufEnum {
               ? ''
               : 'HEAT_CURVE_HOT_WATER_ADD_ON_FINDING_JOINS_AT_START');
 
-  /// The mode in force stops above what the compressor reaches alone: the add-on does the rest.
+  /// The mode in force stops above what the compressor reached by itself: the add-on joined the
+  /// charges.
   static const HeatCurveHotWaterAddOnFinding
       HEAT_CURVE_HOT_WATER_ADD_ON_FINDING_STOP_ABOVE_COMPRESSOR =
       HeatCurveHotWaterAddOnFinding._(

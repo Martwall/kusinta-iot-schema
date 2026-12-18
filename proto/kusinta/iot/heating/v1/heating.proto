@@ -1933,12 +1933,16 @@ message HeatCurveViews {
 // charge the gateway can mark, or where fewer than the gateway's number of charges are counted.
 //
 // It is advice, never a condition, as OUTDOOR READING is: nothing waits on it and the gateway
-// never sets the heat source. With JOINS_AT_START, a client says that the add-on joins from the
-// start of most charges, and that a setting of the heat source's own for its add-on in hot water
-// decides that, not the mode's stop. With STOP_ABOVE_COMPRESSOR, it says which mode is in force
-// and where it stops, what the compressor reached and that the add-on did the rest, and, where the
-// heat source has another mode that stops at or below what the compressor reached (lower_mode),
-// that mode and its stop. Without a finding, a client says nothing of it unless asked. What to
+// never sets the heat source. A client words a finding as what was measured, never as how a make
+// of heat source works, and never as the add-on doing only the last degrees: it may run beside
+// the compressor from a charge's start. With JOINS_AT_START, a client says in how many of the
+// charges counted the add-on ran from their start (charges_add_on_from_start of charges), and
+// points to the heat source's own settings for its add-on in hot-water charging rather than to
+// the mode's stop. With STOP_ABOVE_COMPRESSOR, it says which mode is in force and where it stops,
+// what the compressor reached by itself, and that the add-on joined the charges; and, where the
+// heat source has another mode that stops at or below that (lower_mode), that mode and its stop,
+// which the compressor reached by itself in the charges it ran alone, and that the mode gives
+// less hot water at the tap. Without a finding, a client says nothing of it unless asked. What to
 // run is the household's choice, made at the heat source. Given with the figures (WHO SEES IT):
 // left out where they are withheld. A client of anyone who may not keep it (KEPT) shows it where
 // it is asked for alone, never as a notice. Household hot-water data, as the readings it is made
@@ -2012,11 +2016,12 @@ enum HeatCurveHotWaterAddOnFinding {
   // this client's schema does not know: a client then says nothing of it unless asked.
   HEAT_CURVE_HOT_WATER_ADD_ON_FINDING_UNSPECIFIED = 0;
 
-  // The add-on joins from the start of most charges: a setting of the heat source's own for its
-  // add-on in hot water decides that, not the mode's stop.
+  // The add-on ran from the start of most charges: the heat source's own settings for its add-on
+  // in hot-water charging decide that, not the mode's stop.
   HEAT_CURVE_HOT_WATER_ADD_ON_FINDING_JOINS_AT_START = 1;
 
-  // The mode in force stops above what the compressor reaches alone: the add-on does the rest.
+  // The mode in force stops above what the compressor reached by itself: the add-on joined the
+  // charges.
   HEAT_CURVE_HOT_WATER_ADD_ON_FINDING_STOP_ABOVE_COMPRESSOR = 2;
 }
 
