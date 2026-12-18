@@ -7082,8 +7082,8 @@ class DeclineHeatCurve extends $pb.GeneratedMessage {
   void clearWithdraw() => $_clearField(3);
 }
 
-/// Keeps the hot-water mode in force where the add-on is judged to finish its charges, or
-/// withdraws that (heating.v1 HEAT CURVE, HOT-WATER ADD-ON, KEPT), answered with
+/// Keeps the heat source as it is against its hot-water add-on finding, or withdraws that
+/// (heating.v1 HEAT CURVE, HOT-WATER ADD-ON, KEPT), answered with
 /// heating.v1.HeatCurveViews: the plant's view, as GetHeatCurveView by plant_id gives it. Only a
 /// home's plant's household admins (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN), and a plant
 /// outside homes' owner organisation: the property owner and the gateway's administrators who reach
@@ -7092,7 +7092,8 @@ class DeclineHeatCurve extends $pb.GeneratedMessage {
 /// as INVALID_REQUEST with metadata {"reason": "plant_id"} or {"reason": "finding_id"}. A
 /// finding_id that is not the plant's finding as it stands is refused as FAILED_PRECONDITION with
 /// metadata {"reason": "finding_changed"}, save a withdraw, which changes nothing and is answered
-/// as it stands. Keeping a kept finding, and withdrawing where none is kept, change nothing.
+/// as it stands. Keeping a kept finding again keeps it from then, as a new household's keep;
+/// withdrawing where none is kept changes nothing.
 class KeepHotWaterMode extends $pb.GeneratedMessage {
   factory KeepHotWaterMode({
     $core.String? plantId,
@@ -7165,7 +7166,8 @@ class KeepHotWaterMode extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   void clearFindingId() => $_clearField(2);
 
-  /// false keeps the mode; true withdraws that, so that the finding is told again.
+  /// false keeps the heat source as it is; true withdraws that, so that the finding is told
+  /// again.
   @$pb.TagNumber(3)
   $core.bool get withdraw => $_getBF(2);
   @$pb.TagNumber(3)

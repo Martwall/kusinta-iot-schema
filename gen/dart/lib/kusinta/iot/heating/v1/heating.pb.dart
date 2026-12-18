@@ -4837,8 +4837,8 @@ class HeatCurveView extends $pb.GeneratedMessage {
   @$pb.TagNumber(23)
   HeatCurveOutdoorReading ensureOutdoorReading() => $_ensure(22);
 
-  /// The add-on heat finishing the hot-water charges (HOT-WATER ADD-ON). Unset where it is not
-  /// judged, and where figures are withheld.
+  /// The add-on heat in the hot-water charges (HOT-WATER ADD-ON). Unset where it is not judged,
+  /// and where figures are withheld.
   @$pb.TagNumber(24)
   HeatCurveHotWaterAddOn get hotWaterAddOn => $_getN(23);
   @$pb.TagNumber(24)
@@ -5390,15 +5390,17 @@ class HeatCurveOutdoorReading extends $pb.GeneratedMessage {
   void clearQuartersLeftOut() => $_clearField(4);
 }
 
-/// The add-on heat finishing a heat source's hot-water charges (HOT-WATER ADD-ON).
+/// The add-on heat in a heat source's hot-water charges (HOT-WATER ADD-ON).
 class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
   factory HeatCurveHotWaterAddOn({
     $5.HotWaterComfortMode? mode,
     $core.int? stopCentidegrees,
     $core.int? charges,
     $core.int? chargesWithAddOn,
+    $core.int? chargesAddOnFromStart,
     $core.int? compressorReachedCentidegrees,
-    $core.bool? finishesCharges,
+    $core.bool? compressorReachedLowerBound,
+    HeatCurveHotWaterAddOnFinding? finding,
     $5.HotWaterComfortMode? lowerMode,
     $core.int? lowerModeStopCentidegrees,
     $3.Timestamp? countedFrom,
@@ -5410,9 +5412,13 @@ class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
     if (stopCentidegrees != null) result.stopCentidegrees = stopCentidegrees;
     if (charges != null) result.charges = charges;
     if (chargesWithAddOn != null) result.chargesWithAddOn = chargesWithAddOn;
+    if (chargesAddOnFromStart != null)
+      result.chargesAddOnFromStart = chargesAddOnFromStart;
     if (compressorReachedCentidegrees != null)
       result.compressorReachedCentidegrees = compressorReachedCentidegrees;
-    if (finishesCharges != null) result.finishesCharges = finishesCharges;
+    if (compressorReachedLowerBound != null)
+      result.compressorReachedLowerBound = compressorReachedLowerBound;
+    if (finding != null) result.finding = finding;
     if (lowerMode != null) result.lowerMode = lowerMode;
     if (lowerModeStopCentidegrees != null)
       result.lowerModeStopCentidegrees = lowerModeStopCentidegrees;
@@ -5447,21 +5453,29 @@ class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
     ..a<$core.int>(3, _omitFieldNames ? '' : 'charges', $pb.PbFieldType.OU3)
     ..a<$core.int>(
         4, _omitFieldNames ? '' : 'chargesWithAddOn', $pb.PbFieldType.OU3)
-    ..a<$core.int>(5, _omitFieldNames ? '' : 'compressorReachedCentidegrees',
+    ..a<$core.int>(
+        5, _omitFieldNames ? '' : 'chargesAddOnFromStart', $pb.PbFieldType.OU3)
+    ..a<$core.int>(6, _omitFieldNames ? '' : 'compressorReachedCentidegrees',
         $pb.PbFieldType.OS3)
-    ..aOB(6, _omitFieldNames ? '' : 'finishesCharges')
+    ..aOB(7, _omitFieldNames ? '' : 'compressorReachedLowerBound')
+    ..e<HeatCurveHotWaterAddOnFinding>(
+        8, _omitFieldNames ? '' : 'finding', $pb.PbFieldType.OE,
+        defaultOrMaker: HeatCurveHotWaterAddOnFinding
+            .HEAT_CURVE_HOT_WATER_ADD_ON_FINDING_UNSPECIFIED,
+        valueOf: HeatCurveHotWaterAddOnFinding.valueOf,
+        enumValues: HeatCurveHotWaterAddOnFinding.values)
     ..e<$5.HotWaterComfortMode>(
-        7, _omitFieldNames ? '' : 'lowerMode', $pb.PbFieldType.OE,
+        9, _omitFieldNames ? '' : 'lowerMode', $pb.PbFieldType.OE,
         defaultOrMaker:
             $5.HotWaterComfortMode.HOT_WATER_COMFORT_MODE_UNSPECIFIED,
         valueOf: $5.HotWaterComfortMode.valueOf,
         enumValues: $5.HotWaterComfortMode.values)
-    ..a<$core.int>(8, _omitFieldNames ? '' : 'lowerModeStopCentidegrees',
+    ..a<$core.int>(10, _omitFieldNames ? '' : 'lowerModeStopCentidegrees',
         $pb.PbFieldType.OS3)
-    ..aOM<$3.Timestamp>(9, _omitFieldNames ? '' : 'countedFrom',
+    ..aOM<$3.Timestamp>(11, _omitFieldNames ? '' : 'countedFrom',
         subBuilder: $3.Timestamp.create)
-    ..aOS(10, _omitFieldNames ? '' : 'findingId')
-    ..aOB(11, _omitFieldNames ? '' : 'kept')
+    ..aOS(12, _omitFieldNames ? '' : 'findingId')
+    ..aOB(13, _omitFieldNames ? '' : 'kept')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5527,85 +5541,103 @@ class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   void clearChargesWithAddOn() => $_clearField(4);
 
-  /// The median of the compressor's level in the charges the add-on drew in: the charging
-  /// sensor's quarter-hour mean in the charge's last quarter hour before the add-on drew. Unset
-  /// where no such charge has one, as where the add-on drew from each charge's first quarter
-  /// hour.
+  /// Of those, the charges the add-on drew in from their first quarter hour.
   @$pb.TagNumber(5)
-  $core.int get compressorReachedCentidegrees => $_getIZ(4);
+  $core.int get chargesAddOnFromStart => $_getIZ(4);
   @$pb.TagNumber(5)
+  set chargesAddOnFromStart($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasChargesAddOnFromStart() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearChargesAddOnFromStart() => $_clearField(5);
+
+  /// What the compressor reached alone (HOT-WATER ADD-ON), or at least reached where
+  /// compressor_reached_lower_bound. Unset where neither is known.
+  @$pb.TagNumber(6)
+  $core.int get compressorReachedCentidegrees => $_getIZ(5);
+  @$pb.TagNumber(6)
   set compressorReachedCentidegrees($core.int value) =>
-      $_setSignedInt32(4, value);
-  @$pb.TagNumber(5)
-  $core.bool hasCompressorReachedCentidegrees() => $_has(4);
-  @$pb.TagNumber(5)
-  void clearCompressorReachedCentidegrees() => $_clearField(5);
+      $_setSignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasCompressorReachedCentidegrees() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearCompressorReachedCentidegrees() => $_clearField(6);
 
-  /// Whether the add-on is judged to finish the charges.
-  @$pb.TagNumber(6)
-  $core.bool get finishesCharges => $_getBF(5);
-  @$pb.TagNumber(6)
-  set finishesCharges($core.bool value) => $_setBool(5, value);
-  @$pb.TagNumber(6)
-  $core.bool hasFinishesCharges() => $_has(5);
-  @$pb.TagNumber(6)
-  void clearFinishesCharges() => $_clearField(6);
+  /// Whether compressor_reached_centidegrees is a lower bound: taken while the charging sensor was
+  /// still rising, never what a charge reached.
+  @$pb.TagNumber(7)
+  $core.bool get compressorReachedLowerBound => $_getBF(6);
+  @$pb.TagNumber(7)
+  set compressorReachedLowerBound($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasCompressorReachedLowerBound() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearCompressorReachedLowerBound() => $_clearField(7);
 
-  /// With finishes_charges, the stated mode other than the one in force, never OTHER, whose stop
-  /// is the highest at or below compressor_reached_centidegrees: judged by its stop, never by its
-  /// name. Unspecified otherwise, and where compressor_reached_centidegrees is unset.
-  @$pb.TagNumber(7)
-  $5.HotWaterComfortMode get lowerMode => $_getN(6);
-  @$pb.TagNumber(7)
-  set lowerMode($5.HotWaterComfortMode value) => $_setField(7, value);
-  @$pb.TagNumber(7)
-  $core.bool hasLowerMode() => $_has(6);
-  @$pb.TagNumber(7)
-  void clearLowerMode() => $_clearField(7);
+  /// What the charges say (HOT-WATER ADD-ON). UNSPECIFIED: no finding.
+  @$pb.TagNumber(8)
+  HeatCurveHotWaterAddOnFinding get finding => $_getN(7);
+  @$pb.TagNumber(8)
+  set finding(HeatCurveHotWaterAddOnFinding value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasFinding() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearFinding() => $_clearField(8);
+
+  /// With STOP_ABOVE_COMPRESSOR, the stated mode other than the one in force, never OTHER, whose
+  /// stop is the highest at or below compressor_reached_centidegrees: judged by its stop, never by
+  /// its name. Unspecified otherwise.
+  @$pb.TagNumber(9)
+  $5.HotWaterComfortMode get lowerMode => $_getN(8);
+  @$pb.TagNumber(9)
+  set lowerMode($5.HotWaterComfortMode value) => $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasLowerMode() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearLowerMode() => $_clearField(9);
 
   /// lower_mode's charge stop. Unset where lower_mode is unspecified.
-  @$pb.TagNumber(8)
-  $core.int get lowerModeStopCentidegrees => $_getIZ(7);
-  @$pb.TagNumber(8)
-  set lowerModeStopCentidegrees($core.int value) => $_setSignedInt32(7, value);
-  @$pb.TagNumber(8)
-  $core.bool hasLowerModeStopCentidegrees() => $_has(7);
-  @$pb.TagNumber(8)
-  void clearLowerModeStopCentidegrees() => $_clearField(8);
+  @$pb.TagNumber(10)
+  $core.int get lowerModeStopCentidegrees => $_getIZ(9);
+  @$pb.TagNumber(10)
+  set lowerModeStopCentidegrees($core.int value) => $_setSignedInt32(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasLowerModeStopCentidegrees() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearLowerModeStopCentidegrees() => $_clearField(10);
 
   /// From when the charges are counted (HOT-WATER ADD-ON).
-  @$pb.TagNumber(9)
-  $3.Timestamp get countedFrom => $_getN(8);
-  @$pb.TagNumber(9)
-  set countedFrom($3.Timestamp value) => $_setField(9, value);
-  @$pb.TagNumber(9)
-  $core.bool hasCountedFrom() => $_has(8);
-  @$pb.TagNumber(9)
-  void clearCountedFrom() => $_clearField(9);
-  @$pb.TagNumber(9)
-  $3.Timestamp ensureCountedFrom() => $_ensure(8);
+  @$pb.TagNumber(11)
+  $3.Timestamp get countedFrom => $_getN(10);
+  @$pb.TagNumber(11)
+  set countedFrom($3.Timestamp value) => $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasCountedFrom() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearCountedFrom() => $_clearField(11);
+  @$pb.TagNumber(11)
+  $3.Timestamp ensureCountedFrom() => $_ensure(10);
 
-  /// With finishes_charges, the finding, for as long as it stands (KEPT). Empty otherwise.
-  /// Opaque.
-  @$pb.TagNumber(10)
-  $core.String get findingId => $_getSZ(9);
-  @$pb.TagNumber(10)
-  set findingId($core.String value) => $_setString(9, value);
-  @$pb.TagNumber(10)
-  $core.bool hasFindingId() => $_has(9);
-  @$pb.TagNumber(10)
-  void clearFindingId() => $_clearField(10);
+  /// With a finding, the finding, for as long as it stands (KEPT). Empty otherwise. Opaque.
+  @$pb.TagNumber(12)
+  $core.String get findingId => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set findingId($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasFindingId() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearFindingId() => $_clearField(12);
 
-  /// Set while the mode is kept (KEPT). Given to those who may keep it alone; false for anyone
-  /// else.
-  @$pb.TagNumber(11)
-  $core.bool get kept => $_getBF(10);
-  @$pb.TagNumber(11)
-  set kept($core.bool value) => $_setBool(10, value);
-  @$pb.TagNumber(11)
-  $core.bool hasKept() => $_has(10);
-  @$pb.TagNumber(11)
-  void clearKept() => $_clearField(11);
+  /// Set while the heat source is kept as it is against the finding (KEPT). Given to those who may
+  /// keep it alone; false for anyone else.
+  @$pb.TagNumber(13)
+  $core.bool get kept => $_getBF(12);
+  @$pb.TagNumber(13)
+  set kept($core.bool value) => $_setBool(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasKept() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearKept() => $_clearField(13);
 }
 
 /// A plant's heating season as it stands (HEATING SEASON).

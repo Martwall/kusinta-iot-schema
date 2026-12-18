@@ -3135,8 +3135,8 @@ export declare type DeclineHeatCurve = Message<"kusinta.iot.webrtc.v1.DeclineHea
 export declare const DeclineHeatCurveSchema: GenMessage<DeclineHeatCurve>;
 
 /**
- * Keeps the hot-water mode in force where the add-on is judged to finish its charges, or
- * withdraws that (heating.v1 HEAT CURVE, HOT-WATER ADD-ON, KEPT), answered with
+ * Keeps the heat source as it is against its hot-water add-on finding, or withdraws that
+ * (heating.v1 HEAT CURVE, HOT-WATER ADD-ON, KEPT), answered with
  * heating.v1.HeatCurveViews: the plant's view, as GetHeatCurveView by plant_id gives it. Only a
  * home's plant's household admins (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN), and a plant
  * outside homes' owner organisation: the property owner and the gateway's administrators who reach
@@ -3145,7 +3145,8 @@ export declare const DeclineHeatCurveSchema: GenMessage<DeclineHeatCurve>;
  * as INVALID_REQUEST with metadata {"reason": "plant_id"} or {"reason": "finding_id"}. A
  * finding_id that is not the plant's finding as it stands is refused as FAILED_PRECONDITION with
  * metadata {"reason": "finding_changed"}, save a withdraw, which changes nothing and is answered
- * as it stands. Keeping a kept finding, and withdrawing where none is kept, change nothing.
+ * as it stands. Keeping a kept finding again keeps it from then, as a new household's keep;
+ * withdrawing where none is kept changes nothing.
  *
  * @generated from message kusinta.iot.webrtc.v1.KeepHotWaterMode
  */
@@ -3163,7 +3164,8 @@ export declare type KeepHotWaterMode = Message<"kusinta.iot.webrtc.v1.KeepHotWat
   findingId: string;
 
   /**
-   * false keeps the mode; true withdraws that, so that the finding is told again.
+   * false keeps the heat source as it is; true withdraws that, so that the finding is told
+   * again.
    *
    * @generated from field: bool withdraw = 3;
    */
