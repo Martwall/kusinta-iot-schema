@@ -787,7 +787,8 @@ class HouseholdHandover extends $pb.GeneratedMessage {
 /// (climate.v1.PlantHistory, its buckets made while the plant was the home's), and the summary of
 /// each length with its first period that starts at or after the clear; the gateway learns its
 /// models and makes its plans afresh from what is recorded at or after it. The household's members, the home's rooms and their settings, its
-/// modes, its commissioning and its heating records stay. It cannot be undone, and the gateway
+/// modes, its commissioning and its heating records stay; its answers about a heat source's
+/// holiday (heating.v1.HeatSourceHoliday) are climate history, and go. It cannot be undone, and the gateway
 /// keeps no copy: an app asks its user to confirm, saying that everyone in the home loses it, and
 /// offers the household's export (EXPORT) first. Later parts of an export under way give nothing
 /// that was erased.
@@ -861,9 +862,9 @@ class ClearClimateHistory extends $pb.GeneratedMessage {
 
 /// A home's climate history was cleared (ClearClimateHistory), pushed as
 /// GatewayMessage.climate_history_cleared to the sessions of its residents. An app drops on
-/// arrival every room history, electricity sample (heating.v1.SpaceElectricity), climate summary
-/// and device event of the home it holds from before
-/// cleared_at, rather than keeping what the gateway no longer does, and keeps cleared_at as a
+/// arrival every room history, electricity sample (heating.v1.SpaceElectricity), climate summary,
+/// device event and heat source holiday (heating.v1.HeatSourceHolidays) of the home it holds from
+/// before cleared_at, rather than keeping what the gateway no longer does, and keeps cleared_at as a
 /// lasting floor for the home: a sample, period or event dated before it that arrives later — an
 /// answer already in flight at the clear — is dropped on arrival too. The push is the live
 /// signal; a session that was not up for it reads the same floor from the apartment

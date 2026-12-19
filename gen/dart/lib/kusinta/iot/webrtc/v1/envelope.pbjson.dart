@@ -674,6 +674,15 @@ const ManagementResult$json = {
       '9': 0,
       '10': 'floorBackupHolds'
     },
+    {
+      '1': 'heat_source_holidays',
+      '3': 43,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.HeatSourceHolidays',
+      '9': 0,
+      '10': 'heatSourceHolidays'
+    },
   ],
   '8': [
     {'1': 'result'},
@@ -745,7 +754,9 @@ final $typed_data.Uint8List managementResultDescriptor = $convert.base64Decode(
     'UhBzcGFjZUVsZWN0cmljaXR5ElMKEGdhdGV3YXlfc2V0dGluZ3MYKSABKAsyJi5rdXNpbnRhLm'
     'lvdC53ZWJydGMudjEuR2F0ZXdheVNldHRpbmdzSABSD2dhdGV3YXlTZXR0aW5ncxJYChJmbG9v'
     'cl9iYWNrdXBfaG9sZHMYKiABKAsyKC5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkZsb29yQmFja3'
-    'VwSG9sZHNIAFIQZmxvb3JCYWNrdXBIb2xkc0IICgZyZXN1bHQ=');
+    'VwSG9sZHNIAFIQZmxvb3JCYWNrdXBIb2xkcxJeChRoZWF0X3NvdXJjZV9ob2xpZGF5cxgrIAEo'
+    'CzIqLmt1c2ludGEuaW90LmhlYXRpbmcudjEuSGVhdFNvdXJjZUhvbGlkYXlzSABSEmhlYXRTb3'
+    'VyY2VIb2xpZGF5c0IICgZyZXN1bHQ=');
 
 @$core.Deprecated('Use startPairingDescriptor instead')
 const StartPairing$json = {

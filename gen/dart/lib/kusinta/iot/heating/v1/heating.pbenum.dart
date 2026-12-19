@@ -1145,5 +1145,78 @@ class ElectricityResolution extends $pb.ProtobufEnum {
   const ElectricityResolution._(super.value, super.name);
 }
 
+/// HEAT SOURCE HOLIDAY. Many heat sources have a holiday mode of their own, set at the heat source:
+/// for a time they heat less, and may ventilate less and make less hot water, whatever the gateway
+/// steers the rooms to. The rooms then run below their targets for no fault of the heat curve, and
+/// what is measured meanwhile says nothing of the curve in force. A gateway never sets or ends a
+/// heat source's holiday: it notices one, leaves the time out of what it judges the heating by, and
+/// asks.
+///
+/// NOTICED. A gateway notices a holiday from how the heat source runs: chiefly a supply well below
+/// what it gave before at the same outdoor temperature, for hours, with no cause the gateway knows.
+/// It is a guess, and worded as one to whoever is asked. A heat source that reports too little for
+/// it is never noticed, and may still be answered for (ANSWERED). How a holiday was noticed is not
+/// given.
+///
+/// ANSWERED. A home's household admins may answer for its plants (webrtc.v1
+/// AnswerHeatSourceHoliday):
+///   * YES, with when it ends and, where the household says so, when it started: its time, and the
+///     warming up after it, is left out, however the heat source runs meanwhile. Without a start
+///     given, it keeps the start of the YES in force, else it started when it was noticed, else at
+///     the answer. It may be given unasked, and before it starts. It ends by itself at ends_at;
+///   * NO: the time is left out no longer and is not asked about again. The answer holds while the
+///     supply stays low; a later holiday is asked about anew.
+/// An answer is changed by another and withdrawn by the same request; withdrawn, the question
+/// stands again where the supply is still low. Where a holiday is noticed and not answered, the
+/// gateway leaves its time out for a limited time only, then takes the lower supply for the curve
+/// in force. The question stands while the supply stays low against what it was before the holiday
+/// was noticed, and a YES given later leaves the time out from its start.
+///
+/// A YES does not lower the rooms' targets. A client offers the household a mode of the gateway's
+/// own with the same end (climate.v1.CLIMATE_MODE_KIND_HOLIDAY) where none is set, and tells it to
+/// end the heat source's holiday about a day before it is back: the heat source warms nothing up
+/// before its holiday ends.
+///
+/// WHO SEES IT. A home's holidays are given to the home's household admins alone: that a heat source
+/// is on holiday tells that the home may be empty. Not to its other residents, a technician under a
+/// commissioning grant, service, the property owner or the gateway administrators. The quarter hours
+/// left out leave what others read of the heating (HEAT CURVE) as those under an external adjustment
+/// do: they are not there, and nothing names the holiday as the reason or counts them apart. Only
+/// the plants of the home itself: a plant outside homes is not asked about.
+///
+/// KEPT. The answer alone, with its times, never who made it, and no record of the holidays
+/// noticed. The gateway deletes it once the time it covers is no longer judged by, and
+/// at the home's wipe (webrtc.v1 household.proto, WIPE) and its household's ClearClimateHistory.
+class HeatSourceHolidayAnswer extends $pb.ProtobufEnum {
+  /// Not answered.
+  static const HeatSourceHolidayAnswer HEAT_SOURCE_HOLIDAY_ANSWER_UNSPECIFIED =
+      HeatSourceHolidayAnswer._(
+          0, _omitEnumNames ? '' : 'HEAT_SOURCE_HOLIDAY_ANSWER_UNSPECIFIED');
+
+  /// The heat source is in its holiday mode, until HeatSourceHoliday.ends_at.
+  static const HeatSourceHolidayAnswer HEAT_SOURCE_HOLIDAY_ANSWER_YES =
+      HeatSourceHolidayAnswer._(
+          1, _omitEnumNames ? '' : 'HEAT_SOURCE_HOLIDAY_ANSWER_YES');
+
+  /// It is not.
+  static const HeatSourceHolidayAnswer HEAT_SOURCE_HOLIDAY_ANSWER_NO =
+      HeatSourceHolidayAnswer._(
+          2, _omitEnumNames ? '' : 'HEAT_SOURCE_HOLIDAY_ANSWER_NO');
+
+  static const $core.List<HeatSourceHolidayAnswer> values =
+      <HeatSourceHolidayAnswer>[
+    HEAT_SOURCE_HOLIDAY_ANSWER_UNSPECIFIED,
+    HEAT_SOURCE_HOLIDAY_ANSWER_YES,
+    HEAT_SOURCE_HOLIDAY_ANSWER_NO,
+  ];
+
+  static final $core.List<HeatSourceHolidayAnswer?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 2);
+  static HeatSourceHolidayAnswer? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const HeatSourceHolidayAnswer._(super.value, super.name);
+}
+
 const $core.bool _omitEnumNames =
     $core.bool.fromEnvironment('protobuf.omit_enum_names');

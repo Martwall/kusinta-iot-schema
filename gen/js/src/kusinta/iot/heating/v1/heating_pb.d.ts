@@ -3601,6 +3601,87 @@ export declare type FloorBackupHolds = Message<"kusinta.iot.heating.v1.FloorBack
 export declare const FloorBackupHoldsSchema: GenMessage<FloorBackupHolds>;
 
 /**
+ * A plant's heat source and its own holiday mode, as it stands now (HEAT SOURCE HOLIDAY).
+ *
+ * @generated from message kusinta.iot.heating.v1.HeatSourceHoliday
+ */
+export declare type HeatSourceHoliday = Message<"kusinta.iot.heating.v1.HeatSourceHoliday"> & {
+  /**
+   * HeatingPlant.plant_id.
+   *
+   * @generated from field: string plant_id = 1;
+   */
+  plantId: string;
+
+  /**
+   * From when the heat source has run as on holiday, while it does. Unset where none is noticed.
+   * Set with answer UNSPECIFIED: the question to ask.
+   *
+   * @generated from field: google.protobuf.Timestamp noticed_since = 2;
+   */
+  noticedSince?: Timestamp | undefined;
+
+  /**
+   * The answer in force.
+   *
+   * @generated from field: kusinta.iot.heating.v1.HeatSourceHolidayAnswer answer = 3;
+   */
+  answer: HeatSourceHolidayAnswer;
+
+  /**
+   * YES: when the heat source's holiday ends. Unset otherwise.
+   *
+   * @generated from field: google.protobuf.Timestamp ends_at = 4;
+   */
+  endsAt?: Timestamp | undefined;
+
+  /**
+   * When the answer in force was given. Unset with UNSPECIFIED.
+   *
+   * @generated from field: google.protobuf.Timestamp answered_at = 5;
+   */
+  answeredAt?: Timestamp | undefined;
+
+  /**
+   * YES: from when the heat source's holiday is taken to run, as given or as it defaulted to
+   * (ANSWERED). Unset otherwise.
+   *
+   * @generated from field: optional google.protobuf.Timestamp starts_at = 6;
+   */
+  startsAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.HeatSourceHoliday.
+ * Use `create(HeatSourceHolidaySchema)` to create a new message.
+ */
+export declare const HeatSourceHolidaySchema: GenMessage<HeatSourceHoliday>;
+
+/**
+ * A home's plants and their heat sources' holidays (HEAT SOURCE HOLIDAY): each plant that may be
+ * answered for, noticed or not. Empty where the home has none of its own.
+ *
+ * @generated from message kusinta.iot.heating.v1.HeatSourceHolidays
+ */
+export declare type HeatSourceHolidays = Message<"kusinta.iot.heating.v1.HeatSourceHolidays"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId home_id = 1;
+   */
+  homeId?: SpaceId | undefined;
+
+  /**
+   * @generated from field: repeated kusinta.iot.heating.v1.HeatSourceHoliday holidays = 2;
+   */
+  holidays: HeatSourceHoliday[];
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.HeatSourceHolidays.
+ * Use `create(HeatSourceHolidaysSchema)` to create a new message.
+ */
+export declare const HeatSourceHolidaysSchema: GenMessage<HeatSourceHolidays>;
+
+/**
  * @generated from enum kusinta.iot.heating.v1.HeatSourceKind
  */
 export enum HeatSourceKind {
@@ -4770,4 +4851,78 @@ export enum ElectricityResolution {
  * Describes the enum kusinta.iot.heating.v1.ElectricityResolution.
  */
 export declare const ElectricityResolutionSchema: GenEnum<ElectricityResolution>;
+
+/**
+ * HEAT SOURCE HOLIDAY. Many heat sources have a holiday mode of their own, set at the heat source:
+ * for a time they heat less, and may ventilate less and make less hot water, whatever the gateway
+ * steers the rooms to. The rooms then run below their targets for no fault of the heat curve, and
+ * what is measured meanwhile says nothing of the curve in force. A gateway never sets or ends a
+ * heat source's holiday: it notices one, leaves the time out of what it judges the heating by, and
+ * asks.
+ *
+ * NOTICED. A gateway notices a holiday from how the heat source runs: chiefly a supply well below
+ * what it gave before at the same outdoor temperature, for hours, with no cause the gateway knows.
+ * It is a guess, and worded as one to whoever is asked. A heat source that reports too little for
+ * it is never noticed, and may still be answered for (ANSWERED). How a holiday was noticed is not
+ * given.
+ *
+ * ANSWERED. A home's household admins may answer for its plants (webrtc.v1
+ * AnswerHeatSourceHoliday):
+ *   * YES, with when it ends and, where the household says so, when it started: its time, and the
+ *     warming up after it, is left out, however the heat source runs meanwhile. Without a start
+ *     given, it keeps the start of the YES in force, else it started when it was noticed, else at
+ *     the answer. It may be given unasked, and before it starts. It ends by itself at ends_at;
+ *   * NO: the time is left out no longer and is not asked about again. The answer holds while the
+ *     supply stays low; a later holiday is asked about anew.
+ * An answer is changed by another and withdrawn by the same request; withdrawn, the question
+ * stands again where the supply is still low. Where a holiday is noticed and not answered, the
+ * gateway leaves its time out for a limited time only, then takes the lower supply for the curve
+ * in force. The question stands while the supply stays low against what it was before the holiday
+ * was noticed, and a YES given later leaves the time out from its start.
+ *
+ * A YES does not lower the rooms' targets. A client offers the household a mode of the gateway's
+ * own with the same end (climate.v1.CLIMATE_MODE_KIND_HOLIDAY) where none is set, and tells it to
+ * end the heat source's holiday about a day before it is back: the heat source warms nothing up
+ * before its holiday ends.
+ *
+ * WHO SEES IT. A home's holidays are given to the home's household admins alone: that a heat source
+ * is on holiday tells that the home may be empty. Not to its other residents, a technician under a
+ * commissioning grant, service, the property owner or the gateway administrators. The quarter hours
+ * left out leave what others read of the heating (HEAT CURVE) as those under an external adjustment
+ * do: they are not there, and nothing names the holiday as the reason or counts them apart. Only
+ * the plants of the home itself: a plant outside homes is not asked about.
+ *
+ * KEPT. The answer alone, with its times, never who made it, and no record of the holidays
+ * noticed. The gateway deletes it once the time it covers is no longer judged by, and
+ * at the home's wipe (webrtc.v1 household.proto, WIPE) and its household's ClearClimateHistory.
+ *
+ * @generated from enum kusinta.iot.heating.v1.HeatSourceHolidayAnswer
+ */
+export enum HeatSourceHolidayAnswer {
+  /**
+   * Not answered.
+   *
+   * @generated from enum value: HEAT_SOURCE_HOLIDAY_ANSWER_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * The heat source is in its holiday mode, until HeatSourceHoliday.ends_at.
+   *
+   * @generated from enum value: HEAT_SOURCE_HOLIDAY_ANSWER_YES = 1;
+   */
+  YES = 1,
+
+  /**
+   * It is not.
+   *
+   * @generated from enum value: HEAT_SOURCE_HOLIDAY_ANSWER_NO = 2;
+   */
+  NO = 2,
+}
+
+/**
+ * Describes the enum kusinta.iot.heating.v1.HeatSourceHolidayAnswer.
+ */
+export declare const HeatSourceHolidayAnswerSchema: GenEnum<HeatSourceHolidayAnswer>;
 

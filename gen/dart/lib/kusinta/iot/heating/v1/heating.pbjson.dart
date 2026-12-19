@@ -448,6 +448,22 @@ final $typed_data.Uint8List electricityResolutionDescriptor = $convert.base64Dec
     'UkVTT0xVVElPTl9RVUFSVEVSX0hPVVIQAhIfChtFTEVDVFJJQ0lUWV9SRVNPTFVUSU9OX0hPVV'
     'IQAxIeChpFTEVDVFJJQ0lUWV9SRVNPTFVUSU9OX0RBWRAE');
 
+@$core.Deprecated('Use heatSourceHolidayAnswerDescriptor instead')
+const HeatSourceHolidayAnswer$json = {
+  '1': 'HeatSourceHolidayAnswer',
+  '2': [
+    {'1': 'HEAT_SOURCE_HOLIDAY_ANSWER_UNSPECIFIED', '2': 0},
+    {'1': 'HEAT_SOURCE_HOLIDAY_ANSWER_YES', '2': 1},
+    {'1': 'HEAT_SOURCE_HOLIDAY_ANSWER_NO', '2': 2},
+  ],
+};
+
+/// Descriptor for `HeatSourceHolidayAnswer`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List heatSourceHolidayAnswerDescriptor = $convert.base64Decode(
+    'ChdIZWF0U291cmNlSG9saWRheUFuc3dlchIqCiZIRUFUX1NPVVJDRV9IT0xJREFZX0FOU1dFUl'
+    '9VTlNQRUNJRklFRBAAEiIKHkhFQVRfU09VUkNFX0hPTElEQVlfQU5TV0VSX1lFUxABEiEKHUhF'
+    'QVRfU09VUkNFX0hPTElEQVlfQU5TV0VSX05PEAI=');
+
 @$core.Deprecated('Use deviceAttributeDescriptor instead')
 const DeviceAttribute$json = {
   '1': 'DeviceAttribute',
@@ -3608,3 +3624,95 @@ final $typed_data.Uint8List floorBackupHoldsDescriptor = $convert.base64Decode(
     'ChBGbG9vckJhY2t1cEhvbGRzEjkKB2hvbWVfaWQYASABKAsyIC5rdXNpbnRhLmlvdC5pZGVudG'
     'l0eS52MS5TcGFjZUlkUgZob21lSWQSPQoFaG9sZHMYAiADKAsyJy5rdXNpbnRhLmlvdC5oZWF0'
     'aW5nLnYxLkZsb29yQmFja3VwSG9sZFIFaG9sZHM=');
+
+@$core.Deprecated('Use heatSourceHolidayDescriptor instead')
+const HeatSourceHoliday$json = {
+  '1': 'HeatSourceHoliday',
+  '2': [
+    {'1': 'plant_id', '3': 1, '4': 1, '5': 9, '10': 'plantId'},
+    {
+      '1': 'noticed_since',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'noticedSince'
+    },
+    {
+      '1': 'answer',
+      '3': 3,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.heating.v1.HeatSourceHolidayAnswer',
+      '10': 'answer'
+    },
+    {
+      '1': 'ends_at',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'endsAt'
+    },
+    {
+      '1': 'answered_at',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'answeredAt'
+    },
+    {
+      '1': 'starts_at',
+      '3': 6,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '9': 0,
+      '10': 'startsAt',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_starts_at'},
+  ],
+};
+
+/// Descriptor for `HeatSourceHoliday`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List heatSourceHolidayDescriptor = $convert.base64Decode(
+    'ChFIZWF0U291cmNlSG9saWRheRIZCghwbGFudF9pZBgBIAEoCVIHcGxhbnRJZBI/Cg1ub3RpY2'
+    'VkX3NpbmNlGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcFIMbm90aWNlZFNpbmNl'
+    'EkcKBmFuc3dlchgDIAEoDjIvLmt1c2ludGEuaW90LmhlYXRpbmcudjEuSGVhdFNvdXJjZUhvbG'
+    'lkYXlBbnN3ZXJSBmFuc3dlchIzCgdlbmRzX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRp'
+    'bWVzdGFtcFIGZW5kc0F0EjsKC2Fuc3dlcmVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLl'
+    'RpbWVzdGFtcFIKYW5zd2VyZWRBdBI8CglzdGFydHNfYXQYBiABKAsyGi5nb29nbGUucHJvdG9i'
+    'dWYuVGltZXN0YW1wSABSCHN0YXJ0c0F0iAEBQgwKCl9zdGFydHNfYXQ=');
+
+@$core.Deprecated('Use heatSourceHolidaysDescriptor instead')
+const HeatSourceHolidays$json = {
+  '1': 'HeatSourceHolidays',
+  '2': [
+    {
+      '1': 'home_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'homeId'
+    },
+    {
+      '1': 'holidays',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.HeatSourceHoliday',
+      '10': 'holidays'
+    },
+  ],
+};
+
+/// Descriptor for `HeatSourceHolidays`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List heatSourceHolidaysDescriptor = $convert.base64Decode(
+    'ChJIZWF0U291cmNlSG9saWRheXMSOQoHaG9tZV9pZBgBIAEoCzIgLmt1c2ludGEuaW90LmlkZW'
+    '50aXR5LnYxLlNwYWNlSWRSBmhvbWVJZBJFCghob2xpZGF5cxgCIAMoCzIpLmt1c2ludGEuaW90'
+    'LmhlYXRpbmcudjEuSGVhdFNvdXJjZUhvbGlkYXlSCGhvbGlkYXlz');
