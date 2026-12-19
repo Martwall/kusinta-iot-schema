@@ -4870,8 +4870,8 @@ export declare const ElectricityResolutionSchema: GenEnum<ElectricityResolution>
  * AnswerHeatSourceHoliday):
  *   * YES, with when it ends and, where the household says so, when it started: its time, and the
  *     warming up after it, is left out, however the heat source runs meanwhile. Without a start
- *     given, it started when it was noticed, or at the answer where it was not. It may be given
- *     unasked, and before it starts. It ends by itself at ends_at;
+ *     given, it keeps the start of the YES in force, else it started when it was noticed, else at
+ *     the answer. It may be given unasked, and before it starts. It ends by itself at ends_at;
  *   * NO: the time is left out no longer and is not asked about again. The answer holds while the
  *     supply stays low; a later holiday is asked about anew.
  * An answer is changed by another and withdrawn by the same request; withdrawn, the question
