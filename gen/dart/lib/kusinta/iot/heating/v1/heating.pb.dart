@@ -5661,8 +5661,8 @@ class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
   void clearKept() => $_clearField(14);
 
   /// Of the charges counted, those whose start can be told: the add-on is known not to have drawn
-  /// in any quarter hour before it joined, none shared with space heating (HOT-WATER ADD-ON). The
-  /// base of charges_add_on_from_start.
+  /// in any quarter hour before it joined (a draw in one shared with space heating may have served
+  /// either) (HOT-WATER ADD-ON). The base of charges_add_on_from_start.
   @$pb.TagNumber(15)
   $core.int get chargesStartKnown => $_getIZ(14);
   @$pb.TagNumber(15)
