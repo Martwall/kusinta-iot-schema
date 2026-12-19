@@ -11,6 +11,7 @@ import {
 } from '../kusinta/iot/heating/v1/heating_pb.js'
 
 const ENDS_AT = 1_800_000_000_000
+const STARTS_AT = 1_799_000_000_000
 
 /**
  * A request through the wire and back.
@@ -49,6 +50,24 @@ describe('heat source holidays', () => {
         decoded.value.endsAt &&
         timestampMs(decoded.value.endsAt),
     ).toBe(ENDS_AT)
+  })
+
+  it('answers YES with when the holiday started', () => {
+    const decoded = roundTrip({
+      case: 'answerHeatSourceHoliday',
+      value: {
+        homeId: { value: 'home-1' },
+        plantId: 'plant-1',
+        answer: HeatSourceHolidayAnswer.YES,
+        startsAt: timestampFromMs(STARTS_AT),
+        endsAt: timestampFromMs(ENDS_AT),
+      },
+    })
+    expect(
+      decoded.case === 'answerHeatSourceHoliday' &&
+        decoded.value.startsAt &&
+        timestampMs(decoded.value.startsAt),
+    ).toBe(STARTS_AT)
   })
 
   it('withdraws an answer with the same request', () => {
@@ -96,6 +115,7 @@ describe('heat source holidays', () => {
       'answer',
       'ends_at',
       'answered_at',
+      'starts_at',
     ])
   })
 

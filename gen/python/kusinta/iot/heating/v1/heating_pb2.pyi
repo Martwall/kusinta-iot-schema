@@ -1190,18 +1190,20 @@ class FloorBackupHolds(_message.Message):
     def __init__(self, home_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., holds: _Optional[_Iterable[_Union[FloorBackupHold, _Mapping]]] = ...) -> None: ...
 
 class HeatSourceHoliday(_message.Message):
-    __slots__ = ("plant_id", "noticed_since", "answer", "ends_at", "answered_at")
+    __slots__ = ("plant_id", "noticed_since", "answer", "ends_at", "answered_at", "starts_at")
     PLANT_ID_FIELD_NUMBER: _ClassVar[int]
     NOTICED_SINCE_FIELD_NUMBER: _ClassVar[int]
     ANSWER_FIELD_NUMBER: _ClassVar[int]
     ENDS_AT_FIELD_NUMBER: _ClassVar[int]
     ANSWERED_AT_FIELD_NUMBER: _ClassVar[int]
+    STARTS_AT_FIELD_NUMBER: _ClassVar[int]
     plant_id: str
     noticed_since: _timestamp_pb2.Timestamp
     answer: HeatSourceHolidayAnswer
     ends_at: _timestamp_pb2.Timestamp
     answered_at: _timestamp_pb2.Timestamp
-    def __init__(self, plant_id: _Optional[str] = ..., noticed_since: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., answer: _Optional[_Union[HeatSourceHolidayAnswer, str]] = ..., ends_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., answered_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    starts_at: _timestamp_pb2.Timestamp
+    def __init__(self, plant_id: _Optional[str] = ..., noticed_since: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., answer: _Optional[_Union[HeatSourceHolidayAnswer, str]] = ..., ends_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., answered_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., starts_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class HeatSourceHolidays(_message.Message):
     __slots__ = ("home_id", "holidays")

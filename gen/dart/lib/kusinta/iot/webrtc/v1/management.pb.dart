@@ -9340,7 +9340,9 @@ class GetHeatSourceHolidays extends $pb.GeneratedMessage {
 /// else, and a home or a plant that does not exist or is not the home's own, are refused as
 /// NOT_ENTITLED with the same metadata. Refused as INVALID_REQUEST, with metadata {"reason": ...}:
 /// "home_id" and "plant_id", unset or empty; "answer", UNSPECIFIED without withdraw; "ends_at",
-/// with YES unset, not in the future, or more than 180 days on. NO where no holiday is noticed and
+/// with YES unset, not in the future, or more than 180 days on; "starts_at", with YES not before
+/// ends_at, or more than 7 days before the earliest of now, HeatSourceHoliday.noticed_since and the
+/// start of a YES in force. NO where no holiday is noticed and
 /// no YES stands is refused as FAILED_PRECONDITION with metadata {"reason": "not_noticed"}; where a
 /// YES stands and none is noticed, it withdraws the YES. An answer replaces the one in force.
 /// Withdrawing where none is changes nothing.
@@ -9351,6 +9353,7 @@ class AnswerHeatSourceHoliday extends $pb.GeneratedMessage {
     $9.HeatSourceHolidayAnswer? answer,
     $2.Timestamp? endsAt,
     $core.bool? withdraw,
+    $2.Timestamp? startsAt,
   }) {
     final result = create();
     if (homeId != null) result.homeId = homeId;
@@ -9358,6 +9361,7 @@ class AnswerHeatSourceHoliday extends $pb.GeneratedMessage {
     if (answer != null) result.answer = answer;
     if (endsAt != null) result.endsAt = endsAt;
     if (withdraw != null) result.withdraw = withdraw;
+    if (startsAt != null) result.startsAt = startsAt;
     return result;
   }
 
@@ -9387,6 +9391,8 @@ class AnswerHeatSourceHoliday extends $pb.GeneratedMessage {
     ..aOM<$2.Timestamp>(4, _omitFieldNames ? '' : 'endsAt',
         subBuilder: $2.Timestamp.create)
     ..aOB(5, _omitFieldNames ? '' : 'withdraw')
+    ..aOM<$2.Timestamp>(6, _omitFieldNames ? '' : 'startsAt',
+        subBuilder: $2.Timestamp.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -9464,6 +9470,19 @@ class AnswerHeatSourceHoliday extends $pb.GeneratedMessage {
   $core.bool hasWithdraw() => $_has(4);
   @$pb.TagNumber(5)
   void clearWithdraw() => $_clearField(5);
+
+  /// YES: when the heat source's holiday started, or starts. Unset: the start of the YES in force,
+  /// else HeatSourceHoliday.noticed_since, else now. Ignored otherwise.
+  @$pb.TagNumber(6)
+  $2.Timestamp get startsAt => $_getN(5);
+  @$pb.TagNumber(6)
+  set startsAt($2.Timestamp value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasStartsAt() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearStartsAt() => $_clearField(6);
+  @$pb.TagNumber(6)
+  $2.Timestamp ensureStartsAt() => $_ensure(5);
 }
 
 enum ManagementRequest_Request {

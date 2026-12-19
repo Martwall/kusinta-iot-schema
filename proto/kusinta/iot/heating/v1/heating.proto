@@ -2910,16 +2910,17 @@ message FloorBackupHolds {
 //
 // ANSWERED. A home's household admins may answer for its plants (webrtc.v1
 // AnswerHeatSourceHoliday):
-//   * YES, with when it ends: its time, from when it was noticed, or from the answer where it was
-//     not, until it ends, and the warming up after it, is left out, however the heat source
-//     runs meanwhile. It may be given unasked. It ends by itself at ends_at;
+//   * YES, with when it ends and, where the household says so, when it started: its time, and the
+//     warming up after it, is left out, however the heat source runs meanwhile. Without a start
+//     given, it started when it was noticed, or at the answer where it was not. It may be given
+//     unasked, and before it starts. It ends by itself at ends_at;
 //   * NO: the time is left out no longer and is not asked about again. The answer holds while the
 //     supply stays low; a later holiday is asked about anew.
 // An answer is changed by another and withdrawn by the same request; withdrawn, the question
 // stands again where the supply is still low. Where a holiday is noticed and not answered, the
 // gateway leaves its time out for a limited time only, then takes the lower supply for the curve
-// in force. The question stands while the supply stays low, and a YES given later leaves the time
-// out from when the holiday was noticed.
+// in force. The question stands while the supply stays low against what it was before the holiday
+// was noticed, and a YES given later leaves the time out from its start.
 //
 // A YES does not lower the rooms' targets. A client offers the household a mode of the gateway's
 // own with the same end (climate.v1.CLIMATE_MODE_KIND_HOLIDAY) where none is set, and tells it to
@@ -2928,9 +2929,10 @@ message FloorBackupHolds {
 //
 // WHO SEES IT. A home's holidays are given to the home's household admins alone: that a heat source
 // is on holiday tells that the home may be empty. Not to its other residents, a technician under a
-// commissioning grant, service, the property owner or the gateway administrators, and nothing given
-// to them says that a holiday is noticed, answered or left out. Only the plants of the home itself:
-// a plant outside homes is not asked about.
+// commissioning grant, service, the property owner or the gateway administrators. The quarter hours
+// left out leave what others read of the heating (HEAT CURVE) as those under an external adjustment
+// do: they are not there, and nothing names the holiday as the reason or counts them apart. Only
+// the plants of the home itself: a plant outside homes is not asked about.
 //
 // KEPT. The answer alone, with its times, never who made it, and no record of the holidays
 // noticed. The gateway deletes it once the time it covers is no longer judged by, and
@@ -2961,6 +2963,10 @@ message HeatSourceHoliday {
 
   // When the answer in force was given. Unset with UNSPECIFIED.
   google.protobuf.Timestamp answered_at = 5;
+
+  // YES: from when the heat source's holiday is taken to run, as given or as it defaulted to
+  // (ANSWERED). Unset otherwise.
+  optional google.protobuf.Timestamp starts_at = 6;
 }
 
 // A home's plants and their heat sources' holidays (HEAT SOURCE HOLIDAY): each plant that may be

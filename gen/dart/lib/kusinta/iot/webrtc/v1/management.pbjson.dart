@@ -2924,6 +2924,19 @@ const AnswerHeatSourceHoliday$json = {
       '10': 'endsAt'
     },
     {'1': 'withdraw', '3': 5, '4': 1, '5': 8, '10': 'withdraw'},
+    {
+      '1': 'starts_at',
+      '3': 6,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '9': 0,
+      '10': 'startsAt',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_starts_at'},
   ],
 };
 
@@ -2933,7 +2946,9 @@ final $typed_data.Uint8List answerHeatSourceHolidayDescriptor = $convert.base64D
     'QuaWRlbnRpdHkudjEuU3BhY2VJZFIGaG9tZUlkEhkKCHBsYW50X2lkGAIgASgJUgdwbGFudElk'
     'EkcKBmFuc3dlchgDIAEoDjIvLmt1c2ludGEuaW90LmhlYXRpbmcudjEuSGVhdFNvdXJjZUhvbG'
     'lkYXlBbnN3ZXJSBmFuc3dlchIzCgdlbmRzX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRp'
-    'bWVzdGFtcFIGZW5kc0F0EhoKCHdpdGhkcmF3GAUgASgIUgh3aXRoZHJhdw==');
+    'bWVzdGFtcFIGZW5kc0F0EhoKCHdpdGhkcmF3GAUgASgIUgh3aXRoZHJhdxI8CglzdGFydHNfYX'
+    'QYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSABSCHN0YXJ0c0F0iAEBQgwKCl9z'
+    'dGFydHNfYXQ=');
 
 @$core.Deprecated('Use managementRequestDescriptor instead')
 const ManagementRequest$json = {

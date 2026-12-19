@@ -911,18 +911,20 @@ class GetHeatSourceHolidays(_message.Message):
     def __init__(self, home_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ...) -> None: ...
 
 class AnswerHeatSourceHoliday(_message.Message):
-    __slots__ = ("home_id", "plant_id", "answer", "ends_at", "withdraw")
+    __slots__ = ("home_id", "plant_id", "answer", "ends_at", "withdraw", "starts_at")
     HOME_ID_FIELD_NUMBER: _ClassVar[int]
     PLANT_ID_FIELD_NUMBER: _ClassVar[int]
     ANSWER_FIELD_NUMBER: _ClassVar[int]
     ENDS_AT_FIELD_NUMBER: _ClassVar[int]
     WITHDRAW_FIELD_NUMBER: _ClassVar[int]
+    STARTS_AT_FIELD_NUMBER: _ClassVar[int]
     home_id: _identity_pb2.SpaceId
     plant_id: str
     answer: _heating_pb2.HeatSourceHolidayAnswer
     ends_at: _timestamp_pb2.Timestamp
     withdraw: bool
-    def __init__(self, home_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., plant_id: _Optional[str] = ..., answer: _Optional[_Union[_heating_pb2.HeatSourceHolidayAnswer, str]] = ..., ends_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., withdraw: _Optional[bool] = ...) -> None: ...
+    starts_at: _timestamp_pb2.Timestamp
+    def __init__(self, home_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., plant_id: _Optional[str] = ..., answer: _Optional[_Union[_heating_pb2.HeatSourceHolidayAnswer, str]] = ..., ends_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., withdraw: _Optional[bool] = ..., starts_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class ManagementRequest(_message.Message):
     __slots__ = ("create_space", "update_space", "delete_space", "assign_user_to_space", "remove_user_from_space", "place_device_in_space", "remove_device_from_space", "claim_device", "release_device", "list_spaces", "create_device_link", "remove_device_link", "list_device_links", "update_device_link", "provision_device", "set_room_target", "configure_room_climate", "set_climate_mode", "list_room_climates", "get_room_history", "get_privacy_disclosure", "get_apartment_climate_summary", "reconnect_connector", "create_invite", "resend_invite", "revoke_invite", "mark_invite_email_sent", "list_space_invites", "approve_join_request", "deny_join_request", "list_gateway_members", "set_member_role", "remove_from_gateway", "set_access_until", "set_owner_organisation", "request_promotion", "answer_promotion", "list_promotion_requests", "list_heating", "put_heating_plant", "put_heating_circuit", "put_floor_zone", "put_comfort_load", "remove_heating_record", "set_comfort_windows", "request_account_link_nonce", "list_account_links", "unlink_account", "list_commissioning", "put_commissioning_fact", "remove_commissioning_fact", "put_house_template", "set_home_template", "run_commissioning_test", "conclude_commissioning_test", "list_home_setups", "request_commissioning_grant", "answer_commissioning_grant", "end_commissioning_grant", "list_commissioning_grants", "set_asset_owner", "demote_household_admin", "start_household_handover", "confirm_household_handover", "cancel_household_handover", "list_household_handovers", "export_household_data", "set_home_name", "clear_climate_history", "set_inner_room_limits", "get_plant_history", "get_building_planning", "put_building_planning", "get_day_ahead_prices", "get_space_address", "put_space_address", "set_comfort_preference", "set_price_rule_mode", "release_heat_block", "list_heat_block_status", "get_heat_block_history", "get_shadow_summary", "get_energy_price_adder", "set_energy_price_adder", "get_heat_curve_view", "deprovision_device", "list_provisioned_devices", "apply_heat_curve", "decline_heat_curve", "set_heat_curve_automatic_savings", "hand_heat_curve_suggestion", "set_heat_curve_update_mode", "get_building_room_limits", "set_building_room_limits", "get_room_reason_summary", "put_electricity_meter", "get_space_electricity", "get_gateway_settings", "set_maker_text_language", "get_floor_backup_holds", "reset_floor_backup_hold", "defer_open_plan_advice", "hand_open_plan_advice", "keep_hot_water_add_on_finding", "get_heat_source_holidays", "answer_heat_source_holiday")

@@ -3662,6 +3662,19 @@ const HeatSourceHoliday$json = {
       '6': '.google.protobuf.Timestamp',
       '10': 'answeredAt'
     },
+    {
+      '1': 'starts_at',
+      '3': 6,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '9': 0,
+      '10': 'startsAt',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_starts_at'},
   ],
 };
 
@@ -3672,7 +3685,8 @@ final $typed_data.Uint8List heatSourceHolidayDescriptor = $convert.base64Decode(
     'EkcKBmFuc3dlchgDIAEoDjIvLmt1c2ludGEuaW90LmhlYXRpbmcudjEuSGVhdFNvdXJjZUhvbG'
     'lkYXlBbnN3ZXJSBmFuc3dlchIzCgdlbmRzX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRp'
     'bWVzdGFtcFIGZW5kc0F0EjsKC2Fuc3dlcmVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLl'
-    'RpbWVzdGFtcFIKYW5zd2VyZWRBdA==');
+    'RpbWVzdGFtcFIKYW5zd2VyZWRBdBI8CglzdGFydHNfYXQYBiABKAsyGi5nb29nbGUucHJvdG9i'
+    'dWYuVGltZXN0YW1wSABSCHN0YXJ0c0F0iAEBQgwKCl9zdGFydHNfYXQ=');
 
 @$core.Deprecated('Use heatSourceHolidaysDescriptor instead')
 const HeatSourceHolidays$json = {

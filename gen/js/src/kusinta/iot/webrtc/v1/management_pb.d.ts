@@ -4017,7 +4017,9 @@ export declare const GetHeatSourceHolidaysSchema: GenMessage<GetHeatSourceHolida
  * else, and a home or a plant that does not exist or is not the home's own, are refused as
  * NOT_ENTITLED with the same metadata. Refused as INVALID_REQUEST, with metadata {"reason": ...}:
  * "home_id" and "plant_id", unset or empty; "answer", UNSPECIFIED without withdraw; "ends_at",
- * with YES unset, not in the future, or more than 180 days on. NO where no holiday is noticed and
+ * with YES unset, not in the future, or more than 180 days on; "starts_at", with YES not before
+ * ends_at, or more than 7 days before the earliest of now, HeatSourceHoliday.noticed_since and the
+ * start of a YES in force. NO where no holiday is noticed and
  * no YES stands is refused as FAILED_PRECONDITION with metadata {"reason": "not_noticed"}; where a
  * YES stands and none is noticed, it withdraws the YES. An answer replaces the one in force.
  * Withdrawing where none is changes nothing.
@@ -4057,6 +4059,14 @@ export declare type AnswerHeatSourceHoliday = Message<"kusinta.iot.webrtc.v1.Ans
    * @generated from field: bool withdraw = 5;
    */
   withdraw: boolean;
+
+  /**
+   * YES: when the heat source's holiday started, or starts. Unset: the start of the YES in force,
+   * else HeatSourceHoliday.noticed_since, else now. Ignored otherwise.
+   *
+   * @generated from field: optional google.protobuf.Timestamp starts_at = 6;
+   */
+  startsAt?: Timestamp | undefined;
 };
 
 /**

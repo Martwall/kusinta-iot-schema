@@ -7975,6 +7975,7 @@ class HeatSourceHoliday extends $pb.GeneratedMessage {
     HeatSourceHolidayAnswer? answer,
     $3.Timestamp? endsAt,
     $3.Timestamp? answeredAt,
+    $3.Timestamp? startsAt,
   }) {
     final result = create();
     if (plantId != null) result.plantId = plantId;
@@ -7982,6 +7983,7 @@ class HeatSourceHoliday extends $pb.GeneratedMessage {
     if (answer != null) result.answer = answer;
     if (endsAt != null) result.endsAt = endsAt;
     if (answeredAt != null) result.answeredAt = answeredAt;
+    if (startsAt != null) result.startsAt = startsAt;
     return result;
   }
 
@@ -8011,6 +8013,8 @@ class HeatSourceHoliday extends $pb.GeneratedMessage {
     ..aOM<$3.Timestamp>(4, _omitFieldNames ? '' : 'endsAt',
         subBuilder: $3.Timestamp.create)
     ..aOM<$3.Timestamp>(5, _omitFieldNames ? '' : 'answeredAt',
+        subBuilder: $3.Timestamp.create)
+    ..aOM<$3.Timestamp>(6, _omitFieldNames ? '' : 'startsAt',
         subBuilder: $3.Timestamp.create)
     ..hasRequiredFields = false;
 
@@ -8091,6 +8095,19 @@ class HeatSourceHoliday extends $pb.GeneratedMessage {
   void clearAnsweredAt() => $_clearField(5);
   @$pb.TagNumber(5)
   $3.Timestamp ensureAnsweredAt() => $_ensure(4);
+
+  /// YES: from when the heat source's holiday is taken to run, as given or as it defaulted to
+  /// (ANSWERED). Unset otherwise.
+  @$pb.TagNumber(6)
+  $3.Timestamp get startsAt => $_getN(5);
+  @$pb.TagNumber(6)
+  set startsAt($3.Timestamp value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasStartsAt() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearStartsAt() => $_clearField(6);
+  @$pb.TagNumber(6)
+  $3.Timestamp ensureStartsAt() => $_ensure(5);
 }
 
 /// A home's plants and their heat sources' holidays (HEAT SOURCE HOLIDAY): each plant that may be
