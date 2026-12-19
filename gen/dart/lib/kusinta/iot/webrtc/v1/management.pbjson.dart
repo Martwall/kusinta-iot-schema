@@ -2874,6 +2874,67 @@ final $typed_data.Uint8List handOpenPlanAdviceDescriptor = $convert.base64Decode
     'CnRlY2huaWNpYW4YAyABKAsyHy5rdXNpbnRhLmlvdC5pZGVudGl0eS52MS5Vc2VySWRSCnRlY2'
     'huaWNpYW4SGgoId2l0aGRyYXcYBCABKAhSCHdpdGhkcmF3');
 
+@$core.Deprecated('Use getHeatSourceHolidaysDescriptor instead')
+const GetHeatSourceHolidays$json = {
+  '1': 'GetHeatSourceHolidays',
+  '2': [
+    {
+      '1': 'home_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'homeId'
+    },
+  ],
+};
+
+/// Descriptor for `GetHeatSourceHolidays`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getHeatSourceHolidaysDescriptor = $convert.base64Decode(
+    'ChVHZXRIZWF0U291cmNlSG9saWRheXMSOQoHaG9tZV9pZBgBIAEoCzIgLmt1c2ludGEuaW90Lm'
+    'lkZW50aXR5LnYxLlNwYWNlSWRSBmhvbWVJZA==');
+
+@$core.Deprecated('Use answerHeatSourceHolidayDescriptor instead')
+const AnswerHeatSourceHoliday$json = {
+  '1': 'AnswerHeatSourceHoliday',
+  '2': [
+    {
+      '1': 'home_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'homeId'
+    },
+    {'1': 'plant_id', '3': 2, '4': 1, '5': 9, '10': 'plantId'},
+    {
+      '1': 'answer',
+      '3': 3,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.heating.v1.HeatSourceHolidayAnswer',
+      '10': 'answer'
+    },
+    {
+      '1': 'ends_at',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'endsAt'
+    },
+    {'1': 'withdraw', '3': 5, '4': 1, '5': 8, '10': 'withdraw'},
+  ],
+};
+
+/// Descriptor for `AnswerHeatSourceHoliday`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List answerHeatSourceHolidayDescriptor = $convert.base64Decode(
+    'ChdBbnN3ZXJIZWF0U291cmNlSG9saWRheRI5Cgdob21lX2lkGAEgASgLMiAua3VzaW50YS5pb3'
+    'QuaWRlbnRpdHkudjEuU3BhY2VJZFIGaG9tZUlkEhkKCHBsYW50X2lkGAIgASgJUgdwbGFudElk'
+    'EkcKBmFuc3dlchgDIAEoDjIvLmt1c2ludGEuaW90LmhlYXRpbmcudjEuSGVhdFNvdXJjZUhvbG'
+    'lkYXlBbnN3ZXJSBmFuc3dlchIzCgdlbmRzX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRp'
+    'bWVzdGFtcFIGZW5kc0F0EhoKCHdpdGhkcmF3GAUgASgIUgh3aXRoZHJhdw==');
+
 @$core.Deprecated('Use managementRequestDescriptor instead')
 const ManagementRequest$json = {
   '1': 'ManagementRequest',
@@ -3815,6 +3876,24 @@ const ManagementRequest$json = {
       '9': 0,
       '10': 'keepHotWaterAddOnFinding'
     },
+    {
+      '1': 'get_heat_source_holidays',
+      '3': 105,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.GetHeatSourceHolidays',
+      '9': 0,
+      '10': 'getHeatSourceHolidays'
+    },
+    {
+      '1': 'answer_heat_source_holiday',
+      '3': 106,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.AnswerHeatSourceHoliday',
+      '9': 0,
+      '10': 'answerHeatSourceHoliday'
+    },
   ],
   '8': [
     {'1': 'request'},
@@ -3999,4 +4078,8 @@ final $typed_data.Uint8List managementRequestDescriptor = $convert.base64Decode(
     'ljZRhnIAEoCzIpLmt1c2ludGEuaW90LndlYnJ0Yy52MS5IYW5kT3BlblBsYW5BZHZpY2VIAFIS'
     'aGFuZE9wZW5QbGFuQWR2aWNlEnIKHWtlZXBfaG90X3dhdGVyX2FkZF9vbl9maW5kaW5nGGggAS'
     'gLMi8ua3VzaW50YS5pb3Qud2VicnRjLnYxLktlZXBIb3RXYXRlckFkZE9uRmluZGluZ0gAUhhr'
-    'ZWVwSG90V2F0ZXJBZGRPbkZpbmRpbmdCCQoHcmVxdWVzdA==');
+    'ZWVwSG90V2F0ZXJBZGRPbkZpbmRpbmcSZwoYZ2V0X2hlYXRfc291cmNlX2hvbGlkYXlzGGkgAS'
+    'gLMiwua3VzaW50YS5pb3Qud2VicnRjLnYxLkdldEhlYXRTb3VyY2VIb2xpZGF5c0gAUhVnZXRI'
+    'ZWF0U291cmNlSG9saWRheXMSbQoaYW5zd2VyX2hlYXRfc291cmNlX2hvbGlkYXkYaiABKAsyLi'
+    '5rdXNpbnRhLmlvdC53ZWJydGMudjEuQW5zd2VySGVhdFNvdXJjZUhvbGlkYXlIAFIXYW5zd2Vy'
+    'SGVhdFNvdXJjZUhvbGlkYXlCCQoHcmVxdWVzdA==');

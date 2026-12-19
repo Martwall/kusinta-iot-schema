@@ -7967,6 +7967,202 @@ class FloorBackupHolds extends $pb.GeneratedMessage {
   $pb.PbList<FloorBackupHold> get holds => $_getList(1);
 }
 
+/// A plant's heat source and its own holiday mode, as it stands now (HEAT SOURCE HOLIDAY).
+class HeatSourceHoliday extends $pb.GeneratedMessage {
+  factory HeatSourceHoliday({
+    $core.String? plantId,
+    $3.Timestamp? noticedSince,
+    HeatSourceHolidayAnswer? answer,
+    $3.Timestamp? endsAt,
+    $3.Timestamp? answeredAt,
+  }) {
+    final result = create();
+    if (plantId != null) result.plantId = plantId;
+    if (noticedSince != null) result.noticedSince = noticedSince;
+    if (answer != null) result.answer = answer;
+    if (endsAt != null) result.endsAt = endsAt;
+    if (answeredAt != null) result.answeredAt = answeredAt;
+    return result;
+  }
+
+  HeatSourceHoliday._();
+
+  factory HeatSourceHoliday.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory HeatSourceHoliday.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'HeatSourceHoliday',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'plantId')
+    ..aOM<$3.Timestamp>(2, _omitFieldNames ? '' : 'noticedSince',
+        subBuilder: $3.Timestamp.create)
+    ..e<HeatSourceHolidayAnswer>(
+        3, _omitFieldNames ? '' : 'answer', $pb.PbFieldType.OE,
+        defaultOrMaker:
+            HeatSourceHolidayAnswer.HEAT_SOURCE_HOLIDAY_ANSWER_UNSPECIFIED,
+        valueOf: HeatSourceHolidayAnswer.valueOf,
+        enumValues: HeatSourceHolidayAnswer.values)
+    ..aOM<$3.Timestamp>(4, _omitFieldNames ? '' : 'endsAt',
+        subBuilder: $3.Timestamp.create)
+    ..aOM<$3.Timestamp>(5, _omitFieldNames ? '' : 'answeredAt',
+        subBuilder: $3.Timestamp.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HeatSourceHoliday clone() => HeatSourceHoliday()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HeatSourceHoliday copyWith(void Function(HeatSourceHoliday) updates) =>
+      super.copyWith((message) => updates(message as HeatSourceHoliday))
+          as HeatSourceHoliday;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static HeatSourceHoliday create() => HeatSourceHoliday._();
+  @$core.override
+  HeatSourceHoliday createEmptyInstance() => create();
+  static $pb.PbList<HeatSourceHoliday> createRepeated() =>
+      $pb.PbList<HeatSourceHoliday>();
+  @$core.pragma('dart2js:noInline')
+  static HeatSourceHoliday getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<HeatSourceHoliday>(create);
+  static HeatSourceHoliday? _defaultInstance;
+
+  /// HeatingPlant.plant_id.
+  @$pb.TagNumber(1)
+  $core.String get plantId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set plantId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPlantId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPlantId() => $_clearField(1);
+
+  /// From when the heat source has run as on holiday, while it does. Unset where none is noticed.
+  /// Set with answer UNSPECIFIED: the question to ask.
+  @$pb.TagNumber(2)
+  $3.Timestamp get noticedSince => $_getN(1);
+  @$pb.TagNumber(2)
+  set noticedSince($3.Timestamp value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasNoticedSince() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearNoticedSince() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $3.Timestamp ensureNoticedSince() => $_ensure(1);
+
+  /// The answer in force.
+  @$pb.TagNumber(3)
+  HeatSourceHolidayAnswer get answer => $_getN(2);
+  @$pb.TagNumber(3)
+  set answer(HeatSourceHolidayAnswer value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasAnswer() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearAnswer() => $_clearField(3);
+
+  /// YES: when the heat source's holiday ends. Unset otherwise.
+  @$pb.TagNumber(4)
+  $3.Timestamp get endsAt => $_getN(3);
+  @$pb.TagNumber(4)
+  set endsAt($3.Timestamp value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasEndsAt() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearEndsAt() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $3.Timestamp ensureEndsAt() => $_ensure(3);
+
+  /// When the answer in force was given. Unset with UNSPECIFIED.
+  @$pb.TagNumber(5)
+  $3.Timestamp get answeredAt => $_getN(4);
+  @$pb.TagNumber(5)
+  set answeredAt($3.Timestamp value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasAnsweredAt() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearAnsweredAt() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $3.Timestamp ensureAnsweredAt() => $_ensure(4);
+}
+
+/// A home's plants and their heat sources' holidays (HEAT SOURCE HOLIDAY): each plant that may be
+/// answered for, noticed or not. Empty where the home has none of its own.
+class HeatSourceHolidays extends $pb.GeneratedMessage {
+  factory HeatSourceHolidays({
+    $0.SpaceId? homeId,
+    $core.Iterable<HeatSourceHoliday>? holidays,
+  }) {
+    final result = create();
+    if (homeId != null) result.homeId = homeId;
+    if (holidays != null) result.holidays.addAll(holidays);
+    return result;
+  }
+
+  HeatSourceHolidays._();
+
+  factory HeatSourceHolidays.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory HeatSourceHolidays.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'HeatSourceHolidays',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..aOM<$0.SpaceId>(1, _omitFieldNames ? '' : 'homeId',
+        subBuilder: $0.SpaceId.create)
+    ..pc<HeatSourceHoliday>(
+        2, _omitFieldNames ? '' : 'holidays', $pb.PbFieldType.PM,
+        subBuilder: HeatSourceHoliday.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HeatSourceHolidays clone() => HeatSourceHolidays()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HeatSourceHolidays copyWith(void Function(HeatSourceHolidays) updates) =>
+      super.copyWith((message) => updates(message as HeatSourceHolidays))
+          as HeatSourceHolidays;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static HeatSourceHolidays create() => HeatSourceHolidays._();
+  @$core.override
+  HeatSourceHolidays createEmptyInstance() => create();
+  static $pb.PbList<HeatSourceHolidays> createRepeated() =>
+      $pb.PbList<HeatSourceHolidays>();
+  @$core.pragma('dart2js:noInline')
+  static HeatSourceHolidays getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<HeatSourceHolidays>(create);
+  static HeatSourceHolidays? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.SpaceId get homeId => $_getN(0);
+  @$pb.TagNumber(1)
+  set homeId($0.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasHomeId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearHomeId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.SpaceId ensureHomeId() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<HeatSourceHoliday> get holidays => $_getList(1);
+}
+
 const $core.bool _omitFieldNames =
     $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames =

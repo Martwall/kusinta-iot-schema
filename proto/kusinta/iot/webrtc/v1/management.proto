@@ -2304,6 +2304,42 @@ message HandOpenPlanAdvice {
   bool withdraw = 4;
 }
 
+// Reads a home's heat sources' holidays (heating.v1 HEAT SOURCE HOLIDAY), answered with
+// heating.v1.HeatSourceHolidays. Only a household admin of the home
+// (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN). Anyone else, a technician under a commissioning
+// grant included, a home that does not exist, and a home_id that is not an apartment, are refused
+// as NOT_ENTITLED with the same metadata. Unset home_id is refused as INVALID_REQUEST with
+// metadata {"reason": "home_id"}.
+message GetHeatSourceHolidays {
+  kusinta.iot.identity.v1.SpaceId home_id = 1;
+}
+
+// Answers whether a plant's heat source is in its own holiday mode, or withdraws the answer
+// (heating.v1 HEAT SOURCE HOLIDAY, ANSWERED), answered with the home's
+// heating.v1.HeatSourceHolidays as they then stand. Who may: as GetHeatSourceHolidays; anyone
+// else, and a home or a plant that does not exist or is not the home's own, are refused as
+// NOT_ENTITLED with the same metadata. Refused as INVALID_REQUEST, with metadata {"reason": ...}:
+// "home_id" and "plant_id", unset or empty; "answer", UNSPECIFIED without withdraw; "ends_at",
+// with YES unset, not in the future, or more than 180 days on. NO where no holiday is noticed and
+// no YES stands is refused as FAILED_PRECONDITION with metadata {"reason": "not_noticed"}; where a
+// YES stands and none is noticed, it withdraws the YES. An answer replaces the one in force.
+// Withdrawing where none is changes nothing.
+message AnswerHeatSourceHoliday {
+  kusinta.iot.identity.v1.SpaceId home_id = 1;
+
+  // heating.v1.HeatingPlant.plant_id, of a plant of the home's own.
+  string plant_id = 2;
+
+  // Ignored with withdraw.
+  kusinta.iot.heating.v1.HeatSourceHolidayAnswer answer = 3;
+
+  // YES: when the heat source's holiday ends, as set at the heat source. Ignored otherwise.
+  google.protobuf.Timestamp ends_at = 4;
+
+  // Withdraws the answer in force.
+  bool withdraw = 5;
+}
+
 message ManagementRequest {
   oneof request {
     CreateSpace create_space = 1;
@@ -2437,5 +2473,8 @@ message ManagementRequest {
     // Keeping a heat source's hot-water settings as they are against its add-on finding; see
     // heating.v1 HEAT CURVE, HOT-WATER ADD-ON.
     KeepHotWaterAddOnFinding keep_hot_water_add_on_finding = 104;
+    // A heat source's own holiday mode; see heating.v1 HEAT SOURCE HOLIDAY.
+    GetHeatSourceHolidays get_heat_source_holidays = 105;
+    AnswerHeatSourceHoliday answer_heat_source_holiday = 106;
   }
 }

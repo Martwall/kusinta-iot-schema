@@ -193,6 +193,12 @@ class ElectricityResolution(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     ELECTRICITY_RESOLUTION_QUARTER_HOUR: _ClassVar[ElectricityResolution]
     ELECTRICITY_RESOLUTION_HOUR: _ClassVar[ElectricityResolution]
     ELECTRICITY_RESOLUTION_DAY: _ClassVar[ElectricityResolution]
+
+class HeatSourceHolidayAnswer(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    HEAT_SOURCE_HOLIDAY_ANSWER_UNSPECIFIED: _ClassVar[HeatSourceHolidayAnswer]
+    HEAT_SOURCE_HOLIDAY_ANSWER_YES: _ClassVar[HeatSourceHolidayAnswer]
+    HEAT_SOURCE_HOLIDAY_ANSWER_NO: _ClassVar[HeatSourceHolidayAnswer]
 HEAT_SOURCE_KIND_UNSPECIFIED: HeatSourceKind
 HEAT_SOURCE_KIND_EXHAUST_AIR_HEAT_PUMP: HeatSourceKind
 HEAT_SOURCE_KIND_GROUND_SOURCE_HEAT_PUMP: HeatSourceKind
@@ -301,6 +307,9 @@ ELECTRICITY_RESOLUTION_RAW: ElectricityResolution
 ELECTRICITY_RESOLUTION_QUARTER_HOUR: ElectricityResolution
 ELECTRICITY_RESOLUTION_HOUR: ElectricityResolution
 ELECTRICITY_RESOLUTION_DAY: ElectricityResolution
+HEAT_SOURCE_HOLIDAY_ANSWER_UNSPECIFIED: HeatSourceHolidayAnswer
+HEAT_SOURCE_HOLIDAY_ANSWER_YES: HeatSourceHolidayAnswer
+HEAT_SOURCE_HOLIDAY_ANSWER_NO: HeatSourceHolidayAnswer
 
 class DeviceAttribute(_message.Message):
     __slots__ = ("device_id", "attribute")
@@ -1179,3 +1188,25 @@ class FloorBackupHolds(_message.Message):
     home_id: _identity_pb2.SpaceId
     holds: _containers.RepeatedCompositeFieldContainer[FloorBackupHold]
     def __init__(self, home_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., holds: _Optional[_Iterable[_Union[FloorBackupHold, _Mapping]]] = ...) -> None: ...
+
+class HeatSourceHoliday(_message.Message):
+    __slots__ = ("plant_id", "noticed_since", "answer", "ends_at", "answered_at")
+    PLANT_ID_FIELD_NUMBER: _ClassVar[int]
+    NOTICED_SINCE_FIELD_NUMBER: _ClassVar[int]
+    ANSWER_FIELD_NUMBER: _ClassVar[int]
+    ENDS_AT_FIELD_NUMBER: _ClassVar[int]
+    ANSWERED_AT_FIELD_NUMBER: _ClassVar[int]
+    plant_id: str
+    noticed_since: _timestamp_pb2.Timestamp
+    answer: HeatSourceHolidayAnswer
+    ends_at: _timestamp_pb2.Timestamp
+    answered_at: _timestamp_pb2.Timestamp
+    def __init__(self, plant_id: _Optional[str] = ..., noticed_since: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., answer: _Optional[_Union[HeatSourceHolidayAnswer, str]] = ..., ends_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., answered_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class HeatSourceHolidays(_message.Message):
+    __slots__ = ("home_id", "holidays")
+    HOME_ID_FIELD_NUMBER: _ClassVar[int]
+    HOLIDAYS_FIELD_NUMBER: _ClassVar[int]
+    home_id: _identity_pb2.SpaceId
+    holidays: _containers.RepeatedCompositeFieldContainer[HeatSourceHoliday]
+    def __init__(self, home_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., holidays: _Optional[_Iterable[_Union[HeatSourceHoliday, _Mapping]]] = ...) -> None: ...

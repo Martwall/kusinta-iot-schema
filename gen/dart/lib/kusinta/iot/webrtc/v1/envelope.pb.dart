@@ -757,6 +757,7 @@ enum ManagementResult_Result {
   spaceElectricity,
   gatewaySettings,
   floorBackupHolds,
+  heatSourceHolidays,
   notSet
 }
 
@@ -813,6 +814,7 @@ class ManagementResult extends $pb.GeneratedMessage {
     $8.SpaceElectricity? spaceElectricity,
     $3.GatewaySettings? gatewaySettings,
     $8.FloorBackupHolds? floorBackupHolds,
+    $8.HeatSourceHolidays? heatSourceHolidays,
   }) {
     final result = create();
     if (inReplyTo != null) result.inReplyTo = inReplyTo;
@@ -865,6 +867,8 @@ class ManagementResult extends $pb.GeneratedMessage {
     if (spaceElectricity != null) result.spaceElectricity = spaceElectricity;
     if (gatewaySettings != null) result.gatewaySettings = gatewaySettings;
     if (floorBackupHolds != null) result.floorBackupHolds = floorBackupHolds;
+    if (heatSourceHolidays != null)
+      result.heatSourceHolidays = heatSourceHolidays;
     return result;
   }
 
@@ -920,6 +924,7 @@ class ManagementResult extends $pb.GeneratedMessage {
     40: ManagementResult_Result.spaceElectricity,
     41: ManagementResult_Result.gatewaySettings,
     42: ManagementResult_Result.floorBackupHolds,
+    43: ManagementResult_Result.heatSourceHolidays,
     0: ManagementResult_Result.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -968,7 +973,8 @@ class ManagementResult extends $pb.GeneratedMessage {
       39,
       40,
       41,
-      42
+      42,
+      43
     ])
     ..aOS(1, _omitFieldNames ? '' : 'inReplyTo')
     ..aOM<GatewayError>(2, _omitFieldNames ? '' : 'error',
@@ -1061,6 +1067,9 @@ class ManagementResult extends $pb.GeneratedMessage {
         subBuilder: $3.GatewaySettings.create)
     ..aOM<$8.FloorBackupHolds>(42, _omitFieldNames ? '' : 'floorBackupHolds',
         subBuilder: $8.FloorBackupHolds.create)
+    ..aOM<$8.HeatSourceHolidays>(
+        43, _omitFieldNames ? '' : 'heatSourceHolidays',
+        subBuilder: $8.HeatSourceHolidays.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1570,6 +1579,18 @@ class ManagementResult extends $pb.GeneratedMessage {
   void clearFloorBackupHolds() => $_clearField(42);
   @$pb.TagNumber(42)
   $8.FloorBackupHolds ensureFloorBackupHolds() => $_ensure(41);
+
+  /// get_heat_source_holidays, answer_heat_source_holiday
+  @$pb.TagNumber(43)
+  $8.HeatSourceHolidays get heatSourceHolidays => $_getN(42);
+  @$pb.TagNumber(43)
+  set heatSourceHolidays($8.HeatSourceHolidays value) => $_setField(43, value);
+  @$pb.TagNumber(43)
+  $core.bool hasHeatSourceHolidays() => $_has(42);
+  @$pb.TagNumber(43)
+  void clearHeatSourceHolidays() => $_clearField(43);
+  @$pb.TagNumber(43)
+  $8.HeatSourceHolidays ensureHeatSourceHolidays() => $_ensure(42);
 }
 
 /// Asks the gateway to put a connector into pairing mode, so a device joined during the

@@ -250,6 +250,8 @@ message ManagementResult {
     GatewaySettings gateway_settings = 41;
     // get_floor_backup_holds, reset_floor_backup_hold
     kusinta.iot.heating.v1.FloorBackupHolds floor_backup_holds = 42;
+    // get_heat_source_holidays, answer_heat_source_holiday
+    kusinta.iot.heating.v1.HeatSourceHolidays heat_source_holidays = 43;
   }
 }
 

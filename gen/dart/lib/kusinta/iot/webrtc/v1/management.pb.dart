@@ -9266,6 +9266,206 @@ class HandOpenPlanAdvice extends $pb.GeneratedMessage {
   void clearWithdraw() => $_clearField(4);
 }
 
+/// Reads a home's heat sources' holidays (heating.v1 HEAT SOURCE HOLIDAY), answered with
+/// heating.v1.HeatSourceHolidays. Only a household admin of the home
+/// (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN). Anyone else, a technician under a commissioning
+/// grant included, a home that does not exist, and a home_id that is not an apartment, are refused
+/// as NOT_ENTITLED with the same metadata. Unset home_id is refused as INVALID_REQUEST with
+/// metadata {"reason": "home_id"}.
+class GetHeatSourceHolidays extends $pb.GeneratedMessage {
+  factory GetHeatSourceHolidays({
+    $0.SpaceId? homeId,
+  }) {
+    final result = create();
+    if (homeId != null) result.homeId = homeId;
+    return result;
+  }
+
+  GetHeatSourceHolidays._();
+
+  factory GetHeatSourceHolidays.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory GetHeatSourceHolidays.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetHeatSourceHolidays',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOM<$0.SpaceId>(1, _omitFieldNames ? '' : 'homeId',
+        subBuilder: $0.SpaceId.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetHeatSourceHolidays clone() =>
+      GetHeatSourceHolidays()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetHeatSourceHolidays copyWith(
+          void Function(GetHeatSourceHolidays) updates) =>
+      super.copyWith((message) => updates(message as GetHeatSourceHolidays))
+          as GetHeatSourceHolidays;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static GetHeatSourceHolidays create() => GetHeatSourceHolidays._();
+  @$core.override
+  GetHeatSourceHolidays createEmptyInstance() => create();
+  static $pb.PbList<GetHeatSourceHolidays> createRepeated() =>
+      $pb.PbList<GetHeatSourceHolidays>();
+  @$core.pragma('dart2js:noInline')
+  static GetHeatSourceHolidays getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetHeatSourceHolidays>(create);
+  static GetHeatSourceHolidays? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.SpaceId get homeId => $_getN(0);
+  @$pb.TagNumber(1)
+  set homeId($0.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasHomeId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearHomeId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.SpaceId ensureHomeId() => $_ensure(0);
+}
+
+/// Answers whether a plant's heat source is in its own holiday mode, or withdraws the answer
+/// (heating.v1 HEAT SOURCE HOLIDAY, ANSWERED), answered with the home's
+/// heating.v1.HeatSourceHolidays as they then stand. Who may: as GetHeatSourceHolidays; anyone
+/// else, and a home or a plant that does not exist or is not the home's own, are refused as
+/// NOT_ENTITLED with the same metadata. Refused as INVALID_REQUEST, with metadata {"reason": ...}:
+/// "home_id" and "plant_id", unset or empty; "answer", UNSPECIFIED without withdraw; "ends_at",
+/// with YES unset, not in the future, or more than 180 days on. NO where no holiday is noticed and
+/// no YES stands is refused as FAILED_PRECONDITION with metadata {"reason": "not_noticed"}; where a
+/// YES stands and none is noticed, it withdraws the YES. An answer replaces the one in force.
+/// Withdrawing where none is changes nothing.
+class AnswerHeatSourceHoliday extends $pb.GeneratedMessage {
+  factory AnswerHeatSourceHoliday({
+    $0.SpaceId? homeId,
+    $core.String? plantId,
+    $9.HeatSourceHolidayAnswer? answer,
+    $2.Timestamp? endsAt,
+    $core.bool? withdraw,
+  }) {
+    final result = create();
+    if (homeId != null) result.homeId = homeId;
+    if (plantId != null) result.plantId = plantId;
+    if (answer != null) result.answer = answer;
+    if (endsAt != null) result.endsAt = endsAt;
+    if (withdraw != null) result.withdraw = withdraw;
+    return result;
+  }
+
+  AnswerHeatSourceHoliday._();
+
+  factory AnswerHeatSourceHoliday.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory AnswerHeatSourceHoliday.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AnswerHeatSourceHoliday',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOM<$0.SpaceId>(1, _omitFieldNames ? '' : 'homeId',
+        subBuilder: $0.SpaceId.create)
+    ..aOS(2, _omitFieldNames ? '' : 'plantId')
+    ..e<$9.HeatSourceHolidayAnswer>(
+        3, _omitFieldNames ? '' : 'answer', $pb.PbFieldType.OE,
+        defaultOrMaker:
+            $9.HeatSourceHolidayAnswer.HEAT_SOURCE_HOLIDAY_ANSWER_UNSPECIFIED,
+        valueOf: $9.HeatSourceHolidayAnswer.valueOf,
+        enumValues: $9.HeatSourceHolidayAnswer.values)
+    ..aOM<$2.Timestamp>(4, _omitFieldNames ? '' : 'endsAt',
+        subBuilder: $2.Timestamp.create)
+    ..aOB(5, _omitFieldNames ? '' : 'withdraw')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AnswerHeatSourceHoliday clone() =>
+      AnswerHeatSourceHoliday()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AnswerHeatSourceHoliday copyWith(
+          void Function(AnswerHeatSourceHoliday) updates) =>
+      super.copyWith((message) => updates(message as AnswerHeatSourceHoliday))
+          as AnswerHeatSourceHoliday;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AnswerHeatSourceHoliday create() => AnswerHeatSourceHoliday._();
+  @$core.override
+  AnswerHeatSourceHoliday createEmptyInstance() => create();
+  static $pb.PbList<AnswerHeatSourceHoliday> createRepeated() =>
+      $pb.PbList<AnswerHeatSourceHoliday>();
+  @$core.pragma('dart2js:noInline')
+  static AnswerHeatSourceHoliday getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AnswerHeatSourceHoliday>(create);
+  static AnswerHeatSourceHoliday? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.SpaceId get homeId => $_getN(0);
+  @$pb.TagNumber(1)
+  set homeId($0.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasHomeId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearHomeId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.SpaceId ensureHomeId() => $_ensure(0);
+
+  /// heating.v1.HeatingPlant.plant_id, of a plant of the home's own.
+  @$pb.TagNumber(2)
+  $core.String get plantId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set plantId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPlantId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPlantId() => $_clearField(2);
+
+  /// Ignored with withdraw.
+  @$pb.TagNumber(3)
+  $9.HeatSourceHolidayAnswer get answer => $_getN(2);
+  @$pb.TagNumber(3)
+  set answer($9.HeatSourceHolidayAnswer value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasAnswer() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearAnswer() => $_clearField(3);
+
+  /// YES: when the heat source's holiday ends, as set at the heat source. Ignored otherwise.
+  @$pb.TagNumber(4)
+  $2.Timestamp get endsAt => $_getN(3);
+  @$pb.TagNumber(4)
+  set endsAt($2.Timestamp value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasEndsAt() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearEndsAt() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $2.Timestamp ensureEndsAt() => $_ensure(3);
+
+  /// Withdraws the answer in force.
+  @$pb.TagNumber(5)
+  $core.bool get withdraw => $_getBF(4);
+  @$pb.TagNumber(5)
+  set withdraw($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasWithdraw() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearWithdraw() => $_clearField(5);
+}
+
 enum ManagementRequest_Request {
   createSpace,
   updateSpace,
@@ -9371,6 +9571,8 @@ enum ManagementRequest_Request {
   deferOpenPlanAdvice,
   handOpenPlanAdvice,
   keepHotWaterAddOnFinding,
+  getHeatSourceHolidays,
+  answerHeatSourceHoliday,
   notSet
 }
 
@@ -9481,6 +9683,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
     DeferOpenPlanAdvice? deferOpenPlanAdvice,
     HandOpenPlanAdvice? handOpenPlanAdvice,
     KeepHotWaterAddOnFinding? keepHotWaterAddOnFinding,
+    GetHeatSourceHolidays? getHeatSourceHolidays,
+    AnswerHeatSourceHoliday? answerHeatSourceHoliday,
   }) {
     final result = create();
     if (createSpace != null) result.createSpace = createSpace;
@@ -9640,6 +9844,10 @@ class ManagementRequest extends $pb.GeneratedMessage {
       result.handOpenPlanAdvice = handOpenPlanAdvice;
     if (keepHotWaterAddOnFinding != null)
       result.keepHotWaterAddOnFinding = keepHotWaterAddOnFinding;
+    if (getHeatSourceHolidays != null)
+      result.getHeatSourceHolidays = getHeatSourceHolidays;
+    if (answerHeatSourceHoliday != null)
+      result.answerHeatSourceHoliday = answerHeatSourceHoliday;
     return result;
   }
 
@@ -9758,6 +9966,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
     102: ManagementRequest_Request.deferOpenPlanAdvice,
     103: ManagementRequest_Request.handOpenPlanAdvice,
     104: ManagementRequest_Request.keepHotWaterAddOnFinding,
+    105: ManagementRequest_Request.getHeatSourceHolidays,
+    106: ManagementRequest_Request.answerHeatSourceHoliday,
     0: ManagementRequest_Request.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -9869,7 +10079,9 @@ class ManagementRequest extends $pb.GeneratedMessage {
       101,
       102,
       103,
-      104
+      104,
+      105,
+      106
     ])
     ..aOM<CreateSpace>(1, _omitFieldNames ? '' : 'createSpace',
         subBuilder: CreateSpace.create)
@@ -10117,6 +10329,12 @@ class ManagementRequest extends $pb.GeneratedMessage {
     ..aOM<KeepHotWaterAddOnFinding>(
         104, _omitFieldNames ? '' : 'keepHotWaterAddOnFinding',
         subBuilder: KeepHotWaterAddOnFinding.create)
+    ..aOM<GetHeatSourceHolidays>(
+        105, _omitFieldNames ? '' : 'getHeatSourceHolidays',
+        subBuilder: GetHeatSourceHolidays.create)
+    ..aOM<AnswerHeatSourceHoliday>(
+        106, _omitFieldNames ? '' : 'answerHeatSourceHoliday',
+        subBuilder: AnswerHeatSourceHoliday.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -11347,6 +11565,31 @@ class ManagementRequest extends $pb.GeneratedMessage {
   void clearKeepHotWaterAddOnFinding() => $_clearField(104);
   @$pb.TagNumber(104)
   KeepHotWaterAddOnFinding ensureKeepHotWaterAddOnFinding() => $_ensure(103);
+
+  /// A heat source's own holiday mode; see heating.v1 HEAT SOURCE HOLIDAY.
+  @$pb.TagNumber(105)
+  GetHeatSourceHolidays get getHeatSourceHolidays => $_getN(104);
+  @$pb.TagNumber(105)
+  set getHeatSourceHolidays(GetHeatSourceHolidays value) =>
+      $_setField(105, value);
+  @$pb.TagNumber(105)
+  $core.bool hasGetHeatSourceHolidays() => $_has(104);
+  @$pb.TagNumber(105)
+  void clearGetHeatSourceHolidays() => $_clearField(105);
+  @$pb.TagNumber(105)
+  GetHeatSourceHolidays ensureGetHeatSourceHolidays() => $_ensure(104);
+
+  @$pb.TagNumber(106)
+  AnswerHeatSourceHoliday get answerHeatSourceHoliday => $_getN(105);
+  @$pb.TagNumber(106)
+  set answerHeatSourceHoliday(AnswerHeatSourceHoliday value) =>
+      $_setField(106, value);
+  @$pb.TagNumber(106)
+  $core.bool hasAnswerHeatSourceHoliday() => $_has(105);
+  @$pb.TagNumber(106)
+  void clearAnswerHeatSourceHoliday() => $_clearField(106);
+  @$pb.TagNumber(106)
+  AnswerHeatSourceHoliday ensureAnswerHeatSourceHoliday() => $_ensure(105);
 }
 
 const $core.bool _omitFieldNames =

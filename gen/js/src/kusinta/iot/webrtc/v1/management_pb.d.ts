@@ -15,7 +15,7 @@ import type { BuildingLimits, ClimateModeKind, ClimateSummaryPeriod, ComfortPref
 import type { ExchangeRate, ForecastCell, PriceInterval } from "../../planning/v1/planning_pb.js";
 import type { CancelHouseholdHandover, ClearClimateHistory, ConfirmHouseholdHandover, DemoteHouseholdAdmin, ExportHouseholdData, ListHouseholdHandovers, SetHomeName, StaffAppointment, StartHouseholdHandover } from "./household_pb.js";
 import type { BindingRef, CommissioningFact, CommissioningGrantRecord, HouseTemplate, TestKind, TestState } from "../../commissioning/v1/commissioning_pb.js";
-import type { ComfortLoad, ComfortWindow, ElectricityMeter, ElectricityResolution, EnergyPricePayer, FloorZone, HeatCurveApplyMode, HeatCurveAutomaticSavings, HeatCurveUpdateMode, HeatingCircuit, HeatingPlant, PriceRule, PriceRuleMode } from "../../heating/v1/heating_pb.js";
+import type { ComfortLoad, ComfortWindow, ElectricityMeter, ElectricityResolution, EnergyPricePayer, FloorZone, HeatCurveApplyMode, HeatCurveAutomaticSavings, HeatCurveUpdateMode, HeatingCircuit, HeatingPlant, HeatSourceHolidayAnswer, PriceRule, PriceRuleMode } from "../../heating/v1/heating_pb.js";
 import type { ServiceSignal } from "../../access/v1/acl_pb.js";
 import type { LinkedService } from "../../accountlink/v1/account_link_pb.js";
 import type { ApproveJoinRequest, CreateInvite, DenyJoinRequest, ListSpaceInvites, MarkInviteEmailSent, ResendInvite, RevokeInvite } from "./invite_pb.js";
@@ -3988,6 +3988,84 @@ export declare type HandOpenPlanAdvice = Message<"kusinta.iot.webrtc.v1.HandOpen
 export declare const HandOpenPlanAdviceSchema: GenMessage<HandOpenPlanAdvice>;
 
 /**
+ * Reads a home's heat sources' holidays (heating.v1 HEAT SOURCE HOLIDAY), answered with
+ * heating.v1.HeatSourceHolidays. Only a household admin of the home
+ * (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN). Anyone else, a technician under a commissioning
+ * grant included, a home that does not exist, and a home_id that is not an apartment, are refused
+ * as NOT_ENTITLED with the same metadata. Unset home_id is refused as INVALID_REQUEST with
+ * metadata {"reason": "home_id"}.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.GetHeatSourceHolidays
+ */
+export declare type GetHeatSourceHolidays = Message<"kusinta.iot.webrtc.v1.GetHeatSourceHolidays"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId home_id = 1;
+   */
+  homeId?: SpaceId | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.GetHeatSourceHolidays.
+ * Use `create(GetHeatSourceHolidaysSchema)` to create a new message.
+ */
+export declare const GetHeatSourceHolidaysSchema: GenMessage<GetHeatSourceHolidays>;
+
+/**
+ * Answers whether a plant's heat source is in its own holiday mode, or withdraws the answer
+ * (heating.v1 HEAT SOURCE HOLIDAY, ANSWERED), answered with the home's
+ * heating.v1.HeatSourceHolidays as they then stand. Who may: as GetHeatSourceHolidays; anyone
+ * else, and a home or a plant that does not exist or is not the home's own, are refused as
+ * NOT_ENTITLED with the same metadata. Refused as INVALID_REQUEST, with metadata {"reason": ...}:
+ * "home_id" and "plant_id", unset or empty; "answer", UNSPECIFIED without withdraw; "ends_at",
+ * with YES unset, not in the future, or more than 180 days on. NO where no holiday is noticed and
+ * no YES stands is refused as FAILED_PRECONDITION with metadata {"reason": "not_noticed"}; where a
+ * YES stands and none is noticed, it withdraws the YES. An answer replaces the one in force.
+ * Withdrawing where none is changes nothing.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.AnswerHeatSourceHoliday
+ */
+export declare type AnswerHeatSourceHoliday = Message<"kusinta.iot.webrtc.v1.AnswerHeatSourceHoliday"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId home_id = 1;
+   */
+  homeId?: SpaceId | undefined;
+
+  /**
+   * heating.v1.HeatingPlant.plant_id, of a plant of the home's own.
+   *
+   * @generated from field: string plant_id = 2;
+   */
+  plantId: string;
+
+  /**
+   * Ignored with withdraw.
+   *
+   * @generated from field: kusinta.iot.heating.v1.HeatSourceHolidayAnswer answer = 3;
+   */
+  answer: HeatSourceHolidayAnswer;
+
+  /**
+   * YES: when the heat source's holiday ends, as set at the heat source. Ignored otherwise.
+   *
+   * @generated from field: google.protobuf.Timestamp ends_at = 4;
+   */
+  endsAt?: Timestamp | undefined;
+
+  /**
+   * Withdraws the answer in force.
+   *
+   * @generated from field: bool withdraw = 5;
+   */
+  withdraw: boolean;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.AnswerHeatSourceHoliday.
+ * Use `create(AnswerHeatSourceHolidaySchema)` to create a new message.
+ */
+export declare const AnswerHeatSourceHolidaySchema: GenMessage<AnswerHeatSourceHoliday>;
+
+/**
  * @generated from message kusinta.iot.webrtc.v1.ManagementRequest
  */
 export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.ManagementRequest"> & {
@@ -4671,6 +4749,20 @@ export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.Managemen
      */
     value: KeepHotWaterAddOnFinding;
     case: "keepHotWaterAddOnFinding";
+  } | {
+    /**
+     * A heat source's own holiday mode; see heating.v1 HEAT SOURCE HOLIDAY.
+     *
+     * @generated from field: kusinta.iot.webrtc.v1.GetHeatSourceHolidays get_heat_source_holidays = 105;
+     */
+    value: GetHeatSourceHolidays;
+    case: "getHeatSourceHolidays";
+  } | {
+    /**
+     * @generated from field: kusinta.iot.webrtc.v1.AnswerHeatSourceHoliday answer_heat_source_holiday = 106;
+     */
+    value: AnswerHeatSourceHoliday;
+    case: "answerHeatSourceHoliday";
   } | { case: undefined; value?: undefined };
 };
 
