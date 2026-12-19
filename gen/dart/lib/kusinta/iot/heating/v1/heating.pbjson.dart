@@ -2627,6 +2627,13 @@ const HeatCurveHotWaterAddOn$json = {
     },
     {'1': 'finding_id', '3': 13, '4': 1, '5': 9, '10': 'findingId'},
     {'1': 'kept', '3': 14, '4': 1, '5': 8, '10': 'kept'},
+    {
+      '1': 'charges_start_known',
+      '3': 15,
+      '4': 1,
+      '5': 13,
+      '10': 'chargesStartKnown'
+    },
   ],
   '8': [
     {'1': '_compressor_reached_centidegrees'},
@@ -2650,8 +2657,9 @@ final $typed_data.Uint8List heatCurveHotWaterAddOnDescriptor = $convert.base64De
     'ZvcnRNb2RlUglsb3dlck1vZGUSRAocbG93ZXJfbW9kZV9zdG9wX2NlbnRpZGVncmVlcxgLIAEo'
     'EUgBUhlsb3dlck1vZGVTdG9wQ2VudGlkZWdyZWVziAEBEj0KDGNvdW50ZWRfZnJvbRgMIAEoCz'
     'IaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBSC2NvdW50ZWRGcm9tEh0KCmZpbmRpbmdfaWQY'
-    'DSABKAlSCWZpbmRpbmdJZBISCgRrZXB0GA4gASgIUgRrZXB0QiIKIF9jb21wcmVzc29yX3JlYW'
-    'NoZWRfY2VudGlkZWdyZWVzQh8KHV9sb3dlcl9tb2RlX3N0b3BfY2VudGlkZWdyZWVz');
+    'DSABKAlSCWZpbmRpbmdJZBISCgRrZXB0GA4gASgIUgRrZXB0Ei4KE2NoYXJnZXNfc3RhcnRfa2'
+    '5vd24YDyABKA1SEWNoYXJnZXNTdGFydEtub3duQiIKIF9jb21wcmVzc29yX3JlYWNoZWRfY2Vu'
+    'dGlkZWdyZWVzQh8KHV9sb3dlcl9tb2RlX3N0b3BfY2VudGlkZWdyZWVz');
 
 @$core.Deprecated('Use heatingSeasonDescriptor instead')
 const HeatingSeason$json = {

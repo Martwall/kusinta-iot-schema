@@ -5407,6 +5407,7 @@ class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
     $3.Timestamp? countedFrom,
     $core.String? findingId,
     $core.bool? kept,
+    $core.int? chargesStartKnown,
   }) {
     final result = create();
     if (mode != null) result.mode = mode;
@@ -5428,6 +5429,7 @@ class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
     if (countedFrom != null) result.countedFrom = countedFrom;
     if (findingId != null) result.findingId = findingId;
     if (kept != null) result.kept = kept;
+    if (chargesStartKnown != null) result.chargesStartKnown = chargesStartKnown;
     return result;
   }
 
@@ -5481,6 +5483,8 @@ class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
         subBuilder: $3.Timestamp.create)
     ..aOS(13, _omitFieldNames ? '' : 'findingId')
     ..aOB(14, _omitFieldNames ? '' : 'kept')
+    ..a<$core.int>(
+        15, _omitFieldNames ? '' : 'chargesStartKnown', $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5546,7 +5550,7 @@ class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   void clearChargesWithAddOn() => $_clearField(4);
 
-  /// Of those, the charges the add-on drew in from their first quarter hour.
+  /// Of charges_start_known, the charges the add-on drew in from their first quarter hour.
   @$pb.TagNumber(5)
   $core.int get chargesAddOnFromStart => $_getIZ(4);
   @$pb.TagNumber(5)
@@ -5655,6 +5659,18 @@ class HeatCurveHotWaterAddOn extends $pb.GeneratedMessage {
   $core.bool hasKept() => $_has(13);
   @$pb.TagNumber(14)
   void clearKept() => $_clearField(14);
+
+  /// Of the charges counted, those whose start can be told: the add-on is known not to have drawn
+  /// in any quarter hour before it joined (a draw in one shared with space heating may have served
+  /// either) (HOT-WATER ADD-ON). The base of charges_add_on_from_start.
+  @$pb.TagNumber(15)
+  $core.int get chargesStartKnown => $_getIZ(14);
+  @$pb.TagNumber(15)
+  set chargesStartKnown($core.int value) => $_setUnsignedInt32(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasChargesStartKnown() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearChargesStartKnown() => $_clearField(15);
 }
 
 /// A plant's heating season as it stands (HEATING SEASON).

@@ -1929,22 +1929,31 @@ message HeatCurveViews {
 // the highest before it, marked compressor_reached_still_rising: the compressor reached at least
 // that, and may have gone on. Unset where neither is known.
 //
-// The finding, where at least the gateway's number of charges are counted (such as seven) and the
-// add-on drew in at least its share of them (such as half): JOINS_AT_START where the add-on drew
-// in the first quarter hour of at least that share of the charges counted; else
+// A charge's start can be told where the add-on is known not to have drawn in any quarter hour
+// before it joined: a draw in one shared with space heating there may have served either, and says
+// neither whether the add-on ran from the start nor what the compressor reached by itself.
+// charges_start_known counts those that can be told; a charge whose start cannot be told is left
+// out of the share from the start and of compressor_reached_centidegrees, and counted otherwise.
+//
+// The finding, where at least the gateway's number of charges are counted (such as seven) over at
+// least the gateway's span (such as a week) and the add-on drew in at least its share of them
+// (such as half): JOINS_AT_START where the add-on drew in the first quarter hour of at least that
+// share of the charges whose start can be told (charges_start_known); else
 // STOP_ABOVE_COMPRESSOR where compressor_reached_centidegrees is a plateau (not still rising)
 // lying at least the margin below the stop, and charges_stop_reached_alone is below the gateway's
 // small share (such as a tenth) of the charges counted; else none (UNSPECIFIED). Quarter hours
 // are coarser than the heat source's own control, so these margins and shares are the gateway's
 // and never the maker's settings. Not given, and nothing said, where the heat source states no
 // comfort mode, or OTHER, or no stop for it, does not report its add-on's draw, has no charge the
-// gateway can mark, or where fewer than the gateway's number of charges are counted.
+// gateway can mark, or where fewer than the gateway's number of charges, or over less than its
+// span, are counted.
 //
 // It is advice, never a condition, as OUTDOOR READING is: nothing waits on it and the gateway
 // never sets the heat source. A client words a finding as what was measured, never as how a make
 // of heat source works, and never as the add-on doing only the last degrees: it may run beside
 // the compressor from a charge's start. With JOINS_AT_START, a client says in how many of the
-// charges counted the add-on ran from their start (charges_add_on_from_start of charges), and
+// charges whose start can be told the add-on ran from their start (charges_add_on_from_start of
+// charges_start_known, never of charges), and
 // points to the heat source's own settings for its add-on in hot-water charging rather than to
 // the mode's stop. With STOP_ABOVE_COMPRESSOR, it says which mode is in force and where it stops,
 // where the compressor levelled off by itself, and that the add-on joined the charges; and, where
@@ -2047,7 +2056,7 @@ message HeatCurveHotWaterAddOn {
   // Of those, the charges the add-on drew in.
   uint32 charges_with_add_on = 4;
 
-  // Of those, the charges the add-on drew in from their first quarter hour.
+  // Of charges_start_known, the charges the add-on drew in from their first quarter hour.
   uint32 charges_add_on_from_start = 5;
 
   // Of the charges counted, those the add-on drew in none of whose charging sensor came within the
@@ -2083,6 +2092,11 @@ message HeatCurveHotWaterAddOn {
   // Set while the heat source is kept as it is against the finding (KEPT). Given to those who may
   // keep it alone; false for anyone else.
   bool kept = 14;
+
+  // Of the charges counted, those whose start can be told: the add-on is known not to have drawn
+  // in any quarter hour before it joined (a draw in one shared with space heating may have served
+  // either) (HOT-WATER ADD-ON). The base of charges_add_on_from_start.
+  uint32 charges_start_known = 15;
 }
 
 // A plant's heating season as it stands (HEATING SEASON).
