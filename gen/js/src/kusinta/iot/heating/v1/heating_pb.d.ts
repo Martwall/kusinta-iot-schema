@@ -2458,7 +2458,7 @@ export declare type HeatCurveHotWaterAddOn = Message<"kusinta.iot.heating.v1.Hea
   chargesWithAddOn: number;
 
   /**
-   * Of those, the charges the add-on drew in from their first quarter hour.
+   * Of charges_start_known, the charges the add-on drew in from their first quarter hour.
    *
    * @generated from field: uint32 charges_add_on_from_start = 5;
    */
@@ -2533,6 +2533,15 @@ export declare type HeatCurveHotWaterAddOn = Message<"kusinta.iot.heating.v1.Hea
    * @generated from field: bool kept = 14;
    */
   kept: boolean;
+
+  /**
+   * Of the charges counted, those whose start can be told: the add-on is known not to have drawn
+   * in any quarter hour before it joined, none shared with space heating (HOT-WATER ADD-ON). The
+   * base of charges_add_on_from_start.
+   *
+   * @generated from field: uint32 charges_start_known = 15;
+   */
+  chargesStartKnown: number;
 };
 
 /**

@@ -98,6 +98,17 @@ def test_a_finding_counts_the_charges_the_compressor_brought_to_the_stop_alone()
     assert _round_trip(finding).charges_stop_reached_alone == 3
 
 
+def test_a_finding_counts_the_charges_whose_start_can_be_told():
+    finding = heating_pb2.HeatCurveHotWaterAddOn(
+        charges=12, charges_start_known=8, charges_add_on_from_start=5
+    )
+
+    assert (
+        _round_trip(finding).charges_start_known,
+        _round_trip(finding).charges_add_on_from_start,
+    ) == (8, 5)
+
+
 def test_a_finding_without_a_compressor_level_has_none():
     decoded = _round_trip(heating_pb2.HeatCurveHotWaterAddOn(charges=8))
 
@@ -160,6 +171,7 @@ def test_a_finding_carries_no_quarter_hour_no_charge_time_and_no_person():
         "counted_from",
         "finding_id",
         "kept",
+        "charges_start_known",
     }
 
 

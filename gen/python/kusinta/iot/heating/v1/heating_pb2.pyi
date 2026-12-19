@@ -899,7 +899,7 @@ class HeatCurveOutdoorReading(_message.Message):
     def __init__(self, lifted: _Optional[bool] = ..., lifted_dates: _Optional[_Iterable[str]] = ..., largest_lift_centidegrees: _Optional[int] = ..., quarters_left_out: _Optional[int] = ...) -> None: ...
 
 class HeatCurveHotWaterAddOn(_message.Message):
-    __slots__ = ("mode", "stop_centidegrees", "charges", "charges_with_add_on", "charges_add_on_from_start", "charges_stop_reached_alone", "compressor_reached_centidegrees", "compressor_reached_still_rising", "finding", "lower_mode", "lower_mode_stop_centidegrees", "counted_from", "finding_id", "kept")
+    __slots__ = ("mode", "stop_centidegrees", "charges", "charges_with_add_on", "charges_add_on_from_start", "charges_stop_reached_alone", "compressor_reached_centidegrees", "compressor_reached_still_rising", "finding", "lower_mode", "lower_mode_stop_centidegrees", "counted_from", "finding_id", "kept", "charges_start_known")
     MODE_FIELD_NUMBER: _ClassVar[int]
     STOP_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
     CHARGES_FIELD_NUMBER: _ClassVar[int]
@@ -914,6 +914,7 @@ class HeatCurveHotWaterAddOn(_message.Message):
     COUNTED_FROM_FIELD_NUMBER: _ClassVar[int]
     FINDING_ID_FIELD_NUMBER: _ClassVar[int]
     KEPT_FIELD_NUMBER: _ClassVar[int]
+    CHARGES_START_KNOWN_FIELD_NUMBER: _ClassVar[int]
     mode: _device_pb2.HotWaterComfortMode
     stop_centidegrees: int
     charges: int
@@ -928,7 +929,8 @@ class HeatCurveHotWaterAddOn(_message.Message):
     counted_from: _timestamp_pb2.Timestamp
     finding_id: str
     kept: bool
-    def __init__(self, mode: _Optional[_Union[_device_pb2.HotWaterComfortMode, str]] = ..., stop_centidegrees: _Optional[int] = ..., charges: _Optional[int] = ..., charges_with_add_on: _Optional[int] = ..., charges_add_on_from_start: _Optional[int] = ..., charges_stop_reached_alone: _Optional[int] = ..., compressor_reached_centidegrees: _Optional[int] = ..., compressor_reached_still_rising: _Optional[bool] = ..., finding: _Optional[_Union[HeatCurveHotWaterAddOnFinding, str]] = ..., lower_mode: _Optional[_Union[_device_pb2.HotWaterComfortMode, str]] = ..., lower_mode_stop_centidegrees: _Optional[int] = ..., counted_from: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., finding_id: _Optional[str] = ..., kept: _Optional[bool] = ...) -> None: ...
+    charges_start_known: int
+    def __init__(self, mode: _Optional[_Union[_device_pb2.HotWaterComfortMode, str]] = ..., stop_centidegrees: _Optional[int] = ..., charges: _Optional[int] = ..., charges_with_add_on: _Optional[int] = ..., charges_add_on_from_start: _Optional[int] = ..., charges_stop_reached_alone: _Optional[int] = ..., compressor_reached_centidegrees: _Optional[int] = ..., compressor_reached_still_rising: _Optional[bool] = ..., finding: _Optional[_Union[HeatCurveHotWaterAddOnFinding, str]] = ..., lower_mode: _Optional[_Union[_device_pb2.HotWaterComfortMode, str]] = ..., lower_mode_stop_centidegrees: _Optional[int] = ..., counted_from: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., finding_id: _Optional[str] = ..., kept: _Optional[bool] = ..., charges_start_known: _Optional[int] = ...) -> None: ...
 
 class HeatingSeason(_message.Message):
     __slots__ = ("in_season", "since", "basis")
