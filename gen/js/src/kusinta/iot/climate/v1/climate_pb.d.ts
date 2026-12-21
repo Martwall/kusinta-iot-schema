@@ -237,8 +237,9 @@ export declare type RoomClimate = Message<"kusinta.iot.climate.v1.RoomClimate"> 
    * and the sensors service may see are still sent, since setting a room up is service work.
    * Its climate over time is available to service only as an ApartmentClimateSummary.
    *
-   * explanations, target_held_until, planning, the comfort band and the comfort preferences
-   * (comfort_preference, home_comfort_preference) are withheld in the same way.
+   * explanations, target_held_until, planning, the comfort band, the comfort preferences
+   * (comfort_preference, home_comfort_preference), setback_floor and warm_up_lead_minutes are
+   * withheld in the same way.
    *
    * @generated from field: bool state_withheld = 15;
    */
@@ -401,6 +402,34 @@ export declare type RoomClimate = Message<"kusinta.iot.climate.v1.RoomClimate"> 
    * @generated from field: kusinta.iot.climate.v1.BuildingLimits home_bounds = 28;
    */
   homeBounds?: BuildingLimits | undefined;
+
+  /**
+   * Where any setback would stop in this room, and why (SetbackFloor), whether or not a mode is
+   * on. Unset: no floor — the room's heat source does not draw its exhaust air — or a gateway
+   * that predates this field. An app tells the two apart by warm_up_lead_minutes, which a
+   * gateway that sends this field sets on every room it holds a target for, and words a sheet
+   * for an older gateway as a possibility rather than a claim.
+   *
+   * Sent to the home's residents only, and never with state_withheld: never to a recipient
+   * under a commissioning grant, service, the property owner or a gateway administrator, an
+   * empty home included. Outside homes, unset.
+   *
+   * @generated from field: kusinta.iot.climate.v1.SetbackFloor setback_floor = 29;
+   */
+  setbackFloor?: SetbackFloor | undefined;
+
+  /**
+   * How long the room takes to get back to its target, in minutes, as planned. While a setback
+   * holds it: from where it is held, by its depth and its slowest heating emitter. Otherwise:
+   * the shortest, by that emitter alone. Unset: the room has no target, or a gateway that
+   * predates this field.
+   *
+   * Sent as setback_floor is, to the home's residents only: by its depth it tells whether the
+   * home is set back.
+   *
+   * @generated from field: optional uint32 warm_up_lead_minutes = 30;
+   */
+  warmUpLeadMinutes?: number | undefined;
 };
 
 /**
@@ -749,6 +778,47 @@ export declare type OuterLimitClamp = Message<"kusinta.iot.climate.v1.OuterLimit
  * Use `create(OuterLimitClampSchema)` to create a new message.
  */
 export declare const OuterLimitClampSchema: GenMessage<OuterLimitClamp>;
+
+/**
+ * Where any setback would stop in a room (RoomClimate.setback_floor): a fact about the house,
+ * the same whether or not a mode is on, so that a household is told before it sets one.
+ *
+ * @generated from message kusinta.iot.climate.v1.SetbackFloor
+ */
+export declare type SetbackFloor = Message<"kusinta.iot.climate.v1.SetbackFloor"> & {
+  /**
+   * The lowest a setback holds the room at, in centidegrees. A room whose own target is below it
+   * is held at its target instead.
+   *
+   * @generated from field: sint32 centidegrees = 1;
+   */
+  centidegrees: number;
+
+  /**
+   * Why: SETBACK_FLOOR_HEAT_SOURCE or SETBACK_FLOOR_SHARED_HEAT_SOURCE, chosen as for the room's
+   * explanations. An app that does not know the kind says that the heat source needs the room
+   * kept warmer, without saying more.
+   *
+   * @generated from field: kusinta.iot.climate.v1.ClimateExplanationKind kind = 2;
+   */
+  kind: ClimateExplanationKind;
+
+  /**
+   * The exhaust-air temperature below which the heat source stops, in centidegrees, as the
+   * gateway holds it for that kind of heat source. Unset where it is not known: an app then
+   * words the limit without a figure, and never works one out from centidegrees, which lies a
+   * margin above it.
+   *
+   * @generated from field: optional sint32 exhaust_air_limit_centidegrees = 3;
+   */
+  exhaustAirLimitCentidegrees?: number | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.climate.v1.SetbackFloor.
+ * Use `create(SetbackFloorSchema)` to create a new message.
+ */
+export declare const SetbackFloorSchema: GenMessage<SetbackFloor>;
 
 /**
  * One reason a room, or a part of its heating, is where it is.
@@ -1869,7 +1939,10 @@ export declare const RoomPlanningSchema: GenEnum<RoomPlanning>;
  * SHARED_POWER_BUDGET, DISTRICT_HEATING_PEAK on a shared connection — is sent only where at
  * least three homes share that source or limit, in rooms in homes and outside them alike.
  * Below that, its onset and end would track another home's use as it happens, and the
- * room carries no explanation for it.
+ * room carries no explanation for it. SETBACK_FLOOR_HEAT_SOURCE and
+ * SETBACK_FLOOR_SHARED_HEAT_SOURCE are not among those kinds: each starts with this home's
+ * own setback and follows from the building's layout alone, never from another home's use
+ * or state, so each is sent whatever the number of homes the heat source serves.
  *
  * Each kind says whether it carries ClimateExplanation.ends_at. Unset: it holds while the
  * room's latest RoomClimate carries it.
@@ -2083,6 +2156,44 @@ export enum ClimateExplanationKind {
    * @generated from enum value: CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_WARM = 21;
    */
   COMFORT_FALLBACK_WARM = 21,
+
+  /**
+   * A setback — a ClimateMode's, or the vacancy setback (webrtc.v1 household.proto, VACANCY
+   * SETBACK) — is held above what was chosen, because the room's heat source takes its heat
+   * from the exhaust air drawn from this room and stops below a limit of that air; the setback
+   * stops above that limit (RoomClimate.setback_floor). The heat source serves this home alone,
+   * or it and one other home. Sent while it binds: while the room is held above both the setback
+   * and what the outer limits clamp it to. An outer bound at or above the floor is told by
+   * RoomClimate.outer_limit_clamp alone, never by this too. A room whose own target is below the
+   * floor is held at its target, still above the setback, and carries this kind. Subjects: ROOM
+   * only. started_at: when the setback began. ends_at: unset. Given to a home's residents only,
+   * never to a recipient under a commissioning grant (VISIBILITY).
+   *
+   * @generated from enum value: CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_HEAT_SOURCE = 22;
+   */
+  SETBACK_FLOOR_HEAT_SOURCE = 22,
+
+  /**
+   * As SETBACK_FLOOR_HEAT_SOURCE, for a heat source serving three homes or more: a kind of its
+   * own so that an app words it as the building's heat source, drawing the air of the homes.
+   * The rule is the same, and fixed by the layout. Subjects: ROOM only. started_at, ends_at,
+   * and who is given it: as SETBACK_FLOOR_HEAT_SOURCE.
+   *
+   * @generated from enum value: CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_SHARED_HEAT_SOURCE = 23;
+   */
+  SETBACK_FLOOR_SHARED_HEAT_SOURCE = 23,
+
+  /**
+   * A holiday's setback is held less deep than chosen, because the holiday is too short to set
+   * the room back further and still warm it to its target by the holiday's end. Sent while it
+   * binds, as SETBACK_FLOOR_HEAT_SOURCE: where a setback floor or an outer bound holds the room
+   * higher still, that is told instead. Subjects: ROOM only. started_at: when the setback began.
+   * ends_at: when the room starts to warm up for the holiday's end. Given to a home's residents
+   * only, never to a recipient under a commissioning grant (VISIBILITY).
+   *
+   * @generated from enum value: CLIMATE_EXPLANATION_KIND_SETBACK_SHALLOWER_FOR_RETURN = 24;
+   */
+  SETBACK_SHALLOWER_FOR_RETURN = 24,
 }
 
 /**

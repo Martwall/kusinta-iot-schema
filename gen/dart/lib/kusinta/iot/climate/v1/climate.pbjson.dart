@@ -134,6 +134,9 @@ const ClimateExplanationKind$json = {
     {'1': 'CLIMATE_EXPLANATION_KIND_WINDOW_OPEN', '2': 19},
     {'1': 'CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD', '2': 20},
     {'1': 'CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_WARM', '2': 21},
+    {'1': 'CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_HEAT_SOURCE', '2': 22},
+    {'1': 'CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_SHARED_HEAT_SOURCE', '2': 23},
+    {'1': 'CLIMATE_EXPLANATION_KIND_SETBACK_SHALLOWER_FOR_RETURN', '2': 24},
   ],
 };
 
@@ -157,7 +160,10 @@ final $typed_data.Uint8List climateExplanationKindDescriptor = $convert.base64De
     'ESLworQ0xJTUFURV9FWFBMQU5BVElPTl9LSU5EX0FUX1JFU1RfTk9UX0RSSVZFThASEigKJENM'
     'SU1BVEVfRVhQTEFOQVRJT05fS0lORF9XSU5ET1dfT1BFThATEjIKLkNMSU1BVEVfRVhQTEFOQV'
     'RJT05fS0lORF9DT01GT1JUX0ZBTExCQUNLX0NPTEQQFBIyCi5DTElNQVRFX0VYUExBTkFUSU9O'
-    'X0tJTkRfQ09NRk9SVF9GQUxMQkFDS19XQVJNEBU=');
+    'X0tJTkRfQ09NRk9SVF9GQUxMQkFDS19XQVJNEBUSNgoyQ0xJTUFURV9FWFBMQU5BVElPTl9LSU'
+    '5EX1NFVEJBQ0tfRkxPT1JfSEVBVF9TT1VSQ0UQFhI9CjlDTElNQVRFX0VYUExBTkFUSU9OX0tJ'
+    'TkRfU0VUQkFDS19GTE9PUl9TSEFSRURfSEVBVF9TT1VSQ0UQFxI5CjVDTElNQVRFX0VYUExBTk'
+    'FUSU9OX0tJTkRfU0VUQkFDS19TSEFMTE9XRVJfRk9SX1JFVFVSThAY');
 
 @$core.Deprecated('Use climateExplanationSubjectDescriptor instead')
 const ClimateExplanationSubject$json = {
@@ -506,6 +512,23 @@ const RoomClimate$json = {
       '6': '.kusinta.iot.climate.v1.BuildingLimits',
       '10': 'homeBounds'
     },
+    {
+      '1': 'setback_floor',
+      '3': 29,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.climate.v1.SetbackFloor',
+      '10': 'setbackFloor'
+    },
+    {
+      '1': 'warm_up_lead_minutes',
+      '3': 30,
+      '4': 1,
+      '5': 13,
+      '9': 7,
+      '10': 'warmUpLeadMinutes',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_target_centidegrees'},
@@ -515,6 +538,7 @@ const RoomClimate$json = {
     {'1': '_measured_centidegrees'},
     {'1': '_comfort_band_low_centidegrees'},
     {'1': '_comfort_band_high_centidegrees'},
+    {'1': '_warm_up_lead_minutes'},
   ],
 };
 
@@ -554,11 +578,14 @@ final $typed_data.Uint8List roomClimateDescriptor = $convert.base64Decode(
     'QuY2xpbWF0ZS52MS5Db21mb3J0UHJlZmVyZW5jZVIRY29tZm9ydFByZWZlcmVuY2USYQoXaG9t'
     'ZV9jb21mb3J0X3ByZWZlcmVuY2UYGyABKAsyKS5rdXNpbnRhLmlvdC5jbGltYXRlLnYxLkNvbW'
     'ZvcnRQcmVmZXJlbmNlUhVob21lQ29tZm9ydFByZWZlcmVuY2USRwoLaG9tZV9ib3VuZHMYHCAB'
-    'KAsyJi5rdXNpbnRhLmlvdC5jbGltYXRlLnYxLkJ1aWxkaW5nTGltaXRzUgpob21lQm91bmRzQh'
-    'YKFF90YXJnZXRfY2VudGlkZWdyZWVzQiAKHl9lZmZlY3RpdmVfdGFyZ2V0X2NlbnRpZGVncmVl'
-    'c0ITChFfbWluX2NlbnRpZGVncmVlc0ITChFfbWF4X2NlbnRpZGVncmVlc0IYChZfbWVhc3VyZW'
-    'RfY2VudGlkZWdyZWVzQiAKHl9jb21mb3J0X2JhbmRfbG93X2NlbnRpZGVncmVlc0IhCh9fY29t'
-    'Zm9ydF9iYW5kX2hpZ2hfY2VudGlkZWdyZWVz');
+    'KAsyJi5rdXNpbnRhLmlvdC5jbGltYXRlLnYxLkJ1aWxkaW5nTGltaXRzUgpob21lQm91bmRzEk'
+    'kKDXNldGJhY2tfZmxvb3IYHSABKAsyJC5rdXNpbnRhLmlvdC5jbGltYXRlLnYxLlNldGJhY2tG'
+    'bG9vclIMc2V0YmFja0Zsb29yEjQKFHdhcm1fdXBfbGVhZF9taW51dGVzGB4gASgNSAdSEXdhcm'
+    '1VcExlYWRNaW51dGVziAEBQhYKFF90YXJnZXRfY2VudGlkZWdyZWVzQiAKHl9lZmZlY3RpdmVf'
+    'dGFyZ2V0X2NlbnRpZGVncmVlc0ITChFfbWluX2NlbnRpZGVncmVlc0ITChFfbWF4X2NlbnRpZG'
+    'VncmVlc0IYChZfbWVhc3VyZWRfY2VudGlkZWdyZWVzQiAKHl9jb21mb3J0X2JhbmRfbG93X2Nl'
+    'bnRpZGVncmVlc0IhCh9fY29tZm9ydF9iYW5kX2hpZ2hfY2VudGlkZWdyZWVzQhcKFV93YXJtX3'
+    'VwX2xlYWRfbWludXRlcw==');
 
 @$core.Deprecated('Use outerLimitDescriptor instead')
 const OuterLimit$json = {
@@ -798,6 +825,42 @@ final $typed_data.Uint8List outerLimitClampDescriptor = $convert.base64Decode(
     'YxLk91dGVyTGltaXRLaW5kUgVsaW1pdBI6ChZ1bmNsYW1wZWRfY2VudGlkZWdyZWVzGAIgASgR'
     'SABSFXVuY2xhbXBlZENlbnRpZGVncmVlc4gBAUIZChdfdW5jbGFtcGVkX2NlbnRpZGVncmVlcw'
     '==');
+
+@$core.Deprecated('Use setbackFloorDescriptor instead')
+const SetbackFloor$json = {
+  '1': 'SetbackFloor',
+  '2': [
+    {'1': 'centidegrees', '3': 1, '4': 1, '5': 17, '10': 'centidegrees'},
+    {
+      '1': 'kind',
+      '3': 2,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.climate.v1.ClimateExplanationKind',
+      '10': 'kind'
+    },
+    {
+      '1': 'exhaust_air_limit_centidegrees',
+      '3': 3,
+      '4': 1,
+      '5': 17,
+      '9': 0,
+      '10': 'exhaustAirLimitCentidegrees',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_exhaust_air_limit_centidegrees'},
+  ],
+};
+
+/// Descriptor for `SetbackFloor`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List setbackFloorDescriptor = $convert.base64Decode(
+    'CgxTZXRiYWNrRmxvb3ISIgoMY2VudGlkZWdyZWVzGAEgASgRUgxjZW50aWRlZ3JlZXMSQgoEa2'
+    'luZBgCIAEoDjIuLmt1c2ludGEuaW90LmNsaW1hdGUudjEuQ2xpbWF0ZUV4cGxhbmF0aW9uS2lu'
+    'ZFIEa2luZBJICh5leGhhdXN0X2Fpcl9saW1pdF9jZW50aWRlZ3JlZXMYAyABKBFIAFIbZXhoYX'
+    'VzdEFpckxpbWl0Q2VudGlkZWdyZWVziAEBQiEKH19leGhhdXN0X2Fpcl9saW1pdF9jZW50aWRl'
+    'Z3JlZXM=');
 
 @$core.Deprecated('Use climateExplanationDescriptor instead')
 const ClimateExplanation$json = {
