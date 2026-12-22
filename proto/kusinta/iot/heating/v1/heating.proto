@@ -1981,9 +1981,10 @@ message HeatCurveViews {
 // finding, the mode in force and that mode's start and stop stay as they are: one given with no
 // finding (UNSPECIFIED) ends it, while one not given at all (too few charges counted, as after a
 // change) does not. A new finding_id is not kept. kept is given to those who may keep it alone;
-// false for anyone else. To a resident, set only where kept since their current residency began. For a plant in a home, keeping is the household's: the home's wipe and a
-// new household's residency in it end it, as they clear a decline (SUGGESTION). For a plant
-// outside homes it ends when withdrawn or with its finding_id.
+// false for anyone else. To a resident, set only where kept since their current residency
+// began. For a plant in a home, keeping is the household's: the home's wipe and a new
+// household's residency in it end it, as they clear a decline (SUGGESTION). For a plant outside
+// homes it ends when withdrawn or with its finding_id.
 
 // A plant's update mode (UPDATES). A closed list that grows only by a release of this schema.
 enum HeatCurveUpdateMode {
@@ -2399,7 +2400,8 @@ message HeatCurveHistoryEntry {
   HeatCurveHandOver hand_over = 6;
 
   // Set for a declined suggestion that is still the plant's suggestion: it is reopened by
-  // withdrawing its decline (HISTORY).
+  // withdrawing its decline (HISTORY). Bounded as the history is, and to a resident set only
+  // where declined since their current residency began (HeatCurveSuggestion.declined).
   bool still_current = 7;
 
   // For an applied one, the compressor before and after it (COMPRESSOR WEAR): set once seven

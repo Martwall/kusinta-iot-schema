@@ -2927,7 +2927,8 @@ export declare type HeatCurveHistoryEntry = Message<"kusinta.iot.heating.v1.Heat
 
   /**
    * Set for a declined suggestion that is still the plant's suggestion: it is reopened by
-   * withdrawing its decline (HISTORY).
+   * withdrawing its decline (HISTORY). Bounded as the history is, and to a resident set only
+   * where declined since their current residency began (HeatCurveSuggestion.declined).
    *
    * @generated from field: bool still_current = 7;
    */

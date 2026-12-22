@@ -6595,7 +6595,8 @@ class HeatCurveHistoryEntry extends $pb.GeneratedMessage {
   HeatCurveHandOver ensureHandOver() => $_ensure(5);
 
   /// Set for a declined suggestion that is still the plant's suggestion: it is reopened by
-  /// withdrawing its decline (HISTORY).
+  /// withdrawing its decline (HISTORY). Bounded as the history is, and to a resident set only
+  /// where declined since their current residency began (HeatCurveSuggestion.declined).
   @$pb.TagNumber(7)
   $core.bool get stillCurrent => $_getBF(6);
   @$pb.TagNumber(7)
