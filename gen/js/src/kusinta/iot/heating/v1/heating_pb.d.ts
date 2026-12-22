@@ -2092,8 +2092,9 @@ export declare type HeatCurveView = Message<"kusinta.iot.heating.v1.HeatCurveVie
    * The last curve applied to the heat source, and whether it is verified (APPLYING). Unset
    * where none was, and where figures are withheld. To a resident, one applied before their
    * current residency is given with its settings and those it replaced, so that they may set
-   * them back, but not when it was applied or verified, nor the suggestion it applied
-   * (HeatCurveApplied.suggestion_id, applied_at, verified_at).
+   * them back, but not when it was applied or verified, nor the suggestion it applied unless
+   * that is still the plant's suggestion (HeatCurveApplied.suggestion_id, applied_at,
+   * verified_at).
    *
    * @generated from field: kusinta.iot.heating.v1.HeatCurveApplied last_applied = 13;
    */
@@ -3025,7 +3026,8 @@ export declare const HeatCurveMismatchSchema: GenMessage<HeatCurveMismatch>;
 export declare type HeatCurveApplied = Message<"kusinta.iot.heating.v1.HeatCurveApplied"> & {
   /**
    * The suggestion applied. Empty for a revert, and to a resident for an apply made before
-   * their current residency (HeatCurveView.last_applied): revert tells the two apart.
+   * their current residency of a suggestion no longer the plant's (HeatCurveView.last_applied):
+   * revert tells the two apart.
    *
    * @generated from field: string suggestion_id = 1;
    */

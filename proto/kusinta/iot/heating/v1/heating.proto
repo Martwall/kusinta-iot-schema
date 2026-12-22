@@ -1524,8 +1524,9 @@ message HeatCurveView {
   // The last curve applied to the heat source, and whether it is verified (APPLYING). Unset
   // where none was, and where figures are withheld. To a resident, one applied before their
   // current residency is given with its settings and those it replaced, so that they may set
-  // them back, but not when it was applied or verified, nor the suggestion it applied
-  // (HeatCurveApplied.suggestion_id, applied_at, verified_at).
+  // them back, but not when it was applied or verified, nor the suggestion it applied unless
+  // that is still the plant's suggestion (HeatCurveApplied.suggestion_id, applied_at,
+  // verified_at).
   HeatCurveApplied last_applied = 13;
 
   // Whether the gateway applies suggestions itself (AUTOMATIC SAVINGS). Unspecified where
@@ -2523,7 +2524,8 @@ message HeatCurveMismatch {
 // The last curve applied to a plant's heat source, and whether it is verified (APPLYING).
 message HeatCurveApplied {
   // The suggestion applied. Empty for a revert, and to a resident for an apply made before
-  // their current residency (HeatCurveView.last_applied): revert tells the two apart.
+  // their current residency of a suggestion no longer the plant's (HeatCurveView.last_applied):
+  // revert tells the two apart.
   string suggestion_id = 1;
 
   HeatCurveApplyMode mode = 2;

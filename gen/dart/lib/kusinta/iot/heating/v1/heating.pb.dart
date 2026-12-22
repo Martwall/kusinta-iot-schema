@@ -4714,8 +4714,9 @@ class HeatCurveView extends $pb.GeneratedMessage {
   /// The last curve applied to the heat source, and whether it is verified (APPLYING). Unset
   /// where none was, and where figures are withheld. To a resident, one applied before their
   /// current residency is given with its settings and those it replaced, so that they may set
-  /// them back, but not when it was applied or verified, nor the suggestion it applied
-  /// (HeatCurveApplied.suggestion_id, applied_at, verified_at).
+  /// them back, but not when it was applied or verified, nor the suggestion it applied unless
+  /// that is still the plant's suggestion (HeatCurveApplied.suggestion_id, applied_at,
+  /// verified_at).
   @$pb.TagNumber(13)
   HeatCurveApplied get lastApplied => $_getN(12);
   @$pb.TagNumber(13)
@@ -6884,7 +6885,8 @@ class HeatCurveApplied extends $pb.GeneratedMessage {
   static HeatCurveApplied? _defaultInstance;
 
   /// The suggestion applied. Empty for a revert, and to a resident for an apply made before
-  /// their current residency (HeatCurveView.last_applied): revert tells the two apart.
+  /// their current residency of a suggestion no longer the plant's (HeatCurveView.last_applied):
+  /// revert tells the two apart.
   @$pb.TagNumber(1)
   $core.String get suggestionId => $_getSZ(0);
   @$pb.TagNumber(1)
