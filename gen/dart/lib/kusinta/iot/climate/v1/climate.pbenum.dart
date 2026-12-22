@@ -434,8 +434,9 @@ class ClimateExplanationKind extends $pb.ProtobufEnum {
   /// and what the outer limits clamp it to. An outer bound at or above the floor is told by
   /// RoomClimate.outer_limit_clamp alone, never by this too. A room whose own target is below the
   /// floor is held at its target, still above the setback, and carries this kind. Subjects: ROOM
-  /// only. started_at: when the setback began. ends_at: unset. Given to a home's residents only,
-  /// never to a recipient under a commissioning grant (VISIBILITY).
+  /// only. started_at: when the setback began. ends_at: unset. In a home, given to its
+  /// residents only, never to a recipient under a commissioning grant (VISIBILITY). Outside
+  /// homes, as any explanation there: to whoever is sent the room's climate.
   static const ClimateExplanationKind
       CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_HEAT_SOURCE =
       ClimateExplanationKind._(
@@ -460,8 +461,8 @@ class ClimateExplanationKind extends $pb.ProtobufEnum {
   /// the room back further and still warm it to its target by the holiday's end. Sent while it
   /// binds, as SETBACK_FLOOR_HEAT_SOURCE: where a setback floor or an outer bound holds the room
   /// higher still, that is told instead. Subjects: ROOM only. started_at: when the setback began.
-  /// ends_at: when the room starts to warm up for the holiday's end. Given to a home's residents
-  /// only, never to a recipient under a commissioning grant (VISIBILITY).
+  /// ends_at: when the room starts to warm up for the holiday's end, with the rooms it warms up
+  /// with (RoomClimate.warm_up_lead_minutes). Who is given it: as SETBACK_FLOOR_HEAT_SOURCE.
   static const ClimateExplanationKind
       CLIMATE_EXPLANATION_KIND_SETBACK_SHALLOWER_FOR_RETURN =
       ClimateExplanationKind._(

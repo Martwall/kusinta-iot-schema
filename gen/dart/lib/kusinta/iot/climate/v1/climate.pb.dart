@@ -765,9 +765,10 @@ class RoomClimate extends $pb.GeneratedMessage {
   /// gateway that sends this field sets on every room it holds a target for, and words a sheet
   /// for an older gateway as a possibility rather than a claim.
   ///
-  /// Sent to the home's residents only, and never with state_withheld: never to a recipient
+  /// In a home, sent to its residents only, and never with state_withheld: never to a recipient
   /// under a commissioning grant, service, the property owner or a gateway administrator, an
-  /// empty home included. Outside homes, unset.
+  /// empty home included. Outside homes, to whoever is sent the room's climate, as its
+  /// explanations are (ClimateExplanationKind, VISIBILITY): there it tells of no household.
   @$pb.TagNumber(29)
   SetbackFloor get setbackFloor => $_getN(28);
   @$pb.TagNumber(29)
@@ -779,13 +780,15 @@ class RoomClimate extends $pb.GeneratedMessage {
   @$pb.TagNumber(29)
   SetbackFloor ensureSetbackFloor() => $_ensure(28);
 
-  /// How long the room takes to get back to its target, in minutes, as planned. While a setback
-  /// holds it: from where it is held, by its depth and its slowest heating emitter. Otherwise:
-  /// the shortest, by that emitter alone. Unset: the room has no target, or a gateway that
-  /// predates this field.
+  /// How long the room takes to get back to its target, in minutes, as planned: the lead its
+  /// warm-up starts by. While a setback holds it: from where it is held, by its depth and its
+  /// slowest heating emitter. Otherwise: the shortest, by that emitter alone. A room that warms
+  /// up together with others — an open plan, rooms on one floor zone — starts with the slowest
+  /// of them, so it is given that group's lead, the longest of theirs, not its own. Unset: the
+  /// room has no target, or a gateway that predates this field.
   ///
-  /// Sent as setback_floor is, to the home's residents only: by its depth it tells whether the
-  /// home is set back.
+  /// Sent as setback_floor is: in a home, to its residents only, since by its depth it tells
+  /// whether the home is set back; outside homes, to whoever is sent the room's climate.
   @$pb.TagNumber(30)
   $core.int get warmUpLeadMinutes => $_getIZ(29);
   @$pb.TagNumber(30)

@@ -410,22 +410,25 @@ export declare type RoomClimate = Message<"kusinta.iot.climate.v1.RoomClimate"> 
    * gateway that sends this field sets on every room it holds a target for, and words a sheet
    * for an older gateway as a possibility rather than a claim.
    *
-   * Sent to the home's residents only, and never with state_withheld: never to a recipient
+   * In a home, sent to its residents only, and never with state_withheld: never to a recipient
    * under a commissioning grant, service, the property owner or a gateway administrator, an
-   * empty home included. Outside homes, unset.
+   * empty home included. Outside homes, to whoever is sent the room's climate, as its
+   * explanations are (ClimateExplanationKind, VISIBILITY): there it tells of no household.
    *
    * @generated from field: kusinta.iot.climate.v1.SetbackFloor setback_floor = 29;
    */
   setbackFloor?: SetbackFloor | undefined;
 
   /**
-   * How long the room takes to get back to its target, in minutes, as planned. While a setback
-   * holds it: from where it is held, by its depth and its slowest heating emitter. Otherwise:
-   * the shortest, by that emitter alone. Unset: the room has no target, or a gateway that
-   * predates this field.
+   * How long the room takes to get back to its target, in minutes, as planned: the lead its
+   * warm-up starts by. While a setback holds it: from where it is held, by its depth and its
+   * slowest heating emitter. Otherwise: the shortest, by that emitter alone. A room that warms
+   * up together with others — an open plan, rooms on one floor zone — starts with the slowest
+   * of them, so it is given that group's lead, the longest of theirs, not its own. Unset: the
+   * room has no target, or a gateway that predates this field.
    *
-   * Sent as setback_floor is, to the home's residents only: by its depth it tells whether the
-   * home is set back.
+   * Sent as setback_floor is: in a home, to its residents only, since by its depth it tells
+   * whether the home is set back; outside homes, to whoever is sent the room's climate.
    *
    * @generated from field: optional uint32 warm_up_lead_minutes = 30;
    */
@@ -2166,8 +2169,9 @@ export enum ClimateExplanationKind {
    * and what the outer limits clamp it to. An outer bound at or above the floor is told by
    * RoomClimate.outer_limit_clamp alone, never by this too. A room whose own target is below the
    * floor is held at its target, still above the setback, and carries this kind. Subjects: ROOM
-   * only. started_at: when the setback began. ends_at: unset. Given to a home's residents only,
-   * never to a recipient under a commissioning grant (VISIBILITY).
+   * only. started_at: when the setback began. ends_at: unset. In a home, given to its
+   * residents only, never to a recipient under a commissioning grant (VISIBILITY). Outside
+   * homes, as any explanation there: to whoever is sent the room's climate.
    *
    * @generated from enum value: CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_HEAT_SOURCE = 22;
    */
@@ -2188,8 +2192,8 @@ export enum ClimateExplanationKind {
    * the room back further and still warm it to its target by the holiday's end. Sent while it
    * binds, as SETBACK_FLOOR_HEAT_SOURCE: where a setback floor or an outer bound holds the room
    * higher still, that is told instead. Subjects: ROOM only. started_at: when the setback began.
-   * ends_at: when the room starts to warm up for the holiday's end. Given to a home's residents
-   * only, never to a recipient under a commissioning grant (VISIBILITY).
+   * ends_at: when the room starts to warm up for the holiday's end, with the rooms it warms up
+   * with (RoomClimate.warm_up_lead_minutes). Who is given it: as SETBACK_FLOOR_HEAT_SOURCE.
    *
    * @generated from enum value: CLIMATE_EXPLANATION_KIND_SETBACK_SHALLOWER_FOR_RETURN = 24;
    */
