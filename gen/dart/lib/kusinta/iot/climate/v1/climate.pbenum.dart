@@ -240,7 +240,10 @@ class RoomPlanning extends $pb.ProtobufEnum {
 /// SHARED_POWER_BUDGET, DISTRICT_HEATING_PEAK on a shared connection — is sent only where at
 /// least three homes share that source or limit, in rooms in homes and outside them alike.
 /// Below that, its onset and end would track another home's use as it happens, and the
-/// room carries no explanation for it.
+/// room carries no explanation for it. SETBACK_FLOOR_HEAT_SOURCE and
+/// SETBACK_FLOOR_SHARED_HEAT_SOURCE are not among those kinds: each starts with this home's
+/// own setback and follows from the building's layout alone, never from another home's use
+/// or state, so each is sent whatever the number of homes the heat source serves.
 ///
 /// Each kind says whether it carries ClimateExplanation.ends_at. Unset: it holds while the
 /// room's latest RoomClimate carries it.
@@ -423,6 +426,51 @@ class ClimateExplanationKind extends $pb.ProtobufEnum {
               ? ''
               : 'CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_WARM');
 
+  /// A setback — a ClimateMode's, or the vacancy setback (webrtc.v1 household.proto, VACANCY
+  /// SETBACK) — is held above what was chosen, because the room's heat source takes its heat
+  /// from the exhaust air drawn from this room and stops below a limit of that air; the setback
+  /// stops above that limit (RoomClimate.setback_floor). The heat source serves this home alone,
+  /// or it and one other home. Sent while it binds: while the room is held above both the setback
+  /// and what the outer limits clamp it to. An outer bound at or above the floor is told by
+  /// RoomClimate.outer_limit_clamp alone, never by this too. A room whose own target is below the
+  /// floor is held at its target, still above the setback, and carries this kind. Subjects: ROOM
+  /// only. started_at: when the setback began. ends_at: unset. In a home, given to its
+  /// residents only, never to a recipient under a commissioning grant (VISIBILITY). Outside
+  /// homes, as any explanation there: to whoever is sent the room's climate.
+  static const ClimateExplanationKind
+      CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_HEAT_SOURCE =
+      ClimateExplanationKind._(
+          22,
+          _omitEnumNames
+              ? ''
+              : 'CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_HEAT_SOURCE');
+
+  /// As SETBACK_FLOOR_HEAT_SOURCE, for a heat source serving three homes or more: a kind of its
+  /// own so that an app words it as the building's heat source, drawing the air of the homes.
+  /// The rule is the same, and fixed by the layout. Subjects: ROOM only. started_at, ends_at,
+  /// and who is given it: as SETBACK_FLOOR_HEAT_SOURCE.
+  static const ClimateExplanationKind
+      CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_SHARED_HEAT_SOURCE =
+      ClimateExplanationKind._(
+          23,
+          _omitEnumNames
+              ? ''
+              : 'CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_SHARED_HEAT_SOURCE');
+
+  /// A holiday's setback is held less deep than chosen, because the holiday is too short to set
+  /// the room back further and still warm it to its target by the holiday's end. Sent while it
+  /// binds, as SETBACK_FLOOR_HEAT_SOURCE: where a setback floor or an outer bound holds the room
+  /// higher still, that is told instead. Subjects: ROOM only. started_at: when the setback began.
+  /// ends_at: when the room starts to warm up for the holiday's end, with the rooms it warms up
+  /// with (RoomClimate.warm_up_lead_minutes). Who is given it: as SETBACK_FLOOR_HEAT_SOURCE.
+  static const ClimateExplanationKind
+      CLIMATE_EXPLANATION_KIND_SETBACK_SHALLOWER_FOR_RETURN =
+      ClimateExplanationKind._(
+          24,
+          _omitEnumNames
+              ? ''
+              : 'CLIMATE_EXPLANATION_KIND_SETBACK_SHALLOWER_FOR_RETURN');
+
   static const $core.List<ClimateExplanationKind> values =
       <ClimateExplanationKind>[
     CLIMATE_EXPLANATION_KIND_UNSPECIFIED,
@@ -447,10 +495,13 @@ class ClimateExplanationKind extends $pb.ProtobufEnum {
     CLIMATE_EXPLANATION_KIND_WINDOW_OPEN,
     CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD,
     CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_WARM,
+    CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_HEAT_SOURCE,
+    CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_SHARED_HEAT_SOURCE,
+    CLIMATE_EXPLANATION_KIND_SETBACK_SHALLOWER_FOR_RETURN,
   ];
 
   static final $core.List<ClimateExplanationKind?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 21);
+      $pb.ProtobufEnum.$_initByValueList(values, 24);
   static ClimateExplanationKind? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

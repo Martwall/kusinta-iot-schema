@@ -184,6 +184,8 @@ class RoomClimate extends $pb.GeneratedMessage {
     ComfortPreference? comfortPreference,
     ComfortPreference? homeComfortPreference,
     BuildingLimits? homeBounds,
+    SetbackFloor? setbackFloor,
+    $core.int? warmUpLeadMinutes,
   }) {
     final result = create();
     if (spaceId != null) result.spaceId = spaceId;
@@ -223,6 +225,8 @@ class RoomClimate extends $pb.GeneratedMessage {
     if (homeComfortPreference != null)
       result.homeComfortPreference = homeComfortPreference;
     if (homeBounds != null) result.homeBounds = homeBounds;
+    if (setbackFloor != null) result.setbackFloor = setbackFloor;
+    if (warmUpLeadMinutes != null) result.warmUpLeadMinutes = warmUpLeadMinutes;
     return result;
   }
 
@@ -302,6 +306,10 @@ class RoomClimate extends $pb.GeneratedMessage {
         subBuilder: ComfortPreference.create)
     ..aOM<BuildingLimits>(28, _omitFieldNames ? '' : 'homeBounds',
         subBuilder: BuildingLimits.create)
+    ..aOM<SetbackFloor>(29, _omitFieldNames ? '' : 'setbackFloor',
+        subBuilder: SetbackFloor.create)
+    ..a<$core.int>(
+        30, _omitFieldNames ? '' : 'warmUpLeadMinutes', $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -537,8 +545,9 @@ class RoomClimate extends $pb.GeneratedMessage {
   /// and the sensors service may see are still sent, since setting a room up is service work.
   /// Its climate over time is available to service only as an ApartmentClimateSummary.
   ///
-  /// explanations, target_held_until, planning, the comfort band and the comfort preferences
-  /// (comfort_preference, home_comfort_preference) are withheld in the same way.
+  /// explanations, target_held_until, planning, the comfort band, the comfort preferences
+  /// (comfort_preference, home_comfort_preference), setback_floor and warm_up_lead_minutes are
+  /// withheld in the same way.
   @$pb.TagNumber(15)
   $core.bool get stateWithheld => $_getBF(14);
   @$pb.TagNumber(15)
@@ -749,6 +758,45 @@ class RoomClimate extends $pb.GeneratedMessage {
   void clearHomeBounds() => $_clearField(28);
   @$pb.TagNumber(28)
   BuildingLimits ensureHomeBounds() => $_ensure(27);
+
+  /// Where any setback would stop in this room, and why (SetbackFloor), whether or not a mode is
+  /// on. Unset: no floor — the room's heat source does not draw its exhaust air — or a gateway
+  /// that predates this field. An app tells the two apart by warm_up_lead_minutes, which a
+  /// gateway that sends this field sets on every room it holds a target for, and words a sheet
+  /// for an older gateway as a possibility rather than a claim.
+  ///
+  /// In a home, sent to its residents only, and never with state_withheld: never to a recipient
+  /// under a commissioning grant, service, the property owner or a gateway administrator, an
+  /// empty home included. Outside homes, to whoever is sent the room's climate, as its
+  /// explanations are (ClimateExplanationKind, VISIBILITY): there it tells of no household.
+  @$pb.TagNumber(29)
+  SetbackFloor get setbackFloor => $_getN(28);
+  @$pb.TagNumber(29)
+  set setbackFloor(SetbackFloor value) => $_setField(29, value);
+  @$pb.TagNumber(29)
+  $core.bool hasSetbackFloor() => $_has(28);
+  @$pb.TagNumber(29)
+  void clearSetbackFloor() => $_clearField(29);
+  @$pb.TagNumber(29)
+  SetbackFloor ensureSetbackFloor() => $_ensure(28);
+
+  /// How long the room takes to get back to its target, in minutes, as planned: the lead its
+  /// warm-up starts by. While a setback holds it: from where it is held, by its depth and its
+  /// slowest heating emitter. Otherwise: the shortest, by that emitter alone. A room that warms
+  /// up together with others — an open plan, rooms on one floor zone — starts with the slowest
+  /// of them, so it is given that group's lead, the longest of theirs, not its own. Unset: the
+  /// room has no target, or a gateway that predates this field.
+  ///
+  /// Sent as setback_floor is: in a home, to its residents only, since by its depth it tells
+  /// whether the home is set back; outside homes, to whoever is sent the room's climate.
+  @$pb.TagNumber(30)
+  $core.int get warmUpLeadMinutes => $_getIZ(29);
+  @$pb.TagNumber(30)
+  set warmUpLeadMinutes($core.int value) => $_setUnsignedInt32(29, value);
+  @$pb.TagNumber(30)
+  $core.bool hasWarmUpLeadMinutes() => $_has(29);
+  @$pb.TagNumber(30)
+  void clearWarmUpLeadMinutes() => $_clearField(30);
 }
 
 /// One bound of a room's outer limits, with who set it and when. Shown to the household as the
@@ -1447,6 +1495,107 @@ class OuterLimitClamp extends $pb.GeneratedMessage {
   $core.bool hasUnclampedCentidegrees() => $_has(1);
   @$pb.TagNumber(2)
   void clearUnclampedCentidegrees() => $_clearField(2);
+}
+
+/// Where any setback would stop in a room (RoomClimate.setback_floor): a fact about the house,
+/// the same whether or not a mode is on, so that a household is told before it sets one.
+class SetbackFloor extends $pb.GeneratedMessage {
+  factory SetbackFloor({
+    $core.int? centidegrees,
+    ClimateExplanationKind? kind,
+    $core.int? exhaustAirLimitCentidegrees,
+  }) {
+    final result = create();
+    if (centidegrees != null) result.centidegrees = centidegrees;
+    if (kind != null) result.kind = kind;
+    if (exhaustAirLimitCentidegrees != null)
+      result.exhaustAirLimitCentidegrees = exhaustAirLimitCentidegrees;
+    return result;
+  }
+
+  SetbackFloor._();
+
+  factory SetbackFloor.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory SetbackFloor.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SetbackFloor',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.climate.v1'),
+      createEmptyInstance: create)
+    ..a<$core.int>(
+        1, _omitFieldNames ? '' : 'centidegrees', $pb.PbFieldType.OS3)
+    ..e<ClimateExplanationKind>(
+        2, _omitFieldNames ? '' : 'kind', $pb.PbFieldType.OE,
+        defaultOrMaker:
+            ClimateExplanationKind.CLIMATE_EXPLANATION_KIND_UNSPECIFIED,
+        valueOf: ClimateExplanationKind.valueOf,
+        enumValues: ClimateExplanationKind.values)
+    ..a<$core.int>(3, _omitFieldNames ? '' : 'exhaustAirLimitCentidegrees',
+        $pb.PbFieldType.OS3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetbackFloor clone() => SetbackFloor()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetbackFloor copyWith(void Function(SetbackFloor) updates) =>
+      super.copyWith((message) => updates(message as SetbackFloor))
+          as SetbackFloor;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static SetbackFloor create() => SetbackFloor._();
+  @$core.override
+  SetbackFloor createEmptyInstance() => create();
+  static $pb.PbList<SetbackFloor> createRepeated() =>
+      $pb.PbList<SetbackFloor>();
+  @$core.pragma('dart2js:noInline')
+  static SetbackFloor getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SetbackFloor>(create);
+  static SetbackFloor? _defaultInstance;
+
+  /// The lowest a setback holds the room at, in centidegrees. A room whose own target is below it
+  /// is held at its target instead.
+  @$pb.TagNumber(1)
+  $core.int get centidegrees => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set centidegrees($core.int value) => $_setSignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCentidegrees() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCentidegrees() => $_clearField(1);
+
+  /// Why: SETBACK_FLOOR_HEAT_SOURCE or SETBACK_FLOOR_SHARED_HEAT_SOURCE, chosen as for the room's
+  /// explanations. An app that does not know the kind says that the heat source needs the room
+  /// kept warmer, without saying more.
+  @$pb.TagNumber(2)
+  ClimateExplanationKind get kind => $_getN(1);
+  @$pb.TagNumber(2)
+  set kind(ClimateExplanationKind value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasKind() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearKind() => $_clearField(2);
+
+  /// The exhaust-air temperature below which the heat source stops, in centidegrees, as the
+  /// gateway holds it for that kind of heat source. Unset where it is not known: an app then
+  /// words the limit without a figure, and never works one out from centidegrees, which lies a
+  /// margin above it.
+  @$pb.TagNumber(3)
+  $core.int get exhaustAirLimitCentidegrees => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set exhaustAirLimitCentidegrees($core.int value) =>
+      $_setSignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasExhaustAirLimitCentidegrees() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearExhaustAirLimitCentidegrees() => $_clearField(3);
 }
 
 /// One reason a room, or a part of its heating, is where it is.

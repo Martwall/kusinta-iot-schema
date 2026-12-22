@@ -76,6 +76,9 @@ class ClimateExplanationKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     CLIMATE_EXPLANATION_KIND_WINDOW_OPEN: _ClassVar[ClimateExplanationKind]
     CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD: _ClassVar[ClimateExplanationKind]
     CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_WARM: _ClassVar[ClimateExplanationKind]
+    CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_HEAT_SOURCE: _ClassVar[ClimateExplanationKind]
+    CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_SHARED_HEAT_SOURCE: _ClassVar[ClimateExplanationKind]
+    CLIMATE_EXPLANATION_KIND_SETBACK_SHALLOWER_FOR_RETURN: _ClassVar[ClimateExplanationKind]
 
 class ClimateExplanationSubject(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -155,6 +158,9 @@ CLIMATE_EXPLANATION_KIND_AT_REST_NOT_DRIVEN: ClimateExplanationKind
 CLIMATE_EXPLANATION_KIND_WINDOW_OPEN: ClimateExplanationKind
 CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_COLD: ClimateExplanationKind
 CLIMATE_EXPLANATION_KIND_COMFORT_FALLBACK_WARM: ClimateExplanationKind
+CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_HEAT_SOURCE: ClimateExplanationKind
+CLIMATE_EXPLANATION_KIND_SETBACK_FLOOR_SHARED_HEAT_SOURCE: ClimateExplanationKind
+CLIMATE_EXPLANATION_KIND_SETBACK_SHALLOWER_FOR_RETURN: ClimateExplanationKind
 CLIMATE_EXPLANATION_SUBJECT_UNSPECIFIED: ClimateExplanationSubject
 CLIMATE_EXPLANATION_SUBJECT_ROOM: ClimateExplanationSubject
 CLIMATE_EXPLANATION_SUBJECT_FLOOR_ZONE: ClimateExplanationSubject
@@ -186,7 +192,7 @@ class TargetChange(_message.Message):
     def __init__(self, at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user: _Optional[_Union[_identity_pb2.UserId, _Mapping]] = ..., device: _Optional[_Union[_identity_pb2.DeviceId, _Mapping]] = ..., move_in: _Optional[bool] = ...) -> None: ...
 
 class RoomClimate(_message.Message):
-    __slots__ = ("space_id", "target_centidegrees", "target_change", "effective_target_centidegrees", "overrides_mode", "mode_space_id", "min_centidegrees", "max_centidegrees", "sensor_ids", "sensors_configured", "measured_centidegrees", "measured_by", "condition", "lock_device_controls", "state_withheld", "explanations", "target_held_until", "planning", "comfort_band_low_centidegrees", "comfort_band_high_centidegrees", "outer_limits", "inner_limits", "outer_limit_clamp", "outer_limits_coverage", "outer_bound_device_ids", "comfort_preference", "home_comfort_preference", "home_bounds")
+    __slots__ = ("space_id", "target_centidegrees", "target_change", "effective_target_centidegrees", "overrides_mode", "mode_space_id", "min_centidegrees", "max_centidegrees", "sensor_ids", "sensors_configured", "measured_centidegrees", "measured_by", "condition", "lock_device_controls", "state_withheld", "explanations", "target_held_until", "planning", "comfort_band_low_centidegrees", "comfort_band_high_centidegrees", "outer_limits", "inner_limits", "outer_limit_clamp", "outer_limits_coverage", "outer_bound_device_ids", "comfort_preference", "home_comfort_preference", "home_bounds", "setback_floor", "warm_up_lead_minutes")
     SPACE_ID_FIELD_NUMBER: _ClassVar[int]
     TARGET_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
     TARGET_CHANGE_FIELD_NUMBER: _ClassVar[int]
@@ -215,6 +221,8 @@ class RoomClimate(_message.Message):
     COMFORT_PREFERENCE_FIELD_NUMBER: _ClassVar[int]
     HOME_COMFORT_PREFERENCE_FIELD_NUMBER: _ClassVar[int]
     HOME_BOUNDS_FIELD_NUMBER: _ClassVar[int]
+    SETBACK_FLOOR_FIELD_NUMBER: _ClassVar[int]
+    WARM_UP_LEAD_MINUTES_FIELD_NUMBER: _ClassVar[int]
     space_id: _identity_pb2.SpaceId
     target_centidegrees: int
     target_change: TargetChange
@@ -243,7 +251,9 @@ class RoomClimate(_message.Message):
     comfort_preference: ComfortPreference
     home_comfort_preference: ComfortPreference
     home_bounds: BuildingLimits
-    def __init__(self, space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., target_centidegrees: _Optional[int] = ..., target_change: _Optional[_Union[TargetChange, _Mapping]] = ..., effective_target_centidegrees: _Optional[int] = ..., overrides_mode: _Optional[bool] = ..., mode_space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., min_centidegrees: _Optional[int] = ..., max_centidegrees: _Optional[int] = ..., sensor_ids: _Optional[_Iterable[_Union[_identity_pb2.DeviceId, _Mapping]]] = ..., sensors_configured: _Optional[bool] = ..., measured_centidegrees: _Optional[int] = ..., measured_by: _Optional[_Union[_identity_pb2.DeviceId, _Mapping]] = ..., condition: _Optional[_Union[RoomClimateCondition, str]] = ..., lock_device_controls: _Optional[bool] = ..., state_withheld: _Optional[bool] = ..., explanations: _Optional[_Iterable[_Union[ClimateExplanation, _Mapping]]] = ..., target_held_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., planning: _Optional[_Union[RoomPlanning, str]] = ..., comfort_band_low_centidegrees: _Optional[int] = ..., comfort_band_high_centidegrees: _Optional[int] = ..., outer_limits: _Optional[_Union[OuterRoomLimits, _Mapping]] = ..., inner_limits: _Optional[_Union[InnerRoomLimits, _Mapping]] = ..., outer_limit_clamp: _Optional[_Union[OuterLimitClamp, _Mapping]] = ..., outer_limits_coverage: _Optional[_Union[OuterLimitsCoverage, str]] = ..., outer_bound_device_ids: _Optional[_Iterable[_Union[_identity_pb2.DeviceId, _Mapping]]] = ..., comfort_preference: _Optional[_Union[ComfortPreference, _Mapping]] = ..., home_comfort_preference: _Optional[_Union[ComfortPreference, _Mapping]] = ..., home_bounds: _Optional[_Union[BuildingLimits, _Mapping]] = ...) -> None: ...
+    setback_floor: SetbackFloor
+    warm_up_lead_minutes: int
+    def __init__(self, space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., target_centidegrees: _Optional[int] = ..., target_change: _Optional[_Union[TargetChange, _Mapping]] = ..., effective_target_centidegrees: _Optional[int] = ..., overrides_mode: _Optional[bool] = ..., mode_space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., min_centidegrees: _Optional[int] = ..., max_centidegrees: _Optional[int] = ..., sensor_ids: _Optional[_Iterable[_Union[_identity_pb2.DeviceId, _Mapping]]] = ..., sensors_configured: _Optional[bool] = ..., measured_centidegrees: _Optional[int] = ..., measured_by: _Optional[_Union[_identity_pb2.DeviceId, _Mapping]] = ..., condition: _Optional[_Union[RoomClimateCondition, str]] = ..., lock_device_controls: _Optional[bool] = ..., state_withheld: _Optional[bool] = ..., explanations: _Optional[_Iterable[_Union[ClimateExplanation, _Mapping]]] = ..., target_held_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., planning: _Optional[_Union[RoomPlanning, str]] = ..., comfort_band_low_centidegrees: _Optional[int] = ..., comfort_band_high_centidegrees: _Optional[int] = ..., outer_limits: _Optional[_Union[OuterRoomLimits, _Mapping]] = ..., inner_limits: _Optional[_Union[InnerRoomLimits, _Mapping]] = ..., outer_limit_clamp: _Optional[_Union[OuterLimitClamp, _Mapping]] = ..., outer_limits_coverage: _Optional[_Union[OuterLimitsCoverage, str]] = ..., outer_bound_device_ids: _Optional[_Iterable[_Union[_identity_pb2.DeviceId, _Mapping]]] = ..., comfort_preference: _Optional[_Union[ComfortPreference, _Mapping]] = ..., home_comfort_preference: _Optional[_Union[ComfortPreference, _Mapping]] = ..., home_bounds: _Optional[_Union[BuildingLimits, _Mapping]] = ..., setback_floor: _Optional[_Union[SetbackFloor, _Mapping]] = ..., warm_up_lead_minutes: _Optional[int] = ...) -> None: ...
 
 class OuterLimit(_message.Message):
     __slots__ = ("centidegrees", "set_by_role", "set_at")
@@ -304,6 +314,16 @@ class OuterLimitClamp(_message.Message):
     limit: OuterLimitKind
     unclamped_centidegrees: int
     def __init__(self, limit: _Optional[_Union[OuterLimitKind, str]] = ..., unclamped_centidegrees: _Optional[int] = ...) -> None: ...
+
+class SetbackFloor(_message.Message):
+    __slots__ = ("centidegrees", "kind", "exhaust_air_limit_centidegrees")
+    CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    EXHAUST_AIR_LIMIT_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
+    centidegrees: int
+    kind: ClimateExplanationKind
+    exhaust_air_limit_centidegrees: int
+    def __init__(self, centidegrees: _Optional[int] = ..., kind: _Optional[_Union[ClimateExplanationKind, str]] = ..., exhaust_air_limit_centidegrees: _Optional[int] = ...) -> None: ...
 
 class ClimateExplanation(_message.Message):
     __slots__ = ("kind", "subject", "ends_at", "started_at", "share_permille")
