@@ -1522,7 +1522,10 @@ message HeatCurveView {
   HeatCurveSuggestion suggestion = 12;
 
   // The last curve applied to the heat source, and whether it is verified (APPLYING). Unset
-  // where none was, and where figures are withheld.
+  // where none was, and where figures are withheld. To a resident, one applied before their
+  // current residency is given with its settings and those it replaced, so that they may set
+  // them back, but not when it was applied or verified, nor the suggestion it applied
+  // (HeatCurveApplied.suggestion_id, applied_at, verified_at).
   HeatCurveApplied last_applied = 13;
 
   // Whether the gateway applies suggestions itself (AUTOMATIC SAVINGS). Unspecified where
@@ -1543,7 +1546,8 @@ message HeatCurveView {
 
   // How hard the compressor works (COMPRESSOR WEAR). Unset where figures are withheld, for a
   // home's plant to anyone but its household admins (as history), and for a heat source that
-  // keeps no running totals.
+  // keeps no running totals. For a home's plant, no day from before its household's start or its
+  // last Clear history, nor, to a resident, from before their current residency.
   CompressorWear compressor_wear = 18;
 
   // Today's estimate, appliable by hand (PREVIEW). Unset where no optimised curve is worked out,
@@ -1762,7 +1766,8 @@ message HeatCurveViews {
 // household admins alone: a commissioning grant never covers a home's history
 // (commissioning.v1, GRANTS), so an installer under one is given none. A home's history is its
 // household's: none from before the home's last Clear history or its wipe (webrtc.v1
-// household.proto, CLIMATE HISTORY, WIPE).
+// household.proto, CLIMATE HISTORY, WIPE), nor, to a resident, from before their current
+// residency (access.v1.MembershipRelation).
 //
 // COMPRESSOR WEAR (HeatCurveView.compressor_wear). How hard the heat source's compressor
 // works, from the running totals it keeps (device.v1.HeatSourceReadings.compressor_starts,
@@ -1783,7 +1788,8 @@ message HeatCurveViews {
 // as the suggestion is (WHO APPLIES IT); for a plant in a home, to its household admins alone,
 // so an installer under a commissioning grant is given none; and for a home's plant none from
 // before its household's start, its last Clear history or its wipe (webrtc.v1 household.proto,
-// CLIMATE HISTORY, WIPE).
+// CLIMATE HISTORY, WIPE), nor, to a resident, from before their current residency: none to one
+// who moved in within the days it compares, which are not theirs.
 //
 // LIVING CURVE. The curve a suggestion sets moves only where the evidence is firm. The gateway
 // judges each band of outdoor temperature (WHAT IT SHOWS) in blocks: runs of the band's quarter
@@ -1974,7 +1980,7 @@ message HeatCurveViews {
 // finding, the mode in force and that mode's start and stop stay as they are: one given with no
 // finding (UNSPECIFIED) ends it, while one not given at all (too few charges counted, as after a
 // change) does not. A new finding_id is not kept. kept is given to those who may keep it alone;
-// false for anyone else. For a plant in a home, keeping is the household's: the home's wipe and a
+// false for anyone else. To a resident, set only where kept since their current residency began. For a plant in a home, keeping is the household's: the home's wipe and a
 // new household's residency in it end it, as they clear a decline (SUGGESTION). For a plant
 // outside homes it ends when withdrawn or with its finding_id.
 
@@ -2325,7 +2331,9 @@ message HeatCurveSuggestion {
 
   // Set once declined (webrtc.v1.DeclineHeatCurve), until the decline is withdrawn. It holds
   // for this suggestion_id: a new one, given on a material change (SUGGESTION), is open again.
-  // For a heat source in a home, the home's wipe and a new household's residency clear it.
+  // For a heat source in a home, the home's wipe and a new household's residency clear it. To a
+  // resident, set only where declined since their current residency began: whether it holds,
+  // for what the gateway suggests and notices, stays the household's.
   bool declined = 10;
 
   // To whom the suggestion is handed, where it is (HAND-OVER). Unset where it is not, and to
@@ -2514,11 +2522,13 @@ message HeatCurveMismatch {
 
 // The last curve applied to a plant's heat source, and whether it is verified (APPLYING).
 message HeatCurveApplied {
-  // The suggestion applied. Empty for a revert.
+  // The suggestion applied. Empty for a revert, and to a resident for an apply made before
+  // their current residency (HeatCurveView.last_applied): revert tells the two apart.
   string suggestion_id = 1;
 
   HeatCurveApplyMode mode = 2;
 
+  // Unset to a resident for an apply made before their current residency.
   google.protobuf.Timestamp applied_at = 3;
 
   // The curve settings applied, as HeatCurveSuggestion.settings states them.
@@ -2540,7 +2550,8 @@ message HeatCurveApplied {
   // How it was verified, where VERIFIED.
   HeatCurveVerifiedBy verified_by = 8;
 
-  // When the verification last changed. Unset while PENDING.
+  // When the verification last changed. Unset while PENDING, and to a resident for an apply
+  // made before their current residency.
   google.protobuf.Timestamp verified_at = 9;
 
   // What was found otherwise, where MISMATCH: each setting once.
@@ -2619,7 +2630,8 @@ message HeatCurveRoomTargetSuggestion {
   // When the suggestion was first made as it stands.
   google.protobuf.Timestamp suggested_at = 7;
 
-  // Set once declined, until the decline is withdrawn.
+  // Set once declined, until the decline is withdrawn. To a resident, as
+  // HeatCurveSuggestion.declined: set only where declined since their current residency began.
   bool declined = 8;
 }
 

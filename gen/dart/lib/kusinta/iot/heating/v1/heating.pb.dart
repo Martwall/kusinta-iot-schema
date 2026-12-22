@@ -4712,7 +4712,10 @@ class HeatCurveView extends $pb.GeneratedMessage {
   HeatCurveSuggestion ensureSuggestion() => $_ensure(11);
 
   /// The last curve applied to the heat source, and whether it is verified (APPLYING). Unset
-  /// where none was, and where figures are withheld.
+  /// where none was, and where figures are withheld. To a resident, one applied before their
+  /// current residency is given with its settings and those it replaced, so that they may set
+  /// them back, but not when it was applied or verified, nor the suggestion it applied
+  /// (HeatCurveApplied.suggestion_id, applied_at, verified_at).
   @$pb.TagNumber(13)
   HeatCurveApplied get lastApplied => $_getN(12);
   @$pb.TagNumber(13)
@@ -4761,7 +4764,8 @@ class HeatCurveView extends $pb.GeneratedMessage {
 
   /// How hard the compressor works (COMPRESSOR WEAR). Unset where figures are withheld, for a
   /// home's plant to anyone but its household admins (as history), and for a heat source that
-  /// keeps no running totals.
+  /// keeps no running totals. For a home's plant, no day from before its household's start or its
+  /// last Clear history, nor, to a resident, from before their current residency.
   @$pb.TagNumber(18)
   CompressorWear get compressorWear => $_getN(17);
   @$pb.TagNumber(18)
@@ -6293,7 +6297,9 @@ class HeatCurveSuggestion extends $pb.GeneratedMessage {
 
   /// Set once declined (webrtc.v1.DeclineHeatCurve), until the decline is withdrawn. It holds
   /// for this suggestion_id: a new one, given on a material change (SUGGESTION), is open again.
-  /// For a heat source in a home, the home's wipe and a new household's residency clear it.
+  /// For a heat source in a home, the home's wipe and a new household's residency clear it. To a
+  /// resident, set only where declined since their current residency began: whether it holds,
+  /// for what the gateway suggests and notices, stays the household's.
   @$pb.TagNumber(10)
   $core.bool get declined => $_getBF(9);
   @$pb.TagNumber(10)
@@ -6877,7 +6883,8 @@ class HeatCurveApplied extends $pb.GeneratedMessage {
       $pb.GeneratedMessage.$_defaultFor<HeatCurveApplied>(create);
   static HeatCurveApplied? _defaultInstance;
 
-  /// The suggestion applied. Empty for a revert.
+  /// The suggestion applied. Empty for a revert, and to a resident for an apply made before
+  /// their current residency (HeatCurveView.last_applied): revert tells the two apart.
   @$pb.TagNumber(1)
   $core.String get suggestionId => $_getSZ(0);
   @$pb.TagNumber(1)
@@ -6896,6 +6903,7 @@ class HeatCurveApplied extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   void clearMode() => $_clearField(2);
 
+  /// Unset to a resident for an apply made before their current residency.
   @$pb.TagNumber(3)
   $3.Timestamp get appliedAt => $_getN(2);
   @$pb.TagNumber(3)
@@ -6965,7 +6973,8 @@ class HeatCurveApplied extends $pb.GeneratedMessage {
   @$pb.TagNumber(8)
   void clearVerifiedBy() => $_clearField(8);
 
-  /// When the verification last changed. Unset while PENDING.
+  /// When the verification last changed. Unset while PENDING, and to a resident for an apply
+  /// made before their current residency.
   @$pb.TagNumber(9)
   $3.Timestamp get verifiedAt => $_getN(8);
   @$pb.TagNumber(9)
@@ -7171,7 +7180,8 @@ class HeatCurveRoomTargetSuggestion extends $pb.GeneratedMessage {
   @$pb.TagNumber(7)
   $3.Timestamp ensureSuggestedAt() => $_ensure(6);
 
-  /// Set once declined, until the decline is withdrawn.
+  /// Set once declined, until the decline is withdrawn. To a resident, as
+  /// HeatCurveSuggestion.declined: set only where declined since their current residency began.
   @$pb.TagNumber(8)
   $core.bool get declined => $_getBF(7);
   @$pb.TagNumber(8)
