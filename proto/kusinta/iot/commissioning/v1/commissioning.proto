@@ -449,6 +449,21 @@ option optimize_for = SPEED;
 //       per phase, in amperes, from 1 to 1000. A client offers the standard ratings 10, 16,
 //       20, 25, 35, 50, 63, 80, 100, 125, 160 and 200, and takes any other in the range.
 //       ELECTRICITY; FOR_FEATURE COST; STATED, PHOTO, DRAWING, INSPECTED.
+//   "home.warm_lead_minutes_per_degree"  uint, 300 to 1440; a home. How much longer a room of
+//       the home takes to warm back to its target for each degree a setback holds it below
+//       that, beyond the first, in minutes: the lead its warm-up is planned with grows by this
+//       much per degree, up to "home.warm_lead_cap_hours" (climate.v1
+//       RoomClimate.warm_up_lead_minutes). Unanswered: 300. A room's slowest heating emitter
+//       sets the lead's first degree, and that is never shortened by this. Answered by whoever
+//       sets up the home's heating: a household admin who lives in the home (STATED), or an
+//       installer under a commissioning grant (INSPECTED), whose answer replaces a household's
+//       as for every key a household answers (HOUSE FACTS AND HOUSEHOLD DATA). Shown to the
+//       household with the lead it sets. ROOMS; OPTIONAL; STATED (a household admin), INSPECTED
+//       (an installer).
+//   "home.warm_lead_cap_hours"  uint, 1 to 168; a home. The longest that the depth of a
+//       setback lengthens the lead of a room of the home, in hours. A room whose slowest
+//       heating emitter alone takes longer keeps that longer lead. Unanswered: 48. Answered and
+//       shown as "home.warm_lead_minutes_per_degree" is. ROOMS; OPTIONAL; STATED, INSPECTED.
 //
 // Comfort wishes and schedules (FACT_TOPIC_COMFORT) have no key here.
 //
