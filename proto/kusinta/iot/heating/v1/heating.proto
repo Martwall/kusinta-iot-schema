@@ -695,8 +695,8 @@ enum PriceRule {
   // no add-on on such a heat pump while its exhaust air is not read; SHADOW scores the hold and
   // counts those quarter hours (HotWaterScheduleScore.add_on_hold_unguarded_quarters).
   //
-  // On a price basis on which moving use saves the payer nothing on energy (a fixed or a monthly
-  // average price), no windows are planned: the rule is "compressor first" alone, and SHADOW
+  // Where the payer's price for the plant's energy is fixed or a monthly average, so that moving
+  // use saves the payer nothing on energy, no windows are planned: the rule is "compressor first" alone, and SHADOW
   // scores the windows at spot beside its saving, never in it
   // (HotWaterScheduleScore.windows_scored_at_spot). Besides, where the plant binds
   // sg_ready_boost, "plant.boost_compressor_only" is true and "plant.boost_uses_add_on" is false
@@ -1096,8 +1096,11 @@ message ShadowDay {
 
   // For PRICE_RULE_HOT_WATER: its two levers' parts of the day, its comfort, and the limits it
   // was planned with (HOT-WATER SCHEDULE). Where set, net_saving_micro_eur is
-  // add_on_saving_micro_eur, plus window_saving_micro_eur unless windows_scored_at_spot. Unset
-  // for every other rule, and on a day kept before it was computed, which keeps its share.
+  // add_on_saving_micro_eur, and cautious_net_saving_micro_eur add_on_saving_low_micro_eur, each
+  // plus window_saving_micro_eur unless windows_scored_at_spot. Unset for every other rule, and
+  // on a day kept before it was computed, which keeps its share: such a day is left out of the
+  // rule's summaries and readiness (commissioning.v1 READINESS), which count the rule's days in
+  // money alone.
   HotWaterScheduleScore hot_water_schedule = 19;
 }
 
@@ -3041,7 +3044,12 @@ message HeatSourceHolidays {
 // the heat source made by itself the day before plus "hot_water.extra_charges_per_day". Each window
 // is placed before the household's busy times (HOT-WATER BUSY TIMES) and is long enough for the
 // compressor alone to bring the tank to where it stops by itself; outside the windows the tank's
-// top is never planned below "hot_water.block_floor_centidegrees". How fast the tank cools, from
+// top is never planned below "hot_water.block_floor_centidegrees". The hot water is held only
+// while the tank's top is at or below where the heat source starts a charge by itself: above it
+// a hold holds nothing. Each such hold is within "plant.max_block_minutes" and the rules of a
+// block that stops the compressor, its rest after it and "plant.max_blocks_per_day" among them
+// (commissioning.v1, BLOCKS ON A COMPRESSOR), a hold of the day before resting into it; a plan
+// that needs more is not made. How fast the tank cools, from
 // standing and from the household's draws, and how fast the compressor alone lifts it are the
 // gateway's: learnt from the plant's own charges and readings, and until they are, priors that
 // depend on the tank's volume, the compressor's charging power and the tank's standing loss. A
@@ -3172,7 +3180,8 @@ message HotWaterScheduleScore {
 //
 // WHO SEES THEM. Hot water drawn tells when people are home and when they wash.
 //   * A plant in a home: its residents only, as a home's shadow summary is (PRICE RULES, WHO SEES
-//     THEM). Never service, the property owner or the gateway's administrators, an installer
+//     THEM), each given only what is learnt from their own current residency on, so that one who
+//     joined a household lately is not told when it drew hot water before. Never service, the property owner or the gateway's administrators, an installer
 //     under a commissioning grant or another home, the home empty or not; never named as times
 //     in any notice to anyone else; never in any message the gateway sends the api-server. Part of
 //     the home's climate history: erased by its household's Clear history and by the home's wipe
@@ -3182,7 +3191,9 @@ message HotWaterScheduleScore {
 //     never to a resident as such. What is learnt is given only while at least a minimum number of
 //     occupied homes, the gateway's, contribute to it: below it, the aggregate would tell one
 //     household's draws, and is withheld at once
-//     (HOT_WATER_BUSY_TIMES_WITHHELD_TOO_FEW_HOMES), not at the next time it is learnt.
+//     (HOT_WATER_BUSY_TIMES_WITHHELD_TOO_FEW_HOMES), not at the next time it is learnt. While it
+//     is withheld, the plant's hot water is planned without it, its set busy times alone, so that
+//     its blocks' times do not tell it either.
 
 // Why what is learnt is not given (HotWaterBusyTimes.withheld). A value this client's schema does
 // not know: shown as not given, without a cause.

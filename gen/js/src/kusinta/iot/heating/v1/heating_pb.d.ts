@@ -1410,8 +1410,11 @@ export declare type ShadowDay = Message<"kusinta.iot.heating.v1.ShadowDay"> & {
   /**
    * For PRICE_RULE_HOT_WATER: its two levers' parts of the day, its comfort, and the limits it
    * was planned with (HOT-WATER SCHEDULE). Where set, net_saving_micro_eur is
-   * add_on_saving_micro_eur, plus window_saving_micro_eur unless windows_scored_at_spot. Unset
-   * for every other rule, and on a day kept before it was computed, which keeps its share.
+   * add_on_saving_micro_eur, and cautious_net_saving_micro_eur add_on_saving_low_micro_eur, each
+   * plus window_saving_micro_eur unless windows_scored_at_spot. Unset for every other rule, and
+   * on a day kept before it was computed, which keeps its share: such a day is left out of the
+   * rule's summaries and readiness (commissioning.v1 READINESS), which count the rule's days in
+   * money alone.
    *
    * @generated from field: kusinta.iot.heating.v1.HotWaterScheduleScore hot_water_schedule = 19;
    */
@@ -4134,8 +4137,8 @@ export enum PriceRule {
    * no add-on on such a heat pump while its exhaust air is not read; SHADOW scores the hold and
    * counts those quarter hours (HotWaterScheduleScore.add_on_hold_unguarded_quarters).
    *
-   * On a price basis on which moving use saves the payer nothing on energy (a fixed or a monthly
-   * average price), no windows are planned: the rule is "compressor first" alone, and SHADOW
+   * Where the payer's price for the plant's energy is fixed or a monthly average, so that moving
+   * use saves the payer nothing on energy, no windows are planned: the rule is "compressor first" alone, and SHADOW
    * scores the windows at spot beside its saving, never in it
    * (HotWaterScheduleScore.windows_scored_at_spot). Besides, where the plant binds
    * sg_ready_boost, "plant.boost_compressor_only" is true and "plant.boost_uses_add_on" is false

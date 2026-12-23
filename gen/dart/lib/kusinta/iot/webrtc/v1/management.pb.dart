@@ -6054,10 +6054,12 @@ class SetComfortWindows extends $pb.GeneratedMessage {
 ///   "STALE_REVISION"      price_rules_revision is set and the plant's rules changed since.
 ///   "rule_input_unbound"  LIVE for a rule whose input the plant does not bind: metadata "field"
 ///                         names it by its proto field name, "add_on_heater_block" for
-///                         ADD_ON_HEATER_BLOCK; for HOT_WATER, the input of each lever in force
-///                         ("hot_water.rule_windows" and "hot_water.rule_add_on_hold" not false,
-///                         commissioning.v1), "hot_water_block" for the windows, then
-///                         "add_on_heater_block" for the add-on hold, the first unbound named; for
+///                         ADD_ON_HEATER_BLOCK; for HOT_WATER, the input of each lever LIVE would
+///                         drive, "hot_water_block" for the windows ("hot_water.rule_windows" not
+///                         false), then "add_on_heater_block" for the add-on hold
+///                         ("hot_water.rule_add_on_hold" not false and
+///                         "plant.add_on_block_covers_hot_water" true, commissioning.v1), the first
+///                         unbound named, and refused only where neither lever is left; for
 ///                         FLOOR_PRE_HEAT and FLOOR_TIME_SHARE, no floor zone of the plant
 ///                         binds an output, and "field" is "output". SHADOW and OFF need no input bound.
 ///   "rule_not_drivable"   LIVE for a rule the gateway does not yet drive (it decides it in shadow
@@ -6111,7 +6113,9 @@ class SetComfortWindows extends $pb.GeneratedMessage {
 ///                         nothing until it is answered again.
 ///
 /// Switching a rule from LIVE ends its blocks under way (heating.v1.HEAT_BLOCK_END_RULE_SWITCHED)
-/// and writes the lapse value of each input it held, at once, as at unbinding. Switching to LIVE
+/// and writes the lapse value of each input it held, at once, as at unbinding, save an input
+/// another rule LIVE and not held off still holds (add_on_heater_block, which
+/// PRICE_RULE_HOT_WATER and PRICE_RULE_ADD_ON_HEATER_BLOCK share), which stays held. Switching to LIVE
 /// drives nothing the plant may not be driven by (heating.v1.PRICE_RULE_MODE_LIVE).
 ///
 /// Rollout note: a gateway that predates price rules sends HeatingPlant.price_rules empty, and an

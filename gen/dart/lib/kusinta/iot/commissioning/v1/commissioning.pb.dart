@@ -1289,7 +1289,9 @@ class PriceRuleReadiness extends $pb.GeneratedMessage {
 
   /// For a rule LIVE: the latest day scored since it was put LIVE on which a room it judges fell
   /// below its comfort band during one of its blocks or soon after (heating.v1.ShadowDay
-  /// breach_quarters), as an ISO 8601 local calendar date (YYYY-MM-DD), so that a client can say so and
+  /// breach_quarters), or, for PRICE_RULE_HOT_WATER, which judges no room, its hot water missed a
+  /// busy time or reached its floor (heating.v1.HotWaterScheduleScore busy_misses,
+  /// floor_quarters), as an ISO 8601 local calendar date (YYYY-MM-DD), so that a client can say so and
   /// offer SHADOW again. Empty where there is none, and for a rule in SHADOW.
   @$pb.TagNumber(11)
   $core.String get comfortCostSeenOn => $_getSZ(10);

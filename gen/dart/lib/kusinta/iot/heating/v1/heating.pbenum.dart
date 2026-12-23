@@ -154,8 +154,8 @@ class PriceRule extends $pb.ProtobufEnum {
   /// no add-on on such a heat pump while its exhaust air is not read; SHADOW scores the hold and
   /// counts those quarter hours (HotWaterScheduleScore.add_on_hold_unguarded_quarters).
   ///
-  /// On a price basis on which moving use saves the payer nothing on energy (a fixed or a monthly
-  /// average price), no windows are planned: the rule is "compressor first" alone, and SHADOW
+  /// Where the payer's price for the plant's energy is fixed or a monthly average, so that moving
+  /// use saves the payer nothing on energy, no windows are planned: the rule is "compressor first" alone, and SHADOW
   /// scores the windows at spot beside its saving, never in it
   /// (HotWaterScheduleScore.windows_scored_at_spot). Besides, where the plant binds
   /// sg_ready_boost, "plant.boost_compressor_only" is true and "plant.boost_uses_add_on" is false

@@ -3128,8 +3128,11 @@ class ShadowDay extends $pb.GeneratedMessage {
 
   /// For PRICE_RULE_HOT_WATER: its two levers' parts of the day, its comfort, and the limits it
   /// was planned with (HOT-WATER SCHEDULE). Where set, net_saving_micro_eur is
-  /// add_on_saving_micro_eur, plus window_saving_micro_eur unless windows_scored_at_spot. Unset
-  /// for every other rule, and on a day kept before it was computed, which keeps its share.
+  /// add_on_saving_micro_eur, and cautious_net_saving_micro_eur add_on_saving_low_micro_eur, each
+  /// plus window_saving_micro_eur unless windows_scored_at_spot. Unset for every other rule, and
+  /// on a day kept before it was computed, which keeps its share: such a day is left out of the
+  /// rule's summaries and readiness (commissioning.v1 READINESS), which count the rule's days in
+  /// money alone.
   @$pb.TagNumber(19)
   HotWaterScheduleScore get hotWaterSchedule => $_getN(18);
   @$pb.TagNumber(19)
