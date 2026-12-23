@@ -212,23 +212,19 @@ option optimize_for = SPEED;
 //       windows in the day's cheapest quarter hours and holds the hot water outside them.
 //       Unknown: true. False, the rule is "compressor first" alone: the heat source charges when
 //       it decides, and only the add-on hold applies. Whatever it says, no windows are planned
-//       on a price basis on which moving use saves the payer nothing on energy (a fixed or a
-//       monthly average price); there SHADOW still scores them at spot, and says so
-//       (heating.v1.HotWaterScheduleScore.windows_scored_at_spot). Answered as
+//       on some price bases (heating.v1 PRICE_RULE_HOT_WATER). Answered as
 //       "hot_water.block_floor_centidegrees" is. HEAT_SOURCE; OPTIONAL; STATED, INSPECTED.
 //   "hot_water.max_windows_per_day"  uint, 1 to 4; a heat pump plant. The most charge windows
 //       the hot-water rule plans in a day, in the building's time: each window is a charge,
-//       and each charge a compressor start. Unknown: 2. Answered as "plant.max_block_minutes"
-//       is: for a home's own plant its household admins (HOUSEHOLD, STATED), for a plant
-//       outside homes the owner organisation (STATED), beside an installer's answer
-//       (INSPECTED). Every shadow day states the value it was planned with
-//       (heating.v1.HotWaterScheduleScore.max_windows_per_day). HEAT_SOURCE; OPTIONAL.
+//       and each charge a compressor start. Unknown: 2. Every shadow day states the value it was
+//       planned with (heating.v1.HotWaterScheduleScore.max_windows_per_day). Answered as
+//       "hot_water.block_floor_centidegrees" is. HEAT_SOURCE; OPTIONAL; STATED, INSPECTED.
 //   "hot_water.extra_charges_per_day"  uint, 0 to 3; a heat pump plant. How many more charges
 //       the hot-water rule plans in a day than the heat source made by itself the day before,
 //       so that it adds few compressor starts to what the heat source would make. Unknown: 1.
 //       The rule plans at most the lower of this bound and "hot_water.max_windows_per_day".
-//       Answered as "hot_water.max_windows_per_day" is, and stated with every shadow day as it
-//       is. HEAT_SOURCE; OPTIONAL.
+//       Stated with every shadow day as "hot_water.max_windows_per_day" is. Answered as
+//       "hot_water.block_floor_centidegrees" is. HEAT_SOURCE; OPTIONAL; STATED, INSPECTED.
 //   "plant.add_on_block_covers_hot_water"  bool; a plant that binds add_on_heater_block. Whether
 //       holding that input keeps the add-on or immersion heater out of a hot-water charge, and
 //       not only out of space heating, as an installer saw on a bench test: makers differ, and a

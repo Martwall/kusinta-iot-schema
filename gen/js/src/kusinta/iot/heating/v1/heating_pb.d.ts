@@ -1079,15 +1079,13 @@ export declare type HeatBlockRelease = Message<"kusinta.iot.heating.v1.HeatBlock
   setBy?: UserId | undefined;
 
   /**
-   * Made as HOT WATER NOW (webrtc.v1.HotWaterNow): it released and holds off the hot-water rule's
-   * holds alone, the hot water and the add-on heater through its charges, and no other rule's
-   * block. Recorded, given and shown as any release is, so that whoever sees the plant's blocks
-   * sees who asked for hot water and until when. False: a release of every blocking rule
-   * (webrtc.v1.ReleaseHeatBlock).
+   * The rule it released and holds off alone (webrtc.v1.ReleaseHeatBlock.rule): HOT_WATER for HOT
+   * WATER NOW, the hot water and the add-on heater through its charges. UNSPECIFIED: every
+   * blocking rule of the plant.
    *
-   * @generated from field: bool hot_water_now = 6;
+   * @generated from field: kusinta.iot.heating.v1.PriceRule rule = 6;
    */
-  hotWaterNow: boolean;
+  rule: PriceRule;
 };
 
 /**
@@ -3797,8 +3795,7 @@ export declare type HotWaterScheduleScore = Message<"kusinta.iot.heating.v1.HotW
   windowSavingMicroEur: bigint;
 
   /**
-   * Whether the windows' part was scored at spot because the payer's basis is one on which
-   * moving use saves nothing on energy: told beside the day, never added to its saving.
+   * Whether the windows' part was scored at spot, by price basis (PRICE_RULE_HOT_WATER).
    *
    * @generated from field: bool windows_scored_at_spot = 12;
    */
@@ -3893,46 +3890,11 @@ export declare type HotWaterScheduleScore = Message<"kusinta.iot.heating.v1.HotW
 export declare const HotWaterScheduleScoreSchema: GenMessage<HotWaterScheduleScore>;
 
 /**
- * One busy time: a weekday's stretch in which hot water is drawn most.
- *
- * @generated from message kusinta.iot.heating.v1.HotWaterBusyTime
- */
-export declare type HotWaterBusyTime = Message<"kusinta.iot.heating.v1.HotWaterBusyTime"> & {
-  /**
-   * The ISO 8601 weekday, in the building's time: 1 Monday to 7 Sunday.
-   *
-   * @generated from field: uint32 weekday = 1;
-   */
-  weekday: number;
-
-  /**
-   * When it starts, in minutes after midnight, and how long it lasts, both in whole quarter hours:
-   * a start of 0 to 1425, a duration of 15 to 240, ending no later than midnight.
-   *
-   * @generated from field: uint32 start_minute = 2;
-   */
-  startMinute: number;
-
-  /**
-   * @generated from field: uint32 duration_minutes = 3;
-   */
-  durationMinutes: number;
-
-  /**
-   * @generated from field: kusinta.iot.heating.v1.HotWaterBusyTimeSource source = 4;
-   */
-  source: HotWaterBusyTimeSource;
-};
-
-/**
- * Describes the message kusinta.iot.heating.v1.HotWaterBusyTime.
- * Use `create(HotWaterBusyTimeSchema)` to create a new message.
- */
-export declare const HotWaterBusyTimeSchema: GenMessage<HotWaterBusyTime>;
-
-/**
  * A plant's busy times as they stand (HOT-WATER BUSY TIMES), in reply to
- * webrtc.v1.GetHotWaterBusyTimes, SetHotWaterBusyTimes and ResetHotWaterBusyTimes.
+ * webrtc.v1.GetHotWaterBusyTimes, SetHotWaterBusyTimes and ClearHotWaterBusyTimes. Each busy time
+ * is a ComfortWindow in whole quarter hours that ends on the day it starts. A weekday in
+ * set_weekdays has the set busy times that start on it, none included; any other weekday has the
+ * learnt ones.
  *
  * @generated from message kusinta.iot.heating.v1.HotWaterBusyTimes
  */
@@ -3945,43 +3907,40 @@ export declare type HotWaterBusyTimes = Message<"kusinta.iot.heating.v1.HotWater
   plantId: string;
 
   /**
-   * The busy times in force, by weekday then start: a weekday's set ones where it is in
-   * set_weekdays, its learnt ones otherwise. Learnt ones are left out while withheld.
+   * What is learnt, every weekday's: empty while withheld.
    *
-   * @generated from field: repeated kusinta.iot.heating.v1.HotWaterBusyTime busy_times = 2;
+   * @generated from field: repeated kusinta.iot.heating.v1.ComfortWindow learnt = 2;
    */
-  busyTimes: HotWaterBusyTime[];
+  learnt: ComfortWindow[];
 
   /**
-   * The weekdays whose busy times are set (CORRECTED), none included: a weekday listed with no
-   * busy time is one set to none.
+   * What is set (CORRECTED), on the weekdays of set_weekdays only.
    *
-   * @generated from field: repeated uint32 set_weekdays = 3;
+   * @generated from field: repeated kusinta.iot.heating.v1.ComfortWindow set = 3;
    */
-  setWeekdays: number[];
+  set: ComfortWindow[];
 
   /**
-   * @generated from field: kusinta.iot.heating.v1.HotWaterBusyTimesWithheld withheld = 4;
+   * The weekdays whose busy times are set, as ComfortWindow.weekdays encodes them: 0, none.
+   *
+   * @generated from field: uint32 set_weekdays = 4;
+   */
+  setWeekdays: number;
+
+  /**
+   * @generated from field: kusinta.iot.heating.v1.HotWaterBusyTimesWithheld withheld = 5;
    */
   withheld: HotWaterBusyTimesWithheld;
 
   /**
    * How many days of readings what is learnt rests on: 0 to 56.
    *
-   * @generated from field: uint32 learnt_days = 5;
+   * @generated from field: uint32 learnt_days = 6;
    */
   learntDays: number;
 
   /**
-   * Whether it is a building's aggregate, of a plant outside homes.
-   *
-   * @generated from field: bool aggregate = 6;
-   */
-  aggregate: boolean;
-
-  /**
-   * Bumped by every change of the set busy times, a reset and a clear; see
-   * webrtc.v1.SetHotWaterBusyTimes.
+   * Bumped by every change of what is set, and by a clear; see webrtc.v1.SetHotWaterBusyTimes.
    *
    * @generated from field: uint64 revision = 7;
    */
@@ -4157,14 +4116,15 @@ export enum PriceRule {
    * counts those quarter hours (HotWaterScheduleScore.add_on_hold_unguarded_quarters).
    *
    * On a price basis on which moving use saves the payer nothing on energy (a fixed or a monthly
-   * average price), no windows are planned: the rule is "compressor first" alone, and SHADOW scores
-   * the windows at spot beside it (HotWaterScheduleScore.windows_scored_at_spot). Besides, where
-   * the plant binds sg_ready_boost, "plant.boost_compressor_only" is true and
-   * "plant.boost_uses_add_on" is false (commissioning.v1), it may start a charge in one of its
-   * windows through that input, only while that input too may be driven (PRICE_RULE_MODE_LIVE):
-   * never otherwise, since a boost that brings in the add-on or immersion heater buys its heat at
-   * the dearest rate. A household releases both holds for a while by HOT WATER NOW
-   * (webrtc.v1.HotWaterNow).
+   * average price), no windows are planned: the rule is "compressor first" alone, and SHADOW
+   * scores the windows at spot beside its saving, never in it
+   * (HotWaterScheduleScore.windows_scored_at_spot). Besides, where the plant binds
+   * sg_ready_boost, "plant.boost_compressor_only" is true and "plant.boost_uses_add_on" is false
+   * (commissioning.v1), it may start a charge in one of its windows through that input, only
+   * while that input too may be driven (PRICE_RULE_MODE_LIVE): never otherwise, since a boost
+   * that brings in the add-on or immersion heater buys its heat at the dearest rate. A household
+   * releases both holds for a while by HOT WATER NOW: a release of this rule alone
+   * (webrtc.v1.ReleaseHeatBlock.rule).
    *
    * @generated from enum value: PRICE_RULE_HOT_WATER = 3;
    */
@@ -5279,8 +5239,8 @@ export enum HotWaterPlanOutcome {
   PLANNED = 1,
 
   /**
-   * No windows by choice or by price basis ("hot_water.rule_windows" false, or a basis on which
-   * moving use saves nothing): the add-on hold alone ("compressor first").
+   * No windows, by "hot_water.rule_windows" false or by price basis (PRICE_RULE_HOT_WATER): the
+   * add-on hold alone ("compressor first").
    *
    * @generated from enum value: HOT_WATER_PLAN_OUTCOME_COMPRESSOR_FIRST = 2;
    */
@@ -5313,37 +5273,6 @@ export enum HotWaterPlanOutcome {
  * Describes the enum kusinta.iot.heating.v1.HotWaterPlanOutcome.
  */
 export declare const HotWaterPlanOutcomeSchema: GenEnum<HotWaterPlanOutcome>;
-
-/**
- * Who made a busy time (HotWaterBusyTime.source).
- *
- * @generated from enum kusinta.iot.heating.v1.HotWaterBusyTimeSource
- */
-export enum HotWaterBusyTimeSource {
-  /**
-   * @generated from enum value: HOT_WATER_BUSY_TIME_SOURCE_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED = 0,
-
-  /**
-   * Learnt by the gateway.
-   *
-   * @generated from enum value: HOT_WATER_BUSY_TIME_SOURCE_LEARNT = 1;
-   */
-  LEARNT = 1,
-
-  /**
-   * Set by whoever may correct them (CORRECTED).
-   *
-   * @generated from enum value: HOT_WATER_BUSY_TIME_SOURCE_SET = 2;
-   */
-  SET = 2,
-}
-
-/**
- * Describes the enum kusinta.iot.heating.v1.HotWaterBusyTimeSource.
- */
-export declare const HotWaterBusyTimeSourceSchema: GenEnum<HotWaterBusyTimeSource>;
 
 /**
  * Why what is learnt is not given (HotWaterBusyTimes.withheld). A value this client's schema does

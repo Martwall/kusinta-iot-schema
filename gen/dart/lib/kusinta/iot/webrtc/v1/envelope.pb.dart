@@ -1599,7 +1599,7 @@ class ManagementResult extends $pb.GeneratedMessage {
   @$pb.TagNumber(43)
   $8.HeatSourceHolidays ensureHeatSourceHolidays() => $_ensure(42);
 
-  /// get_hot_water_busy_times, set_hot_water_busy_times, reset_hot_water_busy_times
+  /// get_hot_water_busy_times, set_hot_water_busy_times, clear_hot_water_busy_times
   @$pb.TagNumber(44)
   $8.HotWaterBusyTimes get hotWaterBusyTimes => $_getN(43);
   @$pb.TagNumber(44)

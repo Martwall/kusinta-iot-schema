@@ -209,12 +209,6 @@ class HotWaterPlanOutcome(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     HOT_WATER_PLAN_OUTCOME_NO_PLAN: _ClassVar[HotWaterPlanOutcome]
     HOT_WATER_PLAN_OUTCOME_NO_BLOCK_CAP: _ClassVar[HotWaterPlanOutcome]
 
-class HotWaterBusyTimeSource(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
-    __slots__ = ()
-    HOT_WATER_BUSY_TIME_SOURCE_UNSPECIFIED: _ClassVar[HotWaterBusyTimeSource]
-    HOT_WATER_BUSY_TIME_SOURCE_LEARNT: _ClassVar[HotWaterBusyTimeSource]
-    HOT_WATER_BUSY_TIME_SOURCE_SET: _ClassVar[HotWaterBusyTimeSource]
-
 class HotWaterBusyTimesWithheld(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     HOT_WATER_BUSY_TIMES_WITHHELD_UNSPECIFIED: _ClassVar[HotWaterBusyTimesWithheld]
@@ -337,9 +331,6 @@ HOT_WATER_PLAN_OUTCOME_COMPRESSOR_FIRST: HotWaterPlanOutcome
 HOT_WATER_PLAN_OUTCOME_NO_TANK_READING: HotWaterPlanOutcome
 HOT_WATER_PLAN_OUTCOME_NO_PLAN: HotWaterPlanOutcome
 HOT_WATER_PLAN_OUTCOME_NO_BLOCK_CAP: HotWaterPlanOutcome
-HOT_WATER_BUSY_TIME_SOURCE_UNSPECIFIED: HotWaterBusyTimeSource
-HOT_WATER_BUSY_TIME_SOURCE_LEARNT: HotWaterBusyTimeSource
-HOT_WATER_BUSY_TIME_SOURCE_SET: HotWaterBusyTimeSource
 HOT_WATER_BUSY_TIMES_WITHHELD_UNSPECIFIED: HotWaterBusyTimesWithheld
 HOT_WATER_BUSY_TIMES_WITHHELD_LEARNING: HotWaterBusyTimesWithheld
 HOT_WATER_BUSY_TIMES_WITHHELD_TOO_FEW_HOMES: HotWaterBusyTimesWithheld
@@ -589,20 +580,20 @@ class HeatBlock(_message.Message):
     def __init__(self, block_id: _Optional[str] = ..., rule: _Optional[_Union[PriceRule, str]] = ..., mode: _Optional[_Union[PriceRuleMode, str]] = ..., reason: _Optional[_Union[_climate_pb2.ClimateExplanationKind, str]] = ..., started_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., planned_end_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., end: _Optional[_Union[HeatBlockEnd, str]] = ...) -> None: ...
 
 class HeatBlockRelease(_message.Message):
-    __slots__ = ("at", "hold_until", "ended_block_ids", "set_by_role", "set_by", "hot_water_now")
+    __slots__ = ("at", "hold_until", "ended_block_ids", "set_by_role", "set_by", "rule")
     AT_FIELD_NUMBER: _ClassVar[int]
     HOLD_UNTIL_FIELD_NUMBER: _ClassVar[int]
     ENDED_BLOCK_IDS_FIELD_NUMBER: _ClassVar[int]
     SET_BY_ROLE_FIELD_NUMBER: _ClassVar[int]
     SET_BY_FIELD_NUMBER: _ClassVar[int]
-    HOT_WATER_NOW_FIELD_NUMBER: _ClassVar[int]
+    RULE_FIELD_NUMBER: _ClassVar[int]
     at: _timestamp_pb2.Timestamp
     hold_until: _timestamp_pb2.Timestamp
     ended_block_ids: _containers.RepeatedScalarFieldContainer[str]
     set_by_role: _roles_pb2.Role
     set_by: _identity_pb2.UserId
-    hot_water_now: bool
-    def __init__(self, at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., hold_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., ended_block_ids: _Optional[_Iterable[str]] = ..., set_by_role: _Optional[_Union[_roles_pb2.Role, str]] = ..., set_by: _Optional[_Union[_identity_pb2.UserId, _Mapping]] = ..., hot_water_now: _Optional[bool] = ...) -> None: ...
+    rule: PriceRule
+    def __init__(self, at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., hold_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., ended_block_ids: _Optional[_Iterable[str]] = ..., set_by_role: _Optional[_Union[_roles_pb2.Role, str]] = ..., set_by: _Optional[_Union[_identity_pb2.UserId, _Mapping]] = ..., rule: _Optional[_Union[PriceRule, str]] = ...) -> None: ...
 
 class HeatBlockStatus(_message.Message):
     __slots__ = ("plant_id", "space_id", "plant_name", "current", "hold", "price_rules")
@@ -1304,32 +1295,20 @@ class HotWaterScheduleScore(_message.Message):
     windows: bool
     def __init__(self, plan: _Optional[_Union[HotWaterPlanOutcome, str]] = ..., add_on_hot_water_wh: _Optional[int] = ..., add_on_cost_micro_eur: _Optional[int] = ..., add_on_held_wh: _Optional[int] = ..., add_on_saving_micro_eur: _Optional[int] = ..., add_on_saving_low_micro_eur: _Optional[int] = ..., add_on_saving_high_micro_eur: _Optional[int] = ..., cop_centi: _Optional[int] = ..., cop_low_centi: _Optional[int] = ..., cop_high_centi: _Optional[int] = ..., window_saving_micro_eur: _Optional[int] = ..., windows_scored_at_spot: _Optional[bool] = ..., windows_planned: _Optional[int] = ..., charges_as_run: _Optional[int] = ..., busy_times: _Optional[int] = ..., busy_misses: _Optional[int] = ..., floor_quarters: _Optional[int] = ..., add_on_hold_unguarded_quarters: _Optional[int] = ..., max_windows_per_day: _Optional[int] = ..., extra_charges_per_day: _Optional[int] = ..., floor_centidegrees: _Optional[int] = ..., floor_answered: _Optional[bool] = ..., margin_centidegrees: _Optional[int] = ..., add_on_hold: _Optional[bool] = ..., windows: _Optional[bool] = ...) -> None: ...
 
-class HotWaterBusyTime(_message.Message):
-    __slots__ = ("weekday", "start_minute", "duration_minutes", "source")
-    WEEKDAY_FIELD_NUMBER: _ClassVar[int]
-    START_MINUTE_FIELD_NUMBER: _ClassVar[int]
-    DURATION_MINUTES_FIELD_NUMBER: _ClassVar[int]
-    SOURCE_FIELD_NUMBER: _ClassVar[int]
-    weekday: int
-    start_minute: int
-    duration_minutes: int
-    source: HotWaterBusyTimeSource
-    def __init__(self, weekday: _Optional[int] = ..., start_minute: _Optional[int] = ..., duration_minutes: _Optional[int] = ..., source: _Optional[_Union[HotWaterBusyTimeSource, str]] = ...) -> None: ...
-
 class HotWaterBusyTimes(_message.Message):
-    __slots__ = ("plant_id", "busy_times", "set_weekdays", "withheld", "learnt_days", "aggregate", "revision")
+    __slots__ = ("plant_id", "learnt", "set", "set_weekdays", "withheld", "learnt_days", "revision")
     PLANT_ID_FIELD_NUMBER: _ClassVar[int]
-    BUSY_TIMES_FIELD_NUMBER: _ClassVar[int]
+    LEARNT_FIELD_NUMBER: _ClassVar[int]
+    SET_FIELD_NUMBER: _ClassVar[int]
     SET_WEEKDAYS_FIELD_NUMBER: _ClassVar[int]
     WITHHELD_FIELD_NUMBER: _ClassVar[int]
     LEARNT_DAYS_FIELD_NUMBER: _ClassVar[int]
-    AGGREGATE_FIELD_NUMBER: _ClassVar[int]
     REVISION_FIELD_NUMBER: _ClassVar[int]
     plant_id: str
-    busy_times: _containers.RepeatedCompositeFieldContainer[HotWaterBusyTime]
-    set_weekdays: _containers.RepeatedScalarFieldContainer[int]
+    learnt: _containers.RepeatedCompositeFieldContainer[ComfortWindow]
+    set: _containers.RepeatedCompositeFieldContainer[ComfortWindow]
+    set_weekdays: int
     withheld: HotWaterBusyTimesWithheld
     learnt_days: int
-    aggregate: bool
     revision: int
-    def __init__(self, plant_id: _Optional[str] = ..., busy_times: _Optional[_Iterable[_Union[HotWaterBusyTime, _Mapping]]] = ..., set_weekdays: _Optional[_Iterable[int]] = ..., withheld: _Optional[_Union[HotWaterBusyTimesWithheld, str]] = ..., learnt_days: _Optional[int] = ..., aggregate: _Optional[bool] = ..., revision: _Optional[int] = ...) -> None: ...
+    def __init__(self, plant_id: _Optional[str] = ..., learnt: _Optional[_Iterable[_Union[ComfortWindow, _Mapping]]] = ..., set: _Optional[_Iterable[_Union[ComfortWindow, _Mapping]]] = ..., set_weekdays: _Optional[int] = ..., withheld: _Optional[_Union[HotWaterBusyTimesWithheld, str]] = ..., learnt_days: _Optional[int] = ..., revision: _Optional[int] = ...) -> None: ...

@@ -6242,14 +6242,25 @@ class SetPriceRuleMode extends $pb.GeneratedMessage {
 /// that is not a whole number of quarter hours or is above 1440, and as FAILED_PRECONDITION with
 /// metadata {"reason": "no_live_block_rule"} where hold_off_minutes is above 0 and no blocking
 /// rule of the plant is LIVE (heating.v1.PriceRule): nothing would be held.
+///
+/// With rule set, the release is of that rule alone: only its blocks under way end, only it is
+/// held off, and the plant's other blocking rules run on; refused as INVALID_REQUEST with metadata
+/// {"reason": "rule"} for a rule that is not a blocking rule run for the plant, and
+/// "no_live_block_rule" is judged by that rule alone. HOT WATER NOW is a release of
+/// PRICE_RULE_HOT_WATER, both its holds, of which an app offers 120 minutes. Recorded with the rule
+/// (heating.v1.HeatBlockRelease.rule) and shown as any release is, so that whoever sees the plant's
+/// blocks sees who asked for it and until when. A hold of one rule and a hold of every rule replace
+/// each other as any two holds do.
 class ReleaseHeatBlock extends $pb.GeneratedMessage {
   factory ReleaseHeatBlock({
     $core.String? plantId,
     $core.int? holdOffMinutes,
+    $9.PriceRule? rule,
   }) {
     final result = create();
     if (plantId != null) result.plantId = plantId;
     if (holdOffMinutes != null) result.holdOffMinutes = holdOffMinutes;
+    if (rule != null) result.rule = rule;
     return result;
   }
 
@@ -6270,6 +6281,10 @@ class ReleaseHeatBlock extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'plantId')
     ..a<$core.int>(
         2, _omitFieldNames ? '' : 'holdOffMinutes', $pb.PbFieldType.OU3)
+    ..e<$9.PriceRule>(3, _omitFieldNames ? '' : 'rule', $pb.PbFieldType.OE,
+        defaultOrMaker: $9.PriceRule.PRICE_RULE_UNSPECIFIED,
+        valueOf: $9.PriceRule.valueOf,
+        enumValues: $9.PriceRule.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6311,6 +6326,16 @@ class ReleaseHeatBlock extends $pb.GeneratedMessage {
   $core.bool hasHoldOffMinutes() => $_has(1);
   @$pb.TagNumber(2)
   void clearHoldOffMinutes() => $_clearField(2);
+
+  /// The rule released alone. UNSPECIFIED: every blocking rule of the plant.
+  @$pb.TagNumber(3)
+  $9.PriceRule get rule => $_getN(2);
+  @$pb.TagNumber(3)
+  set rule($9.PriceRule value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasRule() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearRule() => $_clearField(3);
 }
 
 /// Lists how the blocks of each plant the caller is given them for (heating.v1, WHO SEES THEM)
@@ -9559,26 +9584,29 @@ class GetHotWaterBusyTimes extends $pb.GeneratedMessage {
   void clearPlantId() => $_clearField(1);
 }
 
-/// Sets the busy times of the weekdays named (heating.v1 HOT-WATER BUSY TIMES, CORRECTED), answered
-/// with the plant's heating.v1.HotWaterBusyTimes as they then stand. Who may: as
-/// GetHotWaterBusyTimes, any resident of the home for a home's own plant. Each weekday named takes
-/// the busy times given for it, its source SET whatever is sent, in place of what is learnt and of
-/// any set before; a weekday named with none is set to none; a weekday not named is left as it
-/// stands. Refused as INVALID_REQUEST, with metadata {"reason": ...}: "weekday", a weekday outside 1
-/// to 7, named twice, or a busy time for a weekday not named; "busy_time", a start or a duration
-/// outside its range, not in whole quarter hours, ending after midnight, or overlapping another of
-/// the same weekday; "count", more than 4 busy times for one weekday. Refused as FAILED_PRECONDITION
-/// with metadata {"reason": "revision"} where revision is set and is not the one stored.
+/// Sets the busy times of the weekdays named, or takes weekdays back to what is learnt (heating.v1
+/// HOT-WATER BUSY TIMES, CORRECTED), answered with the plant's heating.v1.HotWaterBusyTimes as they
+/// then stand. Who may: as GetHotWaterBusyTimes, any resident of the home for a home's own plant.
+/// Each weekday in weekdays takes the busy times given that start on it, none included, in place of
+/// what is learnt and of any set before; each in learnt_weekdays goes back to what is learnt; any
+/// other weekday is left as it stands. Refused as INVALID_REQUEST, with metadata {"reason": ...}:
+/// "weekdays", a bit above Sunday's, or a weekday in both masks; "busy_time", a busy time starting on
+/// a weekday not in weekdays, not in whole quarter hours, ending after its day's midnight, longer
+/// than 4 hours, or overlapping another; "count", more than 4 busy times starting on one weekday.
+/// Refused as FAILED_PRECONDITION with metadata {"reason": "revision"} where revision is set and is
+/// not the one stored.
 class SetHotWaterBusyTimes extends $pb.GeneratedMessage {
   factory SetHotWaterBusyTimes({
     $core.String? plantId,
-    $core.Iterable<$core.int>? weekdays,
-    $core.Iterable<$9.HotWaterBusyTime>? busyTimes,
+    $core.int? weekdays,
+    $core.int? learntWeekdays,
+    $core.Iterable<$9.ComfortWindow>? busyTimes,
     $fixnum.Int64? revision,
   }) {
     final result = create();
     if (plantId != null) result.plantId = plantId;
-    if (weekdays != null) result.weekdays.addAll(weekdays);
+    if (weekdays != null) result.weekdays = weekdays;
+    if (learntWeekdays != null) result.learntWeekdays = learntWeekdays;
     if (busyTimes != null) result.busyTimes.addAll(busyTimes);
     if (revision != null) result.revision = revision;
     return result;
@@ -9599,12 +9627,14 @@ class SetHotWaterBusyTimes extends $pb.GeneratedMessage {
           _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'plantId')
-    ..p<$core.int>(2, _omitFieldNames ? '' : 'weekdays', $pb.PbFieldType.KU3)
-    ..pc<$9.HotWaterBusyTime>(
-        3, _omitFieldNames ? '' : 'busyTimes', $pb.PbFieldType.PM,
-        subBuilder: $9.HotWaterBusyTime.create)
+    ..a<$core.int>(2, _omitFieldNames ? '' : 'weekdays', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        3, _omitFieldNames ? '' : 'learntWeekdays', $pb.PbFieldType.OU3)
+    ..pc<$9.ComfortWindow>(
+        4, _omitFieldNames ? '' : 'busyTimes', $pb.PbFieldType.PM,
+        subBuilder: $9.ComfortWindow.create)
     ..a<$fixnum.Int64>(
-        4, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
+        5, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
     ..hasRequiredFields = false;
 
@@ -9639,83 +9669,94 @@ class SetHotWaterBusyTimes extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   void clearPlantId() => $_clearField(1);
 
-  /// The ISO 8601 weekdays set, 1 Monday to 7 Sunday.
+  /// The weekdays set, and those taken back to what is learnt, as
+  /// heating.v1.ComfortWindow.weekdays encodes them.
   @$pb.TagNumber(2)
-  $pb.PbList<$core.int> get weekdays => $_getList(1);
+  $core.int get weekdays => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set weekdays($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWeekdays() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWeekdays() => $_clearField(2);
 
-  /// The busy times of those weekdays.
   @$pb.TagNumber(3)
-  $pb.PbList<$9.HotWaterBusyTime> get busyTimes => $_getList(2);
+  $core.int get learntWeekdays => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set learntWeekdays($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasLearntWeekdays() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearLearntWeekdays() => $_clearField(3);
+
+  /// The busy times of weekdays.
+  @$pb.TagNumber(4)
+  $pb.PbList<$9.ComfortWindow> get busyTimes => $_getList(3);
 
   /// The heating.v1.HotWaterBusyTimes.revision this change is made against. Unset: whatever is
   /// stored.
-  @$pb.TagNumber(4)
-  $fixnum.Int64 get revision => $_getI64(3);
-  @$pb.TagNumber(4)
-  set revision($fixnum.Int64 value) => $_setInt64(3, value);
-  @$pb.TagNumber(4)
-  $core.bool hasRevision() => $_has(3);
-  @$pb.TagNumber(4)
-  void clearRevision() => $_clearField(4);
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get revision => $_getI64(4);
+  @$pb.TagNumber(5)
+  set revision($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasRevision() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearRevision() => $_clearField(5);
 }
 
-/// Resets a plant's busy times to what is learnt, every weekday's set busy times dropped; with
-/// clear, erases what is learnt as well, so that it is learnt anew from the quarter hours kept after
-/// it (heating.v1 HOT-WATER BUSY TIMES, CORRECTED). It cannot be undone: the app says so before a
-/// clear. Answered with the plant's heating.v1.HotWaterBusyTimes as they then stand. Who may: as
-/// SetHotWaterBusyTimes. With nothing set and nothing learnt, it changes nothing and is answered as
-/// it stands.
-class ResetHotWaterBusyTimes extends $pb.GeneratedMessage {
-  factory ResetHotWaterBusyTimes({
+/// Clears a plant's busy times, set and learnt, so that they are learnt anew from the quarter hours
+/// kept after it (heating.v1 HOT-WATER BUSY TIMES, CORRECTED). Erasure, final by design: the app
+/// says so before it. Answered with the plant's heating.v1.HotWaterBusyTimes as they then stand.
+/// Who may: as SetHotWaterBusyTimes.
+class ClearHotWaterBusyTimes extends $pb.GeneratedMessage {
+  factory ClearHotWaterBusyTimes({
     $core.String? plantId,
-    $core.bool? clear_2,
   }) {
     final result = create();
     if (plantId != null) result.plantId = plantId;
-    if (clear_2 != null) result.clear_2 = clear_2;
     return result;
   }
 
-  ResetHotWaterBusyTimes._();
+  ClearHotWaterBusyTimes._();
 
-  factory ResetHotWaterBusyTimes.fromBuffer($core.List<$core.int> data,
+  factory ClearHotWaterBusyTimes.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromBuffer(data, registry);
-  factory ResetHotWaterBusyTimes.fromJson($core.String json,
+  factory ClearHotWaterBusyTimes.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'ResetHotWaterBusyTimes',
+      _omitMessageNames ? '' : 'ClearHotWaterBusyTimes',
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'plantId')
-    ..aOB(2, _omitFieldNames ? '' : 'clear')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  ResetHotWaterBusyTimes clone() =>
-      ResetHotWaterBusyTimes()..mergeFromMessage(this);
+  ClearHotWaterBusyTimes clone() =>
+      ClearHotWaterBusyTimes()..mergeFromMessage(this);
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  ResetHotWaterBusyTimes copyWith(
-          void Function(ResetHotWaterBusyTimes) updates) =>
-      super.copyWith((message) => updates(message as ResetHotWaterBusyTimes))
-          as ResetHotWaterBusyTimes;
+  ClearHotWaterBusyTimes copyWith(
+          void Function(ClearHotWaterBusyTimes) updates) =>
+      super.copyWith((message) => updates(message as ClearHotWaterBusyTimes))
+          as ClearHotWaterBusyTimes;
 
   @$core.override
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
-  static ResetHotWaterBusyTimes create() => ResetHotWaterBusyTimes._();
+  static ClearHotWaterBusyTimes create() => ClearHotWaterBusyTimes._();
   @$core.override
-  ResetHotWaterBusyTimes createEmptyInstance() => create();
-  static $pb.PbList<ResetHotWaterBusyTimes> createRepeated() =>
-      $pb.PbList<ResetHotWaterBusyTimes>();
+  ClearHotWaterBusyTimes createEmptyInstance() => create();
+  static $pb.PbList<ClearHotWaterBusyTimes> createRepeated() =>
+      $pb.PbList<ClearHotWaterBusyTimes>();
   @$core.pragma('dart2js:noInline')
-  static ResetHotWaterBusyTimes getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ResetHotWaterBusyTimes>(create);
-  static ResetHotWaterBusyTimes? _defaultInstance;
+  static ClearHotWaterBusyTimes getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ClearHotWaterBusyTimes>(create);
+  static ClearHotWaterBusyTimes? _defaultInstance;
 
   @$pb.TagNumber(1)
   $core.String get plantId => $_getSZ(0);
@@ -9725,106 +9766,6 @@ class ResetHotWaterBusyTimes extends $pb.GeneratedMessage {
   $core.bool hasPlantId() => $_has(0);
   @$pb.TagNumber(1)
   void clearPlantId() => $_clearField(1);
-
-  @$pb.TagNumber(2)
-  $core.bool get clear_2 => $_getBF(1);
-  @$pb.TagNumber(2)
-  set clear_2($core.bool value) => $_setBool(1, value);
-  @$pb.TagNumber(2)
-  $core.bool hasClear_2() => $_has(1);
-  @$pb.TagNumber(2)
-  void clearClear_2() => $_clearField(2);
-}
-
-/// HOT WATER NOW (heating.v1 PRICE_RULE_HOT_WATER): releases the hot-water rule's holds of a plant,
-/// the hot water and the add-on heater through its charges, and keeps them released for minutes from
-/// now, the heat source making its hot water as it decides; or, with minutes 0, ends a hold of it
-/// running, so that one asked for by mistake is undone. Every other blocking rule of the plant runs
-/// on as it was. Answered with the plant's heating.v1.HeatBlockStatus as it then stands, and recorded
-/// as a release (heating.v1.HeatBlockRelease, hot_water_now), with its maker and time: shown to
-/// whoever sees the plant's blocks as any release is, so that a resident sees who asked for hot water
-/// and until when. A HOT WATER NOW running is replaced by a newer one, sooner or later. With minutes
-/// 0 and none running, acked as it stands and recorded nothing.
-///
-/// Who may:
-///   * a plant in a home: the home's household admins (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN).
-///     Nobody else: not service, not the property owner or the gateway administrators, not an
-///     installer under a commissioning grant;
-///   * a plant outside homes: as ReleaseHeatBlock, the property owner, the gateway's administrators
-///     and technicians who reach the plant's space.
-/// Anyone else, and a plant that does not exist, are refused as NOT_ENTITLED with the same metadata.
-/// Refused as INVALID_REQUEST with metadata {"reason": "minutes"} for a value that is not a whole
-/// number of quarter hours or is above 240, and as FAILED_PRECONDITION with metadata {"reason":
-/// "no_live_block_rule"} where minutes is above 0 and the plant's hot-water rule is not LIVE:
-/// nothing would be held.
-class HotWaterNow extends $pb.GeneratedMessage {
-  factory HotWaterNow({
-    $core.String? plantId,
-    $core.int? minutes,
-  }) {
-    final result = create();
-    if (plantId != null) result.plantId = plantId;
-    if (minutes != null) result.minutes = minutes;
-    return result;
-  }
-
-  HotWaterNow._();
-
-  factory HotWaterNow.fromBuffer($core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory HotWaterNow.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'HotWaterNow',
-      package: const $pb.PackageName(
-          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
-      createEmptyInstance: create)
-    ..aOS(1, _omitFieldNames ? '' : 'plantId')
-    ..a<$core.int>(2, _omitFieldNames ? '' : 'minutes', $pb.PbFieldType.OU3)
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  HotWaterNow clone() => HotWaterNow()..mergeFromMessage(this);
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  HotWaterNow copyWith(void Function(HotWaterNow) updates) =>
-      super.copyWith((message) => updates(message as HotWaterNow))
-          as HotWaterNow;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static HotWaterNow create() => HotWaterNow._();
-  @$core.override
-  HotWaterNow createEmptyInstance() => create();
-  static $pb.PbList<HotWaterNow> createRepeated() => $pb.PbList<HotWaterNow>();
-  @$core.pragma('dart2js:noInline')
-  static HotWaterNow getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<HotWaterNow>(create);
-  static HotWaterNow? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  $core.String get plantId => $_getSZ(0);
-  @$pb.TagNumber(1)
-  set plantId($core.String value) => $_setString(0, value);
-  @$pb.TagNumber(1)
-  $core.bool hasPlantId() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearPlantId() => $_clearField(1);
-
-  /// How long to keep the holds released, in minutes: 0, or 15 to 240 in whole quarter hours. An app
-  /// offers 120.
-  @$pb.TagNumber(2)
-  $core.int get minutes => $_getIZ(1);
-  @$pb.TagNumber(2)
-  set minutes($core.int value) => $_setUnsignedInt32(1, value);
-  @$pb.TagNumber(2)
-  $core.bool hasMinutes() => $_has(1);
-  @$pb.TagNumber(2)
-  void clearMinutes() => $_clearField(2);
 }
 
 enum ManagementRequest_Request {
@@ -9936,8 +9877,7 @@ enum ManagementRequest_Request {
   answerHeatSourceHoliday,
   getHotWaterBusyTimes,
   setHotWaterBusyTimes,
-  resetHotWaterBusyTimes,
-  hotWaterNow,
+  clearHotWaterBusyTimes,
   notSet
 }
 
@@ -10052,8 +9992,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
     AnswerHeatSourceHoliday? answerHeatSourceHoliday,
     GetHotWaterBusyTimes? getHotWaterBusyTimes,
     SetHotWaterBusyTimes? setHotWaterBusyTimes,
-    ResetHotWaterBusyTimes? resetHotWaterBusyTimes,
-    HotWaterNow? hotWaterNow,
+    ClearHotWaterBusyTimes? clearHotWaterBusyTimes,
   }) {
     final result = create();
     if (createSpace != null) result.createSpace = createSpace;
@@ -10221,9 +10160,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
       result.getHotWaterBusyTimes = getHotWaterBusyTimes;
     if (setHotWaterBusyTimes != null)
       result.setHotWaterBusyTimes = setHotWaterBusyTimes;
-    if (resetHotWaterBusyTimes != null)
-      result.resetHotWaterBusyTimes = resetHotWaterBusyTimes;
-    if (hotWaterNow != null) result.hotWaterNow = hotWaterNow;
+    if (clearHotWaterBusyTimes != null)
+      result.clearHotWaterBusyTimes = clearHotWaterBusyTimes;
     return result;
   }
 
@@ -10346,8 +10284,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
     106: ManagementRequest_Request.answerHeatSourceHoliday,
     107: ManagementRequest_Request.getHotWaterBusyTimes,
     108: ManagementRequest_Request.setHotWaterBusyTimes,
-    109: ManagementRequest_Request.resetHotWaterBusyTimes,
-    110: ManagementRequest_Request.hotWaterNow,
+    109: ManagementRequest_Request.clearHotWaterBusyTimes,
     0: ManagementRequest_Request.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -10464,8 +10401,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
       106,
       107,
       108,
-      109,
-      110
+      109
     ])
     ..aOM<CreateSpace>(1, _omitFieldNames ? '' : 'createSpace',
         subBuilder: CreateSpace.create)
@@ -10725,11 +10661,9 @@ class ManagementRequest extends $pb.GeneratedMessage {
     ..aOM<SetHotWaterBusyTimes>(
         108, _omitFieldNames ? '' : 'setHotWaterBusyTimes',
         subBuilder: SetHotWaterBusyTimes.create)
-    ..aOM<ResetHotWaterBusyTimes>(
-        109, _omitFieldNames ? '' : 'resetHotWaterBusyTimes',
-        subBuilder: ResetHotWaterBusyTimes.create)
-    ..aOM<HotWaterNow>(110, _omitFieldNames ? '' : 'hotWaterNow',
-        subBuilder: HotWaterNow.create)
+    ..aOM<ClearHotWaterBusyTimes>(
+        109, _omitFieldNames ? '' : 'clearHotWaterBusyTimes',
+        subBuilder: ClearHotWaterBusyTimes.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -11986,8 +11920,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(106)
   AnswerHeatSourceHoliday ensureAnswerHeatSourceHoliday() => $_ensure(105);
 
-  /// A plant's hot-water busy times, and hot water now; see heating.v1 HOT-WATER BUSY TIMES and
-  /// PRICE_RULE_HOT_WATER.
+  /// A plant's hot-water busy times; see heating.v1 HOT-WATER BUSY TIMES.
   @$pb.TagNumber(107)
   GetHotWaterBusyTimes get getHotWaterBusyTimes => $_getN(106);
   @$pb.TagNumber(107)
@@ -12013,27 +11946,16 @@ class ManagementRequest extends $pb.GeneratedMessage {
   SetHotWaterBusyTimes ensureSetHotWaterBusyTimes() => $_ensure(107);
 
   @$pb.TagNumber(109)
-  ResetHotWaterBusyTimes get resetHotWaterBusyTimes => $_getN(108);
+  ClearHotWaterBusyTimes get clearHotWaterBusyTimes => $_getN(108);
   @$pb.TagNumber(109)
-  set resetHotWaterBusyTimes(ResetHotWaterBusyTimes value) =>
+  set clearHotWaterBusyTimes(ClearHotWaterBusyTimes value) =>
       $_setField(109, value);
   @$pb.TagNumber(109)
-  $core.bool hasResetHotWaterBusyTimes() => $_has(108);
+  $core.bool hasClearHotWaterBusyTimes() => $_has(108);
   @$pb.TagNumber(109)
-  void clearResetHotWaterBusyTimes() => $_clearField(109);
+  void clearClearHotWaterBusyTimes() => $_clearField(109);
   @$pb.TagNumber(109)
-  ResetHotWaterBusyTimes ensureResetHotWaterBusyTimes() => $_ensure(108);
-
-  @$pb.TagNumber(110)
-  HotWaterNow get hotWaterNow => $_getN(109);
-  @$pb.TagNumber(110)
-  set hotWaterNow(HotWaterNow value) => $_setField(110, value);
-  @$pb.TagNumber(110)
-  $core.bool hasHotWaterNow() => $_has(109);
-  @$pb.TagNumber(110)
-  void clearHotWaterNow() => $_clearField(110);
-  @$pb.TagNumber(110)
-  HotWaterNow ensureHotWaterNow() => $_ensure(109);
+  ClearHotWaterBusyTimes ensureClearHotWaterBusyTimes() => $_ensure(108);
 }
 
 const $core.bool _omitFieldNames =

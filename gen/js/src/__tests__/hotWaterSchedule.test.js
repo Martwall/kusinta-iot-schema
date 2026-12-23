@@ -5,12 +5,17 @@ import { ManagementRequestSchema } from '../kusinta/iot/webrtc/v1/management_pb.
 import { ManagementResultSchema } from '../kusinta/iot/webrtc/v1/envelope_pb.js'
 import {
   HeatBlockReleaseSchema,
-  HotWaterBusyTimeSource,
   HotWaterBusyTimesSchema,
   HotWaterBusyTimesWithheld,
   HotWaterPlanOutcome,
+  PriceRule,
   ShadowDaySchema,
 } from '../kusinta/iot/heating/v1/heating_pb.js'
+
+/** ComfortWindow.weekdays: bit 0 Monday through bit 6 Sunday. */
+const MONDAY = 1
+const SATURDAY = 1 << 5
+const EVERY_DAY = 0x7f
 
 /**
  * A request through the wire and back.
@@ -56,18 +61,18 @@ describe('hot-water schedule', () => {
     expect(decoded.hotWaterSchedule).toBeUndefined()
   })
 
-  it('tells a release made as hot water now', () => {
-    const release = create(HeatBlockReleaseSchema, { hotWaterNow: true })
+  it('records which rule a release held off alone', () => {
+    const release = create(HeatBlockReleaseSchema, { rule: PriceRule.HOT_WATER })
     const decoded = fromBinary(HeatBlockReleaseSchema, toBinary(HeatBlockReleaseSchema, release))
-    expect(decoded.hotWaterNow).toBe(true)
+    expect(decoded.rule).toBe(PriceRule.HOT_WATER)
   })
 
-  it('asks for hot water now for a number of minutes', () => {
+  it('asks for hot water now as a release of the hot-water rule alone', () => {
     const decoded = roundTrip({
-      case: 'hotWaterNow',
-      value: { plantId: 'plant-1', minutes: 120 },
+      case: 'releaseHeatBlock',
+      value: { plantId: 'plant-1', holdOffMinutes: 120, rule: PriceRule.HOT_WATER },
     })
-    expect(decoded.case === 'hotWaterNow' && decoded.value.minutes).toBe(120)
+    expect(decoded.case === 'releaseHeatBlock' && decoded.value.rule).toBe(PriceRule.HOT_WATER)
   })
 })
 
@@ -80,14 +85,24 @@ describe('hot-water busy times', () => {
     expect(decoded.case === 'getHotWaterBusyTimes' && decoded.value.plantId).toBe('plant-1')
   })
 
-  it('sets a weekday to none by naming it with no busy time', () => {
+  it('sets Saturday to none by naming it with no busy time', () => {
     const decoded = roundTrip({
       case: 'setHotWaterBusyTimes',
-      value: { plantId: 'plant-1', weekdays: [6], busyTimes: [] },
+      value: { plantId: 'plant-1', weekdays: SATURDAY, busyTimes: [] },
     })
     expect(
       decoded.case === 'setHotWaterBusyTimes' && [decoded.value.weekdays, decoded.value.busyTimes],
-    ).toEqual([[6], []])
+    ).toEqual([SATURDAY, []])
+  })
+
+  it('takes weekdays back to what is learnt', () => {
+    const decoded = roundTrip({
+      case: 'setHotWaterBusyTimes',
+      value: { plantId: 'plant-1', learntWeekdays: EVERY_DAY },
+    })
+    expect(decoded.case === 'setHotWaterBusyTimes' && decoded.value.learntWeekdays).toBe(
+      EVERY_DAY,
+    )
   })
 
   it('tells a set from an unset revision', () => {
@@ -98,12 +113,12 @@ describe('hot-water busy times', () => {
     expect(decoded.case === 'setHotWaterBusyTimes' && decoded.value.revision).toBe(0n)
   })
 
-  it('clears what is learnt with ResetHotWaterBusyTimes', () => {
+  it('clears a plant\'s busy times with ClearHotWaterBusyTimes', () => {
     const decoded = roundTrip({
-      case: 'resetHotWaterBusyTimes',
-      value: { plantId: 'plant-1', clear: true },
+      case: 'clearHotWaterBusyTimes',
+      value: { plantId: 'plant-1' },
     })
-    expect(decoded.case === 'resetHotWaterBusyTimes' && decoded.value.clear).toBe(true)
+    expect(decoded.case === 'clearHotWaterBusyTimes' && decoded.value.plantId).toBe('plant-1')
   })
 
   it('answers with the busy times, withheld for too few homes', () => {
@@ -112,7 +127,6 @@ describe('hot-water busy times', () => {
         case: 'hotWaterBusyTimes',
         value: create(HotWaterBusyTimesSchema, {
           plantId: 'plant-1',
-          aggregate: true,
           withheld: HotWaterBusyTimesWithheld.TOO_FEW_HOMES,
         }),
       },
@@ -123,18 +137,12 @@ describe('hot-water busy times', () => {
     ).toBe(HotWaterBusyTimesWithheld.TOO_FEW_HOMES)
   })
 
-  it('keeps a busy time\'s weekday, start, duration and source', () => {
+  it('keeps a set busy time as a comfort window of its weekday', () => {
     const times = create(HotWaterBusyTimesSchema, {
-      busyTimes: [
-        { weekday: 1, startMinute: 390, durationMinutes: 45, source: HotWaterBusyTimeSource.SET },
-      ],
+      set: [{ weekdays: MONDAY, startMinute: 390, endMinute: 435 }],
+      setWeekdays: MONDAY,
     })
     const decoded = fromBinary(HotWaterBusyTimesSchema, toBinary(HotWaterBusyTimesSchema, times))
-    expect(decoded.busyTimes[0]).toMatchObject({
-      weekday: 1,
-      startMinute: 390,
-      durationMinutes: 45,
-      source: HotWaterBusyTimeSource.SET,
-    })
+    expect(decoded.set[0]).toMatchObject({ weekdays: MONDAY, startMinute: 390, endMinute: 435 })
   })
 })

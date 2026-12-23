@@ -485,22 +485,6 @@ final $typed_data.Uint8List hotWaterPlanOutcomeDescriptor = $convert.base64Decod
     '1FX05PX1RBTktfUkVBRElORxADEiIKHkhPVF9XQVRFUl9QTEFOX09VVENPTUVfTk9fUExBThAE'
     'EicKI0hPVF9XQVRFUl9QTEFOX09VVENPTUVfTk9fQkxPQ0tfQ0FQEAU=');
 
-@$core.Deprecated('Use hotWaterBusyTimeSourceDescriptor instead')
-const HotWaterBusyTimeSource$json = {
-  '1': 'HotWaterBusyTimeSource',
-  '2': [
-    {'1': 'HOT_WATER_BUSY_TIME_SOURCE_UNSPECIFIED', '2': 0},
-    {'1': 'HOT_WATER_BUSY_TIME_SOURCE_LEARNT', '2': 1},
-    {'1': 'HOT_WATER_BUSY_TIME_SOURCE_SET', '2': 2},
-  ],
-};
-
-/// Descriptor for `HotWaterBusyTimeSource`. Decode as a `google.protobuf.EnumDescriptorProto`.
-final $typed_data.Uint8List hotWaterBusyTimeSourceDescriptor = $convert.base64Decode(
-    'ChZIb3RXYXRlckJ1c3lUaW1lU291cmNlEioKJkhPVF9XQVRFUl9CVVNZX1RJTUVfU09VUkNFX1'
-    'VOU1BFQ0lGSUVEEAASJQohSE9UX1dBVEVSX0JVU1lfVElNRV9TT1VSQ0VfTEVBUk5UEAESIgoe'
-    'SE9UX1dBVEVSX0JVU1lfVElNRV9TT1VSQ0VfU0VUEAI=');
-
 @$core.Deprecated('Use hotWaterBusyTimesWithheldDescriptor instead')
 const HotWaterBusyTimesWithheld$json = {
   '1': 'HotWaterBusyTimesWithheld',
@@ -1378,7 +1362,14 @@ const HeatBlockRelease$json = {
       '6': '.kusinta.iot.identity.v1.UserId',
       '10': 'setBy'
     },
-    {'1': 'hot_water_now', '3': 6, '4': 1, '5': 8, '10': 'hotWaterNow'},
+    {
+      '1': 'rule',
+      '3': 6,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.heating.v1.PriceRule',
+      '10': 'rule'
+    },
   ],
 };
 
@@ -1389,7 +1380,7 @@ final $typed_data.Uint8List heatBlockReleaseDescriptor = $convert.base64Decode(
     'CWhvbGRVbnRpbBImCg9lbmRlZF9ibG9ja19pZHMYAyADKAlSDWVuZGVkQmxvY2tJZHMSOwoLc2'
     'V0X2J5X3JvbGUYBCABKA4yGy5rdXNpbnRhLmlvdC5hY2Nlc3MudjEuUm9sZVIJc2V0QnlSb2xl'
     'EjYKBnNldF9ieRgFIAEoCzIfLmt1c2ludGEuaW90LmlkZW50aXR5LnYxLlVzZXJJZFIFc2V0Qn'
-    'kSIgoNaG90X3dhdGVyX25vdxgGIAEoCFILaG90V2F0ZXJOb3c=');
+    'kSNQoEcnVsZRgGIAEoDjIhLmt1c2ludGEuaW90LmhlYXRpbmcudjEuUHJpY2VSdWxlUgRydWxl');
 
 @$core.Deprecated('Use heatBlockStatusDescriptor instead')
 const HeatBlockStatus$json = {
@@ -3916,64 +3907,47 @@ final $typed_data.Uint8List hotWaterScheduleScoreDescriptor = $convert.base64Dec
     '9jZW50aWRlZ3JlZXMYFyABKA1SEm1hcmdpbkNlbnRpZGVncmVlcxIeCgthZGRfb25faG9sZBgY'
     'IAEoCFIJYWRkT25Ib2xkEhgKB3dpbmRvd3MYGSABKAhSB3dpbmRvd3M=');
 
-@$core.Deprecated('Use hotWaterBusyTimeDescriptor instead')
-const HotWaterBusyTime$json = {
-  '1': 'HotWaterBusyTime',
-  '2': [
-    {'1': 'weekday', '3': 1, '4': 1, '5': 13, '10': 'weekday'},
-    {'1': 'start_minute', '3': 2, '4': 1, '5': 13, '10': 'startMinute'},
-    {'1': 'duration_minutes', '3': 3, '4': 1, '5': 13, '10': 'durationMinutes'},
-    {
-      '1': 'source',
-      '3': 4,
-      '4': 1,
-      '5': 14,
-      '6': '.kusinta.iot.heating.v1.HotWaterBusyTimeSource',
-      '10': 'source'
-    },
-  ],
-};
-
-/// Descriptor for `HotWaterBusyTime`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List hotWaterBusyTimeDescriptor = $convert.base64Decode(
-    'ChBIb3RXYXRlckJ1c3lUaW1lEhgKB3dlZWtkYXkYASABKA1SB3dlZWtkYXkSIQoMc3RhcnRfbW'
-    'ludXRlGAIgASgNUgtzdGFydE1pbnV0ZRIpChBkdXJhdGlvbl9taW51dGVzGAMgASgNUg9kdXJh'
-    'dGlvbk1pbnV0ZXMSRgoGc291cmNlGAQgASgOMi4ua3VzaW50YS5pb3QuaGVhdGluZy52MS5Ib3'
-    'RXYXRlckJ1c3lUaW1lU291cmNlUgZzb3VyY2U=');
-
 @$core.Deprecated('Use hotWaterBusyTimesDescriptor instead')
 const HotWaterBusyTimes$json = {
   '1': 'HotWaterBusyTimes',
   '2': [
     {'1': 'plant_id', '3': 1, '4': 1, '5': 9, '10': 'plantId'},
     {
-      '1': 'busy_times',
+      '1': 'learnt',
       '3': 2,
       '4': 3,
       '5': 11,
-      '6': '.kusinta.iot.heating.v1.HotWaterBusyTime',
-      '10': 'busyTimes'
+      '6': '.kusinta.iot.heating.v1.ComfortWindow',
+      '10': 'learnt'
     },
-    {'1': 'set_weekdays', '3': 3, '4': 3, '5': 13, '10': 'setWeekdays'},
+    {
+      '1': 'set',
+      '3': 3,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.ComfortWindow',
+      '10': 'set'
+    },
+    {'1': 'set_weekdays', '3': 4, '4': 1, '5': 13, '10': 'setWeekdays'},
     {
       '1': 'withheld',
-      '3': 4,
+      '3': 5,
       '4': 1,
       '5': 14,
       '6': '.kusinta.iot.heating.v1.HotWaterBusyTimesWithheld',
       '10': 'withheld'
     },
-    {'1': 'learnt_days', '3': 5, '4': 1, '5': 13, '10': 'learntDays'},
-    {'1': 'aggregate', '3': 6, '4': 1, '5': 8, '10': 'aggregate'},
+    {'1': 'learnt_days', '3': 6, '4': 1, '5': 13, '10': 'learntDays'},
     {'1': 'revision', '3': 7, '4': 1, '5': 4, '10': 'revision'},
   ],
 };
 
 /// Descriptor for `HotWaterBusyTimes`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List hotWaterBusyTimesDescriptor = $convert.base64Decode(
-    'ChFIb3RXYXRlckJ1c3lUaW1lcxIZCghwbGFudF9pZBgBIAEoCVIHcGxhbnRJZBJHCgpidXN5X3'
-    'RpbWVzGAIgAygLMigua3VzaW50YS5pb3QuaGVhdGluZy52MS5Ib3RXYXRlckJ1c3lUaW1lUgli'
-    'dXN5VGltZXMSIQoMc2V0X3dlZWtkYXlzGAMgAygNUgtzZXRXZWVrZGF5cxJNCgh3aXRoaGVsZB'
-    'gEIAEoDjIxLmt1c2ludGEuaW90LmhlYXRpbmcudjEuSG90V2F0ZXJCdXN5VGltZXNXaXRoaGVs'
-    'ZFIId2l0aGhlbGQSHwoLbGVhcm50X2RheXMYBSABKA1SCmxlYXJudERheXMSHAoJYWdncmVnYX'
-    'RlGAYgASgIUglhZ2dyZWdhdGUSGgoIcmV2aXNpb24YByABKARSCHJldmlzaW9u');
+    'ChFIb3RXYXRlckJ1c3lUaW1lcxIZCghwbGFudF9pZBgBIAEoCVIHcGxhbnRJZBI9CgZsZWFybn'
+    'QYAiADKAsyJS5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkNvbWZvcnRXaW5kb3dSBmxlYXJudBI3'
+    'CgNzZXQYAyADKAsyJS5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkNvbWZvcnRXaW5kb3dSA3NldB'
+    'IhCgxzZXRfd2Vla2RheXMYBCABKA1SC3NldFdlZWtkYXlzEk0KCHdpdGhoZWxkGAUgASgOMjEu'
+    'a3VzaW50YS5pb3QuaGVhdGluZy52MS5Ib3RXYXRlckJ1c3lUaW1lc1dpdGhoZWxkUgh3aXRoaG'
+    'VsZBIfCgtsZWFybnRfZGF5cxgGIAEoDVIKbGVhcm50RGF5cxIaCghyZXZpc2lvbhgHIAEoBFII'
+    'cmV2aXNpb24=');

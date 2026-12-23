@@ -152,14 +152,15 @@ class PriceRule extends $pb.ProtobufEnum {
   /// counts those quarter hours (HotWaterScheduleScore.add_on_hold_unguarded_quarters).
   ///
   /// On a price basis on which moving use saves the payer nothing on energy (a fixed or a monthly
-  /// average price), no windows are planned: the rule is "compressor first" alone, and SHADOW scores
-  /// the windows at spot beside it (HotWaterScheduleScore.windows_scored_at_spot). Besides, where
-  /// the plant binds sg_ready_boost, "plant.boost_compressor_only" is true and
-  /// "plant.boost_uses_add_on" is false (commissioning.v1), it may start a charge in one of its
-  /// windows through that input, only while that input too may be driven (PRICE_RULE_MODE_LIVE):
-  /// never otherwise, since a boost that brings in the add-on or immersion heater buys its heat at
-  /// the dearest rate. A household releases both holds for a while by HOT WATER NOW
-  /// (webrtc.v1.HotWaterNow).
+  /// average price), no windows are planned: the rule is "compressor first" alone, and SHADOW
+  /// scores the windows at spot beside its saving, never in it
+  /// (HotWaterScheduleScore.windows_scored_at_spot). Besides, where the plant binds
+  /// sg_ready_boost, "plant.boost_compressor_only" is true and "plant.boost_uses_add_on" is false
+  /// (commissioning.v1), it may start a charge in one of its windows through that input, only
+  /// while that input too may be driven (PRICE_RULE_MODE_LIVE): never otherwise, since a boost
+  /// that brings in the add-on or immersion heater buys its heat at the dearest rate. A household
+  /// releases both holds for a while by HOT WATER NOW: a release of this rule alone
+  /// (webrtc.v1.ReleaseHeatBlock.rule).
   static const PriceRule PRICE_RULE_HOT_WATER =
       PriceRule._(3, _omitEnumNames ? '' : 'PRICE_RULE_HOT_WATER');
 
@@ -1250,8 +1251,8 @@ class HotWaterPlanOutcome extends $pb.ProtobufEnum {
       HotWaterPlanOutcome._(
           1, _omitEnumNames ? '' : 'HOT_WATER_PLAN_OUTCOME_PLANNED');
 
-  /// No windows by choice or by price basis ("hot_water.rule_windows" false, or a basis on which
-  /// moving use saves nothing): the add-on hold alone ("compressor first").
+  /// No windows, by "hot_water.rule_windows" false or by price basis (PRICE_RULE_HOT_WATER): the
+  /// add-on hold alone ("compressor first").
   static const HotWaterPlanOutcome HOT_WATER_PLAN_OUTCOME_COMPRESSOR_FIRST =
       HotWaterPlanOutcome._(
           2, _omitEnumNames ? '' : 'HOT_WATER_PLAN_OUTCOME_COMPRESSOR_FIRST');
@@ -1287,37 +1288,6 @@ class HotWaterPlanOutcome extends $pb.ProtobufEnum {
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
   const HotWaterPlanOutcome._(super.value, super.name);
-}
-
-/// Who made a busy time (HotWaterBusyTime.source).
-class HotWaterBusyTimeSource extends $pb.ProtobufEnum {
-  static const HotWaterBusyTimeSource HOT_WATER_BUSY_TIME_SOURCE_UNSPECIFIED =
-      HotWaterBusyTimeSource._(
-          0, _omitEnumNames ? '' : 'HOT_WATER_BUSY_TIME_SOURCE_UNSPECIFIED');
-
-  /// Learnt by the gateway.
-  static const HotWaterBusyTimeSource HOT_WATER_BUSY_TIME_SOURCE_LEARNT =
-      HotWaterBusyTimeSource._(
-          1, _omitEnumNames ? '' : 'HOT_WATER_BUSY_TIME_SOURCE_LEARNT');
-
-  /// Set by whoever may correct them (CORRECTED).
-  static const HotWaterBusyTimeSource HOT_WATER_BUSY_TIME_SOURCE_SET =
-      HotWaterBusyTimeSource._(
-          2, _omitEnumNames ? '' : 'HOT_WATER_BUSY_TIME_SOURCE_SET');
-
-  static const $core.List<HotWaterBusyTimeSource> values =
-      <HotWaterBusyTimeSource>[
-    HOT_WATER_BUSY_TIME_SOURCE_UNSPECIFIED,
-    HOT_WATER_BUSY_TIME_SOURCE_LEARNT,
-    HOT_WATER_BUSY_TIME_SOURCE_SET,
-  ];
-
-  static final $core.List<HotWaterBusyTimeSource?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 2);
-  static HotWaterBusyTimeSource? valueOf($core.int value) =>
-      value < 0 || value >= _byValue.length ? null : _byValue[value];
-
-  const HotWaterBusyTimeSource._(super.value, super.name);
 }
 
 /// Why what is learnt is not given (HotWaterBusyTimes.withheld). A value this client's schema does

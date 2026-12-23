@@ -543,7 +543,7 @@ export declare type ManagementResult = Message<"kusinta.iot.webrtc.v1.Management
     case: "spaceAddress";
   } | {
     /**
-     * release_heat_block, hot_water_now
+     * release_heat_block
      *
      * @generated from field: kusinta.iot.heating.v1.HeatBlockStatus heat_block_status = 31;
      */
@@ -649,7 +649,7 @@ export declare type ManagementResult = Message<"kusinta.iot.webrtc.v1.Management
     case: "heatSourceHolidays";
   } | {
     /**
-     * get_hot_water_busy_times, set_hot_water_busy_times, reset_hot_water_busy_times
+     * get_hot_water_busy_times, set_hot_water_busy_times, clear_hot_water_busy_times
      *
      * @generated from field: kusinta.iot.heating.v1.HotWaterBusyTimes hot_water_busy_times = 44;
      */
