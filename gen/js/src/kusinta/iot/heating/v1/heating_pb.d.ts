@@ -1030,6 +1030,14 @@ export declare type HeatBlock = Message<"kusinta.iot.heating.v1.HeatBlock"> & {
    * @generated from field: kusinta.iot.heating.v1.HeatBlockEnd end = 8;
    */
   end: HeatBlockEnd;
+
+  /**
+   * For PRICE_RULE_HOT_WATER: the add-on heater held through a charge, the hot water being made,
+   * rather than the hot water held. False for every other rule.
+   *
+   * @generated from field: bool add_on_heater = 9;
+   */
+  addOnHeater: boolean;
 };
 
 /**
@@ -1130,7 +1138,7 @@ export declare type HeatBlockStatus = Message<"kusinta.iot.heating.v1.HeatBlockS
   current: HeatBlock[];
 
   /**
-   * The release whose hold runs now. Unset: none.
+   * The release of every blocking rule whose hold runs now. Unset: none.
    *
    * @generated from field: kusinta.iot.heating.v1.HeatBlockRelease hold = 5;
    */
@@ -1143,6 +1151,14 @@ export declare type HeatBlockStatus = Message<"kusinta.iot.heating.v1.HeatBlockS
    * @generated from field: repeated kusinta.iot.heating.v1.PriceRuleChange price_rules = 6;
    */
   priceRules: PriceRuleChange[];
+
+  /**
+   * The releases of one rule alone whose holds run now (HeatBlockRelease.rule), at most one per
+   * rule, beside hold. Empty: none.
+   *
+   * @generated from field: repeated kusinta.iot.heating.v1.HeatBlockRelease rule_holds = 7;
+   */
+  ruleHolds: HeatBlockRelease[];
 };
 
 /**
@@ -4091,7 +4107,8 @@ export enum PriceRule {
    * cheapest quarter hours, the hot water held outside them (hot_water_block,
    * "hot_water.rule_windows"). A blocking rule, whose inputs are hot_water_block and
    * add_on_heater_block; SHADOW models them whether or not they are bound. Each hold of the hot
-   * water is within "plant.max_block_minutes" and the rules of a block that stops the compressor
+   * water, and each of the add-on through a charge, is within "plant.max_block_minutes", the hot
+   * water's within the rules of a block that stops the compressor
    * (commissioning.v1, BLOCKS ON A COMPRESSOR), ended early where the tank's top falls to
    * "hot_water.block_floor_centidegrees" (HEAT_BLOCK_END_HOT_WATER_LOW) or is not heard
    * (HEAT_BLOCK_END_INTERRUPTED), and never across the heat source's periodic increase, whose
@@ -4107,7 +4124,9 @@ export enum PriceRule {
    * "hot_water.block_floor_centidegrees" is answered; SHADOW runs on the gateway's value for an
    * unanswered floor, and says so (HotWaterScheduleScore.floor_answered).
    *
-   * The add-on hold is released at once, for both holds, by an alarm of the heat source (save one
+   * The add-on heater block is shared with PRICE_RULE_ADD_ON_HEATER_BLOCK: it is held while either
+   * rule, LIVE and not held off, holds it, and goes back to rest only once neither does. The add-on
+   * hold is released at once, for both holds, by an alarm of the heat source (save one
    * the gateway knows for its make to be information only), and stays
    * released until 2 hours after the alarm clears; it is not held where the compressor's state is
    * not known; and, on a heat pump that takes its heat from the exhaust air, it is lifted as the
@@ -5261,8 +5280,8 @@ export enum HotWaterPlanOutcome {
   NO_PLAN = 4,
 
   /**
-   * "plant.max_block_minutes" is unanswered: no hold of the hot water is bounded, so none is
-   * planned. The add-on hold is scored as COMPRESSOR_FIRST's.
+   * "plant.max_block_minutes" is unanswered: no hold is bounded, the add-on hold's included
+   * (commissioning.v1, BLOCKS ON A COMPRESSOR), so nothing is held or scored as held.
    *
    * @generated from enum value: HOT_WATER_PLAN_OUTCOME_NO_BLOCK_CAP = 5;
    */

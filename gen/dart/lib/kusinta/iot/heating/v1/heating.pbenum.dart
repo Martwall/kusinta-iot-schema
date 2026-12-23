@@ -127,7 +127,8 @@ class PriceRule extends $pb.ProtobufEnum {
   /// cheapest quarter hours, the hot water held outside them (hot_water_block,
   /// "hot_water.rule_windows"). A blocking rule, whose inputs are hot_water_block and
   /// add_on_heater_block; SHADOW models them whether or not they are bound. Each hold of the hot
-  /// water is within "plant.max_block_minutes" and the rules of a block that stops the compressor
+  /// water, and each of the add-on through a charge, is within "plant.max_block_minutes", the hot
+  /// water's within the rules of a block that stops the compressor
   /// (commissioning.v1, BLOCKS ON A COMPRESSOR), ended early where the tank's top falls to
   /// "hot_water.block_floor_centidegrees" (HEAT_BLOCK_END_HOT_WATER_LOW) or is not heard
   /// (HEAT_BLOCK_END_INTERRUPTED), and never across the heat source's periodic increase, whose
@@ -143,7 +144,9 @@ class PriceRule extends $pb.ProtobufEnum {
   /// "hot_water.block_floor_centidegrees" is answered; SHADOW runs on the gateway's value for an
   /// unanswered floor, and says so (HotWaterScheduleScore.floor_answered).
   ///
-  /// The add-on hold is released at once, for both holds, by an alarm of the heat source (save one
+  /// The add-on heater block is shared with PRICE_RULE_ADD_ON_HEATER_BLOCK: it is held while either
+  /// rule, LIVE and not held off, holds it, and goes back to rest only once neither does. The add-on
+  /// hold is released at once, for both holds, by an alarm of the heat source (save one
   /// the gateway knows for its make to be information only), and stays
   /// released until 2 hours after the alarm clears; it is not held where the compressor's state is
   /// not known; and, on a heat pump that takes its heat from the exhaust air, it is lifted as the
@@ -1267,8 +1270,8 @@ class HotWaterPlanOutcome extends $pb.ProtobufEnum {
       HotWaterPlanOutcome._(
           4, _omitEnumNames ? '' : 'HOT_WATER_PLAN_OUTCOME_NO_PLAN');
 
-  /// "plant.max_block_minutes" is unanswered: no hold of the hot water is bounded, so none is
-  /// planned. The add-on hold is scored as COMPRESSOR_FIRST's.
+  /// "plant.max_block_minutes" is unanswered: no hold is bounded, the add-on hold's included
+  /// (commissioning.v1, BLOCKS ON A COMPRESSOR), so nothing is held or scored as held.
   static const HotWaterPlanOutcome HOT_WATER_PLAN_OUTCOME_NO_BLOCK_CAP =
       HotWaterPlanOutcome._(
           5, _omitEnumNames ? '' : 'HOT_WATER_PLAN_OUTCOME_NO_BLOCK_CAP');

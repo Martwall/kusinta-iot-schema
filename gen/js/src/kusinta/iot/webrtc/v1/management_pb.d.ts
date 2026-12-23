@@ -2661,7 +2661,10 @@ export declare const SetComfortWindowsSchema: GenMessage<SetComfortWindows>;
  *   "STALE_REVISION"      price_rules_revision is set and the plant's rules changed since.
  *   "rule_input_unbound"  LIVE for a rule whose input the plant does not bind: metadata "field"
  *                         names it by its proto field name, "add_on_heater_block" for
- *                         ADD_ON_HEATER_BLOCK and "hot_water_block" for HOT_WATER; for
+ *                         ADD_ON_HEATER_BLOCK; for HOT_WATER, the input of each lever in force
+ *                         ("hot_water.rule_windows" and "hot_water.rule_add_on_hold" not false,
+ *                         commissioning.v1), "hot_water_block" for the windows, then
+ *                         "add_on_heater_block" for the add-on hold, the first unbound named; for
  *                         FLOOR_PRE_HEAT and FLOOR_TIME_SHARE, no floor zone of the plant
  *                         binds an output, and "field" is "output". SHADOW and OFF need no input bound.
  *   "rule_not_drivable"   LIVE for a rule the gateway does not yet drive (it decides it in shadow
@@ -2708,7 +2711,11 @@ export declare const SetComfortWindowsSchema: GenMessage<SetComfortWindows>;
  *                         rule holds the tank above is the home's choice, never the gateway's:
  *                         metadata "key" names it. Checked after rule_own_price_function. SHADOW
  *                         and OFF need it not: SHADOW runs on the gateway's value and says so
- *                         (heating.v1.HotWaterScheduleScore.floor_answered).
+ *                         (heating.v1.HotWaterScheduleScore.floor_answered). The rule's readiness
+ *                         names it beside its gates (commissioning.v1 LIVE HOLDS), and the plant's
+ *                         feature status names the key as a need while the rule is LIVE. A rule
+ *                         already LIVE whose floor stops being answered stays LIVE and drives
+ *                         nothing until it is answered again.
  *
  * Switching a rule from LIVE ends its blocks under way (heating.v1.HEAT_BLOCK_END_RULE_SWITCHED)
  * and writes the lapse value of each input it held, at once, as at unbinding. Switching to LIVE
@@ -2787,8 +2794,16 @@ export declare const SetPriceRuleModeSchema: GenMessage<SetPriceRuleMode>;
  * "no_live_block_rule" is judged by that rule alone. HOT WATER NOW is a release of
  * PRICE_RULE_HOT_WATER, both its holds, of which an app offers 120 minutes. Recorded with the rule
  * (heating.v1.HeatBlockRelease.rule) and shown as any release is, so that whoever sees the plant's
- * blocks sees who asked for it and until when. A hold of one rule and a hold of every rule replace
- * each other as any two holds do.
+ * blocks sees who asked for it and until when. A hold of one rule and a hold of every rule run side
+ * by side (heating.v1.HeatBlockStatus.hold, rule_holds), each replaced, or ended with
+ * hold_off_minutes 0, only by a release of its own scope: a rule is held off while either holds
+ * it, so HOT WATER NOW never shortens nor narrows a hold of every rule. Where the plant's other
+ * rules hold an input the released rule shares (add_on_heater_block, which PRICE_RULE_HOT_WATER and
+ * PRICE_RULE_ADD_ON_HEATER_BLOCK both drive), the input stays held while any rule not held off
+ * holds it.
+ *
+ * Rollout note: a gateway that predates rule drops it and releases every rule. An app offers HOT
+ * WATER NOW only to a gateway that answers GetHotWaterBusyTimes, whose release honours it.
  *
  * @generated from message kusinta.iot.webrtc.v1.ReleaseHeatBlock
  */
@@ -4185,7 +4200,10 @@ export declare const SetHotWaterBusyTimesSchema: GenMessage<SetHotWaterBusyTimes
  * Clears a plant's busy times, set and learnt, so that they are learnt anew from the quarter hours
  * kept after it (heating.v1 HOT-WATER BUSY TIMES, CORRECTED). Erasure, final by design: the app
  * says so before it. Answered with the plant's heating.v1.HotWaterBusyTimes as they then stand.
- * Who may: as SetHotWaterBusyTimes.
+ * Who may: for a home's own plant its household admins (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN),
+ * as for the rest of the home's climate history (household.proto, ClearClimateHistory); for a
+ * plant outside homes, as GetHotWaterBusyTimes. Anyone else, a resident who is not a household
+ * admin included, is refused as NOT_ENTITLED with the same metadata.
  *
  * @generated from message kusinta.iot.webrtc.v1.ClearHotWaterBusyTimes
  */

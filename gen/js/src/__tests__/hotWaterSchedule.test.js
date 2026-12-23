@@ -5,6 +5,8 @@ import { ManagementRequestSchema } from '../kusinta/iot/webrtc/v1/management_pb.
 import { ManagementResultSchema } from '../kusinta/iot/webrtc/v1/envelope_pb.js'
 import {
   HeatBlockReleaseSchema,
+  HeatBlockSchema,
+  HeatBlockStatusSchema,
   HotWaterBusyTimesSchema,
   HotWaterBusyTimesWithheld,
   HotWaterPlanOutcome,
@@ -65,6 +67,24 @@ describe('hot-water schedule', () => {
     const release = create(HeatBlockReleaseSchema, { rule: PriceRule.HOT_WATER })
     const decoded = fromBinary(HeatBlockReleaseSchema, toBinary(HeatBlockReleaseSchema, release))
     expect(decoded.rule).toBe(PriceRule.HOT_WATER)
+  })
+
+  it('keeps a hold of one rule beside a hold of every rule', () => {
+    const status = create(HeatBlockStatusSchema, {
+      hold: {},
+      ruleHolds: [{ rule: PriceRule.HOT_WATER }],
+    })
+    const decoded = fromBinary(HeatBlockStatusSchema, toBinary(HeatBlockStatusSchema, status))
+    expect([decoded.hold !== undefined, decoded.ruleHolds[0]?.rule]).toEqual([
+      true,
+      PriceRule.HOT_WATER,
+    ])
+  })
+
+  it('tells the add-on held through a charge from the hot water held', () => {
+    const block = create(HeatBlockSchema, { rule: PriceRule.HOT_WATER, addOnHeater: true })
+    const decoded = fromBinary(HeatBlockSchema, toBinary(HeatBlockSchema, block))
+    expect(decoded.addOnHeater).toBe(true)
   })
 
   it('asks for hot water now as a release of the hot-water rule alone', () => {

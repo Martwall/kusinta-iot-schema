@@ -560,7 +560,7 @@ class PriceRuleChange(_message.Message):
     def __init__(self, rule: _Optional[_Union[PriceRule, str]] = ..., mode: _Optional[_Union[PriceRuleMode, str]] = ..., previous_mode: _Optional[_Union[PriceRuleMode, str]] = ..., at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., set_by_role: _Optional[_Union[_roles_pb2.Role, str]] = ..., set_by: _Optional[_Union[_identity_pb2.UserId, _Mapping]] = ...) -> None: ...
 
 class HeatBlock(_message.Message):
-    __slots__ = ("block_id", "rule", "mode", "reason", "started_at", "planned_end_at", "ended_at", "end")
+    __slots__ = ("block_id", "rule", "mode", "reason", "started_at", "planned_end_at", "ended_at", "end", "add_on_heater")
     BLOCK_ID_FIELD_NUMBER: _ClassVar[int]
     RULE_FIELD_NUMBER: _ClassVar[int]
     MODE_FIELD_NUMBER: _ClassVar[int]
@@ -569,6 +569,7 @@ class HeatBlock(_message.Message):
     PLANNED_END_AT_FIELD_NUMBER: _ClassVar[int]
     ENDED_AT_FIELD_NUMBER: _ClassVar[int]
     END_FIELD_NUMBER: _ClassVar[int]
+    ADD_ON_HEATER_FIELD_NUMBER: _ClassVar[int]
     block_id: str
     rule: PriceRule
     mode: PriceRuleMode
@@ -577,7 +578,8 @@ class HeatBlock(_message.Message):
     planned_end_at: _timestamp_pb2.Timestamp
     ended_at: _timestamp_pb2.Timestamp
     end: HeatBlockEnd
-    def __init__(self, block_id: _Optional[str] = ..., rule: _Optional[_Union[PriceRule, str]] = ..., mode: _Optional[_Union[PriceRuleMode, str]] = ..., reason: _Optional[_Union[_climate_pb2.ClimateExplanationKind, str]] = ..., started_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., planned_end_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., end: _Optional[_Union[HeatBlockEnd, str]] = ...) -> None: ...
+    add_on_heater: bool
+    def __init__(self, block_id: _Optional[str] = ..., rule: _Optional[_Union[PriceRule, str]] = ..., mode: _Optional[_Union[PriceRuleMode, str]] = ..., reason: _Optional[_Union[_climate_pb2.ClimateExplanationKind, str]] = ..., started_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., planned_end_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., end: _Optional[_Union[HeatBlockEnd, str]] = ..., add_on_heater: _Optional[bool] = ...) -> None: ...
 
 class HeatBlockRelease(_message.Message):
     __slots__ = ("at", "hold_until", "ended_block_ids", "set_by_role", "set_by", "rule")
@@ -596,20 +598,22 @@ class HeatBlockRelease(_message.Message):
     def __init__(self, at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., hold_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., ended_block_ids: _Optional[_Iterable[str]] = ..., set_by_role: _Optional[_Union[_roles_pb2.Role, str]] = ..., set_by: _Optional[_Union[_identity_pb2.UserId, _Mapping]] = ..., rule: _Optional[_Union[PriceRule, str]] = ...) -> None: ...
 
 class HeatBlockStatus(_message.Message):
-    __slots__ = ("plant_id", "space_id", "plant_name", "current", "hold", "price_rules")
+    __slots__ = ("plant_id", "space_id", "plant_name", "current", "hold", "price_rules", "rule_holds")
     PLANT_ID_FIELD_NUMBER: _ClassVar[int]
     SPACE_ID_FIELD_NUMBER: _ClassVar[int]
     PLANT_NAME_FIELD_NUMBER: _ClassVar[int]
     CURRENT_FIELD_NUMBER: _ClassVar[int]
     HOLD_FIELD_NUMBER: _ClassVar[int]
     PRICE_RULES_FIELD_NUMBER: _ClassVar[int]
+    RULE_HOLDS_FIELD_NUMBER: _ClassVar[int]
     plant_id: str
     space_id: _identity_pb2.SpaceId
     plant_name: str
     current: _containers.RepeatedCompositeFieldContainer[HeatBlock]
     hold: HeatBlockRelease
     price_rules: _containers.RepeatedCompositeFieldContainer[PriceRuleChange]
-    def __init__(self, plant_id: _Optional[str] = ..., space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., plant_name: _Optional[str] = ..., current: _Optional[_Iterable[_Union[HeatBlock, _Mapping]]] = ..., hold: _Optional[_Union[HeatBlockRelease, _Mapping]] = ..., price_rules: _Optional[_Iterable[_Union[PriceRuleChange, _Mapping]]] = ...) -> None: ...
+    rule_holds: _containers.RepeatedCompositeFieldContainer[HeatBlockRelease]
+    def __init__(self, plant_id: _Optional[str] = ..., space_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., plant_name: _Optional[str] = ..., current: _Optional[_Iterable[_Union[HeatBlock, _Mapping]]] = ..., hold: _Optional[_Union[HeatBlockRelease, _Mapping]] = ..., price_rules: _Optional[_Iterable[_Union[PriceRuleChange, _Mapping]]] = ..., rule_holds: _Optional[_Iterable[_Union[HeatBlockRelease, _Mapping]]] = ...) -> None: ...
 
 class HeatBlockStatuses(_message.Message):
     __slots__ = ("statuses",)

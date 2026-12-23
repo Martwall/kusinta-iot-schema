@@ -2159,6 +2159,7 @@ class HeatBlock extends $pb.GeneratedMessage {
     $3.Timestamp? plannedEndAt,
     $3.Timestamp? endedAt,
     HeatBlockEnd? end,
+    $core.bool? addOnHeater,
   }) {
     final result = create();
     if (blockId != null) result.blockId = blockId;
@@ -2169,6 +2170,7 @@ class HeatBlock extends $pb.GeneratedMessage {
     if (plannedEndAt != null) result.plannedEndAt = plannedEndAt;
     if (endedAt != null) result.endedAt = endedAt;
     if (end != null) result.end = end;
+    if (addOnHeater != null) result.addOnHeater = addOnHeater;
     return result;
   }
 
@@ -2211,6 +2213,7 @@ class HeatBlock extends $pb.GeneratedMessage {
         defaultOrMaker: HeatBlockEnd.HEAT_BLOCK_END_UNSPECIFIED,
         valueOf: HeatBlockEnd.valueOf,
         enumValues: HeatBlockEnd.values)
+    ..aOB(9, _omitFieldNames ? '' : 'addOnHeater')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2317,6 +2320,17 @@ class HeatBlock extends $pb.GeneratedMessage {
   $core.bool hasEnd() => $_has(7);
   @$pb.TagNumber(8)
   void clearEnd() => $_clearField(8);
+
+  /// For PRICE_RULE_HOT_WATER: the add-on heater held through a charge, the hot water being made,
+  /// rather than the hot water held. False for every other rule.
+  @$pb.TagNumber(9)
+  $core.bool get addOnHeater => $_getBF(8);
+  @$pb.TagNumber(9)
+  set addOnHeater($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasAddOnHeater() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearAddOnHeater() => $_clearField(9);
 }
 
 /// One release of a plant's blocks by hand (webrtc.v1.ReleaseHeatBlock), and the hold it set.
@@ -2468,6 +2482,7 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
     $core.Iterable<HeatBlock>? current,
     HeatBlockRelease? hold,
     $core.Iterable<PriceRuleChange>? priceRules,
+    $core.Iterable<HeatBlockRelease>? ruleHolds,
   }) {
     final result = create();
     if (plantId != null) result.plantId = plantId;
@@ -2476,6 +2491,7 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
     if (current != null) result.current.addAll(current);
     if (hold != null) result.hold = hold;
     if (priceRules != null) result.priceRules.addAll(priceRules);
+    if (ruleHolds != null) result.ruleHolds.addAll(ruleHolds);
     return result;
   }
 
@@ -2504,6 +2520,9 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
     ..pc<PriceRuleChange>(
         6, _omitFieldNames ? '' : 'priceRules', $pb.PbFieldType.PM,
         subBuilder: PriceRuleChange.create)
+    ..pc<HeatBlockRelease>(
+        7, _omitFieldNames ? '' : 'ruleHolds', $pb.PbFieldType.PM,
+        subBuilder: HeatBlockRelease.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2562,7 +2581,7 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   $pb.PbList<HeatBlock> get current => $_getList(3);
 
-  /// The release whose hold runs now. Unset: none.
+  /// The release of every blocking rule whose hold runs now. Unset: none.
   @$pb.TagNumber(5)
   HeatBlockRelease get hold => $_getN(4);
   @$pb.TagNumber(5)
@@ -2578,6 +2597,11 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
   /// a block is told whether a rule is LIVE.
   @$pb.TagNumber(6)
   $pb.PbList<PriceRuleChange> get priceRules => $_getList(5);
+
+  /// The releases of one rule alone whose holds run now (HeatBlockRelease.rule), at most one per
+  /// rule, beside hold. Empty: none.
+  @$pb.TagNumber(7)
+  $pb.PbList<HeatBlockRelease> get ruleHolds => $_getList(6);
 }
 
 /// The answer to webrtc.v1.ListHeatBlockStatus.

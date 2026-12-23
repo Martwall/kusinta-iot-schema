@@ -615,7 +615,7 @@ message HeatingRecord {
 // would have. Each is recorded (HeatBlock) with why it started and how it ended. A plant's
 // blocks are released by hand (webrtc.v1.ReleaseHeatBlock): every LIVE block under way ends,
 // and the plant's blocking rules start no LIVE block until the hold the release states runs out
-// (HeatBlockRelease). Only the plant's blocks are released: a floor zone a rule holds off is
+// (HeatBlockRelease); or, for a release that names one rule, that rule's alone. Only the plant's blocks are released: a floor zone a rule holds off is
 // not a heat block, and is told by its rooms' explanations (climate.v1.ClimateExplanation).
 //
 // WHO SEES THEM. A plant's blocks, releases and changes of mode (HeatBlockStatus,
@@ -668,7 +668,8 @@ enum PriceRule {
   // cheapest quarter hours, the hot water held outside them (hot_water_block,
   // "hot_water.rule_windows"). A blocking rule, whose inputs are hot_water_block and
   // add_on_heater_block; SHADOW models them whether or not they are bound. Each hold of the hot
-  // water is within "plant.max_block_minutes" and the rules of a block that stops the compressor
+  // water, and each of the add-on through a charge, is within "plant.max_block_minutes", the hot
+  // water's within the rules of a block that stops the compressor
   // (commissioning.v1, BLOCKS ON A COMPRESSOR), ended early where the tank's top falls to
   // "hot_water.block_floor_centidegrees" (HEAT_BLOCK_END_HOT_WATER_LOW) or is not heard
   // (HEAT_BLOCK_END_INTERRUPTED), and never across the heat source's periodic increase, whose
@@ -684,7 +685,9 @@ enum PriceRule {
   // "hot_water.block_floor_centidegrees" is answered; SHADOW runs on the gateway's value for an
   // unanswered floor, and says so (HotWaterScheduleScore.floor_answered).
   //
-  // The add-on hold is released at once, for both holds, by an alarm of the heat source (save one
+  // The add-on heater block is shared with PRICE_RULE_ADD_ON_HEATER_BLOCK: it is held while either
+  // rule, LIVE and not held off, holds it, and goes back to rest only once neither does. The add-on
+  // hold is released at once, for both holds, by an alarm of the heat source (save one
   // the gateway knows for its make to be information only), and stays
   // released until 2 hours after the alarm clears; it is not held where the compressor's state is
   // not known; and, on a heat pump that takes its heat from the exhaust air, it is lifted as the
@@ -843,6 +846,10 @@ message HeatBlock {
   // When it ended, and how. Both unset while it is under way.
   google.protobuf.Timestamp ended_at = 7;
   HeatBlockEnd end = 8;
+
+  // For PRICE_RULE_HOT_WATER: the add-on heater held through a charge, the hot water being made,
+  // rather than the hot water held. False for every other rule.
+  bool add_on_heater = 9;
 }
 
 // One release of a plant's blocks by hand (webrtc.v1.ReleaseHeatBlock), and the hold it set.
@@ -884,12 +891,16 @@ message HeatBlockStatus {
   // The blocks under way, LIVE and SHADOW, at most one per rule and mode. Empty: none.
   repeated HeatBlock current = 4;
 
-  // The release whose hold runs now. Unset: none.
+  // The release of every blocking rule whose hold runs now. Unset: none.
   HeatBlockRelease hold = 5;
 
   // The plant's rules and their modes, as HeatingPlant.price_rules, so that whoever may release
   // a block is told whether a rule is LIVE.
   repeated PriceRuleChange price_rules = 6;
+
+  // The releases of one rule alone whose holds run now (HeatBlockRelease.rule), at most one per
+  // rule, beside hold. Empty: none.
+  repeated HeatBlockRelease rule_holds = 7;
 }
 
 // The answer to webrtc.v1.ListHeatBlockStatus.
@@ -3037,6 +3048,13 @@ message HeatSourceHolidays {
 // plan that cannot keep the floor, the busy times and the bounds above is not made, and the day
 // holds nothing (HOT_WATER_PLAN_OUTCOME_NO_PLAN).
 //
+// READINESS (commissioning.v1). The rule judges no room, so its comfort cost
+// (READINESS_GATE_KIND_NO_COMFORT_COST) is counted from its own comfort: a day with a busy miss or
+// a quarter hour at the floor (HotWaterScheduleScore.busy_misses, floor_quarters) is a day with a
+// cost. Its extra compressor starts (READINESS_GATE_KIND_EXTRA_COMPRESSOR_STARTS) are the windows
+// planned above the charges the heat source made by itself (windows_planned less charges_as_run,
+// never below 0).
+//
 // SCORE. A SHADOW day of the rule is scored (ShadowDay.hot_water_schedule) against what the heat
 // source did that day, on the day's price basis (PRICE BASIS):
 //   * the add-on part: the add-on heater's energy in the tank's charges as they ran, the periodic
@@ -3069,8 +3087,8 @@ enum HotWaterPlanOutcome {
   // No plan keeps the floor, the busy times and the day's bounds: nothing held.
   HOT_WATER_PLAN_OUTCOME_NO_PLAN = 4;
 
-  // "plant.max_block_minutes" is unanswered: no hold of the hot water is bounded, so none is
-  // planned. The add-on hold is scored as COMPRESSOR_FIRST's.
+  // "plant.max_block_minutes" is unanswered: no hold is bounded, the add-on hold's included
+  // (commissioning.v1, BLOCKS ON A COMPRESSOR), so nothing is held or scored as held.
   HOT_WATER_PLAN_OUTCOME_NO_BLOCK_CAP = 5;
 }
 

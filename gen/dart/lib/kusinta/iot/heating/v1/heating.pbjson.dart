@@ -1310,6 +1310,7 @@ const HeatBlock$json = {
       '6': '.kusinta.iot.heating.v1.HeatBlockEnd',
       '10': 'end'
     },
+    {'1': 'add_on_heater', '3': 9, '4': 1, '5': 8, '10': 'addOnHeater'},
   ],
 };
 
@@ -1323,7 +1324,7 @@ final $typed_data.Uint8List heatBlockDescriptor = $convert.base64Decode(
     'J0ZWRBdBJACg5wbGFubmVkX2VuZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3Rh'
     'bXBSDHBsYW5uZWRFbmRBdBI1CghlbmRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW'
     '1lc3RhbXBSB2VuZGVkQXQSNgoDZW5kGAggASgOMiQua3VzaW50YS5pb3QuaGVhdGluZy52MS5I'
-    'ZWF0QmxvY2tFbmRSA2VuZA==');
+    'ZWF0QmxvY2tFbmRSA2VuZBIiCg1hZGRfb25faGVhdGVyGAkgASgIUgthZGRPbkhlYXRlcg==');
 
 @$core.Deprecated('Use heatBlockReleaseDescriptor instead')
 const HeatBlockRelease$json = {
@@ -1420,6 +1421,14 @@ const HeatBlockStatus$json = {
       '6': '.kusinta.iot.heating.v1.PriceRuleChange',
       '10': 'priceRules'
     },
+    {
+      '1': 'rule_holds',
+      '3': 7,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.HeatBlockRelease',
+      '10': 'ruleHolds'
+    },
   ],
 };
 
@@ -1430,7 +1439,9 @@ final $typed_data.Uint8List heatBlockStatusDescriptor = $convert.base64Decode(
     'YW50X25hbWUYAyABKAlSCXBsYW50TmFtZRI7CgdjdXJyZW50GAQgAygLMiEua3VzaW50YS5pb3'
     'QuaGVhdGluZy52MS5IZWF0QmxvY2tSB2N1cnJlbnQSPAoEaG9sZBgFIAEoCzIoLmt1c2ludGEu'
     'aW90LmhlYXRpbmcudjEuSGVhdEJsb2NrUmVsZWFzZVIEaG9sZBJICgtwcmljZV9ydWxlcxgGIA'
-    'MoCzInLmt1c2ludGEuaW90LmhlYXRpbmcudjEuUHJpY2VSdWxlQ2hhbmdlUgpwcmljZVJ1bGVz');
+    'MoCzInLmt1c2ludGEuaW90LmhlYXRpbmcudjEuUHJpY2VSdWxlQ2hhbmdlUgpwcmljZVJ1bGVz'
+    'EkcKCnJ1bGVfaG9sZHMYByADKAsyKC5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkhlYXRCbG9ja1'
+    'JlbGVhc2VSCXJ1bGVIb2xkcw==');
 
 @$core.Deprecated('Use heatBlockStatusesDescriptor instead')
 const HeatBlockStatuses$json = {

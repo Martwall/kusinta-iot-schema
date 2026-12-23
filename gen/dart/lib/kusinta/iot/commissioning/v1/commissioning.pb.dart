@@ -1415,7 +1415,8 @@ class LiveHold extends $pb.GeneratedMessage {
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<LiveHold>(create);
   static LiveHold? _defaultInstance;
 
-  /// The refusal's reason: "rule_own_price_function" or "rule_not_drivable". A reason this client
+  /// The refusal's reason: "rule_own_price_function", "rule_hot_water_floor_unanswered" or
+  /// "rule_not_drivable". A reason this client
   /// does not know is shown as a step before LIVE, unnamed; a client older than
   /// "rule_not_drivable" so shows a rule the gateway cannot drive yet as held by a step, although
   /// no step would help.
@@ -1429,7 +1430,7 @@ class LiveHold extends $pb.GeneratedMessage {
   void clearReason() => $_clearField(1);
 
   /// The refusal's metadata: for "rule_own_price_function", "key" and "state" ("on" or "unknown");
-  /// none for "rule_not_drivable".
+  /// for "rule_hot_water_floor_unanswered", "key"; none for "rule_not_drivable".
   @$pb.TagNumber(2)
   $pb.PbMap<$core.String, $core.String> get metadata => $_getMap(1);
 }

@@ -149,15 +149,18 @@ option optimize_for = SPEED;
 //       INSPECTED (read at the heat source), STATED (a household admin, from the heat source's
 //       menu).
 //   "hot_water.block_floor_centidegrees"  uint, 3500 to 5500; a plant with a hot-water tank
-//       that binds hot_water_block. The tank's top temperature, in centidegrees, at which the
+//       that binds hot_water_block, or whose hot-water rule (heating.v1 PRICE_RULE_HOT_WATER)
+//       is SHADOW or LIVE. The tank's top temperature, in centidegrees, at which the
 //       gateway ends a block of its hot water (HEAT_BLOCK_END_HOT_WATER_LOW), so that a held
 //       tank still runs a shower, and below or at which it starts none: a floor at or above
 //       where the heat source stops its own charge holds no block, and counts none towards
 //       "plant.max_blocks_per_day". Unknown: 4500. A choice of how much hot water the home
 //       keeps in hand, not a fact about the equipment: for a home's own plant its household
 //       admins may answer it (HOUSEHOLD, STATED), and for a plant outside homes the owner
-//       organisation (STATED), beside an installer's answer (INSPECTED). HEAT_SOURCE; OPTIONAL;
-//       STATED, INSPECTED.
+//       organisation (STATED), beside an installer's answer (INSPECTED). The hot-water rule's
+//       plan is never held to the gateway's value: it is put LIVE only while this is answered
+//       (webrtc.v1 SetPriceRuleMode, "rule_hot_water_floor_unanswered"). HEAT_SOURCE; OPTIONAL,
+//       save FOR_FEATURE PLANT for a plant whose HOT_WATER rule is LIVE; STATED, INSPECTED.
 //   "plant.max_supply_centidegrees"  uint, 2500 to 8000, in whole degrees (a multiple of 100); a
 //       plant. The highest supply temperature its climate system is held at, as set at the
 //       heat source: what the optimised curve is held below (heating.v1 HEAT CURVE,
@@ -951,7 +954,9 @@ message FeatureStatus {
 // client says the rule is ready once the step is taken, rather than ready, and the household is
 // told so (reporting.v1 NOTICE_KIND_PRICE_RULE_READY_ONCE_OWN_PRICE_FUNCTION_OFF). For a rule LIVE
 // it names why the rule drives nothing meanwhile. Named now: "rule_own_price_function", for a rule
-// steered by price while "plant.own_price_function" is not answered false; and
+// steered by price while "plant.own_price_function" is not answered false;
+// "rule_hot_water_floor_unanswered", for PRICE_RULE_HOT_WATER while
+// "hot_water.block_floor_centidegrees" is not answered; and
 // "rule_not_drivable", for a rule the gateway decides in SHADOW only and does not yet drive
 // (webrtc.v1.SetPriceRuleMode refuses LIVE for it whatever its evidence), so that a client says
 // it cannot run live yet and offers no LIVE. A precondition a
@@ -1058,14 +1063,15 @@ message PriceRuleReadiness {
 // One precondition of LIVE that holds a price rule from driving (READINESS, LIVE HOLDS), named as
 // webrtc.v1.SetPriceRuleMode names its refusal, so that a client words both alike.
 message LiveHold {
-  // The refusal's reason: "rule_own_price_function" or "rule_not_drivable". A reason this client
+  // The refusal's reason: "rule_own_price_function", "rule_hot_water_floor_unanswered" or
+  // "rule_not_drivable". A reason this client
   // does not know is shown as a step before LIVE, unnamed; a client older than
   // "rule_not_drivable" so shows a rule the gateway cannot drive yet as held by a step, although
   // no step would help.
   string reason = 1;
 
   // The refusal's metadata: for "rule_own_price_function", "key" and "state" ("on" or "unknown");
-  // none for "rule_not_drivable".
+  // for "rule_hot_water_floor_unanswered", "key"; none for "rule_not_drivable".
   map<string, string> metadata = 2;
 }
 
