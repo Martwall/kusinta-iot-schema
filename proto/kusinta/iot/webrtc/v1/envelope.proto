@@ -228,7 +228,7 @@ message ManagementResult {
     BuildingPlanning building_planning = 28; // get_building_planning, put_building_planning
     DayAheadPrices day_ahead_prices = 29; // get_day_ahead_prices
     SpaceAddress space_address = 30; // get_space_address, put_space_address
-    kusinta.iot.heating.v1.HeatBlockStatus heat_block_status = 31; // release_heat_block
+    kusinta.iot.heating.v1.HeatBlockStatus heat_block_status = 31; // release_heat_block, hot_water_now
     // list_heat_block_status
     kusinta.iot.heating.v1.HeatBlockStatuses heat_block_statuses = 32;
     kusinta.iot.heating.v1.HeatBlockHistory heat_block_history = 33; // get_heat_block_history
@@ -252,6 +252,8 @@ message ManagementResult {
     kusinta.iot.heating.v1.FloorBackupHolds floor_backup_holds = 42;
     // get_heat_source_holidays, answer_heat_source_holiday
     kusinta.iot.heating.v1.HeatSourceHolidays heat_source_holidays = 43;
+    // get_hot_water_busy_times, set_hot_water_busy_times, reset_hot_water_busy_times
+    kusinta.iot.heating.v1.HotWaterBusyTimes hot_water_busy_times = 44;
   }
 }
 

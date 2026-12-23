@@ -2950,6 +2950,84 @@ final $typed_data.Uint8List answerHeatSourceHolidayDescriptor = $convert.base64D
     'QYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSABSCHN0YXJ0c0F0iAEBQgwKCl9z'
     'dGFydHNfYXQ=');
 
+@$core.Deprecated('Use getHotWaterBusyTimesDescriptor instead')
+const GetHotWaterBusyTimes$json = {
+  '1': 'GetHotWaterBusyTimes',
+  '2': [
+    {'1': 'plant_id', '3': 1, '4': 1, '5': 9, '10': 'plantId'},
+  ],
+};
+
+/// Descriptor for `GetHotWaterBusyTimes`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getHotWaterBusyTimesDescriptor =
+    $convert.base64Decode(
+        'ChRHZXRIb3RXYXRlckJ1c3lUaW1lcxIZCghwbGFudF9pZBgBIAEoCVIHcGxhbnRJZA==');
+
+@$core.Deprecated('Use setHotWaterBusyTimesDescriptor instead')
+const SetHotWaterBusyTimes$json = {
+  '1': 'SetHotWaterBusyTimes',
+  '2': [
+    {'1': 'plant_id', '3': 1, '4': 1, '5': 9, '10': 'plantId'},
+    {'1': 'weekdays', '3': 2, '4': 3, '5': 13, '10': 'weekdays'},
+    {
+      '1': 'busy_times',
+      '3': 3,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.HotWaterBusyTime',
+      '10': 'busyTimes'
+    },
+    {
+      '1': 'revision',
+      '3': 4,
+      '4': 1,
+      '5': 4,
+      '9': 0,
+      '10': 'revision',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_revision'},
+  ],
+};
+
+/// Descriptor for `SetHotWaterBusyTimes`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List setHotWaterBusyTimesDescriptor = $convert.base64Decode(
+    'ChRTZXRIb3RXYXRlckJ1c3lUaW1lcxIZCghwbGFudF9pZBgBIAEoCVIHcGxhbnRJZBIaCgh3ZW'
+    'VrZGF5cxgCIAMoDVIId2Vla2RheXMSRwoKYnVzeV90aW1lcxgDIAMoCzIoLmt1c2ludGEuaW90'
+    'LmhlYXRpbmcudjEuSG90V2F0ZXJCdXN5VGltZVIJYnVzeVRpbWVzEh8KCHJldmlzaW9uGAQgAS'
+    'gESABSCHJldmlzaW9uiAEBQgsKCV9yZXZpc2lvbg==');
+
+@$core.Deprecated('Use resetHotWaterBusyTimesDescriptor instead')
+const ResetHotWaterBusyTimes$json = {
+  '1': 'ResetHotWaterBusyTimes',
+  '2': [
+    {'1': 'plant_id', '3': 1, '4': 1, '5': 9, '10': 'plantId'},
+    {'1': 'clear', '3': 2, '4': 1, '5': 8, '10': 'clear'},
+  ],
+};
+
+/// Descriptor for `ResetHotWaterBusyTimes`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List resetHotWaterBusyTimesDescriptor =
+    $convert.base64Decode(
+        'ChZSZXNldEhvdFdhdGVyQnVzeVRpbWVzEhkKCHBsYW50X2lkGAEgASgJUgdwbGFudElkEhQKBW'
+        'NsZWFyGAIgASgIUgVjbGVhcg==');
+
+@$core.Deprecated('Use hotWaterNowDescriptor instead')
+const HotWaterNow$json = {
+  '1': 'HotWaterNow',
+  '2': [
+    {'1': 'plant_id', '3': 1, '4': 1, '5': 9, '10': 'plantId'},
+    {'1': 'minutes', '3': 2, '4': 1, '5': 13, '10': 'minutes'},
+  ],
+};
+
+/// Descriptor for `HotWaterNow`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List hotWaterNowDescriptor = $convert.base64Decode(
+    'CgtIb3RXYXRlck5vdxIZCghwbGFudF9pZBgBIAEoCVIHcGxhbnRJZBIYCgdtaW51dGVzGAIgAS'
+    'gNUgdtaW51dGVz');
+
 @$core.Deprecated('Use managementRequestDescriptor instead')
 const ManagementRequest$json = {
   '1': 'ManagementRequest',
@@ -3909,6 +3987,42 @@ const ManagementRequest$json = {
       '9': 0,
       '10': 'answerHeatSourceHoliday'
     },
+    {
+      '1': 'get_hot_water_busy_times',
+      '3': 107,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.GetHotWaterBusyTimes',
+      '9': 0,
+      '10': 'getHotWaterBusyTimes'
+    },
+    {
+      '1': 'set_hot_water_busy_times',
+      '3': 108,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.SetHotWaterBusyTimes',
+      '9': 0,
+      '10': 'setHotWaterBusyTimes'
+    },
+    {
+      '1': 'reset_hot_water_busy_times',
+      '3': 109,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.ResetHotWaterBusyTimes',
+      '9': 0,
+      '10': 'resetHotWaterBusyTimes'
+    },
+    {
+      '1': 'hot_water_now',
+      '3': 110,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.HotWaterNow',
+      '9': 0,
+      '10': 'hotWaterNow'
+    },
   ],
   '8': [
     {'1': 'request'},
@@ -4097,4 +4211,11 @@ final $typed_data.Uint8List managementRequestDescriptor = $convert.base64Decode(
     'gLMiwua3VzaW50YS5pb3Qud2VicnRjLnYxLkdldEhlYXRTb3VyY2VIb2xpZGF5c0gAUhVnZXRI'
     'ZWF0U291cmNlSG9saWRheXMSbQoaYW5zd2VyX2hlYXRfc291cmNlX2hvbGlkYXkYaiABKAsyLi'
     '5rdXNpbnRhLmlvdC53ZWJydGMudjEuQW5zd2VySGVhdFNvdXJjZUhvbGlkYXlIAFIXYW5zd2Vy'
-    'SGVhdFNvdXJjZUhvbGlkYXlCCQoHcmVxdWVzdA==');
+    'SGVhdFNvdXJjZUhvbGlkYXkSZQoYZ2V0X2hvdF93YXRlcl9idXN5X3RpbWVzGGsgASgLMisua3'
+    'VzaW50YS5pb3Qud2VicnRjLnYxLkdldEhvdFdhdGVyQnVzeVRpbWVzSABSFGdldEhvdFdhdGVy'
+    'QnVzeVRpbWVzEmUKGHNldF9ob3Rfd2F0ZXJfYnVzeV90aW1lcxhsIAEoCzIrLmt1c2ludGEuaW'
+    '90LndlYnJ0Yy52MS5TZXRIb3RXYXRlckJ1c3lUaW1lc0gAUhRzZXRIb3RXYXRlckJ1c3lUaW1l'
+    'cxJrChpyZXNldF9ob3Rfd2F0ZXJfYnVzeV90aW1lcxhtIAEoCzItLmt1c2ludGEuaW90LndlYn'
+    'J0Yy52MS5SZXNldEhvdFdhdGVyQnVzeVRpbWVzSABSFnJlc2V0SG90V2F0ZXJCdXN5VGltZXMS'
+    'SAoNaG90X3dhdGVyX25vdxhuIAEoCzIiLmt1c2ludGEuaW90LndlYnJ0Yy52MS5Ib3RXYXRlck'
+    '5vd0gAUgtob3RXYXRlck5vd0IJCgdyZXF1ZXN0');

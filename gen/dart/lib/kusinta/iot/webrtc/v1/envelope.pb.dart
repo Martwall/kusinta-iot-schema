@@ -758,6 +758,7 @@ enum ManagementResult_Result {
   gatewaySettings,
   floorBackupHolds,
   heatSourceHolidays,
+  hotWaterBusyTimes,
   notSet
 }
 
@@ -815,6 +816,7 @@ class ManagementResult extends $pb.GeneratedMessage {
     $3.GatewaySettings? gatewaySettings,
     $8.FloorBackupHolds? floorBackupHolds,
     $8.HeatSourceHolidays? heatSourceHolidays,
+    $8.HotWaterBusyTimes? hotWaterBusyTimes,
   }) {
     final result = create();
     if (inReplyTo != null) result.inReplyTo = inReplyTo;
@@ -869,6 +871,7 @@ class ManagementResult extends $pb.GeneratedMessage {
     if (floorBackupHolds != null) result.floorBackupHolds = floorBackupHolds;
     if (heatSourceHolidays != null)
       result.heatSourceHolidays = heatSourceHolidays;
+    if (hotWaterBusyTimes != null) result.hotWaterBusyTimes = hotWaterBusyTimes;
     return result;
   }
 
@@ -925,6 +928,7 @@ class ManagementResult extends $pb.GeneratedMessage {
     41: ManagementResult_Result.gatewaySettings,
     42: ManagementResult_Result.floorBackupHolds,
     43: ManagementResult_Result.heatSourceHolidays,
+    44: ManagementResult_Result.hotWaterBusyTimes,
     0: ManagementResult_Result.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -974,7 +978,8 @@ class ManagementResult extends $pb.GeneratedMessage {
       40,
       41,
       42,
-      43
+      43,
+      44
     ])
     ..aOS(1, _omitFieldNames ? '' : 'inReplyTo')
     ..aOM<GatewayError>(2, _omitFieldNames ? '' : 'error',
@@ -1070,6 +1075,8 @@ class ManagementResult extends $pb.GeneratedMessage {
     ..aOM<$8.HeatSourceHolidays>(
         43, _omitFieldNames ? '' : 'heatSourceHolidays',
         subBuilder: $8.HeatSourceHolidays.create)
+    ..aOM<$8.HotWaterBusyTimes>(44, _omitFieldNames ? '' : 'hotWaterBusyTimes',
+        subBuilder: $8.HotWaterBusyTimes.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1591,6 +1598,18 @@ class ManagementResult extends $pb.GeneratedMessage {
   void clearHeatSourceHolidays() => $_clearField(43);
   @$pb.TagNumber(43)
   $8.HeatSourceHolidays ensureHeatSourceHolidays() => $_ensure(42);
+
+  /// get_hot_water_busy_times, set_hot_water_busy_times, reset_hot_water_busy_times
+  @$pb.TagNumber(44)
+  $8.HotWaterBusyTimes get hotWaterBusyTimes => $_getN(43);
+  @$pb.TagNumber(44)
+  set hotWaterBusyTimes($8.HotWaterBusyTimes value) => $_setField(44, value);
+  @$pb.TagNumber(44)
+  $core.bool hasHotWaterBusyTimes() => $_has(43);
+  @$pb.TagNumber(44)
+  void clearHotWaterBusyTimes() => $_clearField(44);
+  @$pb.TagNumber(44)
+  $8.HotWaterBusyTimes ensureHotWaterBusyTimes() => $_ensure(43);
 }
 
 /// Asks the gateway to put a connector into pairing mode, so a device joined during the

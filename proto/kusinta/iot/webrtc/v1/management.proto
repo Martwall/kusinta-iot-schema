@@ -1655,6 +1655,13 @@ message SetComfortWindows {
 //                         whose answer stops being false stays LIVE and drives nothing until it is
 //                         false again, its readiness naming the hold, and the plant's feature
 //                         status naming the key as a need while it is unknown.
+//   "rule_hot_water_floor_unanswered"
+//                         LIVE for HOT_WATER while "hot_water.block_floor_centidegrees"
+//                         (commissioning.v1) is not answered with a value, since the floor the
+//                         rule holds the tank above is the home's choice, never the gateway's:
+//                         metadata "key" names it. Checked after rule_own_price_function. SHADOW
+//                         and OFF need it not: SHADOW runs on the gateway's value and says so
+//                         (heating.v1.HotWaterScheduleScore.floor_answered).
 //
 // Switching a rule from LIVE ends its blocks under way (heating.v1.HEAT_BLOCK_END_RULE_SWITCHED)
 // and writes the lapse value of each input it held, at once, as at unbinding. Switching to LIVE
@@ -2346,6 +2353,83 @@ message AnswerHeatSourceHoliday {
   optional google.protobuf.Timestamp starts_at = 6;
 }
 
+// Reads a plant's hot-water busy times (heating.v1 HOT-WATER BUSY TIMES), answered with a
+// heating.v1.HotWaterBusyTimes. Given as heating.v1 HOT-WATER BUSY TIMES, WHO SEES THEM, says: a
+// home's own plant to its residents only; a plant outside homes to the property owner and the
+// gateway's administrators who reach its space, as the building's aggregate. Anyone else — service,
+// an installer under a commissioning grant, a technician, a resident of another home, a resident
+// on a plant outside homes — and a plant that does not exist, are refused as NOT_ENTITLED with
+// the same metadata. A plant the gateway plans no hot water for (one that is not a heat pump's, or
+// reports no tank) is answered with no busy times, withheld LEARNING.
+message GetHotWaterBusyTimes {
+  // heating.v1.HeatingPlant.plant_id.
+  string plant_id = 1;
+}
+
+// Sets the busy times of the weekdays named (heating.v1 HOT-WATER BUSY TIMES, CORRECTED), answered
+// with the plant's heating.v1.HotWaterBusyTimes as they then stand. Who may: as
+// GetHotWaterBusyTimes, any resident of the home for a home's own plant. Each weekday named takes
+// the busy times given for it, its source SET whatever is sent, in place of what is learnt and of
+// any set before; a weekday named with none is set to none; a weekday not named is left as it
+// stands. Refused as INVALID_REQUEST, with metadata {"reason": ...}: "weekday", a weekday outside 1
+// to 7, named twice, or a busy time for a weekday not named; "busy_time", a start or a duration
+// outside its range, not in whole quarter hours, ending after midnight, or overlapping another of
+// the same weekday; "count", more than 4 busy times for one weekday. Refused as FAILED_PRECONDITION
+// with metadata {"reason": "revision"} where revision is set and is not the one stored.
+message SetHotWaterBusyTimes {
+  string plant_id = 1;
+
+  // The ISO 8601 weekdays set, 1 Monday to 7 Sunday.
+  repeated uint32 weekdays = 2;
+
+  // The busy times of those weekdays.
+  repeated kusinta.iot.heating.v1.HotWaterBusyTime busy_times = 3;
+
+  // The heating.v1.HotWaterBusyTimes.revision this change is made against. Unset: whatever is
+  // stored.
+  optional uint64 revision = 4;
+}
+
+// Resets a plant's busy times to what is learnt, every weekday's set busy times dropped; with
+// clear, erases what is learnt as well, so that it is learnt anew from the quarter hours kept after
+// it (heating.v1 HOT-WATER BUSY TIMES, CORRECTED). It cannot be undone: the app says so before a
+// clear. Answered with the plant's heating.v1.HotWaterBusyTimes as they then stand. Who may: as
+// SetHotWaterBusyTimes. With nothing set and nothing learnt, it changes nothing and is answered as
+// it stands.
+message ResetHotWaterBusyTimes {
+  string plant_id = 1;
+  bool clear = 2;
+}
+
+// HOT WATER NOW (heating.v1 PRICE_RULE_HOT_WATER): releases the hot-water rule's holds of a plant,
+// the hot water and the add-on heater through its charges, and keeps them released for minutes from
+// now, the heat source making its hot water as it decides; or, with minutes 0, ends a hold of it
+// running, so that one asked for by mistake is undone. Every other blocking rule of the plant runs
+// on as it was. Answered with the plant's heating.v1.HeatBlockStatus as it then stands, and recorded
+// as a release (heating.v1.HeatBlockRelease, hot_water_now), with its maker and time: shown to
+// whoever sees the plant's blocks as any release is, so that a resident sees who asked for hot water
+// and until when. A HOT WATER NOW running is replaced by a newer one, sooner or later. With minutes
+// 0 and none running, acked as it stands and recorded nothing.
+//
+// Who may:
+//   * a plant in a home: the home's household admins (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN).
+//     Nobody else: not service, not the property owner or the gateway administrators, not an
+//     installer under a commissioning grant;
+//   * a plant outside homes: as ReleaseHeatBlock, the property owner, the gateway's administrators
+//     and technicians who reach the plant's space.
+// Anyone else, and a plant that does not exist, are refused as NOT_ENTITLED with the same metadata.
+// Refused as INVALID_REQUEST with metadata {"reason": "minutes"} for a value that is not a whole
+// number of quarter hours or is above 240, and as FAILED_PRECONDITION with metadata {"reason":
+// "no_live_block_rule"} where minutes is above 0 and the plant's hot-water rule is not LIVE:
+// nothing would be held.
+message HotWaterNow {
+  string plant_id = 1;
+
+  // How long to keep the holds released, in minutes: 0, or 15 to 240 in whole quarter hours. An app
+  // offers 120.
+  uint32 minutes = 2;
+}
+
 message ManagementRequest {
   oneof request {
     CreateSpace create_space = 1;
@@ -2482,5 +2566,11 @@ message ManagementRequest {
     // A heat source's own holiday mode; see heating.v1 HEAT SOURCE HOLIDAY.
     GetHeatSourceHolidays get_heat_source_holidays = 105;
     AnswerHeatSourceHoliday answer_heat_source_holiday = 106;
+    // A plant's hot-water busy times, and hot water now; see heating.v1 HOT-WATER BUSY TIMES and
+    // PRICE_RULE_HOT_WATER.
+    GetHotWaterBusyTimes get_hot_water_busy_times = 107;
+    SetHotWaterBusyTimes set_hot_water_busy_times = 108;
+    ResetHotWaterBusyTimes reset_hot_water_busy_times = 109;
+    HotWaterNow hot_water_now = 110;
   }
 }

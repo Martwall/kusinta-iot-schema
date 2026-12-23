@@ -464,6 +464,60 @@ final $typed_data.Uint8List heatSourceHolidayAnswerDescriptor = $convert.base64D
     '9VTlNQRUNJRklFRBAAEiIKHkhFQVRfU09VUkNFX0hPTElEQVlfQU5TV0VSX1lFUxABEiEKHUhF'
     'QVRfU09VUkNFX0hPTElEQVlfQU5TV0VSX05PEAI=');
 
+@$core.Deprecated('Use hotWaterPlanOutcomeDescriptor instead')
+const HotWaterPlanOutcome$json = {
+  '1': 'HotWaterPlanOutcome',
+  '2': [
+    {'1': 'HOT_WATER_PLAN_OUTCOME_UNSPECIFIED', '2': 0},
+    {'1': 'HOT_WATER_PLAN_OUTCOME_PLANNED', '2': 1},
+    {'1': 'HOT_WATER_PLAN_OUTCOME_COMPRESSOR_FIRST', '2': 2},
+    {'1': 'HOT_WATER_PLAN_OUTCOME_NO_TANK_READING', '2': 3},
+    {'1': 'HOT_WATER_PLAN_OUTCOME_NO_PLAN', '2': 4},
+    {'1': 'HOT_WATER_PLAN_OUTCOME_NO_BLOCK_CAP', '2': 5},
+  ],
+};
+
+/// Descriptor for `HotWaterPlanOutcome`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List hotWaterPlanOutcomeDescriptor = $convert.base64Decode(
+    'ChNIb3RXYXRlclBsYW5PdXRjb21lEiYKIkhPVF9XQVRFUl9QTEFOX09VVENPTUVfVU5TUEVDSU'
+    'ZJRUQQABIiCh5IT1RfV0FURVJfUExBTl9PVVRDT01FX1BMQU5ORUQQARIrCidIT1RfV0FURVJf'
+    'UExBTl9PVVRDT01FX0NPTVBSRVNTT1JfRklSU1QQAhIqCiZIT1RfV0FURVJfUExBTl9PVVRDT0'
+    '1FX05PX1RBTktfUkVBRElORxADEiIKHkhPVF9XQVRFUl9QTEFOX09VVENPTUVfTk9fUExBThAE'
+    'EicKI0hPVF9XQVRFUl9QTEFOX09VVENPTUVfTk9fQkxPQ0tfQ0FQEAU=');
+
+@$core.Deprecated('Use hotWaterBusyTimeSourceDescriptor instead')
+const HotWaterBusyTimeSource$json = {
+  '1': 'HotWaterBusyTimeSource',
+  '2': [
+    {'1': 'HOT_WATER_BUSY_TIME_SOURCE_UNSPECIFIED', '2': 0},
+    {'1': 'HOT_WATER_BUSY_TIME_SOURCE_LEARNT', '2': 1},
+    {'1': 'HOT_WATER_BUSY_TIME_SOURCE_SET', '2': 2},
+  ],
+};
+
+/// Descriptor for `HotWaterBusyTimeSource`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List hotWaterBusyTimeSourceDescriptor = $convert.base64Decode(
+    'ChZIb3RXYXRlckJ1c3lUaW1lU291cmNlEioKJkhPVF9XQVRFUl9CVVNZX1RJTUVfU09VUkNFX1'
+    'VOU1BFQ0lGSUVEEAASJQohSE9UX1dBVEVSX0JVU1lfVElNRV9TT1VSQ0VfTEVBUk5UEAESIgoe'
+    'SE9UX1dBVEVSX0JVU1lfVElNRV9TT1VSQ0VfU0VUEAI=');
+
+@$core.Deprecated('Use hotWaterBusyTimesWithheldDescriptor instead')
+const HotWaterBusyTimesWithheld$json = {
+  '1': 'HotWaterBusyTimesWithheld',
+  '2': [
+    {'1': 'HOT_WATER_BUSY_TIMES_WITHHELD_UNSPECIFIED', '2': 0},
+    {'1': 'HOT_WATER_BUSY_TIMES_WITHHELD_LEARNING', '2': 1},
+    {'1': 'HOT_WATER_BUSY_TIMES_WITHHELD_TOO_FEW_HOMES', '2': 2},
+  ],
+};
+
+/// Descriptor for `HotWaterBusyTimesWithheld`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List hotWaterBusyTimesWithheldDescriptor = $convert.base64Decode(
+    'ChlIb3RXYXRlckJ1c3lUaW1lc1dpdGhoZWxkEi0KKUhPVF9XQVRFUl9CVVNZX1RJTUVTX1dJVE'
+    'hIRUxEX1VOU1BFQ0lGSUVEEAASKgomSE9UX1dBVEVSX0JVU1lfVElNRVNfV0lUSEhFTERfTEVB'
+    'Uk5JTkcQARIvCitIT1RfV0FURVJfQlVTWV9USU1FU19XSVRISEVMRF9UT09fRkVXX0hPTUVTEA'
+    'I=');
+
 @$core.Deprecated('Use deviceAttributeDescriptor instead')
 const DeviceAttribute$json = {
   '1': 'DeviceAttribute',
@@ -1324,6 +1378,7 @@ const HeatBlockRelease$json = {
       '6': '.kusinta.iot.identity.v1.UserId',
       '10': 'setBy'
     },
+    {'1': 'hot_water_now', '3': 6, '4': 1, '5': 8, '10': 'hotWaterNow'},
   ],
 };
 
@@ -1334,7 +1389,7 @@ final $typed_data.Uint8List heatBlockReleaseDescriptor = $convert.base64Decode(
     'CWhvbGRVbnRpbBImCg9lbmRlZF9ibG9ja19pZHMYAyADKAlSDWVuZGVkQmxvY2tJZHMSOwoLc2'
     'V0X2J5X3JvbGUYBCABKA4yGy5rdXNpbnRhLmlvdC5hY2Nlc3MudjEuUm9sZVIJc2V0QnlSb2xl'
     'EjYKBnNldF9ieRgFIAEoCzIfLmt1c2ludGEuaW90LmlkZW50aXR5LnYxLlVzZXJJZFIFc2V0Qn'
-    'k=');
+    'kSIgoNaG90X3dhdGVyX25vdxgGIAEoCFILaG90V2F0ZXJOb3c=');
 
 @$core.Deprecated('Use heatBlockStatusDescriptor instead')
 const HeatBlockStatus$json = {
@@ -1574,6 +1629,14 @@ const ShadowDay$json = {
       '6': '.kusinta.iot.heating.v1.FloorControlCounts',
       '10': 'floorControlMeasured'
     },
+    {
+      '1': 'hot_water_schedule',
+      '3': 19,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.HotWaterScheduleScore',
+      '10': 'hotWaterSchedule'
+    },
   ],
   '8': [
     {'1': '_cautious_net_saving_micro_eur'},
@@ -1604,9 +1667,10 @@ final $typed_data.Uint8List shadowDayDescriptor = $convert.base64Decode(
     'dW4YESABKAsyKi5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkZsb29yQ29udHJvbENvdW50c1IRZm'
     'xvb3JDb250cm9sQXNSdW4SYAoWZmxvb3JfY29udHJvbF9tZWFzdXJlZBgSIAEoCzIqLmt1c2lu'
     'dGEuaW90LmhlYXRpbmcudjEuRmxvb3JDb250cm9sQ291bnRzUhRmbG9vckNvbnRyb2xNZWFzdX'
-    'JlZEIgCh5fY2F1dGlvdXNfbmV0X3NhdmluZ19taWNyb19ldXJCGAoWX3NhdmluZ19zaGFyZV9w'
-    'ZXJtaWxsZUIhCh9fY2F1dGlvdXNfc2F2aW5nX3NoYXJlX3Blcm1pbGxlQg8KDV9zaGFyZV93ZW'
-    'lnaHQ=');
+    'JlZBJbChJob3Rfd2F0ZXJfc2NoZWR1bGUYEyABKAsyLS5rdXNpbnRhLmlvdC5oZWF0aW5nLnYx'
+    'LkhvdFdhdGVyU2NoZWR1bGVTY29yZVIQaG90V2F0ZXJTY2hlZHVsZUIgCh5fY2F1dGlvdXNfbm'
+    'V0X3NhdmluZ19taWNyb19ldXJCGAoWX3NhdmluZ19zaGFyZV9wZXJtaWxsZUIhCh9fY2F1dGlv'
+    'dXNfc2F2aW5nX3NoYXJlX3Blcm1pbGxlQg8KDV9zaGFyZV93ZWlnaHQ=');
 
 @$core.Deprecated('Use floorControlCountsDescriptor instead')
 const FloorControlCounts$json = {
@@ -3716,3 +3780,200 @@ final $typed_data.Uint8List heatSourceHolidaysDescriptor = $convert.base64Decode
     'ChJIZWF0U291cmNlSG9saWRheXMSOQoHaG9tZV9pZBgBIAEoCzIgLmt1c2ludGEuaW90LmlkZW'
     '50aXR5LnYxLlNwYWNlSWRSBmhvbWVJZBJFCghob2xpZGF5cxgCIAMoCzIpLmt1c2ludGEuaW90'
     'LmhlYXRpbmcudjEuSGVhdFNvdXJjZUhvbGlkYXlSCGhvbGlkYXlz');
+
+@$core.Deprecated('Use hotWaterScheduleScoreDescriptor instead')
+const HotWaterScheduleScore$json = {
+  '1': 'HotWaterScheduleScore',
+  '2': [
+    {
+      '1': 'plan',
+      '3': 1,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.heating.v1.HotWaterPlanOutcome',
+      '10': 'plan'
+    },
+    {
+      '1': 'add_on_hot_water_wh',
+      '3': 2,
+      '4': 1,
+      '5': 4,
+      '10': 'addOnHotWaterWh'
+    },
+    {
+      '1': 'add_on_cost_micro_eur',
+      '3': 3,
+      '4': 1,
+      '5': 18,
+      '10': 'addOnCostMicroEur'
+    },
+    {'1': 'add_on_held_wh', '3': 4, '4': 1, '5': 4, '10': 'addOnHeldWh'},
+    {
+      '1': 'add_on_saving_micro_eur',
+      '3': 5,
+      '4': 1,
+      '5': 18,
+      '10': 'addOnSavingMicroEur'
+    },
+    {
+      '1': 'add_on_saving_low_micro_eur',
+      '3': 6,
+      '4': 1,
+      '5': 18,
+      '10': 'addOnSavingLowMicroEur'
+    },
+    {
+      '1': 'add_on_saving_high_micro_eur',
+      '3': 7,
+      '4': 1,
+      '5': 18,
+      '10': 'addOnSavingHighMicroEur'
+    },
+    {'1': 'cop_centi', '3': 8, '4': 1, '5': 13, '10': 'copCenti'},
+    {'1': 'cop_low_centi', '3': 9, '4': 1, '5': 13, '10': 'copLowCenti'},
+    {'1': 'cop_high_centi', '3': 10, '4': 1, '5': 13, '10': 'copHighCenti'},
+    {
+      '1': 'window_saving_micro_eur',
+      '3': 11,
+      '4': 1,
+      '5': 18,
+      '10': 'windowSavingMicroEur'
+    },
+    {
+      '1': 'windows_scored_at_spot',
+      '3': 12,
+      '4': 1,
+      '5': 8,
+      '10': 'windowsScoredAtSpot'
+    },
+    {'1': 'windows_planned', '3': 13, '4': 1, '5': 13, '10': 'windowsPlanned'},
+    {'1': 'charges_as_run', '3': 14, '4': 1, '5': 13, '10': 'chargesAsRun'},
+    {'1': 'busy_times', '3': 15, '4': 1, '5': 13, '10': 'busyTimes'},
+    {'1': 'busy_misses', '3': 16, '4': 1, '5': 13, '10': 'busyMisses'},
+    {'1': 'floor_quarters', '3': 17, '4': 1, '5': 13, '10': 'floorQuarters'},
+    {
+      '1': 'add_on_hold_unguarded_quarters',
+      '3': 18,
+      '4': 1,
+      '5': 13,
+      '10': 'addOnHoldUnguardedQuarters'
+    },
+    {
+      '1': 'max_windows_per_day',
+      '3': 19,
+      '4': 1,
+      '5': 13,
+      '10': 'maxWindowsPerDay'
+    },
+    {
+      '1': 'extra_charges_per_day',
+      '3': 20,
+      '4': 1,
+      '5': 13,
+      '10': 'extraChargesPerDay'
+    },
+    {
+      '1': 'floor_centidegrees',
+      '3': 21,
+      '4': 1,
+      '5': 13,
+      '10': 'floorCentidegrees'
+    },
+    {'1': 'floor_answered', '3': 22, '4': 1, '5': 8, '10': 'floorAnswered'},
+    {
+      '1': 'margin_centidegrees',
+      '3': 23,
+      '4': 1,
+      '5': 13,
+      '10': 'marginCentidegrees'
+    },
+    {'1': 'add_on_hold', '3': 24, '4': 1, '5': 8, '10': 'addOnHold'},
+    {'1': 'windows', '3': 25, '4': 1, '5': 8, '10': 'windows'},
+  ],
+};
+
+/// Descriptor for `HotWaterScheduleScore`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List hotWaterScheduleScoreDescriptor = $convert.base64Decode(
+    'ChVIb3RXYXRlclNjaGVkdWxlU2NvcmUSPwoEcGxhbhgBIAEoDjIrLmt1c2ludGEuaW90LmhlYX'
+    'RpbmcudjEuSG90V2F0ZXJQbGFuT3V0Y29tZVIEcGxhbhIsChNhZGRfb25faG90X3dhdGVyX3do'
+    'GAIgASgEUg9hZGRPbkhvdFdhdGVyV2gSMAoVYWRkX29uX2Nvc3RfbWljcm9fZXVyGAMgASgSUh'
+    'FhZGRPbkNvc3RNaWNyb0V1chIjCg5hZGRfb25faGVsZF93aBgEIAEoBFILYWRkT25IZWxkV2gS'
+    'NAoXYWRkX29uX3NhdmluZ19taWNyb19ldXIYBSABKBJSE2FkZE9uU2F2aW5nTWljcm9FdXISOw'
+    'obYWRkX29uX3NhdmluZ19sb3dfbWljcm9fZXVyGAYgASgSUhZhZGRPblNhdmluZ0xvd01pY3Jv'
+    'RXVyEj0KHGFkZF9vbl9zYXZpbmdfaGlnaF9taWNyb19ldXIYByABKBJSF2FkZE9uU2F2aW5nSG'
+    'lnaE1pY3JvRXVyEhsKCWNvcF9jZW50aRgIIAEoDVIIY29wQ2VudGkSIgoNY29wX2xvd19jZW50'
+    'aRgJIAEoDVILY29wTG93Q2VudGkSJAoOY29wX2hpZ2hfY2VudGkYCiABKA1SDGNvcEhpZ2hDZW'
+    '50aRI1Chd3aW5kb3dfc2F2aW5nX21pY3JvX2V1chgLIAEoElIUd2luZG93U2F2aW5nTWljcm9F'
+    'dXISMwoWd2luZG93c19zY29yZWRfYXRfc3BvdBgMIAEoCFITd2luZG93c1Njb3JlZEF0U3BvdB'
+    'InCg93aW5kb3dzX3BsYW5uZWQYDSABKA1SDndpbmRvd3NQbGFubmVkEiQKDmNoYXJnZXNfYXNf'
+    'cnVuGA4gASgNUgxjaGFyZ2VzQXNSdW4SHQoKYnVzeV90aW1lcxgPIAEoDVIJYnVzeVRpbWVzEh'
+    '8KC2J1c3lfbWlzc2VzGBAgASgNUgpidXN5TWlzc2VzEiUKDmZsb29yX3F1YXJ0ZXJzGBEgASgN'
+    'Ug1mbG9vclF1YXJ0ZXJzEkIKHmFkZF9vbl9ob2xkX3VuZ3VhcmRlZF9xdWFydGVycxgSIAEoDV'
+    'IaYWRkT25Ib2xkVW5ndWFyZGVkUXVhcnRlcnMSLQoTbWF4X3dpbmRvd3NfcGVyX2RheRgTIAEo'
+    'DVIQbWF4V2luZG93c1BlckRheRIxChVleHRyYV9jaGFyZ2VzX3Blcl9kYXkYFCABKA1SEmV4dH'
+    'JhQ2hhcmdlc1BlckRheRItChJmbG9vcl9jZW50aWRlZ3JlZXMYFSABKA1SEWZsb29yQ2VudGlk'
+    'ZWdyZWVzEiUKDmZsb29yX2Fuc3dlcmVkGBYgASgIUg1mbG9vckFuc3dlcmVkEi8KE21hcmdpbl'
+    '9jZW50aWRlZ3JlZXMYFyABKA1SEm1hcmdpbkNlbnRpZGVncmVlcxIeCgthZGRfb25faG9sZBgY'
+    'IAEoCFIJYWRkT25Ib2xkEhgKB3dpbmRvd3MYGSABKAhSB3dpbmRvd3M=');
+
+@$core.Deprecated('Use hotWaterBusyTimeDescriptor instead')
+const HotWaterBusyTime$json = {
+  '1': 'HotWaterBusyTime',
+  '2': [
+    {'1': 'weekday', '3': 1, '4': 1, '5': 13, '10': 'weekday'},
+    {'1': 'start_minute', '3': 2, '4': 1, '5': 13, '10': 'startMinute'},
+    {'1': 'duration_minutes', '3': 3, '4': 1, '5': 13, '10': 'durationMinutes'},
+    {
+      '1': 'source',
+      '3': 4,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.heating.v1.HotWaterBusyTimeSource',
+      '10': 'source'
+    },
+  ],
+};
+
+/// Descriptor for `HotWaterBusyTime`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List hotWaterBusyTimeDescriptor = $convert.base64Decode(
+    'ChBIb3RXYXRlckJ1c3lUaW1lEhgKB3dlZWtkYXkYASABKA1SB3dlZWtkYXkSIQoMc3RhcnRfbW'
+    'ludXRlGAIgASgNUgtzdGFydE1pbnV0ZRIpChBkdXJhdGlvbl9taW51dGVzGAMgASgNUg9kdXJh'
+    'dGlvbk1pbnV0ZXMSRgoGc291cmNlGAQgASgOMi4ua3VzaW50YS5pb3QuaGVhdGluZy52MS5Ib3'
+    'RXYXRlckJ1c3lUaW1lU291cmNlUgZzb3VyY2U=');
+
+@$core.Deprecated('Use hotWaterBusyTimesDescriptor instead')
+const HotWaterBusyTimes$json = {
+  '1': 'HotWaterBusyTimes',
+  '2': [
+    {'1': 'plant_id', '3': 1, '4': 1, '5': 9, '10': 'plantId'},
+    {
+      '1': 'busy_times',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.HotWaterBusyTime',
+      '10': 'busyTimes'
+    },
+    {'1': 'set_weekdays', '3': 3, '4': 3, '5': 13, '10': 'setWeekdays'},
+    {
+      '1': 'withheld',
+      '3': 4,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.heating.v1.HotWaterBusyTimesWithheld',
+      '10': 'withheld'
+    },
+    {'1': 'learnt_days', '3': 5, '4': 1, '5': 13, '10': 'learntDays'},
+    {'1': 'aggregate', '3': 6, '4': 1, '5': 8, '10': 'aggregate'},
+    {'1': 'revision', '3': 7, '4': 1, '5': 4, '10': 'revision'},
+  ],
+};
+
+/// Descriptor for `HotWaterBusyTimes`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List hotWaterBusyTimesDescriptor = $convert.base64Decode(
+    'ChFIb3RXYXRlckJ1c3lUaW1lcxIZCghwbGFudF9pZBgBIAEoCVIHcGxhbnRJZBJHCgpidXN5X3'
+    'RpbWVzGAIgAygLMigua3VzaW50YS5pb3QuaGVhdGluZy52MS5Ib3RXYXRlckJ1c3lUaW1lUgli'
+    'dXN5VGltZXMSIQoMc2V0X3dlZWtkYXlzGAMgAygNUgtzZXRXZWVrZGF5cxJNCgh3aXRoaGVsZB'
+    'gEIAEoDjIxLmt1c2ludGEuaW90LmhlYXRpbmcudjEuSG90V2F0ZXJCdXN5VGltZXNXaXRoaGVs'
+    'ZFIId2l0aGhlbGQSHwoLbGVhcm50X2RheXMYBSABKA1SCmxlYXJudERheXMSHAoJYWdncmVnYX'
+    'RlGAYgASgIUglhZ2dyZWdhdGUSGgoIcmV2aXNpb24YByABKARSCHJldmlzaW9u');

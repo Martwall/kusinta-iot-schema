@@ -661,26 +661,46 @@ enum PriceRule {
   // of the plant: not a blocking rule.
   PRICE_RULE_FLOOR_PRE_HEAT = 2;
 
-  // Holds back the heat source's hot water in dear quarter hours (HeatPumpControl.hot_water_block)
-  // and lets it be made in cheap ones: each block within "plant.max_block_minutes" and the rules
-  // of a block that stops the compressor (commissioning.v1, BLOCKS ON A COMPRESSOR), ended early
-  // where the tank's top falls to "hot_water.block_floor_centidegrees" (HEAT_BLOCK_END_HOT_WATER_LOW)
-  // or is not heard (HEAT_BLOCK_END_INTERRUPTED), never across the heat source's periodic
-  // increase, and released so that the charge it then makes lands in the cheapest quarter hours
-  // after it. A blocking rule, whose input is hot_water_block; SHADOW models the blocks whether
-  // or not it is bound. It starts no block where the plant does not report its tank's top, or
-  // that report is not heard. LIVE, it drives nothing while the periodic increase is not known,
+  // Makes the heat source's hot water on a schedule (HOT-WATER SCHEDULE), its two levers each
+  // switched by a commissioning.v1 key: the add-on heater held off through the tank's charges
+  // (HeatPumpControl.add_on_heater_block, "hot_water.rule_add_on_hold"), so that the compressor
+  // makes their heat, and up to "hot_water.max_windows_per_day" charge windows a day in the day's
+  // cheapest quarter hours, the hot water held outside them (hot_water_block,
+  // "hot_water.rule_windows"). A blocking rule, whose inputs are hot_water_block and
+  // add_on_heater_block; SHADOW models them whether or not they are bound. Each hold of the hot
+  // water is within "plant.max_block_minutes" and the rules of a block that stops the compressor
+  // (commissioning.v1, BLOCKS ON A COMPRESSOR), ended early where the tank's top falls to
+  // "hot_water.block_floor_centidegrees" (HEAT_BLOCK_END_HOT_WATER_LOW) or is not heard
+  // (HEAT_BLOCK_END_INTERRUPTED), and never across the heat source's periodic increase, whose
+  // quarter hours and the hour before them are released with the add-on not held. It holds
+  // nothing where the plant does not report its tank's top, or that report is not heard: without
+  // it the floor cannot be kept. LIVE, it drives nothing while the periodic increase is not known,
   // since it could not keep clear of a step it does not know the time of. The periodic increase
   // is known where "hot_water.periodic_increase" is false, or true with its interval and its
   // start known: each read from the heat source where its readings report it
   // (device.v1.HeatSourceReadings, periodic_increase_*), the reading standing over an answer, and
   // otherwise answered with a value (commissioning.v1). False, whether reported or answered, is
-  // an answer: no periodic increase to keep clear of. Besides,
-  // where the plant binds sg_ready_boost, "plant.boost_compressor_only" is true and
-  // "plant.boost_uses_add_on" is false (commissioning.v1), it may ask for hot water in cheap
-  // quarter hours, never during a block, and only while that input too may be driven
-  // (PRICE_RULE_MODE_LIVE): never otherwise, since a boost that brings in the add-on or
-  // immersion heater buys its heat at the dearest rate.
+  // an answer: no periodic increase to keep clear of. It is put LIVE only while
+  // "hot_water.block_floor_centidegrees" is answered; SHADOW runs on the gateway's value for an
+  // unanswered floor, and says so (HotWaterScheduleScore.floor_answered).
+  //
+  // The add-on hold is released at once, for both holds, by an alarm of the heat source (save one
+  // the gateway knows for its make to be information only), and stays
+  // released until 2 hours after the alarm clears; it is not held where the compressor's state is
+  // not known; and, on a heat pump that takes its heat from the exhaust air, it is lifted as the
+  // exhaust air nears the temperature at which the heat source blocks its compressor. LIVE holds
+  // no add-on on such a heat pump while its exhaust air is not read; SHADOW scores the hold and
+  // counts those quarter hours (HotWaterScheduleScore.add_on_hold_unguarded_quarters).
+  //
+  // On a price basis on which moving use saves the payer nothing on energy (a fixed or a monthly
+  // average price), no windows are planned: the rule is "compressor first" alone, and SHADOW scores
+  // the windows at spot beside it (HotWaterScheduleScore.windows_scored_at_spot). Besides, where
+  // the plant binds sg_ready_boost, "plant.boost_compressor_only" is true and
+  // "plant.boost_uses_add_on" is false (commissioning.v1), it may start a charge in one of its
+  // windows through that input, only while that input too may be driven (PRICE_RULE_MODE_LIVE):
+  // never otherwise, since a boost that brings in the add-on or immersion heater buys its heat at
+  // the dearest rate. A household releases both holds for a while by HOT WATER NOW
+  // (webrtc.v1.HotWaterNow).
   PRICE_RULE_HOT_WATER = 3;
 
   // Holds each of the plant's floor zones (FloorZone) on for a share of a fixed cycle, the share
@@ -840,6 +860,13 @@ message HeatBlockRelease {
   // PriceRuleChange.set_by is.
   kusinta.iot.access.v1.Role set_by_role = 4;
   kusinta.iot.identity.v1.UserId set_by = 5;
+
+  // Made as HOT WATER NOW (webrtc.v1.HotWaterNow): it released and holds off the hot-water rule's
+  // holds alone, the hot water and the add-on heater through its charges, and no other rule's
+  // block. Recorded, given and shown as any release is, so that whoever sees the plant's blocks
+  // sees who asked for hot water and until when. False: a release of every blocking rule
+  // (webrtc.v1.ReleaseHeatBlock).
+  bool hot_water_now = 6;
 }
 
 // A plant's blocks as they stand now: what is blocked, by which rule and why, and the hold a
@@ -1056,6 +1083,12 @@ message ShadowDay {
   // by: a measurement holds what a prediction cannot. Unset where the rooms' readings did not
   // cover the day, for every other rule, and on a day kept before it was computed.
   FloorControlCounts floor_control_measured = 18;
+
+  // For PRICE_RULE_HOT_WATER: its two levers' parts of the day, its comfort, and the limits it
+  // was planned with (HOT-WATER SCHEDULE). Where set, net_saving_micro_eur is
+  // add_on_saving_micro_eur, plus window_saving_micro_eur unless windows_scored_at_spot. Unset
+  // for every other rule, and on a day kept before it was computed, which keeps its share.
+  HotWaterScheduleScore hot_water_schedule = 19;
 }
 
 // How a plant's floor zones held the rooms one rule judges over one day (ShadowDay.floor_control,
@@ -2990,4 +3023,208 @@ message HeatSourceHoliday {
 message HeatSourceHolidays {
   kusinta.iot.identity.v1.SpaceId home_id = 1;
   repeated HeatSourceHoliday holidays = 2;
+}
+
+// HOT-WATER SCHEDULE (PRICE_RULE_HOT_WATER). Each day, in the building's time, the gateway plans
+// the hot water of a plant whose rule is SHADOW or LIVE: up to "hot_water.max_windows_per_day"
+// charge windows in the day's cheapest quarter hours (commissioning.v1), and no more charges than
+// the heat source made by itself the day before plus "hot_water.extra_charges_per_day". Each window
+// is placed before the household's busy times (HOT-WATER BUSY TIMES) and is long enough for the
+// compressor alone to bring the tank to where it stops by itself; outside the windows the tank's
+// top is never planned below "hot_water.block_floor_centidegrees". How fast the tank cools, from
+// standing and from the household's draws, and how fast the compressor alone lifts it are the
+// gateway's: learnt from the plant's own charges and readings, and until they are, priors that
+// depend on the tank's volume, the compressor's charging power and the tank's standing loss. A
+// plan that cannot keep the floor, the busy times and the bounds above is not made, and the day
+// holds nothing (HOT_WATER_PLAN_OUTCOME_NO_PLAN).
+//
+// SCORE. A SHADOW day of the rule is scored (ShadowDay.hot_water_schedule) against what the heat
+// source did that day, on the day's price basis (PRICE BASIS):
+//   * the add-on part: the add-on heater's energy in the tank's charges as they ran, the periodic
+//     increase left out, and what it would have cost had the compressor made that heat instead,
+//     at its coefficient of performance for hot water: the gateway's figure, with a low and a
+//     high bound, so that a client shows a range rather than one figure;
+//   * the windows' part: the price effect of making the energy left after the add-on part in
+//     the planned windows rather than when it was made;
+//   * comfort: the tank's top as it would have been under the plan, the day's own draws taken
+//     from its readings: its busy times begun below the floor plus the margin, and its quarter
+//     hours at or below the floor;
+//   * the limits the day was planned with, so that no day is judged by a limit other than the
+//     one it ran with.
+
+// Whether a day of the hot-water rule was planned (HotWaterScheduleScore.plan). A value this
+// client's schema does not know: shown as not planned, without a cause.
+enum HotWaterPlanOutcome {
+  HOT_WATER_PLAN_OUTCOME_UNSPECIFIED = 0;
+
+  // Windows were planned, with the add-on hold where it applies.
+  HOT_WATER_PLAN_OUTCOME_PLANNED = 1;
+
+  // No windows by choice or by price basis ("hot_water.rule_windows" false, or a basis on which
+  // moving use saves nothing): the add-on hold alone ("compressor first").
+  HOT_WATER_PLAN_OUTCOME_COMPRESSOR_FIRST = 2;
+
+  // The plant reports no tank top, or it was not heard as the day began: nothing held.
+  HOT_WATER_PLAN_OUTCOME_NO_TANK_READING = 3;
+
+  // No plan keeps the floor, the busy times and the day's bounds: nothing held.
+  HOT_WATER_PLAN_OUTCOME_NO_PLAN = 4;
+
+  // "plant.max_block_minutes" is unanswered: no hold of the hot water is bounded, so none is
+  // planned. The add-on hold is scored as COMPRESSOR_FIRST's.
+  HOT_WATER_PLAN_OUTCOME_NO_BLOCK_CAP = 5;
+}
+
+// One SHADOW day of the hot-water rule, its parts and its limits (HOT-WATER SCHEDULE, SCORE).
+// Money is in millionths of a euro on the day's price basis (ShadowDay.price_basis), save the
+// windows' part where windows_scored_at_spot.
+message HotWaterScheduleScore {
+  HotWaterPlanOutcome plan = 1;
+
+  // The add-on heater's electric energy, in watt hours, in the tank's charges as they ran, the
+  // periodic increase left out; and its cost then.
+  uint64 add_on_hot_water_wh = 2;
+  sint64 add_on_cost_micro_eur = 3;
+
+  // Of add_on_hot_water_wh, the part the add-on hold would have kept out: not where it is
+  // released (an alarm, the compressor's state unknown, the exhaust air near its limit), nor
+  // where "hot_water.rule_add_on_hold" or "plant.add_on_block_covers_hot_water" is false.
+  uint64 add_on_held_wh = 4;
+
+  // What making add_on_held_wh's heat with the compressor would have saved, at cop_centi, and at
+  // the low and the high bound of the coefficient of performance: the range a client shows.
+  // Negative: it would have cost more.
+  sint64 add_on_saving_micro_eur = 5;
+  sint64 add_on_saving_low_micro_eur = 6;
+  sint64 add_on_saving_high_micro_eur = 7;
+
+  // The compressor's coefficient of performance for hot water the add-on part was scored with,
+  // and its bounds, in hundredths.
+  uint32 cop_centi = 8;
+  uint32 cop_low_centi = 9;
+  uint32 cop_high_centi = 10;
+
+  // The windows' part: what making the rest of the hot water's energy in the planned windows
+  // would have saved. Negative: it would have cost more. 0 where no windows were planned.
+  sint64 window_saving_micro_eur = 11;
+
+  // Whether the windows' part was scored at spot because the payer's basis is one on which
+  // moving use saves nothing on energy: told beside the day, never added to its saving.
+  bool windows_scored_at_spot = 12;
+
+  // The windows planned, and the charges the heat source made by itself, as they ran.
+  uint32 windows_planned = 13;
+  uint32 charges_as_run = 14;
+
+  // Comfort, under the plan with the day's own draws: the busy times of the day, those that
+  // would have begun with the tank's top below the floor plus margin_centidegrees, and the
+  // quarter hours its top would have been at or below the floor.
+  uint32 busy_times = 15;
+  uint32 busy_misses = 16;
+  uint32 floor_quarters = 17;
+
+  // The quarter hours the add-on was scored as held on a heat pump that takes its heat from the
+  // exhaust air whose exhaust air was not read, so that nothing lifted the hold near its limit
+  // (PRICE_RULE_HOT_WATER).
+  uint32 add_on_hold_unguarded_quarters = 18;
+
+  // The limits and settings the day was planned with, as they stood (commissioning.v1):
+  // "hot_water.max_windows_per_day", "hot_water.extra_charges_per_day",
+  // "hot_water.block_floor_centidegrees" and whether it was answered (the gateway's value for an
+  // unanswered floor otherwise), the comfort margin above the floor, the gateway's, and
+  // "hot_water.rule_add_on_hold" and "hot_water.rule_windows".
+  uint32 max_windows_per_day = 19;
+  uint32 extra_charges_per_day = 20;
+  uint32 floor_centidegrees = 21;
+  bool floor_answered = 22;
+  uint32 margin_centidegrees = 23;
+  bool add_on_hold = 24;
+  bool windows = 25;
+}
+
+// HOT-WATER BUSY TIMES. When a plant's hot water is drawn most, by weekday and time of day: what
+// the hot-water rule plans its windows before (HOT-WATER SCHEDULE). Learnt by the gateway from
+// how the tank's top falls outside its charges, over a rolling 8 weeks, and kept as nothing more:
+// no history of it, and no copy anywhere but the gateway. It learns nothing from a quarter hour
+// in which the home was vacant or its household away, and nothing from before its household's
+// current residency: the previous household's busy times are never kept across a handover.
+//
+// CORRECTED (webrtc.v1 SetHotWaterBusyTimes, ResetHotWaterBusyTimes). Those who may read them may
+// set a weekday's busy times, which then stand for that weekday over what is learnt, set its
+// busy times to none, reset every weekday to what is learnt, and clear what is learnt, so that
+// it is learnt anew.
+//
+// WHO SEES THEM. Hot water drawn tells when people are home and when they wash.
+//   * A plant in a home: its residents only, as a home's shadow summary is (PRICE RULES, WHO SEES
+//     THEM). Never service, the property owner or the gateway's administrators, an installer
+//     under a commissioning grant or another home, the home empty or not; never named as times
+//     in any notice to anyone else; never in any message the gateway sends the api-server. Part of
+//     the home's climate history: erased by its household's Clear history and by the home's wipe
+//     (webrtc.v1 household.proto, CLIMATE HISTORY, WIPE), and handed over with nothing.
+//   * A plant outside homes, serving many homes: the property owner and the gateway's
+//     administrators who reach its space, as the building's aggregate alone, never per home, and
+//     never to a resident as such. What is learnt is given only while at least a minimum number of
+//     occupied homes, the gateway's, contribute to it: below it, the aggregate would tell one
+//     household's draws, and is withheld at once
+//     (HOT_WATER_BUSY_TIMES_WITHHELD_TOO_FEW_HOMES), not at the next time it is learnt.
+
+// Who made a busy time (HotWaterBusyTime.source).
+enum HotWaterBusyTimeSource {
+  HOT_WATER_BUSY_TIME_SOURCE_UNSPECIFIED = 0;
+  // Learnt by the gateway.
+  HOT_WATER_BUSY_TIME_SOURCE_LEARNT = 1;
+  // Set by whoever may correct them (CORRECTED).
+  HOT_WATER_BUSY_TIME_SOURCE_SET = 2;
+}
+
+// Why what is learnt is not given (HotWaterBusyTimes.withheld). A value this client's schema does
+// not know: shown as not given, without a cause.
+enum HotWaterBusyTimesWithheld {
+  // Given.
+  HOT_WATER_BUSY_TIMES_WITHHELD_UNSPECIFIED = 0;
+  // Too little is learnt yet to tell busy times.
+  HOT_WATER_BUSY_TIMES_WITHHELD_LEARNING = 1;
+  // A plant outside homes with fewer occupied homes contributing than the minimum (WHO SEES
+  // THEM).
+  HOT_WATER_BUSY_TIMES_WITHHELD_TOO_FEW_HOMES = 2;
+}
+
+// One busy time: a weekday's stretch in which hot water is drawn most.
+message HotWaterBusyTime {
+  // The ISO 8601 weekday, in the building's time: 1 Monday to 7 Sunday.
+  uint32 weekday = 1;
+
+  // When it starts, in minutes after midnight, and how long it lasts, both in whole quarter hours:
+  // a start of 0 to 1425, a duration of 15 to 240, ending no later than midnight.
+  uint32 start_minute = 2;
+  uint32 duration_minutes = 3;
+
+  HotWaterBusyTimeSource source = 4;
+}
+
+// A plant's busy times as they stand (HOT-WATER BUSY TIMES), in reply to
+// webrtc.v1.GetHotWaterBusyTimes, SetHotWaterBusyTimes and ResetHotWaterBusyTimes.
+message HotWaterBusyTimes {
+  // HeatingPlant.plant_id.
+  string plant_id = 1;
+
+  // The busy times in force, by weekday then start: a weekday's set ones where it is in
+  // set_weekdays, its learnt ones otherwise. Learnt ones are left out while withheld.
+  repeated HotWaterBusyTime busy_times = 2;
+
+  // The weekdays whose busy times are set (CORRECTED), none included: a weekday listed with no
+  // busy time is one set to none.
+  repeated uint32 set_weekdays = 3;
+
+  HotWaterBusyTimesWithheld withheld = 4;
+
+  // How many days of readings what is learnt rests on: 0 to 56.
+  uint32 learnt_days = 5;
+
+  // Whether it is a building's aggregate, of a plant outside homes.
+  bool aggregate = 6;
+
+  // Bumped by every change of the set busy times, a reset and a clear; see
+  // webrtc.v1.SetHotWaterBusyTimes.
+  uint64 revision = 7;
 }
