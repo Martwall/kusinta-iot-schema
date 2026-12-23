@@ -2,6 +2,7 @@ import datetime
 
 from google.protobuf import duration_pb2 as _duration_pb2
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
+from kusinta.iot.identity.v1 import identity_pb2 as _identity_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
@@ -48,14 +49,16 @@ TOKEN_OUTCOME_REJECTED: TokenOutcome
 TOKEN_OUTCOME_UNAVAILABLE: TokenOutcome
 
 class AccountLink(_message.Message):
-    __slots__ = ("service", "status", "linked_since")
+    __slots__ = ("service", "status", "linked_since", "device_ids")
     SERVICE_FIELD_NUMBER: _ClassVar[int]
     STATUS_FIELD_NUMBER: _ClassVar[int]
     LINKED_SINCE_FIELD_NUMBER: _ClassVar[int]
+    DEVICE_IDS_FIELD_NUMBER: _ClassVar[int]
     service: LinkedService
     status: AccountLinkStatus
     linked_since: _timestamp_pb2.Timestamp
-    def __init__(self, service: _Optional[_Union[LinkedService, str]] = ..., status: _Optional[_Union[AccountLinkStatus, str]] = ..., linked_since: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    device_ids: _containers.RepeatedCompositeFieldContainer[_identity_pb2.DeviceId]
+    def __init__(self, service: _Optional[_Union[LinkedService, str]] = ..., status: _Optional[_Union[AccountLinkStatus, str]] = ..., linked_since: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., device_ids: _Optional[_Iterable[_Union[_identity_pb2.DeviceId, _Mapping]]] = ...) -> None: ...
 
 class AccountLinks(_message.Message):
     __slots__ = ("links",)

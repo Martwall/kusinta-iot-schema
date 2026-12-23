@@ -14,8 +14,9 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
-import '../../../../google/protobuf/duration.pb.dart' as $1;
+import '../../../../google/protobuf/duration.pb.dart' as $2;
 import '../../../../google/protobuf/timestamp.pb.dart' as $0;
+import '../../identity/v1/identity.pb.dart' as $1;
 import 'account_link.pbenum.dart';
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
@@ -29,11 +30,13 @@ class AccountLink extends $pb.GeneratedMessage {
     LinkedService? service,
     AccountLinkStatus? status,
     $0.Timestamp? linkedSince,
+    $core.Iterable<$1.DeviceId>? deviceIds,
   }) {
     final result = create();
     if (service != null) result.service = service;
     if (status != null) result.status = status;
     if (linkedSince != null) result.linkedSince = linkedSince;
+    if (deviceIds != null) result.deviceIds.addAll(deviceIds);
     return result;
   }
 
@@ -62,6 +65,8 @@ class AccountLink extends $pb.GeneratedMessage {
         enumValues: AccountLinkStatus.values)
     ..aOM<$0.Timestamp>(3, _omitFieldNames ? '' : 'linkedSince',
         subBuilder: $0.Timestamp.create)
+    ..pc<$1.DeviceId>(4, _omitFieldNames ? '' : 'deviceIds', $pb.PbFieldType.PM,
+        subBuilder: $1.DeviceId.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -112,6 +117,13 @@ class AccountLink extends $pb.GeneratedMessage {
   void clearLinkedSince() => $_clearField(3);
   @$pb.TagNumber(3)
   $0.Timestamp ensureLinkedSince() => $_ensure(2);
+
+  /// The devices the gateway reads through the link, of those the asker may already see, so
+  /// that an app can tell a device unreachable because its link needs relinking from one that
+  /// is offline. Empty where none is read through it yet. An app drops any device it was not
+  /// granted, as it does on every message.
+  @$pb.TagNumber(4)
+  $pb.PbList<$1.DeviceId> get deviceIds => $_getList(3);
 }
 
 /// A home's links, in reply to ListAccountLinks. A service with no link is not listed.
@@ -794,17 +806,24 @@ class AccountLinkResult extends $pb.GeneratedMessage {
 /// by a connector, while a connector session reading through the link is open — and not
 /// before the access token is near its expiry, with a random margin, so that gateways do not
 /// refresh together; and it has at most one refresh of a grant in flight. A gateway with no
-/// answer asks again with the same request_id and refresh token, for up to 10 minutes; after
-/// that it sends the old token no more, and the household links again.
+/// answer asks again with the same request_id and refresh token until it is answered: at
+/// once for about 10 minutes, each ask after the one before waited out its answer, while the
+/// api-server still keeps any answer it had, then every few minutes. A new request_id, after
+/// UNAVAILABLE, starts the same again. An ask that never left the gateway — no stream open to
+/// send it on — counts for nothing. No answer, however long,
+/// never ends the link: only the service's refusal does (REJECTED, NEEDS_RELINK). Meanwhile
+/// the gateway's last access token lapses, and what it reads through the link is unreachable
+/// until an answer comes.
 ///
 /// The api-server MUST keep its answer, keyed by the requesting gateway's identity and a hash
 /// of the refresh token, for 10 minutes, and answer a repeated request from it without asking
 /// the service: a service may rotate the refresh token, and a second exchange of the old one
-/// would end the link. It is held in the memory of the process that answered — the one
-/// holding the gateway's stream — and never shared, persisted or logged; it goes at the end of
-/// the 10 minutes or of the process. A restart, or the stream moving to another process,
-/// within them loses it, and a retry then exchanges the old token again: where the service
-/// rotates refresh tokens the link ends and the household links again. That is accepted.
+/// is refused. It is held in the memory of the process that answered — the one holding the
+/// gateway's stream — and never shared, persisted or logged; it goes at the end of the 10
+/// minutes or of the process. An ask that comes after it went — the answer lost on its way,
+/// and no ask through again within the 10 minutes, or a restart or the stream moving to
+/// another process within them — exchanges the old token again: where the service rotated it,
+/// the service refuses, and the household links again. That is accepted.
 class RefreshToken extends $pb.GeneratedMessage {
   factory RefreshToken({
     $core.String? requestId,
@@ -895,7 +914,7 @@ class TokenRefreshed extends $pb.GeneratedMessage {
     $core.String? requestId,
     TokenOutcome? outcome,
     TokenGrant? grant,
-    $1.Duration? retryAfter,
+    $2.Duration? retryAfter,
   }) {
     final result = create();
     if (requestId != null) result.requestId = requestId;
@@ -926,8 +945,8 @@ class TokenRefreshed extends $pb.GeneratedMessage {
         enumValues: TokenOutcome.values)
     ..aOM<TokenGrant>(3, _omitFieldNames ? '' : 'grant',
         subBuilder: TokenGrant.create)
-    ..aOM<$1.Duration>(4, _omitFieldNames ? '' : 'retryAfter',
-        subBuilder: $1.Duration.create)
+    ..aOM<$2.Duration>(4, _omitFieldNames ? '' : 'retryAfter',
+        subBuilder: $2.Duration.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -987,15 +1006,15 @@ class TokenRefreshed extends $pb.GeneratedMessage {
 
   /// See TokenOutcome.
   @$pb.TagNumber(4)
-  $1.Duration get retryAfter => $_getN(3);
+  $2.Duration get retryAfter => $_getN(3);
   @$pb.TagNumber(4)
-  set retryAfter($1.Duration value) => $_setField(4, value);
+  set retryAfter($2.Duration value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasRetryAfter() => $_has(3);
   @$pb.TagNumber(4)
   void clearRetryAfter() => $_clearField(4);
   @$pb.TagNumber(4)
-  $1.Duration ensureRetryAfter() => $_ensure(3);
+  $2.Duration ensureRetryAfter() => $_ensure(3);
 }
 
 /// Asks the api-server to revoke a grant, gateway → api-server: when a household unlinks or
@@ -1102,7 +1121,7 @@ class TokenRevoked extends $pb.GeneratedMessage {
   factory TokenRevoked({
     $core.String? requestId,
     TokenOutcome? outcome,
-    $1.Duration? retryAfter,
+    $2.Duration? retryAfter,
   }) {
     final result = create();
     if (requestId != null) result.requestId = requestId;
@@ -1130,8 +1149,8 @@ class TokenRevoked extends $pb.GeneratedMessage {
         defaultOrMaker: TokenOutcome.TOKEN_OUTCOME_UNSPECIFIED,
         valueOf: TokenOutcome.valueOf,
         enumValues: TokenOutcome.values)
-    ..aOM<$1.Duration>(3, _omitFieldNames ? '' : 'retryAfter',
-        subBuilder: $1.Duration.create)
+    ..aOM<$2.Duration>(3, _omitFieldNames ? '' : 'retryAfter',
+        subBuilder: $2.Duration.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1179,15 +1198,15 @@ class TokenRevoked extends $pb.GeneratedMessage {
 
   /// See TokenOutcome.
   @$pb.TagNumber(3)
-  $1.Duration get retryAfter => $_getN(2);
+  $2.Duration get retryAfter => $_getN(2);
   @$pb.TagNumber(3)
-  set retryAfter($1.Duration value) => $_setField(3, value);
+  set retryAfter($2.Duration value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasRetryAfter() => $_has(2);
   @$pb.TagNumber(3)
   void clearRetryAfter() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.Duration ensureRetryAfter() => $_ensure(2);
+  $2.Duration ensureRetryAfter() => $_ensure(2);
 }
 
 const $core.bool _omitFieldNames =

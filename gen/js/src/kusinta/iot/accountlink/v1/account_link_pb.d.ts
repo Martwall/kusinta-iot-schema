@@ -5,6 +5,7 @@
 import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
 import type { Duration, Timestamp } from "@bufbuild/protobuf/wkt";
+import type { DeviceId } from "../../identity/v1/identity_pb.js";
 
 /**
  * Describes the file kusinta/iot/accountlink/v1/account_link.proto.
@@ -32,6 +33,16 @@ export declare type AccountLink = Message<"kusinta.iot.accountlink.v1.AccountLin
    * @generated from field: google.protobuf.Timestamp linked_since = 3;
    */
   linkedSince?: Timestamp | undefined;
+
+  /**
+   * The devices the gateway reads through the link, of those the asker may already see, so
+   * that an app can tell a device unreachable because its link needs relinking from one that
+   * is offline. Empty where none is read through it yet. An app drops any device it was not
+   * granted, as it does on every message.
+   *
+   * @generated from field: repeated kusinta.iot.identity.v1.DeviceId device_ids = 4;
+   */
+  deviceIds: DeviceId[];
 };
 
 /**
@@ -304,17 +315,24 @@ export declare const AccountLinkResultSchema: GenMessage<AccountLinkResult>;
  * by a connector, while a connector session reading through the link is open — and not
  * before the access token is near its expiry, with a random margin, so that gateways do not
  * refresh together; and it has at most one refresh of a grant in flight. A gateway with no
- * answer asks again with the same request_id and refresh token, for up to 10 minutes; after
- * that it sends the old token no more, and the household links again.
+ * answer asks again with the same request_id and refresh token until it is answered: at
+ * once for about 10 minutes, each ask after the one before waited out its answer, while the
+ * api-server still keeps any answer it had, then every few minutes. A new request_id, after
+ * UNAVAILABLE, starts the same again. An ask that never left the gateway — no stream open to
+ * send it on — counts for nothing. No answer, however long,
+ * never ends the link: only the service's refusal does (REJECTED, NEEDS_RELINK). Meanwhile
+ * the gateway's last access token lapses, and what it reads through the link is unreachable
+ * until an answer comes.
  *
  * The api-server MUST keep its answer, keyed by the requesting gateway's identity and a hash
  * of the refresh token, for 10 minutes, and answer a repeated request from it without asking
  * the service: a service may rotate the refresh token, and a second exchange of the old one
- * would end the link. It is held in the memory of the process that answered — the one
- * holding the gateway's stream — and never shared, persisted or logged; it goes at the end of
- * the 10 minutes or of the process. A restart, or the stream moving to another process,
- * within them loses it, and a retry then exchanges the old token again: where the service
- * rotates refresh tokens the link ends and the household links again. That is accepted.
+ * is refused. It is held in the memory of the process that answered — the one holding the
+ * gateway's stream — and never shared, persisted or logged; it goes at the end of the 10
+ * minutes or of the process. An ask that comes after it went — the answer lost on its way,
+ * and no ask through again within the 10 minutes, or a restart or the stream moving to
+ * another process within them — exchanges the old token again: where the service rotated it,
+ * the service refuses, and the household links again. That is accepted.
  *
  * @generated from message kusinta.iot.accountlink.v1.RefreshToken
  */
@@ -478,8 +496,8 @@ export enum AccountLinkStatus {
   LINKED = 1,
 
   /**
-   * A refresh was REJECTED, or went unanswered past its retry window: the household links
-   * again.
+   * The service refused a refresh (REJECTED), or granted more than was asked: the household
+   * links again. A refresh that goes unanswered never sets it (RefreshToken).
    *
    * @generated from enum value: ACCOUNT_LINK_STATUS_NEEDS_RELINK = 2;
    */
