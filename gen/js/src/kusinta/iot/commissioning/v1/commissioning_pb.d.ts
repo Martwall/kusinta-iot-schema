@@ -501,7 +501,9 @@ export declare type PriceRuleReadiness = Message<"kusinta.iot.commissioning.v1.P
   /**
    * For a rule LIVE: the latest day scored since it was put LIVE on which a room it judges fell
    * below its comfort band during one of its blocks or soon after (heating.v1.ShadowDay
-   * breach_quarters), as an ISO 8601 local calendar date (YYYY-MM-DD), so that a client can say so and
+   * breach_quarters), or, for PRICE_RULE_HOT_WATER, which judges no room, its hot water missed a
+   * busy time or reached its floor where, as the heat source ran by itself, it did not
+   * (heating.v1.HotWaterScheduleScore busy_misses, floor_quarters), as an ISO 8601 local calendar date (YYYY-MM-DD), so that a client can say so and
    * offer SHADOW again. Empty where there is none, and for a rule in SHADOW.
    *
    * @generated from field: string comfort_cost_seen_on = 11;
@@ -583,7 +585,8 @@ export declare const PriceRuleReadinessSchema: GenMessage<PriceRuleReadiness>;
  */
 export declare type LiveHold = Message<"kusinta.iot.commissioning.v1.LiveHold"> & {
   /**
-   * The refusal's reason: "rule_own_price_function" or "rule_not_drivable". A reason this client
+   * The refusal's reason: "rule_own_price_function", "rule_hot_water_floor_unanswered" or
+   * "rule_not_drivable"; or "rule_lever_undriven", which is no refusal (LIVE HOLDS). A reason this client
    * does not know is shown as a step before LIVE, unnamed; a client older than
    * "rule_not_drivable" so shows a rule the gateway cannot drive yet as held by a step, although
    * no step would help.
@@ -594,7 +597,9 @@ export declare type LiveHold = Message<"kusinta.iot.commissioning.v1.LiveHold"> 
 
   /**
    * The refusal's metadata: for "rule_own_price_function", "key" and "state" ("on" or "unknown");
-   * none for "rule_not_drivable".
+   * for "rule_hot_water_floor_unanswered", "key"; for "rule_lever_undriven", "field", the
+   * undriven lever's input ("hot_water_block" or "add_on_heater_block"); none for
+   * "rule_not_drivable".
    *
    * @generated from field: map<string, string> metadata = 2;
    */

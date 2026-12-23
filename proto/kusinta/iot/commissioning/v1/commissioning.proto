@@ -125,8 +125,10 @@ option optimize_for = SPEED;
 //       ("plant.boost_uses_add_on" false) and still raise its hot water by its immersion
 //       heater, so this is asked as well. The gateway drives sg_ready_boost away from rest
 //       only while this is true and "plant.boost_uses_add_on" is false: false or unknown, and
-//       no rule boosts through it (heating.v1 PRICE_RULE_HOT_WATER). A commissioning test of
-//       the input is not held to it. HEAT_SOURCE; OPTIONAL; INSPECTED.
+//       no rule boosts through it (heating.v1 PRICE_RULE_HOT_WATER). It is also the fact by
+//       which the hot-water rule may start a charge in one of its windows directly, LIVE, rather
+//       than wait for the tank to fall below where the heat source starts one. A commissioning
+//       test of the input is not held to it. HEAT_SOURCE; OPTIONAL; INSPECTED.
 //   "plant.own_price_function"  bool; a plant steered through its heat pump's inputs
 //       (heating.v1.HeatPumpControl), the plants the price rules run on. Whether the heat
 //       source's own price function is on: the heat source moving its own heating or hot water
@@ -147,15 +149,18 @@ option optimize_for = SPEED;
 //       INSPECTED (read at the heat source), STATED (a household admin, from the heat source's
 //       menu).
 //   "hot_water.block_floor_centidegrees"  uint, 3500 to 5500; a plant with a hot-water tank
-//       that binds hot_water_block. The tank's top temperature, in centidegrees, at which the
+//       that binds hot_water_block, or whose hot-water rule (heating.v1 PRICE_RULE_HOT_WATER)
+//       is SHADOW or LIVE. The tank's top temperature, in centidegrees, at which the
 //       gateway ends a block of its hot water (HEAT_BLOCK_END_HOT_WATER_LOW), so that a held
 //       tank still runs a shower, and below or at which it starts none: a floor at or above
 //       where the heat source stops its own charge holds no block, and counts none towards
 //       "plant.max_blocks_per_day". Unknown: 4500. A choice of how much hot water the home
 //       keeps in hand, not a fact about the equipment: for a home's own plant its household
 //       admins may answer it (HOUSEHOLD, STATED), and for a plant outside homes the owner
-//       organisation (STATED), beside an installer's answer (INSPECTED). HEAT_SOURCE; OPTIONAL;
-//       STATED, INSPECTED.
+//       organisation (STATED), beside an installer's answer (INSPECTED). The hot-water rule's
+//       plan is never held to the gateway's value: it is put LIVE only while this is answered
+//       (webrtc.v1 SetPriceRuleMode, "rule_hot_water_floor_unanswered"). HEAT_SOURCE; OPTIONAL,
+//       save FOR_FEATURE PLANT for a plant whose HOT_WATER rule is LIVE; STATED, INSPECTED.
 //   "plant.max_supply_centidegrees"  uint, 2500 to 8000, in whole degrees (a multiple of 100); a
 //       plant. The highest supply temperature its climate system is held at, as set at the
 //       heat source: what the optimised curve is held below (heating.v1 HEAT CURVE,
@@ -200,6 +205,37 @@ option optimize_for = SPEED;
 //       tank. When it starts, in minutes after midnight in the building's time. Asked while
 //       "hot_water.periodic_increase" is true, reported or answered. HEAT_SOURCE; OPTIONAL, save
 //       FOR_FEATURE PLANT as "hot_water.periodic_increase" is; STATED, INSPECTED.
+//   "hot_water.rule_add_on_hold"  bool; a heat pump plant. Whether the hot-water rule
+//       (heating.v1 PRICE_RULE_HOT_WATER) holds the add-on heater off through the tank's
+//       charges, so that the compressor makes their heat ("compressor first"). Unknown: true.
+//       It holds it only where "plant.add_on_block_covers_hot_water" is not false, and LIVE
+//       only where it is true. A choice of the home's, answered as
+//       "hot_water.block_floor_centidegrees" is. HEAT_SOURCE; OPTIONAL; STATED, INSPECTED.
+//   "hot_water.rule_windows"  bool; a heat pump plant. Whether the hot-water rule plans charge
+//       windows in the day's cheapest quarter hours and holds the hot water outside them.
+//       Unknown: true. False, the rule is "compressor first" alone: the heat source charges when
+//       it decides, and only the add-on hold applies. Whatever it says, no windows are planned
+//       on some price bases (heating.v1 PRICE_RULE_HOT_WATER). Answered as
+//       "hot_water.block_floor_centidegrees" is. HEAT_SOURCE; OPTIONAL; STATED, INSPECTED.
+//   "hot_water.max_windows_per_day"  uint, 1 to 4; a heat pump plant. The most charge windows
+//       the hot-water rule plans in a day, in the building's time: each window is a charge,
+//       and each charge a compressor start. Unknown: 2. Every shadow day states the value it was
+//       planned with (heating.v1.HotWaterScheduleScore.max_windows_per_day). Answered as
+//       "hot_water.block_floor_centidegrees" is. HEAT_SOURCE; OPTIONAL; STATED, INSPECTED.
+//   "hot_water.extra_charges_per_day"  uint, 0 to 3; a heat pump plant. How many more charges
+//       the hot-water rule plans in a day than the heat source made by itself the day before,
+//       so that it adds few compressor starts to what the heat source would make. Unknown: 1.
+//       The rule plans at most the lower of this bound and "hot_water.max_windows_per_day".
+//       Stated with every shadow day as "hot_water.max_windows_per_day" is. Answered as
+//       "hot_water.block_floor_centidegrees" is. HEAT_SOURCE; OPTIONAL; STATED, INSPECTED.
+//   "plant.add_on_block_covers_hot_water"  bool; a plant that binds add_on_heater_block. Whether
+//       holding that input keeps the add-on or immersion heater out of a hot-water charge, and
+//       not only out of space heating, as an installer saw on a bench test: makers differ, and a
+//       manual does not settle it for a given model and setting. True: the hot-water rule may
+//       hold it through charges. False: it never does, and the rule gives advice alone.
+//       Unknown: SHADOW scores the hold as though it covered, and LIVE holds nothing, the rule
+//       giving advice alone; on a home with no installer under a commissioning grant it stays
+//       unknown. HEAT_SOURCE; OPTIONAL; INSPECTED.
 //
 // PERIODIC INCREASE. The three keys above are FOR_FEATURE PLANT, rather than OPTIONAL, for a
 // plant while a rule that needs its periodic increase known is LIVE on it (heating.v1
@@ -918,7 +954,12 @@ message FeatureStatus {
 // client says the rule is ready once the step is taken, rather than ready, and the household is
 // told so (reporting.v1 NOTICE_KIND_PRICE_RULE_READY_ONCE_OWN_PRICE_FUNCTION_OFF). For a rule LIVE
 // it names why the rule drives nothing meanwhile. Named now: "rule_own_price_function", for a rule
-// steered by price while "plant.own_price_function" is not answered false; and
+// steered by price while "plant.own_price_function" is not answered false;
+// "rule_hot_water_floor_unanswered", for PRICE_RULE_HOT_WATER while
+// "hot_water.block_floor_centidegrees" is not answered; "rule_lever_undriven", for
+// PRICE_RULE_HOT_WATER LIVE on one lever while the other's input is unbound or holds no current pass
+// of its commissioning test, so that the household is told which lever LIVE leaves undriven
+// (never a refusal: LIVE runs the lever it can); and
 // "rule_not_drivable", for a rule the gateway decides in SHADOW only and does not yet drive
 // (webrtc.v1.SetPriceRuleMode refuses LIVE for it whatever its evidence), so that a client says
 // it cannot run live yet and offers no LIVE. A precondition a
@@ -973,7 +1014,9 @@ message PriceRuleReadiness {
 
   // For a rule LIVE: the latest day scored since it was put LIVE on which a room it judges fell
   // below its comfort band during one of its blocks or soon after (heating.v1.ShadowDay
-  // breach_quarters), as an ISO 8601 local calendar date (YYYY-MM-DD), so that a client can say so and
+  // breach_quarters), or, for PRICE_RULE_HOT_WATER, which judges no room, its hot water missed a
+  // busy time or reached its floor where, as the heat source ran by itself, it did not
+  // (heating.v1.HotWaterScheduleScore busy_misses, floor_quarters), as an ISO 8601 local calendar date (YYYY-MM-DD), so that a client can say so and
   // offer SHADOW again. Empty where there is none, and for a rule in SHADOW.
   string comfort_cost_seen_on = 11;
 
@@ -1025,14 +1068,17 @@ message PriceRuleReadiness {
 // One precondition of LIVE that holds a price rule from driving (READINESS, LIVE HOLDS), named as
 // webrtc.v1.SetPriceRuleMode names its refusal, so that a client words both alike.
 message LiveHold {
-  // The refusal's reason: "rule_own_price_function" or "rule_not_drivable". A reason this client
+  // The refusal's reason: "rule_own_price_function", "rule_hot_water_floor_unanswered" or
+  // "rule_not_drivable"; or "rule_lever_undriven", which is no refusal (LIVE HOLDS). A reason this client
   // does not know is shown as a step before LIVE, unnamed; a client older than
   // "rule_not_drivable" so shows a rule the gateway cannot drive yet as held by a step, although
   // no step would help.
   string reason = 1;
 
   // The refusal's metadata: for "rule_own_price_function", "key" and "state" ("on" or "unknown");
-  // none for "rule_not_drivable".
+  // for "rule_hot_water_floor_unanswered", "key"; for "rule_lever_undriven", "field", the
+  // undriven lever's input ("hot_water_block" or "add_on_heater_block"); none for
+  // "rule_not_drivable".
   map<string, string> metadata = 2;
 }
 

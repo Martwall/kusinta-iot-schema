@@ -1030,6 +1030,14 @@ export declare type HeatBlock = Message<"kusinta.iot.heating.v1.HeatBlock"> & {
    * @generated from field: kusinta.iot.heating.v1.HeatBlockEnd end = 8;
    */
   end: HeatBlockEnd;
+
+  /**
+   * For PRICE_RULE_HOT_WATER: the add-on heater held through a charge, the hot water being made,
+   * rather than the hot water held. False for every other rule.
+   *
+   * @generated from field: bool add_on_heater = 9;
+   */
+  addOnHeater: boolean;
 };
 
 /**
@@ -1077,6 +1085,15 @@ export declare type HeatBlockRelease = Message<"kusinta.iot.heating.v1.HeatBlock
    * @generated from field: kusinta.iot.identity.v1.UserId set_by = 5;
    */
   setBy?: UserId | undefined;
+
+  /**
+   * The rule it released and holds off alone (webrtc.v1.ReleaseHeatBlock.rule): HOT_WATER for HOT
+   * WATER NOW, the hot water and the add-on heater through its charges. UNSPECIFIED: every
+   * blocking rule of the plant.
+   *
+   * @generated from field: kusinta.iot.heating.v1.PriceRule rule = 6;
+   */
+  rule: PriceRule;
 };
 
 /**
@@ -1121,7 +1138,7 @@ export declare type HeatBlockStatus = Message<"kusinta.iot.heating.v1.HeatBlockS
   current: HeatBlock[];
 
   /**
-   * The release whose hold runs now. Unset: none.
+   * The release of every blocking rule whose hold runs now. Unset: none.
    *
    * @generated from field: kusinta.iot.heating.v1.HeatBlockRelease hold = 5;
    */
@@ -1134,6 +1151,14 @@ export declare type HeatBlockStatus = Message<"kusinta.iot.heating.v1.HeatBlockS
    * @generated from field: repeated kusinta.iot.heating.v1.PriceRuleChange price_rules = 6;
    */
   priceRules: PriceRuleChange[];
+
+  /**
+   * The releases of one rule alone whose holds run now (HeatBlockRelease.rule), at most one per
+   * rule, beside hold. Empty: none.
+   *
+   * @generated from field: repeated kusinta.iot.heating.v1.HeatBlockRelease rule_holds = 7;
+   */
+  ruleHolds: HeatBlockRelease[];
 };
 
 /**
@@ -1381,6 +1406,19 @@ export declare type ShadowDay = Message<"kusinta.iot.heating.v1.ShadowDay"> & {
    * @generated from field: kusinta.iot.heating.v1.FloorControlCounts floor_control_measured = 18;
    */
   floorControlMeasured?: FloorControlCounts | undefined;
+
+  /**
+   * For PRICE_RULE_HOT_WATER: its two levers' parts of the day, its comfort, and the limits it
+   * was planned with (HOT-WATER SCHEDULE). Where set, net_saving_micro_eur is
+   * add_on_saving_micro_eur, and cautious_net_saving_micro_eur add_on_saving_low_micro_eur, each
+   * plus window_saving_micro_eur unless windows_scored_at_spot. Unset for every other rule, and
+   * on a day kept before it was computed, which keeps its share: such a day is left out of the
+   * rule's summaries and readiness (commissioning.v1 READINESS), which count the rule's days in
+   * money alone.
+   *
+   * @generated from field: kusinta.iot.heating.v1.HotWaterScheduleScore hot_water_schedule = 19;
+   */
+  hotWaterSchedule?: HotWaterScheduleScore | undefined;
 };
 
 /**
@@ -3696,6 +3734,287 @@ export declare type HeatSourceHolidays = Message<"kusinta.iot.heating.v1.HeatSou
 export declare const HeatSourceHolidaysSchema: GenMessage<HeatSourceHolidays>;
 
 /**
+ * One SHADOW day of the hot-water rule, its parts and its limits (HOT-WATER SCHEDULE, SCORE).
+ * Money is in millionths of a euro on the day's price basis (ShadowDay.price_basis), save the
+ * windows' part where windows_scored_at_spot.
+ *
+ * @generated from message kusinta.iot.heating.v1.HotWaterScheduleScore
+ */
+export declare type HotWaterScheduleScore = Message<"kusinta.iot.heating.v1.HotWaterScheduleScore"> & {
+  /**
+   * @generated from field: kusinta.iot.heating.v1.HotWaterPlanOutcome plan = 1;
+   */
+  plan: HotWaterPlanOutcome;
+
+  /**
+   * The add-on heater's electric energy, in watt hours, in the tank's charges as they ran, the
+   * periodic increase left out; and its cost then.
+   *
+   * @generated from field: uint64 add_on_hot_water_wh = 2;
+   */
+  addOnHotWaterWh: bigint;
+
+  /**
+   * @generated from field: sint64 add_on_cost_micro_eur = 3;
+   */
+  addOnCostMicroEur: bigint;
+
+  /**
+   * Of add_on_hot_water_wh, the part the add-on hold would have kept out: not where it is
+   * released (an alarm, the compressor's state unknown, the exhaust air near its limit), nor
+   * where "hot_water.rule_add_on_hold" or "plant.add_on_block_covers_hot_water" is false.
+   *
+   * @generated from field: uint64 add_on_held_wh = 4;
+   */
+  addOnHeldWh: bigint;
+
+  /**
+   * What making add_on_held_wh's heat with the compressor would have saved, at cop_centi, and at
+   * the low and the high bound of the coefficient of performance: the range a client shows.
+   * Negative: it would have cost more.
+   *
+   * @generated from field: sint64 add_on_saving_micro_eur = 5;
+   */
+  addOnSavingMicroEur: bigint;
+
+  /**
+   * @generated from field: sint64 add_on_saving_low_micro_eur = 6;
+   */
+  addOnSavingLowMicroEur: bigint;
+
+  /**
+   * @generated from field: sint64 add_on_saving_high_micro_eur = 7;
+   */
+  addOnSavingHighMicroEur: bigint;
+
+  /**
+   * The compressor's coefficient of performance for hot water the add-on part was scored with,
+   * and its bounds, in hundredths.
+   *
+   * @generated from field: uint32 cop_centi = 8;
+   */
+  copCenti: number;
+
+  /**
+   * @generated from field: uint32 cop_low_centi = 9;
+   */
+  copLowCenti: number;
+
+  /**
+   * @generated from field: uint32 cop_high_centi = 10;
+   */
+  copHighCenti: number;
+
+  /**
+   * The windows' part: what making the rest of the hot water's energy in the planned windows
+   * would have saved. Negative: it would have cost more. 0 where no windows were planned.
+   *
+   * @generated from field: sint64 window_saving_micro_eur = 11;
+   */
+  windowSavingMicroEur: bigint;
+
+  /**
+   * Whether the windows' part was scored at spot, by price basis (PRICE_RULE_HOT_WATER).
+   *
+   * @generated from field: bool windows_scored_at_spot = 12;
+   */
+  windowsScoredAtSpot: boolean;
+
+  /**
+   * The windows planned, and the charges the heat source made by itself, as they ran.
+   *
+   * @generated from field: uint32 windows_planned = 13;
+   */
+  windowsPlanned: number;
+
+  /**
+   * @generated from field: uint32 charges_as_run = 14;
+   */
+  chargesAsRun: number;
+
+  /**
+   * Comfort, under the plan with the day's own draws: the busy times of the day; those that
+   * would have begun with the tank's top below the floor plus margin_centidegrees where, as the
+   * heat source ran by itself, it was not; and the quarter hours its top would have been at or
+   * below the floor where, as it ran, it was not. A miss already there as the heat source ran
+   * by itself is not the schedule's cost (busy_misses_as_run, floor_quarters_as_run).
+   *
+   * @generated from field: uint32 busy_times = 15;
+   */
+  busyTimes: number;
+
+  /**
+   * @generated from field: uint32 busy_misses = 16;
+   */
+  busyMisses: number;
+
+  /**
+   * @generated from field: uint32 floor_quarters = 17;
+   */
+  floorQuarters: number;
+
+  /**
+   * The quarter hours the add-on was scored as held on a heat pump that takes its heat from the
+   * exhaust air whose exhaust air was not read, so that nothing lifted the hold near its limit
+   * (PRICE_RULE_HOT_WATER).
+   *
+   * @generated from field: uint32 add_on_hold_unguarded_quarters = 18;
+   */
+  addOnHoldUnguardedQuarters: number;
+
+  /**
+   * The limits and settings the day was planned with, as they stood (commissioning.v1):
+   * "hot_water.max_windows_per_day", "hot_water.extra_charges_per_day",
+   * "hot_water.block_floor_centidegrees" and whether it was answered (the gateway's value for an
+   * unanswered floor otherwise), the comfort margin above the floor, the gateway's,
+   * "hot_water.rule_add_on_hold" and "hot_water.rule_windows", and the block limits its holds ran
+   * within: "plant.max_block_minutes", "plant.min_block_minutes" and "plant.max_blocks_per_day",
+   * each 0 where it was unanswered and none applied.
+   *
+   * @generated from field: uint32 max_windows_per_day = 19;
+   */
+  maxWindowsPerDay: number;
+
+  /**
+   * @generated from field: uint32 extra_charges_per_day = 20;
+   */
+  extraChargesPerDay: number;
+
+  /**
+   * @generated from field: uint32 floor_centidegrees = 21;
+   */
+  floorCentidegrees: number;
+
+  /**
+   * @generated from field: bool floor_answered = 22;
+   */
+  floorAnswered: boolean;
+
+  /**
+   * @generated from field: uint32 margin_centidegrees = 23;
+   */
+  marginCentidegrees: number;
+
+  /**
+   * @generated from field: bool add_on_hold = 24;
+   */
+  addOnHold: boolean;
+
+  /**
+   * @generated from field: bool windows = 25;
+   */
+  windows: boolean;
+
+  /**
+   * @generated from field: uint32 max_block_minutes = 26;
+   */
+  maxBlockMinutes: number;
+
+  /**
+   * @generated from field: uint32 min_block_minutes = 27;
+   */
+  minBlockMinutes: number;
+
+  /**
+   * @generated from field: uint32 max_blocks_per_day = 28;
+   */
+  maxBlocksPerDay: number;
+
+  /**
+   * The charges the heat source would have made under the plan, with the day's own draws: those
+   * above charges_as_run are the extra compressor starts the schedule causes (READINESS).
+   *
+   * @generated from field: uint32 charges_under_plan = 29;
+   */
+  chargesUnderPlan: number;
+
+  /**
+   * The heat source's own settings leaving the tank short, as it ran by itself, whatever the
+   * schedule: the busy times that began with the tank's top below the floor plus
+   * margin_centidegrees, and the quarter hours its top was at or below the floor. Never a cost of
+   * the rule; what a client may advise on (its comfort mode's start or stop).
+   *
+   * @generated from field: uint32 busy_misses_as_run = 30;
+   */
+  busyMissesAsRun: number;
+
+  /**
+   * @generated from field: uint32 floor_quarters_as_run = 31;
+   */
+  floorQuartersAsRun: number;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.HotWaterScheduleScore.
+ * Use `create(HotWaterScheduleScoreSchema)` to create a new message.
+ */
+export declare const HotWaterScheduleScoreSchema: GenMessage<HotWaterScheduleScore>;
+
+/**
+ * A plant's busy times as they stand (HOT-WATER BUSY TIMES), in reply to
+ * webrtc.v1.GetHotWaterBusyTimes, SetHotWaterBusyTimes and ClearHotWaterBusyTimes. Each busy time
+ * is a ComfortWindow in whole quarter hours that ends on the day it starts. A weekday in
+ * set_weekdays has the set busy times that start on it, none included; any other weekday has the
+ * learnt ones.
+ *
+ * @generated from message kusinta.iot.heating.v1.HotWaterBusyTimes
+ */
+export declare type HotWaterBusyTimes = Message<"kusinta.iot.heating.v1.HotWaterBusyTimes"> & {
+  /**
+   * HeatingPlant.plant_id.
+   *
+   * @generated from field: string plant_id = 1;
+   */
+  plantId: string;
+
+  /**
+   * What is learnt, every weekday's: empty while withheld.
+   *
+   * @generated from field: repeated kusinta.iot.heating.v1.ComfortWindow learnt = 2;
+   */
+  learnt: ComfortWindow[];
+
+  /**
+   * What is set (CORRECTED), on the weekdays of set_weekdays only.
+   *
+   * @generated from field: repeated kusinta.iot.heating.v1.ComfortWindow set = 3;
+   */
+  set: ComfortWindow[];
+
+  /**
+   * The weekdays whose busy times are set, as ComfortWindow.weekdays encodes them: 0, none.
+   *
+   * @generated from field: uint32 set_weekdays = 4;
+   */
+  setWeekdays: number;
+
+  /**
+   * @generated from field: kusinta.iot.heating.v1.HotWaterBusyTimesWithheld withheld = 5;
+   */
+  withheld: HotWaterBusyTimesWithheld;
+
+  /**
+   * How many days of readings what is learnt rests on: 0 to 56.
+   *
+   * @generated from field: uint32 learnt_days = 6;
+   */
+  learntDays: number;
+
+  /**
+   * Bumped by every change of what is set, and by a clear; see webrtc.v1.SetHotWaterBusyTimes.
+   *
+   * @generated from field: uint64 revision = 7;
+   */
+  revision: bigint;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.HotWaterBusyTimes.
+ * Use `create(HotWaterBusyTimesSchema)` to create a new message.
+ */
+export declare const HotWaterBusyTimesSchema: GenMessage<HotWaterBusyTimes>;
+
+/**
  * @generated from enum kusinta.iot.heating.v1.HeatSourceKind
  */
 export enum HeatSourceKind {
@@ -3826,26 +4145,51 @@ export enum PriceRule {
   FLOOR_PRE_HEAT = 2,
 
   /**
-   * Holds back the heat source's hot water in dear quarter hours (HeatPumpControl.hot_water_block)
-   * and lets it be made in cheap ones: each block within "plant.max_block_minutes" and the rules
-   * of a block that stops the compressor (commissioning.v1, BLOCKS ON A COMPRESSOR), ended early
-   * where the tank's top falls to "hot_water.block_floor_centidegrees" (HEAT_BLOCK_END_HOT_WATER_LOW)
-   * or is not heard (HEAT_BLOCK_END_INTERRUPTED), never across the heat source's periodic
-   * increase, and released so that the charge it then makes lands in the cheapest quarter hours
-   * after it. A blocking rule, whose input is hot_water_block; SHADOW models the blocks whether
-   * or not it is bound. It starts no block where the plant does not report its tank's top, or
-   * that report is not heard. LIVE, it drives nothing while the periodic increase is not known,
+   * Makes the heat source's hot water on a schedule (HOT-WATER SCHEDULE), its two levers each
+   * switched by a commissioning.v1 key: the add-on heater held off through the tank's charges
+   * (HeatPumpControl.add_on_heater_block, "hot_water.rule_add_on_hold"), so that the compressor
+   * makes their heat, and up to "hot_water.max_windows_per_day" charge windows a day in the day's
+   * cheapest quarter hours, the hot water held outside them (hot_water_block,
+   * "hot_water.rule_windows"). A blocking rule, whose inputs are hot_water_block and
+   * add_on_heater_block; SHADOW models them whether or not they are bound. Each hold of the hot
+   * water, and each of the add-on through a charge, is within "plant.max_block_minutes", the hot
+   * water's within the rules of a block that stops the compressor
+   * (commissioning.v1, BLOCKS ON A COMPRESSOR), ended early where the tank's top falls to
+   * "hot_water.block_floor_centidegrees" (HEAT_BLOCK_END_HOT_WATER_LOW) or is not heard
+   * (HEAT_BLOCK_END_INTERRUPTED), and never across the heat source's periodic increase, whose
+   * quarter hours and the hour before them are released with the add-on not held. It holds
+   * nothing where the plant does not report its tank's top, or that report is not heard: without
+   * it the floor cannot be kept. LIVE, it drives nothing while the periodic increase is not known,
    * since it could not keep clear of a step it does not know the time of. The periodic increase
    * is known where "hot_water.periodic_increase" is false, or true with its interval and its
    * start known: each read from the heat source where its readings report it
    * (device.v1.HeatSourceReadings, periodic_increase_*), the reading standing over an answer, and
    * otherwise answered with a value (commissioning.v1). False, whether reported or answered, is
-   * an answer: no periodic increase to keep clear of. Besides,
-   * where the plant binds sg_ready_boost, "plant.boost_compressor_only" is true and
-   * "plant.boost_uses_add_on" is false (commissioning.v1), it may ask for hot water in cheap
-   * quarter hours, never during a block, and only while that input too may be driven
-   * (PRICE_RULE_MODE_LIVE): never otherwise, since a boost that brings in the add-on or
-   * immersion heater buys its heat at the dearest rate.
+   * an answer: no periodic increase to keep clear of. It is put LIVE only while
+   * "hot_water.block_floor_centidegrees" is answered; SHADOW runs on the gateway's value for an
+   * unanswered floor, and says so (HotWaterScheduleScore.floor_answered).
+   *
+   * The add-on heater block is shared with PRICE_RULE_ADD_ON_HEATER_BLOCK: it is held while either
+   * rule, LIVE and not held off, holds it, and goes back to rest only once neither does. The add-on
+   * hold is released at once, for both holds, by an alarm of the heat source (save one
+   * the gateway knows for its make to be information only), and stays
+   * released until 2 hours after the alarm clears; it is not held where the compressor's state is
+   * not known. Either releases the input whichever rule holds it, PRICE_RULE_ADD_ON_HEATER_BLOCK
+   * included, so that the add-on heats while the compressor may not; and, on a heat pump that takes its heat from the exhaust air, it is lifted as the
+   * exhaust air nears the temperature at which the heat source blocks its compressor. LIVE holds
+   * no add-on on such a heat pump while its exhaust air is not read; SHADOW scores the hold and
+   * counts those quarter hours (HotWaterScheduleScore.add_on_hold_unguarded_quarters).
+   *
+   * Where the payer's price for the plant's energy is fixed or a monthly average, so that moving
+   * use saves the payer nothing on energy, no windows are planned: the rule is "compressor first" alone, and SHADOW
+   * scores the windows at spot beside its saving, never in it
+   * (HotWaterScheduleScore.windows_scored_at_spot). Besides, where the plant binds
+   * sg_ready_boost, "plant.boost_compressor_only" is true and "plant.boost_uses_add_on" is false
+   * (commissioning.v1), it may start a charge in one of its windows through that input, only
+   * while that input too may be driven (PRICE_RULE_MODE_LIVE): never otherwise, since a boost
+   * that brings in the add-on or immersion heater buys its heat at the dearest rate. A household
+   * releases both holds for a while by HOT WATER NOW: a release of this rule alone
+   * (webrtc.v1.ReleaseHeatBlock.rule).
    *
    * @generated from enum value: PRICE_RULE_HOT_WATER = 3;
    */
@@ -4939,4 +5283,94 @@ export enum HeatSourceHolidayAnswer {
  * Describes the enum kusinta.iot.heating.v1.HeatSourceHolidayAnswer.
  */
 export declare const HeatSourceHolidayAnswerSchema: GenEnum<HeatSourceHolidayAnswer>;
+
+/**
+ * Whether a day of the hot-water rule was planned (HotWaterScheduleScore.plan). A value this
+ * client's schema does not know: shown as not planned, without a cause.
+ *
+ * @generated from enum kusinta.iot.heating.v1.HotWaterPlanOutcome
+ */
+export enum HotWaterPlanOutcome {
+  /**
+   * @generated from enum value: HOT_WATER_PLAN_OUTCOME_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Windows were planned, with the add-on hold where it applies.
+   *
+   * @generated from enum value: HOT_WATER_PLAN_OUTCOME_PLANNED = 1;
+   */
+  PLANNED = 1,
+
+  /**
+   * No windows, by "hot_water.rule_windows" false or by price basis (PRICE_RULE_HOT_WATER): the
+   * add-on hold alone ("compressor first").
+   *
+   * @generated from enum value: HOT_WATER_PLAN_OUTCOME_COMPRESSOR_FIRST = 2;
+   */
+  COMPRESSOR_FIRST = 2,
+
+  /**
+   * The plant reports no tank top, or it was not heard as the day began: nothing held.
+   *
+   * @generated from enum value: HOT_WATER_PLAN_OUTCOME_NO_TANK_READING = 3;
+   */
+  NO_TANK_READING = 3,
+
+  /**
+   * No plan keeps the floor, the busy times and the day's bounds: nothing held.
+   *
+   * @generated from enum value: HOT_WATER_PLAN_OUTCOME_NO_PLAN = 4;
+   */
+  NO_PLAN = 4,
+
+  /**
+   * "plant.max_block_minutes" is unanswered: no hold is bounded, the add-on hold's included
+   * (commissioning.v1, BLOCKS ON A COMPRESSOR), so nothing is held or scored as held.
+   *
+   * @generated from enum value: HOT_WATER_PLAN_OUTCOME_NO_BLOCK_CAP = 5;
+   */
+  NO_BLOCK_CAP = 5,
+}
+
+/**
+ * Describes the enum kusinta.iot.heating.v1.HotWaterPlanOutcome.
+ */
+export declare const HotWaterPlanOutcomeSchema: GenEnum<HotWaterPlanOutcome>;
+
+/**
+ * Why what is learnt is not given (HotWaterBusyTimes.withheld). A value this client's schema does
+ * not know: shown as not given, without a cause.
+ *
+ * @generated from enum kusinta.iot.heating.v1.HotWaterBusyTimesWithheld
+ */
+export enum HotWaterBusyTimesWithheld {
+  /**
+   * Given.
+   *
+   * @generated from enum value: HOT_WATER_BUSY_TIMES_WITHHELD_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Too little is learnt yet to tell busy times.
+   *
+   * @generated from enum value: HOT_WATER_BUSY_TIMES_WITHHELD_LEARNING = 1;
+   */
+  LEARNING = 1,
+
+  /**
+   * A plant outside homes with fewer occupied homes contributing than the minimum (WHO SEES
+   * THEM).
+   *
+   * @generated from enum value: HOT_WATER_BUSY_TIMES_WITHHELD_TOO_FEW_HOMES = 2;
+   */
+  TOO_FEW_HOMES = 2,
+}
+
+/**
+ * Describes the enum kusinta.iot.heating.v1.HotWaterBusyTimesWithheld.
+ */
+export declare const HotWaterBusyTimesWithheldSchema: GenEnum<HotWaterBusyTimesWithheld>;
 

@@ -252,6 +252,8 @@ message ManagementResult {
     kusinta.iot.heating.v1.FloorBackupHolds floor_backup_holds = 42;
     // get_heat_source_holidays, answer_heat_source_holiday
     kusinta.iot.heating.v1.HeatSourceHolidays heat_source_holidays = 43;
+    // get_hot_water_busy_times, set_hot_water_busy_times, clear_hot_water_busy_times
+    kusinta.iot.heating.v1.HotWaterBusyTimes hot_water_busy_times = 44;
   }
 }
 

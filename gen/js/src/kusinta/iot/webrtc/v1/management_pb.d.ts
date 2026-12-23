@@ -2661,7 +2661,13 @@ export declare const SetComfortWindowsSchema: GenMessage<SetComfortWindows>;
  *   "STALE_REVISION"      price_rules_revision is set and the plant's rules changed since.
  *   "rule_input_unbound"  LIVE for a rule whose input the plant does not bind: metadata "field"
  *                         names it by its proto field name, "add_on_heater_block" for
- *                         ADD_ON_HEATER_BLOCK and "hot_water_block" for HOT_WATER; for
+ *                         ADD_ON_HEATER_BLOCK; for HOT_WATER, the input of each lever LIVE would
+ *                         drive, "hot_water_block" for the windows ("hot_water.rule_windows" not
+ *                         false), then "add_on_heater_block" for the add-on hold
+ *                         ("hot_water.rule_add_on_hold" not false and
+ *                         "plant.add_on_block_covers_hot_water" true, commissioning.v1), the first
+ *                         unbound named, and refused only where neither lever is left (one
+ *                         left is named as commissioning.v1 LIVE HOLDS "rule_lever_undriven"); for
  *                         FLOOR_PRE_HEAT and FLOOR_TIME_SHARE, no floor zone of the plant
  *                         binds an output, and "field" is "output". SHADOW and OFF need no input bound.
  *   "rule_not_drivable"   LIVE for a rule the gateway does not yet drive (it decides it in shadow
@@ -2702,9 +2708,22 @@ export declare const SetComfortWindowsSchema: GenMessage<SetComfortWindows>;
  *                         whose answer stops being false stays LIVE and drives nothing until it is
  *                         false again, its readiness naming the hold, and the plant's feature
  *                         status naming the key as a need while it is unknown.
+ *   "rule_hot_water_floor_unanswered"
+ *                         LIVE for HOT_WATER while "hot_water.block_floor_centidegrees"
+ *                         (commissioning.v1) is not answered with a value, since the floor the
+ *                         rule holds the tank above is the home's choice, never the gateway's:
+ *                         metadata "key" names it. Checked after rule_own_price_function. SHADOW
+ *                         and OFF need it not: SHADOW runs on the gateway's value and says so
+ *                         (heating.v1.HotWaterScheduleScore.floor_answered). The rule's readiness
+ *                         names it beside its gates (commissioning.v1 LIVE HOLDS), and the plant's
+ *                         feature status names the key as a need while the rule is LIVE. A rule
+ *                         already LIVE whose floor stops being answered stays LIVE and drives
+ *                         nothing until it is answered again.
  *
  * Switching a rule from LIVE ends its blocks under way (heating.v1.HEAT_BLOCK_END_RULE_SWITCHED)
- * and writes the lapse value of each input it held, at once, as at unbinding. Switching to LIVE
+ * and writes the lapse value of each input it held, at once, as at unbinding, save an input
+ * another rule LIVE and not held off still holds (add_on_heater_block, which
+ * PRICE_RULE_HOT_WATER and PRICE_RULE_ADD_ON_HEATER_BLOCK share), which stays held. Switching to LIVE
  * drives nothing the plant may not be driven by (heating.v1.PRICE_RULE_MODE_LIVE).
  *
  * Rollout note: a gateway that predates price rules sends HeatingPlant.price_rules empty, and an
@@ -2774,6 +2793,25 @@ export declare const SetPriceRuleModeSchema: GenMessage<SetPriceRuleMode>;
  * metadata {"reason": "no_live_block_rule"} where hold_off_minutes is above 0 and no blocking
  * rule of the plant is LIVE (heating.v1.PriceRule): nothing would be held.
  *
+ * With rule set, the release is of that rule alone: only its blocks under way end, only it is
+ * held off, and the plant's other blocking rules run on; refused as INVALID_REQUEST with metadata
+ * {"reason": "rule"} for a rule that is not a blocking rule run for the plant, and
+ * "no_live_block_rule" is judged by that rule alone. HOT WATER NOW is a release of
+ * PRICE_RULE_HOT_WATER, both its holds, of which an app offers 120 minutes; an app says that the
+ * tank may then charge on the compressor alone while PRICE_RULE_ADD_ON_HEATER_BLOCK holds the
+ * add-on. Recorded with the rule
+ * (heating.v1.HeatBlockRelease.rule) and shown as any release is, so that whoever sees the plant's
+ * blocks sees who asked for it and until when. A hold of one rule and a hold of every rule run side
+ * by side (heating.v1.HeatBlockStatus.hold, rule_holds), each replaced, or ended with
+ * hold_off_minutes 0, only by a release of its own scope: a rule is held off while either holds
+ * it, so HOT WATER NOW never shortens nor narrows a hold of every rule. Where the plant's other
+ * rules hold an input the released rule shares (add_on_heater_block, which PRICE_RULE_HOT_WATER and
+ * PRICE_RULE_ADD_ON_HEATER_BLOCK both drive), the input stays held while any rule not held off
+ * holds it.
+ *
+ * Rollout note: a gateway that predates rule drops it and releases every rule. An app offers HOT
+ * WATER NOW only to a gateway that answers GetHotWaterBusyTimes, whose release honours it.
+ *
  * @generated from message kusinta.iot.webrtc.v1.ReleaseHeatBlock
  */
 export declare type ReleaseHeatBlock = Message<"kusinta.iot.webrtc.v1.ReleaseHeatBlock"> & {
@@ -2788,6 +2826,13 @@ export declare type ReleaseHeatBlock = Message<"kusinta.iot.webrtc.v1.ReleaseHea
    * @generated from field: uint32 hold_off_minutes = 2;
    */
   holdOffMinutes: number;
+
+  /**
+   * The rule released alone. UNSPECIFIED: every blocking rule of the plant.
+   *
+   * @generated from field: kusinta.iot.heating.v1.PriceRule rule = 3;
+   */
+  rule: PriceRule;
 };
 
 /**
@@ -4076,6 +4121,113 @@ export declare type AnswerHeatSourceHoliday = Message<"kusinta.iot.webrtc.v1.Ans
 export declare const AnswerHeatSourceHolidaySchema: GenMessage<AnswerHeatSourceHoliday>;
 
 /**
+ * Reads a plant's hot-water busy times (heating.v1 HOT-WATER BUSY TIMES), answered with a
+ * heating.v1.HotWaterBusyTimes. Given as heating.v1 HOT-WATER BUSY TIMES, WHO SEES THEM, says: a
+ * home's own plant to its residents only; a plant outside homes to the property owner and the
+ * gateway's administrators who reach its space, as the building's aggregate. Anyone else — service,
+ * an installer under a commissioning grant, a technician, a resident of another home, a resident
+ * on a plant outside homes — and a plant that does not exist, are refused as NOT_ENTITLED with
+ * the same metadata. A plant the gateway plans no hot water for (one that is not a heat pump's, or
+ * reports no tank) is answered with no busy times, withheld LEARNING.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.GetHotWaterBusyTimes
+ */
+export declare type GetHotWaterBusyTimes = Message<"kusinta.iot.webrtc.v1.GetHotWaterBusyTimes"> & {
+  /**
+   * heating.v1.HeatingPlant.plant_id.
+   *
+   * @generated from field: string plant_id = 1;
+   */
+  plantId: string;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.GetHotWaterBusyTimes.
+ * Use `create(GetHotWaterBusyTimesSchema)` to create a new message.
+ */
+export declare const GetHotWaterBusyTimesSchema: GenMessage<GetHotWaterBusyTimes>;
+
+/**
+ * Sets the busy times of the weekdays named, or takes weekdays back to what is learnt (heating.v1
+ * HOT-WATER BUSY TIMES, CORRECTED), answered with the plant's heating.v1.HotWaterBusyTimes as they
+ * then stand. Who may: as GetHotWaterBusyTimes, any resident of the home for a home's own plant.
+ * Each weekday in weekdays takes the busy times given that start on it, none included, in place of
+ * what is learnt and of any set before; each in learnt_weekdays goes back to what is learnt; any
+ * other weekday is left as it stands. Refused as INVALID_REQUEST, with metadata {"reason": ...}:
+ * "weekdays", a bit above Sunday's, or a weekday in both masks; "busy_time", a busy time starting on
+ * a weekday not in weekdays, not in whole quarter hours, ending after its day's midnight, longer
+ * than 4 hours, or overlapping another; "count", more than 4 busy times starting on one weekday.
+ * Refused as FAILED_PRECONDITION with metadata {"reason": "revision"} where revision is set and is
+ * not the one stored.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.SetHotWaterBusyTimes
+ */
+export declare type SetHotWaterBusyTimes = Message<"kusinta.iot.webrtc.v1.SetHotWaterBusyTimes"> & {
+  /**
+   * @generated from field: string plant_id = 1;
+   */
+  plantId: string;
+
+  /**
+   * The weekdays set, and those taken back to what is learnt, as
+   * heating.v1.ComfortWindow.weekdays encodes them.
+   *
+   * @generated from field: uint32 weekdays = 2;
+   */
+  weekdays: number;
+
+  /**
+   * @generated from field: uint32 learnt_weekdays = 3;
+   */
+  learntWeekdays: number;
+
+  /**
+   * The busy times of weekdays.
+   *
+   * @generated from field: repeated kusinta.iot.heating.v1.ComfortWindow busy_times = 4;
+   */
+  busyTimes: ComfortWindow[];
+
+  /**
+   * The heating.v1.HotWaterBusyTimes.revision this change is made against. Unset: whatever is
+   * stored.
+   *
+   * @generated from field: optional uint64 revision = 5;
+   */
+  revision?: bigint | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.SetHotWaterBusyTimes.
+ * Use `create(SetHotWaterBusyTimesSchema)` to create a new message.
+ */
+export declare const SetHotWaterBusyTimesSchema: GenMessage<SetHotWaterBusyTimes>;
+
+/**
+ * Clears a plant's busy times, set and learnt, so that they are learnt anew from the quarter hours
+ * kept after it (heating.v1 HOT-WATER BUSY TIMES, CORRECTED). Erasure, final by design: the app
+ * says so before it. Answered with the plant's heating.v1.HotWaterBusyTimes as they then stand.
+ * Who may: for a home's own plant its household admins (access.v1.MEMBERSHIP_RELATION_HOUSEHOLD_ADMIN),
+ * as for the rest of the home's climate history (household.proto, ClearClimateHistory); for a
+ * plant outside homes, as GetHotWaterBusyTimes. Anyone else, a resident who is not a household
+ * admin included, is refused as NOT_ENTITLED with the same metadata.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.ClearHotWaterBusyTimes
+ */
+export declare type ClearHotWaterBusyTimes = Message<"kusinta.iot.webrtc.v1.ClearHotWaterBusyTimes"> & {
+  /**
+   * @generated from field: string plant_id = 1;
+   */
+  plantId: string;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.ClearHotWaterBusyTimes.
+ * Use `create(ClearHotWaterBusyTimesSchema)` to create a new message.
+ */
+export declare const ClearHotWaterBusyTimesSchema: GenMessage<ClearHotWaterBusyTimes>;
+
+/**
  * @generated from message kusinta.iot.webrtc.v1.ManagementRequest
  */
 export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.ManagementRequest"> & {
@@ -4773,6 +4925,26 @@ export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.Managemen
      */
     value: AnswerHeatSourceHoliday;
     case: "answerHeatSourceHoliday";
+  } | {
+    /**
+     * A plant's hot-water busy times; see heating.v1 HOT-WATER BUSY TIMES.
+     *
+     * @generated from field: kusinta.iot.webrtc.v1.GetHotWaterBusyTimes get_hot_water_busy_times = 107;
+     */
+    value: GetHotWaterBusyTimes;
+    case: "getHotWaterBusyTimes";
+  } | {
+    /**
+     * @generated from field: kusinta.iot.webrtc.v1.SetHotWaterBusyTimes set_hot_water_busy_times = 108;
+     */
+    value: SetHotWaterBusyTimes;
+    case: "setHotWaterBusyTimes";
+  } | {
+    /**
+     * @generated from field: kusinta.iot.webrtc.v1.ClearHotWaterBusyTimes clear_hot_water_busy_times = 109;
+     */
+    value: ClearHotWaterBusyTimes;
+    case: "clearHotWaterBusyTimes";
   } | { case: undefined; value?: undefined };
 };
 

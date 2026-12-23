@@ -322,8 +322,9 @@ class NoticeKind extends $pb.ProtobufEnum {
       4, _omitEnumNames ? '' : 'NOTICE_KIND_HEAT_CURVE_HANDED_OVER');
 
   /// A price rule in SHADOW on a home's own plant became ready for LIVE (commissioning.v1
-  /// READINESS): once for each stretch the rule is in SHADOW. To the home's household admins, and
-  /// never to anyone else.
+  /// READINESS): once for each stretch the rule is in SHADOW. Not while its hot-water floor holds it
+  /// from LIVE (LIVE HOLDS, "rule_hot_water_floor_unanswered"): told once that floor is answered.
+  /// To the home's household admins, and never to anyone else.
   static const NoticeKind NOTICE_KIND_PRICE_RULE_READY =
       NoticeKind._(5, _omitEnumNames ? '' : 'NOTICE_KIND_PRICE_RULE_READY');
 

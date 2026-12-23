@@ -1289,7 +1289,9 @@ class PriceRuleReadiness extends $pb.GeneratedMessage {
 
   /// For a rule LIVE: the latest day scored since it was put LIVE on which a room it judges fell
   /// below its comfort band during one of its blocks or soon after (heating.v1.ShadowDay
-  /// breach_quarters), as an ISO 8601 local calendar date (YYYY-MM-DD), so that a client can say so and
+  /// breach_quarters), or, for PRICE_RULE_HOT_WATER, which judges no room, its hot water missed a
+  /// busy time or reached its floor where, as the heat source ran by itself, it did not
+  /// (heating.v1.HotWaterScheduleScore busy_misses, floor_quarters), as an ISO 8601 local calendar date (YYYY-MM-DD), so that a client can say so and
   /// offer SHADOW again. Empty where there is none, and for a rule in SHADOW.
   @$pb.TagNumber(11)
   $core.String get comfortCostSeenOn => $_getSZ(10);
@@ -1415,7 +1417,8 @@ class LiveHold extends $pb.GeneratedMessage {
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<LiveHold>(create);
   static LiveHold? _defaultInstance;
 
-  /// The refusal's reason: "rule_own_price_function" or "rule_not_drivable". A reason this client
+  /// The refusal's reason: "rule_own_price_function", "rule_hot_water_floor_unanswered" or
+  /// "rule_not_drivable"; or "rule_lever_undriven", which is no refusal (LIVE HOLDS). A reason this client
   /// does not know is shown as a step before LIVE, unnamed; a client older than
   /// "rule_not_drivable" so shows a rule the gateway cannot drive yet as held by a step, although
   /// no step would help.
@@ -1429,7 +1432,9 @@ class LiveHold extends $pb.GeneratedMessage {
   void clearReason() => $_clearField(1);
 
   /// The refusal's metadata: for "rule_own_price_function", "key" and "state" ("on" or "unknown");
-  /// none for "rule_not_drivable".
+  /// for "rule_hot_water_floor_unanswered", "key"; for "rule_lever_undriven", "field", the
+  /// undriven lever's input ("hot_water_block" or "add_on_heater_block"); none for
+  /// "rule_not_drivable".
   @$pb.TagNumber(2)
   $pb.PbMap<$core.String, $core.String> get metadata => $_getMap(1);
 }

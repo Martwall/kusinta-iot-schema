@@ -2159,6 +2159,7 @@ class HeatBlock extends $pb.GeneratedMessage {
     $3.Timestamp? plannedEndAt,
     $3.Timestamp? endedAt,
     HeatBlockEnd? end,
+    $core.bool? addOnHeater,
   }) {
     final result = create();
     if (blockId != null) result.blockId = blockId;
@@ -2169,6 +2170,7 @@ class HeatBlock extends $pb.GeneratedMessage {
     if (plannedEndAt != null) result.plannedEndAt = plannedEndAt;
     if (endedAt != null) result.endedAt = endedAt;
     if (end != null) result.end = end;
+    if (addOnHeater != null) result.addOnHeater = addOnHeater;
     return result;
   }
 
@@ -2211,6 +2213,7 @@ class HeatBlock extends $pb.GeneratedMessage {
         defaultOrMaker: HeatBlockEnd.HEAT_BLOCK_END_UNSPECIFIED,
         valueOf: HeatBlockEnd.valueOf,
         enumValues: HeatBlockEnd.values)
+    ..aOB(9, _omitFieldNames ? '' : 'addOnHeater')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2317,6 +2320,17 @@ class HeatBlock extends $pb.GeneratedMessage {
   $core.bool hasEnd() => $_has(7);
   @$pb.TagNumber(8)
   void clearEnd() => $_clearField(8);
+
+  /// For PRICE_RULE_HOT_WATER: the add-on heater held through a charge, the hot water being made,
+  /// rather than the hot water held. False for every other rule.
+  @$pb.TagNumber(9)
+  $core.bool get addOnHeater => $_getBF(8);
+  @$pb.TagNumber(9)
+  set addOnHeater($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasAddOnHeater() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearAddOnHeater() => $_clearField(9);
 }
 
 /// One release of a plant's blocks by hand (webrtc.v1.ReleaseHeatBlock), and the hold it set.
@@ -2327,6 +2341,7 @@ class HeatBlockRelease extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? endedBlockIds,
     $6.Role? setByRole,
     $0.UserId? setBy,
+    PriceRule? rule,
   }) {
     final result = create();
     if (at != null) result.at = at;
@@ -2334,6 +2349,7 @@ class HeatBlockRelease extends $pb.GeneratedMessage {
     if (endedBlockIds != null) result.endedBlockIds.addAll(endedBlockIds);
     if (setByRole != null) result.setByRole = setByRole;
     if (setBy != null) result.setBy = setBy;
+    if (rule != null) result.rule = rule;
     return result;
   }
 
@@ -2362,6 +2378,10 @@ class HeatBlockRelease extends $pb.GeneratedMessage {
         enumValues: $6.Role.values)
     ..aOM<$0.UserId>(5, _omitFieldNames ? '' : 'setBy',
         subBuilder: $0.UserId.create)
+    ..e<PriceRule>(6, _omitFieldNames ? '' : 'rule', $pb.PbFieldType.OE,
+        defaultOrMaker: PriceRule.PRICE_RULE_UNSPECIFIED,
+        valueOf: PriceRule.valueOf,
+        enumValues: PriceRule.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2435,6 +2455,18 @@ class HeatBlockRelease extends $pb.GeneratedMessage {
   void clearSetBy() => $_clearField(5);
   @$pb.TagNumber(5)
   $0.UserId ensureSetBy() => $_ensure(4);
+
+  /// The rule it released and holds off alone (webrtc.v1.ReleaseHeatBlock.rule): HOT_WATER for HOT
+  /// WATER NOW, the hot water and the add-on heater through its charges. UNSPECIFIED: every
+  /// blocking rule of the plant.
+  @$pb.TagNumber(6)
+  PriceRule get rule => $_getN(5);
+  @$pb.TagNumber(6)
+  set rule(PriceRule value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasRule() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearRule() => $_clearField(6);
 }
 
 /// A plant's blocks as they stand now: what is blocked, by which rule and why, and the hold a
@@ -2450,6 +2482,7 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
     $core.Iterable<HeatBlock>? current,
     HeatBlockRelease? hold,
     $core.Iterable<PriceRuleChange>? priceRules,
+    $core.Iterable<HeatBlockRelease>? ruleHolds,
   }) {
     final result = create();
     if (plantId != null) result.plantId = plantId;
@@ -2458,6 +2491,7 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
     if (current != null) result.current.addAll(current);
     if (hold != null) result.hold = hold;
     if (priceRules != null) result.priceRules.addAll(priceRules);
+    if (ruleHolds != null) result.ruleHolds.addAll(ruleHolds);
     return result;
   }
 
@@ -2486,6 +2520,9 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
     ..pc<PriceRuleChange>(
         6, _omitFieldNames ? '' : 'priceRules', $pb.PbFieldType.PM,
         subBuilder: PriceRuleChange.create)
+    ..pc<HeatBlockRelease>(
+        7, _omitFieldNames ? '' : 'ruleHolds', $pb.PbFieldType.PM,
+        subBuilder: HeatBlockRelease.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2544,7 +2581,7 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   $pb.PbList<HeatBlock> get current => $_getList(3);
 
-  /// The release whose hold runs now. Unset: none.
+  /// The release of every blocking rule whose hold runs now. Unset: none.
   @$pb.TagNumber(5)
   HeatBlockRelease get hold => $_getN(4);
   @$pb.TagNumber(5)
@@ -2560,6 +2597,11 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
   /// a block is told whether a rule is LIVE.
   @$pb.TagNumber(6)
   $pb.PbList<PriceRuleChange> get priceRules => $_getList(5);
+
+  /// The releases of one rule alone whose holds run now (HeatBlockRelease.rule), at most one per
+  /// rule, beside hold. Empty: none.
+  @$pb.TagNumber(7)
+  $pb.PbList<HeatBlockRelease> get ruleHolds => $_getList(6);
 }
 
 /// The answer to webrtc.v1.ListHeatBlockStatus.
@@ -2743,6 +2785,7 @@ class ShadowDay extends $pb.GeneratedMessage {
     FloorControlCounts? floorControl,
     FloorControlCounts? floorControlAsRun,
     FloorControlCounts? floorControlMeasured,
+    HotWaterScheduleScore? hotWaterSchedule,
   }) {
     final result = create();
     if (date != null) result.date = date;
@@ -2768,6 +2811,7 @@ class ShadowDay extends $pb.GeneratedMessage {
     if (floorControlAsRun != null) result.floorControlAsRun = floorControlAsRun;
     if (floorControlMeasured != null)
       result.floorControlMeasured = floorControlMeasured;
+    if (hotWaterSchedule != null) result.hotWaterSchedule = hotWaterSchedule;
     return result;
   }
 
@@ -2829,6 +2873,8 @@ class ShadowDay extends $pb.GeneratedMessage {
         subBuilder: FloorControlCounts.create)
     ..aOM<FloorControlCounts>(18, _omitFieldNames ? '' : 'floorControlMeasured',
         subBuilder: FloorControlCounts.create)
+    ..aOM<HotWaterScheduleScore>(19, _omitFieldNames ? '' : 'hotWaterSchedule',
+        subBuilder: HotWaterScheduleScore.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3079,6 +3125,24 @@ class ShadowDay extends $pb.GeneratedMessage {
   void clearFloorControlMeasured() => $_clearField(18);
   @$pb.TagNumber(18)
   FloorControlCounts ensureFloorControlMeasured() => $_ensure(17);
+
+  /// For PRICE_RULE_HOT_WATER: its two levers' parts of the day, its comfort, and the limits it
+  /// was planned with (HOT-WATER SCHEDULE). Where set, net_saving_micro_eur is
+  /// add_on_saving_micro_eur, and cautious_net_saving_micro_eur add_on_saving_low_micro_eur, each
+  /// plus window_saving_micro_eur unless windows_scored_at_spot. Unset for every other rule, and
+  /// on a day kept before it was computed, which keeps its share: such a day is left out of the
+  /// rule's summaries and readiness (commissioning.v1 READINESS), which count the rule's days in
+  /// money alone.
+  @$pb.TagNumber(19)
+  HotWaterScheduleScore get hotWaterSchedule => $_getN(18);
+  @$pb.TagNumber(19)
+  set hotWaterSchedule(HotWaterScheduleScore value) => $_setField(19, value);
+  @$pb.TagNumber(19)
+  $core.bool hasHotWaterSchedule() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearHotWaterSchedule() => $_clearField(19);
+  @$pb.TagNumber(19)
+  HotWaterScheduleScore ensureHotWaterSchedule() => $_ensure(18);
 }
 
 /// How a plant's floor zones held the rooms one rule judges over one day (ShadowDay.floor_control,
@@ -8191,6 +8255,643 @@ class HeatSourceHolidays extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(2)
   $pb.PbList<HeatSourceHoliday> get holidays => $_getList(1);
+}
+
+/// One SHADOW day of the hot-water rule, its parts and its limits (HOT-WATER SCHEDULE, SCORE).
+/// Money is in millionths of a euro on the day's price basis (ShadowDay.price_basis), save the
+/// windows' part where windows_scored_at_spot.
+class HotWaterScheduleScore extends $pb.GeneratedMessage {
+  factory HotWaterScheduleScore({
+    HotWaterPlanOutcome? plan,
+    $fixnum.Int64? addOnHotWaterWh,
+    $fixnum.Int64? addOnCostMicroEur,
+    $fixnum.Int64? addOnHeldWh,
+    $fixnum.Int64? addOnSavingMicroEur,
+    $fixnum.Int64? addOnSavingLowMicroEur,
+    $fixnum.Int64? addOnSavingHighMicroEur,
+    $core.int? copCenti,
+    $core.int? copLowCenti,
+    $core.int? copHighCenti,
+    $fixnum.Int64? windowSavingMicroEur,
+    $core.bool? windowsScoredAtSpot,
+    $core.int? windowsPlanned,
+    $core.int? chargesAsRun,
+    $core.int? busyTimes,
+    $core.int? busyMisses,
+    $core.int? floorQuarters,
+    $core.int? addOnHoldUnguardedQuarters,
+    $core.int? maxWindowsPerDay,
+    $core.int? extraChargesPerDay,
+    $core.int? floorCentidegrees,
+    $core.bool? floorAnswered,
+    $core.int? marginCentidegrees,
+    $core.bool? addOnHold,
+    $core.bool? windows,
+    $core.int? maxBlockMinutes,
+    $core.int? minBlockMinutes,
+    $core.int? maxBlocksPerDay,
+    $core.int? chargesUnderPlan,
+    $core.int? busyMissesAsRun,
+    $core.int? floorQuartersAsRun,
+  }) {
+    final result = create();
+    if (plan != null) result.plan = plan;
+    if (addOnHotWaterWh != null) result.addOnHotWaterWh = addOnHotWaterWh;
+    if (addOnCostMicroEur != null) result.addOnCostMicroEur = addOnCostMicroEur;
+    if (addOnHeldWh != null) result.addOnHeldWh = addOnHeldWh;
+    if (addOnSavingMicroEur != null)
+      result.addOnSavingMicroEur = addOnSavingMicroEur;
+    if (addOnSavingLowMicroEur != null)
+      result.addOnSavingLowMicroEur = addOnSavingLowMicroEur;
+    if (addOnSavingHighMicroEur != null)
+      result.addOnSavingHighMicroEur = addOnSavingHighMicroEur;
+    if (copCenti != null) result.copCenti = copCenti;
+    if (copLowCenti != null) result.copLowCenti = copLowCenti;
+    if (copHighCenti != null) result.copHighCenti = copHighCenti;
+    if (windowSavingMicroEur != null)
+      result.windowSavingMicroEur = windowSavingMicroEur;
+    if (windowsScoredAtSpot != null)
+      result.windowsScoredAtSpot = windowsScoredAtSpot;
+    if (windowsPlanned != null) result.windowsPlanned = windowsPlanned;
+    if (chargesAsRun != null) result.chargesAsRun = chargesAsRun;
+    if (busyTimes != null) result.busyTimes = busyTimes;
+    if (busyMisses != null) result.busyMisses = busyMisses;
+    if (floorQuarters != null) result.floorQuarters = floorQuarters;
+    if (addOnHoldUnguardedQuarters != null)
+      result.addOnHoldUnguardedQuarters = addOnHoldUnguardedQuarters;
+    if (maxWindowsPerDay != null) result.maxWindowsPerDay = maxWindowsPerDay;
+    if (extraChargesPerDay != null)
+      result.extraChargesPerDay = extraChargesPerDay;
+    if (floorCentidegrees != null) result.floorCentidegrees = floorCentidegrees;
+    if (floorAnswered != null) result.floorAnswered = floorAnswered;
+    if (marginCentidegrees != null)
+      result.marginCentidegrees = marginCentidegrees;
+    if (addOnHold != null) result.addOnHold = addOnHold;
+    if (windows != null) result.windows = windows;
+    if (maxBlockMinutes != null) result.maxBlockMinutes = maxBlockMinutes;
+    if (minBlockMinutes != null) result.minBlockMinutes = minBlockMinutes;
+    if (maxBlocksPerDay != null) result.maxBlocksPerDay = maxBlocksPerDay;
+    if (chargesUnderPlan != null) result.chargesUnderPlan = chargesUnderPlan;
+    if (busyMissesAsRun != null) result.busyMissesAsRun = busyMissesAsRun;
+    if (floorQuartersAsRun != null)
+      result.floorQuartersAsRun = floorQuartersAsRun;
+    return result;
+  }
+
+  HotWaterScheduleScore._();
+
+  factory HotWaterScheduleScore.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory HotWaterScheduleScore.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'HotWaterScheduleScore',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..e<HotWaterPlanOutcome>(
+        1, _omitFieldNames ? '' : 'plan', $pb.PbFieldType.OE,
+        defaultOrMaker: HotWaterPlanOutcome.HOT_WATER_PLAN_OUTCOME_UNSPECIFIED,
+        valueOf: HotWaterPlanOutcome.valueOf,
+        enumValues: HotWaterPlanOutcome.values)
+    ..a<$fixnum.Int64>(
+        2, _omitFieldNames ? '' : 'addOnHotWaterWh', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        3, _omitFieldNames ? '' : 'addOnCostMicroEur', $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        4, _omitFieldNames ? '' : 'addOnHeldWh', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        5, _omitFieldNames ? '' : 'addOnSavingMicroEur', $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        6, _omitFieldNames ? '' : 'addOnSavingLowMicroEur', $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(7, _omitFieldNames ? '' : 'addOnSavingHighMicroEur',
+        $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$core.int>(8, _omitFieldNames ? '' : 'copCenti', $pb.PbFieldType.OU3)
+    ..a<$core.int>(9, _omitFieldNames ? '' : 'copLowCenti', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        10, _omitFieldNames ? '' : 'copHighCenti', $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(
+        11, _omitFieldNames ? '' : 'windowSavingMicroEur', $pb.PbFieldType.OS6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOB(12, _omitFieldNames ? '' : 'windowsScoredAtSpot')
+    ..a<$core.int>(
+        13, _omitFieldNames ? '' : 'windowsPlanned', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        14, _omitFieldNames ? '' : 'chargesAsRun', $pb.PbFieldType.OU3)
+    ..a<$core.int>(15, _omitFieldNames ? '' : 'busyTimes', $pb.PbFieldType.OU3)
+    ..a<$core.int>(16, _omitFieldNames ? '' : 'busyMisses', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        17, _omitFieldNames ? '' : 'floorQuarters', $pb.PbFieldType.OU3)
+    ..a<$core.int>(18, _omitFieldNames ? '' : 'addOnHoldUnguardedQuarters',
+        $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        19, _omitFieldNames ? '' : 'maxWindowsPerDay', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        20, _omitFieldNames ? '' : 'extraChargesPerDay', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        21, _omitFieldNames ? '' : 'floorCentidegrees', $pb.PbFieldType.OU3)
+    ..aOB(22, _omitFieldNames ? '' : 'floorAnswered')
+    ..a<$core.int>(
+        23, _omitFieldNames ? '' : 'marginCentidegrees', $pb.PbFieldType.OU3)
+    ..aOB(24, _omitFieldNames ? '' : 'addOnHold')
+    ..aOB(25, _omitFieldNames ? '' : 'windows')
+    ..a<$core.int>(
+        26, _omitFieldNames ? '' : 'maxBlockMinutes', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        27, _omitFieldNames ? '' : 'minBlockMinutes', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        28, _omitFieldNames ? '' : 'maxBlocksPerDay', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        29, _omitFieldNames ? '' : 'chargesUnderPlan', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        30, _omitFieldNames ? '' : 'busyMissesAsRun', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        31, _omitFieldNames ? '' : 'floorQuartersAsRun', $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HotWaterScheduleScore clone() =>
+      HotWaterScheduleScore()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HotWaterScheduleScore copyWith(
+          void Function(HotWaterScheduleScore) updates) =>
+      super.copyWith((message) => updates(message as HotWaterScheduleScore))
+          as HotWaterScheduleScore;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static HotWaterScheduleScore create() => HotWaterScheduleScore._();
+  @$core.override
+  HotWaterScheduleScore createEmptyInstance() => create();
+  static $pb.PbList<HotWaterScheduleScore> createRepeated() =>
+      $pb.PbList<HotWaterScheduleScore>();
+  @$core.pragma('dart2js:noInline')
+  static HotWaterScheduleScore getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<HotWaterScheduleScore>(create);
+  static HotWaterScheduleScore? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  HotWaterPlanOutcome get plan => $_getN(0);
+  @$pb.TagNumber(1)
+  set plan(HotWaterPlanOutcome value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPlan() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPlan() => $_clearField(1);
+
+  /// The add-on heater's electric energy, in watt hours, in the tank's charges as they ran, the
+  /// periodic increase left out; and its cost then.
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get addOnHotWaterWh => $_getI64(1);
+  @$pb.TagNumber(2)
+  set addOnHotWaterWh($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAddOnHotWaterWh() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAddOnHotWaterWh() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get addOnCostMicroEur => $_getI64(2);
+  @$pb.TagNumber(3)
+  set addOnCostMicroEur($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasAddOnCostMicroEur() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearAddOnCostMicroEur() => $_clearField(3);
+
+  /// Of add_on_hot_water_wh, the part the add-on hold would have kept out: not where it is
+  /// released (an alarm, the compressor's state unknown, the exhaust air near its limit), nor
+  /// where "hot_water.rule_add_on_hold" or "plant.add_on_block_covers_hot_water" is false.
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get addOnHeldWh => $_getI64(3);
+  @$pb.TagNumber(4)
+  set addOnHeldWh($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAddOnHeldWh() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAddOnHeldWh() => $_clearField(4);
+
+  /// What making add_on_held_wh's heat with the compressor would have saved, at cop_centi, and at
+  /// the low and the high bound of the coefficient of performance: the range a client shows.
+  /// Negative: it would have cost more.
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get addOnSavingMicroEur => $_getI64(4);
+  @$pb.TagNumber(5)
+  set addOnSavingMicroEur($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasAddOnSavingMicroEur() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearAddOnSavingMicroEur() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get addOnSavingLowMicroEur => $_getI64(5);
+  @$pb.TagNumber(6)
+  set addOnSavingLowMicroEur($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasAddOnSavingLowMicroEur() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearAddOnSavingLowMicroEur() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get addOnSavingHighMicroEur => $_getI64(6);
+  @$pb.TagNumber(7)
+  set addOnSavingHighMicroEur($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasAddOnSavingHighMicroEur() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearAddOnSavingHighMicroEur() => $_clearField(7);
+
+  /// The compressor's coefficient of performance for hot water the add-on part was scored with,
+  /// and its bounds, in hundredths.
+  @$pb.TagNumber(8)
+  $core.int get copCenti => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set copCenti($core.int value) => $_setUnsignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasCopCenti() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearCopCenti() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.int get copLowCenti => $_getIZ(8);
+  @$pb.TagNumber(9)
+  set copLowCenti($core.int value) => $_setUnsignedInt32(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasCopLowCenti() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearCopLowCenti() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.int get copHighCenti => $_getIZ(9);
+  @$pb.TagNumber(10)
+  set copHighCenti($core.int value) => $_setUnsignedInt32(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasCopHighCenti() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearCopHighCenti() => $_clearField(10);
+
+  /// The windows' part: what making the rest of the hot water's energy in the planned windows
+  /// would have saved. Negative: it would have cost more. 0 where no windows were planned.
+  @$pb.TagNumber(11)
+  $fixnum.Int64 get windowSavingMicroEur => $_getI64(10);
+  @$pb.TagNumber(11)
+  set windowSavingMicroEur($fixnum.Int64 value) => $_setInt64(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasWindowSavingMicroEur() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearWindowSavingMicroEur() => $_clearField(11);
+
+  /// Whether the windows' part was scored at spot, by price basis (PRICE_RULE_HOT_WATER).
+  @$pb.TagNumber(12)
+  $core.bool get windowsScoredAtSpot => $_getBF(11);
+  @$pb.TagNumber(12)
+  set windowsScoredAtSpot($core.bool value) => $_setBool(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasWindowsScoredAtSpot() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearWindowsScoredAtSpot() => $_clearField(12);
+
+  /// The windows planned, and the charges the heat source made by itself, as they ran.
+  @$pb.TagNumber(13)
+  $core.int get windowsPlanned => $_getIZ(12);
+  @$pb.TagNumber(13)
+  set windowsPlanned($core.int value) => $_setUnsignedInt32(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasWindowsPlanned() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearWindowsPlanned() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.int get chargesAsRun => $_getIZ(13);
+  @$pb.TagNumber(14)
+  set chargesAsRun($core.int value) => $_setUnsignedInt32(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasChargesAsRun() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearChargesAsRun() => $_clearField(14);
+
+  /// Comfort, under the plan with the day's own draws: the busy times of the day; those that
+  /// would have begun with the tank's top below the floor plus margin_centidegrees where, as the
+  /// heat source ran by itself, it was not; and the quarter hours its top would have been at or
+  /// below the floor where, as it ran, it was not. A miss already there as the heat source ran
+  /// by itself is not the schedule's cost (busy_misses_as_run, floor_quarters_as_run).
+  @$pb.TagNumber(15)
+  $core.int get busyTimes => $_getIZ(14);
+  @$pb.TagNumber(15)
+  set busyTimes($core.int value) => $_setUnsignedInt32(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasBusyTimes() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearBusyTimes() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $core.int get busyMisses => $_getIZ(15);
+  @$pb.TagNumber(16)
+  set busyMisses($core.int value) => $_setUnsignedInt32(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasBusyMisses() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearBusyMisses() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.int get floorQuarters => $_getIZ(16);
+  @$pb.TagNumber(17)
+  set floorQuarters($core.int value) => $_setUnsignedInt32(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasFloorQuarters() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearFloorQuarters() => $_clearField(17);
+
+  /// The quarter hours the add-on was scored as held on a heat pump that takes its heat from the
+  /// exhaust air whose exhaust air was not read, so that nothing lifted the hold near its limit
+  /// (PRICE_RULE_HOT_WATER).
+  @$pb.TagNumber(18)
+  $core.int get addOnHoldUnguardedQuarters => $_getIZ(17);
+  @$pb.TagNumber(18)
+  set addOnHoldUnguardedQuarters($core.int value) =>
+      $_setUnsignedInt32(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasAddOnHoldUnguardedQuarters() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearAddOnHoldUnguardedQuarters() => $_clearField(18);
+
+  /// The limits and settings the day was planned with, as they stood (commissioning.v1):
+  /// "hot_water.max_windows_per_day", "hot_water.extra_charges_per_day",
+  /// "hot_water.block_floor_centidegrees" and whether it was answered (the gateway's value for an
+  /// unanswered floor otherwise), the comfort margin above the floor, the gateway's,
+  /// "hot_water.rule_add_on_hold" and "hot_water.rule_windows", and the block limits its holds ran
+  /// within: "plant.max_block_minutes", "plant.min_block_minutes" and "plant.max_blocks_per_day",
+  /// each 0 where it was unanswered and none applied.
+  @$pb.TagNumber(19)
+  $core.int get maxWindowsPerDay => $_getIZ(18);
+  @$pb.TagNumber(19)
+  set maxWindowsPerDay($core.int value) => $_setUnsignedInt32(18, value);
+  @$pb.TagNumber(19)
+  $core.bool hasMaxWindowsPerDay() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearMaxWindowsPerDay() => $_clearField(19);
+
+  @$pb.TagNumber(20)
+  $core.int get extraChargesPerDay => $_getIZ(19);
+  @$pb.TagNumber(20)
+  set extraChargesPerDay($core.int value) => $_setUnsignedInt32(19, value);
+  @$pb.TagNumber(20)
+  $core.bool hasExtraChargesPerDay() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearExtraChargesPerDay() => $_clearField(20);
+
+  @$pb.TagNumber(21)
+  $core.int get floorCentidegrees => $_getIZ(20);
+  @$pb.TagNumber(21)
+  set floorCentidegrees($core.int value) => $_setUnsignedInt32(20, value);
+  @$pb.TagNumber(21)
+  $core.bool hasFloorCentidegrees() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearFloorCentidegrees() => $_clearField(21);
+
+  @$pb.TagNumber(22)
+  $core.bool get floorAnswered => $_getBF(21);
+  @$pb.TagNumber(22)
+  set floorAnswered($core.bool value) => $_setBool(21, value);
+  @$pb.TagNumber(22)
+  $core.bool hasFloorAnswered() => $_has(21);
+  @$pb.TagNumber(22)
+  void clearFloorAnswered() => $_clearField(22);
+
+  @$pb.TagNumber(23)
+  $core.int get marginCentidegrees => $_getIZ(22);
+  @$pb.TagNumber(23)
+  set marginCentidegrees($core.int value) => $_setUnsignedInt32(22, value);
+  @$pb.TagNumber(23)
+  $core.bool hasMarginCentidegrees() => $_has(22);
+  @$pb.TagNumber(23)
+  void clearMarginCentidegrees() => $_clearField(23);
+
+  @$pb.TagNumber(24)
+  $core.bool get addOnHold => $_getBF(23);
+  @$pb.TagNumber(24)
+  set addOnHold($core.bool value) => $_setBool(23, value);
+  @$pb.TagNumber(24)
+  $core.bool hasAddOnHold() => $_has(23);
+  @$pb.TagNumber(24)
+  void clearAddOnHold() => $_clearField(24);
+
+  @$pb.TagNumber(25)
+  $core.bool get windows => $_getBF(24);
+  @$pb.TagNumber(25)
+  set windows($core.bool value) => $_setBool(24, value);
+  @$pb.TagNumber(25)
+  $core.bool hasWindows() => $_has(24);
+  @$pb.TagNumber(25)
+  void clearWindows() => $_clearField(25);
+
+  @$pb.TagNumber(26)
+  $core.int get maxBlockMinutes => $_getIZ(25);
+  @$pb.TagNumber(26)
+  set maxBlockMinutes($core.int value) => $_setUnsignedInt32(25, value);
+  @$pb.TagNumber(26)
+  $core.bool hasMaxBlockMinutes() => $_has(25);
+  @$pb.TagNumber(26)
+  void clearMaxBlockMinutes() => $_clearField(26);
+
+  @$pb.TagNumber(27)
+  $core.int get minBlockMinutes => $_getIZ(26);
+  @$pb.TagNumber(27)
+  set minBlockMinutes($core.int value) => $_setUnsignedInt32(26, value);
+  @$pb.TagNumber(27)
+  $core.bool hasMinBlockMinutes() => $_has(26);
+  @$pb.TagNumber(27)
+  void clearMinBlockMinutes() => $_clearField(27);
+
+  @$pb.TagNumber(28)
+  $core.int get maxBlocksPerDay => $_getIZ(27);
+  @$pb.TagNumber(28)
+  set maxBlocksPerDay($core.int value) => $_setUnsignedInt32(27, value);
+  @$pb.TagNumber(28)
+  $core.bool hasMaxBlocksPerDay() => $_has(27);
+  @$pb.TagNumber(28)
+  void clearMaxBlocksPerDay() => $_clearField(28);
+
+  /// The charges the heat source would have made under the plan, with the day's own draws: those
+  /// above charges_as_run are the extra compressor starts the schedule causes (READINESS).
+  @$pb.TagNumber(29)
+  $core.int get chargesUnderPlan => $_getIZ(28);
+  @$pb.TagNumber(29)
+  set chargesUnderPlan($core.int value) => $_setUnsignedInt32(28, value);
+  @$pb.TagNumber(29)
+  $core.bool hasChargesUnderPlan() => $_has(28);
+  @$pb.TagNumber(29)
+  void clearChargesUnderPlan() => $_clearField(29);
+
+  /// The heat source's own settings leaving the tank short, as it ran by itself, whatever the
+  /// schedule: the busy times that began with the tank's top below the floor plus
+  /// margin_centidegrees, and the quarter hours its top was at or below the floor. Never a cost of
+  /// the rule; what a client may advise on (its comfort mode's start or stop).
+  @$pb.TagNumber(30)
+  $core.int get busyMissesAsRun => $_getIZ(29);
+  @$pb.TagNumber(30)
+  set busyMissesAsRun($core.int value) => $_setUnsignedInt32(29, value);
+  @$pb.TagNumber(30)
+  $core.bool hasBusyMissesAsRun() => $_has(29);
+  @$pb.TagNumber(30)
+  void clearBusyMissesAsRun() => $_clearField(30);
+
+  @$pb.TagNumber(31)
+  $core.int get floorQuartersAsRun => $_getIZ(30);
+  @$pb.TagNumber(31)
+  set floorQuartersAsRun($core.int value) => $_setUnsignedInt32(30, value);
+  @$pb.TagNumber(31)
+  $core.bool hasFloorQuartersAsRun() => $_has(30);
+  @$pb.TagNumber(31)
+  void clearFloorQuartersAsRun() => $_clearField(31);
+}
+
+/// A plant's busy times as they stand (HOT-WATER BUSY TIMES), in reply to
+/// webrtc.v1.GetHotWaterBusyTimes, SetHotWaterBusyTimes and ClearHotWaterBusyTimes. Each busy time
+/// is a ComfortWindow in whole quarter hours that ends on the day it starts. A weekday in
+/// set_weekdays has the set busy times that start on it, none included; any other weekday has the
+/// learnt ones.
+class HotWaterBusyTimes extends $pb.GeneratedMessage {
+  factory HotWaterBusyTimes({
+    $core.String? plantId,
+    $core.Iterable<ComfortWindow>? learnt,
+    $core.Iterable<ComfortWindow>? set,
+    $core.int? setWeekdays,
+    HotWaterBusyTimesWithheld? withheld,
+    $core.int? learntDays,
+    $fixnum.Int64? revision,
+  }) {
+    final result = create();
+    if (plantId != null) result.plantId = plantId;
+    if (learnt != null) result.learnt.addAll(learnt);
+    if (set != null) result.set.addAll(set);
+    if (setWeekdays != null) result.setWeekdays = setWeekdays;
+    if (withheld != null) result.withheld = withheld;
+    if (learntDays != null) result.learntDays = learntDays;
+    if (revision != null) result.revision = revision;
+    return result;
+  }
+
+  HotWaterBusyTimes._();
+
+  factory HotWaterBusyTimes.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory HotWaterBusyTimes.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'HotWaterBusyTimes',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'plantId')
+    ..pc<ComfortWindow>(2, _omitFieldNames ? '' : 'learnt', $pb.PbFieldType.PM,
+        subBuilder: ComfortWindow.create)
+    ..pc<ComfortWindow>(3, _omitFieldNames ? '' : 'set', $pb.PbFieldType.PM,
+        subBuilder: ComfortWindow.create)
+    ..a<$core.int>(4, _omitFieldNames ? '' : 'setWeekdays', $pb.PbFieldType.OU3)
+    ..e<HotWaterBusyTimesWithheld>(
+        5, _omitFieldNames ? '' : 'withheld', $pb.PbFieldType.OE,
+        defaultOrMaker:
+            HotWaterBusyTimesWithheld.HOT_WATER_BUSY_TIMES_WITHHELD_UNSPECIFIED,
+        valueOf: HotWaterBusyTimesWithheld.valueOf,
+        enumValues: HotWaterBusyTimesWithheld.values)
+    ..a<$core.int>(6, _omitFieldNames ? '' : 'learntDays', $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(
+        7, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HotWaterBusyTimes clone() => HotWaterBusyTimes()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HotWaterBusyTimes copyWith(void Function(HotWaterBusyTimes) updates) =>
+      super.copyWith((message) => updates(message as HotWaterBusyTimes))
+          as HotWaterBusyTimes;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static HotWaterBusyTimes create() => HotWaterBusyTimes._();
+  @$core.override
+  HotWaterBusyTimes createEmptyInstance() => create();
+  static $pb.PbList<HotWaterBusyTimes> createRepeated() =>
+      $pb.PbList<HotWaterBusyTimes>();
+  @$core.pragma('dart2js:noInline')
+  static HotWaterBusyTimes getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<HotWaterBusyTimes>(create);
+  static HotWaterBusyTimes? _defaultInstance;
+
+  /// HeatingPlant.plant_id.
+  @$pb.TagNumber(1)
+  $core.String get plantId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set plantId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPlantId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPlantId() => $_clearField(1);
+
+  /// What is learnt, every weekday's: empty while withheld.
+  @$pb.TagNumber(2)
+  $pb.PbList<ComfortWindow> get learnt => $_getList(1);
+
+  /// What is set (CORRECTED), on the weekdays of set_weekdays only.
+  @$pb.TagNumber(3)
+  $pb.PbList<ComfortWindow> get set => $_getList(2);
+
+  /// The weekdays whose busy times are set, as ComfortWindow.weekdays encodes them: 0, none.
+  @$pb.TagNumber(4)
+  $core.int get setWeekdays => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set setWeekdays($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasSetWeekdays() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearSetWeekdays() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  HotWaterBusyTimesWithheld get withheld => $_getN(4);
+  @$pb.TagNumber(5)
+  set withheld(HotWaterBusyTimesWithheld value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasWithheld() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearWithheld() => $_clearField(5);
+
+  /// How many days of readings what is learnt rests on: 0 to 56.
+  @$pb.TagNumber(6)
+  $core.int get learntDays => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set learntDays($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasLearntDays() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearLearntDays() => $_clearField(6);
+
+  /// Bumped by every change of what is set, and by a clear; see webrtc.v1.SetHotWaterBusyTimes.
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get revision => $_getI64(6);
+  @$pb.TagNumber(7)
+  set revision($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasRevision() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearRevision() => $_clearField(7);
 }
 
 const $core.bool _omitFieldNames =

@@ -683,6 +683,15 @@ const ManagementResult$json = {
       '9': 0,
       '10': 'heatSourceHolidays'
     },
+    {
+      '1': 'hot_water_busy_times',
+      '3': 44,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.HotWaterBusyTimes',
+      '9': 0,
+      '10': 'hotWaterBusyTimes'
+    },
   ],
   '8': [
     {'1': 'result'},
@@ -756,7 +765,9 @@ final $typed_data.Uint8List managementResultDescriptor = $convert.base64Decode(
     'cl9iYWNrdXBfaG9sZHMYKiABKAsyKC5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkZsb29yQmFja3'
     'VwSG9sZHNIAFIQZmxvb3JCYWNrdXBIb2xkcxJeChRoZWF0X3NvdXJjZV9ob2xpZGF5cxgrIAEo'
     'CzIqLmt1c2ludGEuaW90LmhlYXRpbmcudjEuSGVhdFNvdXJjZUhvbGlkYXlzSABSEmhlYXRTb3'
-    'VyY2VIb2xpZGF5c0IICgZyZXN1bHQ=');
+    'VyY2VIb2xpZGF5cxJcChRob3Rfd2F0ZXJfYnVzeV90aW1lcxgsIAEoCzIpLmt1c2ludGEuaW90'
+    'LmhlYXRpbmcudjEuSG90V2F0ZXJCdXN5VGltZXNIAFIRaG90V2F0ZXJCdXN5VGltZXNCCAoGcm'
+    'VzdWx0');
 
 @$core.Deprecated('Use startPairingDescriptor instead')
 const StartPairing$json = {

@@ -120,26 +120,51 @@ class PriceRule extends $pb.ProtobufEnum {
   static const PriceRule PRICE_RULE_FLOOR_PRE_HEAT =
       PriceRule._(2, _omitEnumNames ? '' : 'PRICE_RULE_FLOOR_PRE_HEAT');
 
-  /// Holds back the heat source's hot water in dear quarter hours (HeatPumpControl.hot_water_block)
-  /// and lets it be made in cheap ones: each block within "plant.max_block_minutes" and the rules
-  /// of a block that stops the compressor (commissioning.v1, BLOCKS ON A COMPRESSOR), ended early
-  /// where the tank's top falls to "hot_water.block_floor_centidegrees" (HEAT_BLOCK_END_HOT_WATER_LOW)
-  /// or is not heard (HEAT_BLOCK_END_INTERRUPTED), never across the heat source's periodic
-  /// increase, and released so that the charge it then makes lands in the cheapest quarter hours
-  /// after it. A blocking rule, whose input is hot_water_block; SHADOW models the blocks whether
-  /// or not it is bound. It starts no block where the plant does not report its tank's top, or
-  /// that report is not heard. LIVE, it drives nothing while the periodic increase is not known,
+  /// Makes the heat source's hot water on a schedule (HOT-WATER SCHEDULE), its two levers each
+  /// switched by a commissioning.v1 key: the add-on heater held off through the tank's charges
+  /// (HeatPumpControl.add_on_heater_block, "hot_water.rule_add_on_hold"), so that the compressor
+  /// makes their heat, and up to "hot_water.max_windows_per_day" charge windows a day in the day's
+  /// cheapest quarter hours, the hot water held outside them (hot_water_block,
+  /// "hot_water.rule_windows"). A blocking rule, whose inputs are hot_water_block and
+  /// add_on_heater_block; SHADOW models them whether or not they are bound. Each hold of the hot
+  /// water, and each of the add-on through a charge, is within "plant.max_block_minutes", the hot
+  /// water's within the rules of a block that stops the compressor
+  /// (commissioning.v1, BLOCKS ON A COMPRESSOR), ended early where the tank's top falls to
+  /// "hot_water.block_floor_centidegrees" (HEAT_BLOCK_END_HOT_WATER_LOW) or is not heard
+  /// (HEAT_BLOCK_END_INTERRUPTED), and never across the heat source's periodic increase, whose
+  /// quarter hours and the hour before them are released with the add-on not held. It holds
+  /// nothing where the plant does not report its tank's top, or that report is not heard: without
+  /// it the floor cannot be kept. LIVE, it drives nothing while the periodic increase is not known,
   /// since it could not keep clear of a step it does not know the time of. The periodic increase
   /// is known where "hot_water.periodic_increase" is false, or true with its interval and its
   /// start known: each read from the heat source where its readings report it
   /// (device.v1.HeatSourceReadings, periodic_increase_*), the reading standing over an answer, and
   /// otherwise answered with a value (commissioning.v1). False, whether reported or answered, is
-  /// an answer: no periodic increase to keep clear of. Besides,
-  /// where the plant binds sg_ready_boost, "plant.boost_compressor_only" is true and
-  /// "plant.boost_uses_add_on" is false (commissioning.v1), it may ask for hot water in cheap
-  /// quarter hours, never during a block, and only while that input too may be driven
-  /// (PRICE_RULE_MODE_LIVE): never otherwise, since a boost that brings in the add-on or
-  /// immersion heater buys its heat at the dearest rate.
+  /// an answer: no periodic increase to keep clear of. It is put LIVE only while
+  /// "hot_water.block_floor_centidegrees" is answered; SHADOW runs on the gateway's value for an
+  /// unanswered floor, and says so (HotWaterScheduleScore.floor_answered).
+  ///
+  /// The add-on heater block is shared with PRICE_RULE_ADD_ON_HEATER_BLOCK: it is held while either
+  /// rule, LIVE and not held off, holds it, and goes back to rest only once neither does. The add-on
+  /// hold is released at once, for both holds, by an alarm of the heat source (save one
+  /// the gateway knows for its make to be information only), and stays
+  /// released until 2 hours after the alarm clears; it is not held where the compressor's state is
+  /// not known. Either releases the input whichever rule holds it, PRICE_RULE_ADD_ON_HEATER_BLOCK
+  /// included, so that the add-on heats while the compressor may not; and, on a heat pump that takes its heat from the exhaust air, it is lifted as the
+  /// exhaust air nears the temperature at which the heat source blocks its compressor. LIVE holds
+  /// no add-on on such a heat pump while its exhaust air is not read; SHADOW scores the hold and
+  /// counts those quarter hours (HotWaterScheduleScore.add_on_hold_unguarded_quarters).
+  ///
+  /// Where the payer's price for the plant's energy is fixed or a monthly average, so that moving
+  /// use saves the payer nothing on energy, no windows are planned: the rule is "compressor first" alone, and SHADOW
+  /// scores the windows at spot beside its saving, never in it
+  /// (HotWaterScheduleScore.windows_scored_at_spot). Besides, where the plant binds
+  /// sg_ready_boost, "plant.boost_compressor_only" is true and "plant.boost_uses_add_on" is false
+  /// (commissioning.v1), it may start a charge in one of its windows through that input, only
+  /// while that input too may be driven (PRICE_RULE_MODE_LIVE): never otherwise, since a boost
+  /// that brings in the add-on or immersion heater buys its heat at the dearest rate. A household
+  /// releases both holds for a while by HOT WATER NOW: a release of this rule alone
+  /// (webrtc.v1.ReleaseHeatBlock.rule).
   static const PriceRule PRICE_RULE_HOT_WATER =
       PriceRule._(3, _omitEnumNames ? '' : 'PRICE_RULE_HOT_WATER');
 
@@ -1216,6 +1241,92 @@ class HeatSourceHolidayAnswer extends $pb.ProtobufEnum {
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
   const HeatSourceHolidayAnswer._(super.value, super.name);
+}
+
+/// Whether a day of the hot-water rule was planned (HotWaterScheduleScore.plan). A value this
+/// client's schema does not know: shown as not planned, without a cause.
+class HotWaterPlanOutcome extends $pb.ProtobufEnum {
+  static const HotWaterPlanOutcome HOT_WATER_PLAN_OUTCOME_UNSPECIFIED =
+      HotWaterPlanOutcome._(
+          0, _omitEnumNames ? '' : 'HOT_WATER_PLAN_OUTCOME_UNSPECIFIED');
+
+  /// Windows were planned, with the add-on hold where it applies.
+  static const HotWaterPlanOutcome HOT_WATER_PLAN_OUTCOME_PLANNED =
+      HotWaterPlanOutcome._(
+          1, _omitEnumNames ? '' : 'HOT_WATER_PLAN_OUTCOME_PLANNED');
+
+  /// No windows, by "hot_water.rule_windows" false or by price basis (PRICE_RULE_HOT_WATER): the
+  /// add-on hold alone ("compressor first").
+  static const HotWaterPlanOutcome HOT_WATER_PLAN_OUTCOME_COMPRESSOR_FIRST =
+      HotWaterPlanOutcome._(
+          2, _omitEnumNames ? '' : 'HOT_WATER_PLAN_OUTCOME_COMPRESSOR_FIRST');
+
+  /// The plant reports no tank top, or it was not heard as the day began: nothing held.
+  static const HotWaterPlanOutcome HOT_WATER_PLAN_OUTCOME_NO_TANK_READING =
+      HotWaterPlanOutcome._(
+          3, _omitEnumNames ? '' : 'HOT_WATER_PLAN_OUTCOME_NO_TANK_READING');
+
+  /// No plan keeps the floor, the busy times and the day's bounds: nothing held.
+  static const HotWaterPlanOutcome HOT_WATER_PLAN_OUTCOME_NO_PLAN =
+      HotWaterPlanOutcome._(
+          4, _omitEnumNames ? '' : 'HOT_WATER_PLAN_OUTCOME_NO_PLAN');
+
+  /// "plant.max_block_minutes" is unanswered: no hold is bounded, the add-on hold's included
+  /// (commissioning.v1, BLOCKS ON A COMPRESSOR), so nothing is held or scored as held.
+  static const HotWaterPlanOutcome HOT_WATER_PLAN_OUTCOME_NO_BLOCK_CAP =
+      HotWaterPlanOutcome._(
+          5, _omitEnumNames ? '' : 'HOT_WATER_PLAN_OUTCOME_NO_BLOCK_CAP');
+
+  static const $core.List<HotWaterPlanOutcome> values = <HotWaterPlanOutcome>[
+    HOT_WATER_PLAN_OUTCOME_UNSPECIFIED,
+    HOT_WATER_PLAN_OUTCOME_PLANNED,
+    HOT_WATER_PLAN_OUTCOME_COMPRESSOR_FIRST,
+    HOT_WATER_PLAN_OUTCOME_NO_TANK_READING,
+    HOT_WATER_PLAN_OUTCOME_NO_PLAN,
+    HOT_WATER_PLAN_OUTCOME_NO_BLOCK_CAP,
+  ];
+
+  static final $core.List<HotWaterPlanOutcome?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 5);
+  static HotWaterPlanOutcome? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const HotWaterPlanOutcome._(super.value, super.name);
+}
+
+/// Why what is learnt is not given (HotWaterBusyTimes.withheld). A value this client's schema does
+/// not know: shown as not given, without a cause.
+class HotWaterBusyTimesWithheld extends $pb.ProtobufEnum {
+  /// Given.
+  static const HotWaterBusyTimesWithheld
+      HOT_WATER_BUSY_TIMES_WITHHELD_UNSPECIFIED = HotWaterBusyTimesWithheld._(
+          0, _omitEnumNames ? '' : 'HOT_WATER_BUSY_TIMES_WITHHELD_UNSPECIFIED');
+
+  /// Too little is learnt yet to tell busy times.
+  static const HotWaterBusyTimesWithheld
+      HOT_WATER_BUSY_TIMES_WITHHELD_LEARNING = HotWaterBusyTimesWithheld._(
+          1, _omitEnumNames ? '' : 'HOT_WATER_BUSY_TIMES_WITHHELD_LEARNING');
+
+  /// A plant outside homes with fewer occupied homes contributing than the minimum (WHO SEES
+  /// THEM).
+  static const HotWaterBusyTimesWithheld
+      HOT_WATER_BUSY_TIMES_WITHHELD_TOO_FEW_HOMES = HotWaterBusyTimesWithheld._(
+          2,
+          _omitEnumNames ? '' : 'HOT_WATER_BUSY_TIMES_WITHHELD_TOO_FEW_HOMES');
+
+  static const $core.List<HotWaterBusyTimesWithheld> values =
+      <HotWaterBusyTimesWithheld>[
+    HOT_WATER_BUSY_TIMES_WITHHELD_UNSPECIFIED,
+    HOT_WATER_BUSY_TIMES_WITHHELD_LEARNING,
+    HOT_WATER_BUSY_TIMES_WITHHELD_TOO_FEW_HOMES,
+  ];
+
+  static final $core.List<HotWaterBusyTimesWithheld?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 2);
+  static HotWaterBusyTimesWithheld? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const HotWaterBusyTimesWithheld._(super.value, super.name);
 }
 
 const $core.bool _omitEnumNames =
