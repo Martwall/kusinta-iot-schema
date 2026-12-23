@@ -3912,6 +3912,27 @@ const HotWaterScheduleScore$json = {
       '5': 13,
       '10': 'maxBlocksPerDay'
     },
+    {
+      '1': 'charges_under_plan',
+      '3': 29,
+      '4': 1,
+      '5': 13,
+      '10': 'chargesUnderPlan'
+    },
+    {
+      '1': 'busy_misses_as_run',
+      '3': 30,
+      '4': 1,
+      '5': 13,
+      '10': 'busyMissesAsRun'
+    },
+    {
+      '1': 'floor_quarters_as_run',
+      '3': 31,
+      '4': 1,
+      '5': 13,
+      '10': 'floorQuartersAsRun'
+    },
   ],
 };
 
@@ -3940,7 +3961,9 @@ final $typed_data.Uint8List hotWaterScheduleScoreDescriptor = $convert.base64Dec
     'IAEoCFIJYWRkT25Ib2xkEhgKB3dpbmRvd3MYGSABKAhSB3dpbmRvd3MSKgoRbWF4X2Jsb2NrX2'
     '1pbnV0ZXMYGiABKA1SD21heEJsb2NrTWludXRlcxIqChFtaW5fYmxvY2tfbWludXRlcxgbIAEo'
     'DVIPbWluQmxvY2tNaW51dGVzEisKEm1heF9ibG9ja3NfcGVyX2RheRgcIAEoDVIPbWF4QmxvY2'
-    'tzUGVyRGF5');
+    'tzUGVyRGF5EiwKEmNoYXJnZXNfdW5kZXJfcGxhbhgdIAEoDVIQY2hhcmdlc1VuZGVyUGxhbhIr'
+    'ChJidXN5X21pc3Nlc19hc19ydW4YHiABKA1SD2J1c3lNaXNzZXNBc1J1bhIxChVmbG9vcl9xdW'
+    'FydGVyc19hc19ydW4YHyABKA1SEmZsb29yUXVhcnRlcnNBc1J1bg==');
 
 @$core.Deprecated('Use hotWaterBusyTimesDescriptor instead')
 const HotWaterBusyTimes$json = {

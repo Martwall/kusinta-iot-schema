@@ -3833,9 +3833,11 @@ export declare type HotWaterScheduleScore = Message<"kusinta.iot.heating.v1.HotW
   chargesAsRun: number;
 
   /**
-   * Comfort, under the plan with the day's own draws: the busy times of the day, those that
-   * would have begun with the tank's top below the floor plus margin_centidegrees, and the
-   * quarter hours its top would have been at or below the floor.
+   * Comfort, under the plan with the day's own draws: the busy times of the day; those that
+   * would have begun with the tank's top below the floor plus margin_centidegrees where, as the
+   * heat source ran by itself, it was not; and the quarter hours its top would have been at or
+   * below the floor where, as it ran, it was not. A miss already there as the heat source ran
+   * by itself is not the schedule's cost (busy_misses_as_run, floor_quarters_as_run).
    *
    * @generated from field: uint32 busy_times = 15;
    */
@@ -3917,6 +3919,29 @@ export declare type HotWaterScheduleScore = Message<"kusinta.iot.heating.v1.HotW
    * @generated from field: uint32 max_blocks_per_day = 28;
    */
   maxBlocksPerDay: number;
+
+  /**
+   * The charges the heat source would have made under the plan, with the day's own draws: those
+   * above charges_as_run are the extra compressor starts the schedule causes (READINESS).
+   *
+   * @generated from field: uint32 charges_under_plan = 29;
+   */
+  chargesUnderPlan: number;
+
+  /**
+   * The heat source's own settings leaving the tank short, as it ran by itself, whatever the
+   * schedule: the busy times that began with the tank's top below the floor plus
+   * margin_centidegrees, and the quarter hours its top was at or below the floor. Never a cost of
+   * the rule; what a client may advise on (its comfort mode's start or stop).
+   *
+   * @generated from field: uint32 busy_misses_as_run = 30;
+   */
+  busyMissesAsRun: number;
+
+  /**
+   * @generated from field: uint32 floor_quarters_as_run = 31;
+   */
+  floorQuartersAsRun: number;
 };
 
 /**

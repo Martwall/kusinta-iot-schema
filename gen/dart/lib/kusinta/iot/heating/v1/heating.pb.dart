@@ -8290,6 +8290,9 @@ class HotWaterScheduleScore extends $pb.GeneratedMessage {
     $core.int? maxBlockMinutes,
     $core.int? minBlockMinutes,
     $core.int? maxBlocksPerDay,
+    $core.int? chargesUnderPlan,
+    $core.int? busyMissesAsRun,
+    $core.int? floorQuartersAsRun,
   }) {
     final result = create();
     if (plan != null) result.plan = plan;
@@ -8328,6 +8331,10 @@ class HotWaterScheduleScore extends $pb.GeneratedMessage {
     if (maxBlockMinutes != null) result.maxBlockMinutes = maxBlockMinutes;
     if (minBlockMinutes != null) result.minBlockMinutes = minBlockMinutes;
     if (maxBlocksPerDay != null) result.maxBlocksPerDay = maxBlocksPerDay;
+    if (chargesUnderPlan != null) result.chargesUnderPlan = chargesUnderPlan;
+    if (busyMissesAsRun != null) result.busyMissesAsRun = busyMissesAsRun;
+    if (floorQuartersAsRun != null)
+      result.floorQuartersAsRun = floorQuartersAsRun;
     return result;
   }
 
@@ -8403,6 +8410,12 @@ class HotWaterScheduleScore extends $pb.GeneratedMessage {
         27, _omitFieldNames ? '' : 'minBlockMinutes', $pb.PbFieldType.OU3)
     ..a<$core.int>(
         28, _omitFieldNames ? '' : 'maxBlocksPerDay', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        29, _omitFieldNames ? '' : 'chargesUnderPlan', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        30, _omitFieldNames ? '' : 'busyMissesAsRun', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        31, _omitFieldNames ? '' : 'floorQuartersAsRun', $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -8568,9 +8581,11 @@ class HotWaterScheduleScore extends $pb.GeneratedMessage {
   @$pb.TagNumber(14)
   void clearChargesAsRun() => $_clearField(14);
 
-  /// Comfort, under the plan with the day's own draws: the busy times of the day, those that
-  /// would have begun with the tank's top below the floor plus margin_centidegrees, and the
-  /// quarter hours its top would have been at or below the floor.
+  /// Comfort, under the plan with the day's own draws: the busy times of the day; those that
+  /// would have begun with the tank's top below the floor plus margin_centidegrees where, as the
+  /// heat source ran by itself, it was not; and the quarter hours its top would have been at or
+  /// below the floor where, as it ran, it was not. A miss already there as the heat source ran
+  /// by itself is not the schedule's cost (busy_misses_as_run, floor_quarters_as_run).
   @$pb.TagNumber(15)
   $core.int get busyTimes => $_getIZ(14);
   @$pb.TagNumber(15)
@@ -8707,6 +8722,39 @@ class HotWaterScheduleScore extends $pb.GeneratedMessage {
   $core.bool hasMaxBlocksPerDay() => $_has(27);
   @$pb.TagNumber(28)
   void clearMaxBlocksPerDay() => $_clearField(28);
+
+  /// The charges the heat source would have made under the plan, with the day's own draws: those
+  /// above charges_as_run are the extra compressor starts the schedule causes (READINESS).
+  @$pb.TagNumber(29)
+  $core.int get chargesUnderPlan => $_getIZ(28);
+  @$pb.TagNumber(29)
+  set chargesUnderPlan($core.int value) => $_setUnsignedInt32(28, value);
+  @$pb.TagNumber(29)
+  $core.bool hasChargesUnderPlan() => $_has(28);
+  @$pb.TagNumber(29)
+  void clearChargesUnderPlan() => $_clearField(29);
+
+  /// The heat source's own settings leaving the tank short, as it ran by itself, whatever the
+  /// schedule: the busy times that began with the tank's top below the floor plus
+  /// margin_centidegrees, and the quarter hours its top was at or below the floor. Never a cost of
+  /// the rule; what a client may advise on (its comfort mode's start or stop).
+  @$pb.TagNumber(30)
+  $core.int get busyMissesAsRun => $_getIZ(29);
+  @$pb.TagNumber(30)
+  set busyMissesAsRun($core.int value) => $_setUnsignedInt32(29, value);
+  @$pb.TagNumber(30)
+  $core.bool hasBusyMissesAsRun() => $_has(29);
+  @$pb.TagNumber(30)
+  void clearBusyMissesAsRun() => $_clearField(30);
+
+  @$pb.TagNumber(31)
+  $core.int get floorQuartersAsRun => $_getIZ(30);
+  @$pb.TagNumber(31)
+  set floorQuartersAsRun($core.int value) => $_setUnsignedInt32(30, value);
+  @$pb.TagNumber(31)
+  $core.bool hasFloorQuartersAsRun() => $_has(30);
+  @$pb.TagNumber(31)
+  void clearFloorQuartersAsRun() => $_clearField(31);
 }
 
 /// A plant's busy times as they stand (HOT-WATER BUSY TIMES), in reply to

@@ -3066,10 +3066,13 @@ message HeatSourceHolidays {
 //
 // READINESS (commissioning.v1). The rule judges no room, so its comfort cost
 // (READINESS_GATE_KIND_NO_COMFORT_COST) is counted from its own comfort: a day with a busy miss or
-// a quarter hour at the floor (HotWaterScheduleScore.busy_misses, floor_quarters) is a day with a
-// cost. Its extra compressor starts (READINESS_GATE_KIND_EXTRA_COMPRESSOR_STARTS) are the windows
-// planned above the charges the heat source made by itself (windows_planned less charges_as_run,
-// never below 0), and the gate's need is "hot_water.extra_charges_per_day" as the day ran with it
+// a quarter hour at the floor that the schedule caused (HotWaterScheduleScore.busy_misses,
+// floor_quarters) is a day with a cost. One already there as the heat source ran by itself is
+// not the schedule's cost: it is its own settings leaving the tank short, counted apart
+// (busy_misses_as_run, floor_quarters_as_run) and never a cost of the rule. Its extra compressor
+// starts (READINESS_GATE_KIND_EXTRA_COMPRESSOR_STARTS) are the charges under the plan above those
+// the heat source made by itself (charges_under_plan less charges_as_run, never below 0), and the
+// gate's need is "hot_water.extra_charges_per_day" as the day ran with it
 // (HotWaterScheduleScore.extra_charges_per_day).
 //
 // SCORE. A SHADOW day of the rule is scored (ShadowDay.hot_water_schedule) against what the heat
@@ -3149,9 +3152,11 @@ message HotWaterScheduleScore {
   uint32 windows_planned = 13;
   uint32 charges_as_run = 14;
 
-  // Comfort, under the plan with the day's own draws: the busy times of the day, those that
-  // would have begun with the tank's top below the floor plus margin_centidegrees, and the
-  // quarter hours its top would have been at or below the floor.
+  // Comfort, under the plan with the day's own draws: the busy times of the day; those that
+  // would have begun with the tank's top below the floor plus margin_centidegrees where, as the
+  // heat source ran by itself, it was not; and the quarter hours its top would have been at or
+  // below the floor where, as it ran, it was not. A miss already there as the heat source ran
+  // by itself is not the schedule's cost (busy_misses_as_run, floor_quarters_as_run).
   uint32 busy_times = 15;
   uint32 busy_misses = 16;
   uint32 floor_quarters = 17;
@@ -3178,6 +3183,17 @@ message HotWaterScheduleScore {
   uint32 max_block_minutes = 26;
   uint32 min_block_minutes = 27;
   uint32 max_blocks_per_day = 28;
+
+  // The charges the heat source would have made under the plan, with the day's own draws: those
+  // above charges_as_run are the extra compressor starts the schedule causes (READINESS).
+  uint32 charges_under_plan = 29;
+
+  // The heat source's own settings leaving the tank short, as it ran by itself, whatever the
+  // schedule: the busy times that began with the tank's top below the floor plus
+  // margin_centidegrees, and the quarter hours its top was at or below the floor. Never a cost of
+  // the rule; what a client may advise on (its comfort mode's start or stop).
+  uint32 busy_misses_as_run = 30;
+  uint32 floor_quarters_as_run = 31;
 }
 
 // HOT-WATER BUSY TIMES. When a plant's hot water is drawn most, by weekday and time of day: what

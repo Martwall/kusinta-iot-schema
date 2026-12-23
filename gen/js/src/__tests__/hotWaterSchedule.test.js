@@ -63,6 +63,24 @@ describe('hot-water schedule', () => {
     expect(decoded.hotWaterSchedule?.maxBlocksPerDay).toBe(3)
   })
 
+  it("keeps the heat source's own shortfall apart from the schedule's cost", () => {
+    const day = create(ShadowDaySchema, {
+      hotWaterSchedule: {
+        busyMisses: 0,
+        busyMissesAsRun: 2,
+        floorQuartersAsRun: 3,
+        chargesUnderPlan: 4,
+      },
+    })
+    const decoded = fromBinary(ShadowDaySchema, toBinary(ShadowDaySchema, day))
+    expect([
+      decoded.hotWaterSchedule?.busyMisses,
+      decoded.hotWaterSchedule?.busyMissesAsRun,
+      decoded.hotWaterSchedule?.floorQuartersAsRun,
+      decoded.hotWaterSchedule?.chargesUnderPlan,
+    ]).toEqual([0, 2, 3, 4])
+  })
+
   it('leaves a day of another rule without a hot-water schedule', () => {
     const decoded = fromBinary(
       ShadowDaySchema,

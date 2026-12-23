@@ -1246,7 +1246,7 @@ class HeatSourceHolidays(_message.Message):
     def __init__(self, home_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., holidays: _Optional[_Iterable[_Union[HeatSourceHoliday, _Mapping]]] = ...) -> None: ...
 
 class HotWaterScheduleScore(_message.Message):
-    __slots__ = ("plan", "add_on_hot_water_wh", "add_on_cost_micro_eur", "add_on_held_wh", "add_on_saving_micro_eur", "add_on_saving_low_micro_eur", "add_on_saving_high_micro_eur", "cop_centi", "cop_low_centi", "cop_high_centi", "window_saving_micro_eur", "windows_scored_at_spot", "windows_planned", "charges_as_run", "busy_times", "busy_misses", "floor_quarters", "add_on_hold_unguarded_quarters", "max_windows_per_day", "extra_charges_per_day", "floor_centidegrees", "floor_answered", "margin_centidegrees", "add_on_hold", "windows", "max_block_minutes", "min_block_minutes", "max_blocks_per_day")
+    __slots__ = ("plan", "add_on_hot_water_wh", "add_on_cost_micro_eur", "add_on_held_wh", "add_on_saving_micro_eur", "add_on_saving_low_micro_eur", "add_on_saving_high_micro_eur", "cop_centi", "cop_low_centi", "cop_high_centi", "window_saving_micro_eur", "windows_scored_at_spot", "windows_planned", "charges_as_run", "busy_times", "busy_misses", "floor_quarters", "add_on_hold_unguarded_quarters", "max_windows_per_day", "extra_charges_per_day", "floor_centidegrees", "floor_answered", "margin_centidegrees", "add_on_hold", "windows", "max_block_minutes", "min_block_minutes", "max_blocks_per_day", "charges_under_plan", "busy_misses_as_run", "floor_quarters_as_run")
     PLAN_FIELD_NUMBER: _ClassVar[int]
     ADD_ON_HOT_WATER_WH_FIELD_NUMBER: _ClassVar[int]
     ADD_ON_COST_MICRO_EUR_FIELD_NUMBER: _ClassVar[int]
@@ -1275,6 +1275,9 @@ class HotWaterScheduleScore(_message.Message):
     MAX_BLOCK_MINUTES_FIELD_NUMBER: _ClassVar[int]
     MIN_BLOCK_MINUTES_FIELD_NUMBER: _ClassVar[int]
     MAX_BLOCKS_PER_DAY_FIELD_NUMBER: _ClassVar[int]
+    CHARGES_UNDER_PLAN_FIELD_NUMBER: _ClassVar[int]
+    BUSY_MISSES_AS_RUN_FIELD_NUMBER: _ClassVar[int]
+    FLOOR_QUARTERS_AS_RUN_FIELD_NUMBER: _ClassVar[int]
     plan: HotWaterPlanOutcome
     add_on_hot_water_wh: int
     add_on_cost_micro_eur: int
@@ -1303,7 +1306,10 @@ class HotWaterScheduleScore(_message.Message):
     max_block_minutes: int
     min_block_minutes: int
     max_blocks_per_day: int
-    def __init__(self, plan: _Optional[_Union[HotWaterPlanOutcome, str]] = ..., add_on_hot_water_wh: _Optional[int] = ..., add_on_cost_micro_eur: _Optional[int] = ..., add_on_held_wh: _Optional[int] = ..., add_on_saving_micro_eur: _Optional[int] = ..., add_on_saving_low_micro_eur: _Optional[int] = ..., add_on_saving_high_micro_eur: _Optional[int] = ..., cop_centi: _Optional[int] = ..., cop_low_centi: _Optional[int] = ..., cop_high_centi: _Optional[int] = ..., window_saving_micro_eur: _Optional[int] = ..., windows_scored_at_spot: _Optional[bool] = ..., windows_planned: _Optional[int] = ..., charges_as_run: _Optional[int] = ..., busy_times: _Optional[int] = ..., busy_misses: _Optional[int] = ..., floor_quarters: _Optional[int] = ..., add_on_hold_unguarded_quarters: _Optional[int] = ..., max_windows_per_day: _Optional[int] = ..., extra_charges_per_day: _Optional[int] = ..., floor_centidegrees: _Optional[int] = ..., floor_answered: _Optional[bool] = ..., margin_centidegrees: _Optional[int] = ..., add_on_hold: _Optional[bool] = ..., windows: _Optional[bool] = ..., max_block_minutes: _Optional[int] = ..., min_block_minutes: _Optional[int] = ..., max_blocks_per_day: _Optional[int] = ...) -> None: ...
+    charges_under_plan: int
+    busy_misses_as_run: int
+    floor_quarters_as_run: int
+    def __init__(self, plan: _Optional[_Union[HotWaterPlanOutcome, str]] = ..., add_on_hot_water_wh: _Optional[int] = ..., add_on_cost_micro_eur: _Optional[int] = ..., add_on_held_wh: _Optional[int] = ..., add_on_saving_micro_eur: _Optional[int] = ..., add_on_saving_low_micro_eur: _Optional[int] = ..., add_on_saving_high_micro_eur: _Optional[int] = ..., cop_centi: _Optional[int] = ..., cop_low_centi: _Optional[int] = ..., cop_high_centi: _Optional[int] = ..., window_saving_micro_eur: _Optional[int] = ..., windows_scored_at_spot: _Optional[bool] = ..., windows_planned: _Optional[int] = ..., charges_as_run: _Optional[int] = ..., busy_times: _Optional[int] = ..., busy_misses: _Optional[int] = ..., floor_quarters: _Optional[int] = ..., add_on_hold_unguarded_quarters: _Optional[int] = ..., max_windows_per_day: _Optional[int] = ..., extra_charges_per_day: _Optional[int] = ..., floor_centidegrees: _Optional[int] = ..., floor_answered: _Optional[bool] = ..., margin_centidegrees: _Optional[int] = ..., add_on_hold: _Optional[bool] = ..., windows: _Optional[bool] = ..., max_block_minutes: _Optional[int] = ..., min_block_minutes: _Optional[int] = ..., max_blocks_per_day: _Optional[int] = ..., charges_under_plan: _Optional[int] = ..., busy_misses_as_run: _Optional[int] = ..., floor_quarters_as_run: _Optional[int] = ...) -> None: ...
 
 class HotWaterBusyTimes(_message.Message):
     __slots__ = ("plant_id", "learnt", "set", "set_weekdays", "withheld", "learnt_days", "revision")
