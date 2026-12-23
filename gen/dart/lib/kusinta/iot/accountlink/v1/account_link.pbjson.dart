@@ -105,6 +105,14 @@ const AccountLink$json = {
       '6': '.google.protobuf.Timestamp',
       '10': 'linkedSince'
     },
+    {
+      '1': 'device_ids',
+      '3': 4,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.DeviceId',
+      '10': 'deviceIds'
+    },
   ],
 };
 
@@ -113,7 +121,9 @@ final $typed_data.Uint8List accountLinkDescriptor = $convert.base64Decode(
     'CgtBY2NvdW50TGluaxJDCgdzZXJ2aWNlGAEgASgOMikua3VzaW50YS5pb3QuYWNjb3VudGxpbm'
     'sudjEuTGlua2VkU2VydmljZVIHc2VydmljZRJFCgZzdGF0dXMYAiABKA4yLS5rdXNpbnRhLmlv'
     'dC5hY2NvdW50bGluay52MS5BY2NvdW50TGlua1N0YXR1c1IGc3RhdHVzEj0KDGxpbmtlZF9zaW'
-    '5jZRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBSC2xpbmtlZFNpbmNl');
+    '5jZRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBSC2xpbmtlZFNpbmNlEkAKCmRl'
+    'dmljZV9pZHMYBCADKAsyIS5rdXNpbnRhLmlvdC5pZGVudGl0eS52MS5EZXZpY2VJZFIJZGV2aW'
+    'NlSWRz');
 
 @$core.Deprecated('Use accountLinksDescriptor instead')
 const AccountLinks$json = {

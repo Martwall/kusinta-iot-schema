@@ -22,8 +22,8 @@ class AccountLinkStatus extends $pb.ProtobufEnum {
       AccountLinkStatus._(
           1, _omitEnumNames ? '' : 'ACCOUNT_LINK_STATUS_LINKED');
 
-  /// A refresh was REJECTED, or went unanswered past its retry window: the household links
-  /// again.
+  /// The service refused a refresh (REJECTED), or granted more than was asked: the household
+  /// links again. A refresh that goes unanswered never sets it (RefreshToken).
   static const AccountLinkStatus ACCOUNT_LINK_STATUS_NEEDS_RELINK =
       AccountLinkStatus._(
           2, _omitEnumNames ? '' : 'ACCOUNT_LINK_STATUS_NEEDS_RELINK');

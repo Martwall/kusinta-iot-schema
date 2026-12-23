@@ -6,11 +6,13 @@ These assert the decisions the shape encodes:
   * an unavailable refresh tells the gateway how long to wait
   * the nonce's claims name the service by its fixed claim value, not an enum name
   * a link's status names no token
+  * a link names the devices read through it, so a reader can tell their cause
 """
 
 from google.protobuf import duration_pb2
 
 from kusinta.iot.accountlink.v1 import account_link_pb2
+from kusinta.iot.identity.v1 import identity_pb2
 
 
 def _round_trip(message):
@@ -46,4 +48,10 @@ def test_a_link_status_carries_no_token():
         service=account_link_pb2.LINKED_SERVICE_MYUPLINK, status=account_link_pb2.ACCOUNT_LINK_STATUS_LINKED
     )
 
-    assert sorted(_round_trip(link).DESCRIPTOR.fields_by_name) == ["linked_since", "service", "status"]
+    assert sorted(_round_trip(link).DESCRIPTOR.fields_by_name) == ["device_ids", "linked_since", "service", "status"]
+
+
+def test_a_link_names_the_devices_read_through_it():
+    link = account_link_pb2.AccountLink(device_ids=[identity_pb2.DeviceId(value="hp-1")])
+
+    assert [device.value for device in _round_trip(link).device_ids] == ["hp-1"]
