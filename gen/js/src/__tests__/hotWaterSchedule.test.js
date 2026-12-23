@@ -55,6 +55,14 @@ describe('hot-water schedule', () => {
     expect(decoded.hotWaterSchedule?.maxWindowsPerDay).toBe(3)
   })
 
+  it("states the block limits a shadow day's holds ran within", () => {
+    const day = create(ShadowDaySchema, {
+      hotWaterSchedule: { maxBlockMinutes: 120, minBlockMinutes: 20, maxBlocksPerDay: 3 },
+    })
+    const decoded = fromBinary(ShadowDaySchema, toBinary(ShadowDaySchema, day))
+    expect(decoded.hotWaterSchedule?.maxBlocksPerDay).toBe(3)
+  })
+
   it('leaves a day of another rule without a hot-water schedule', () => {
     const decoded = fromBinary(
       ShadowDaySchema,

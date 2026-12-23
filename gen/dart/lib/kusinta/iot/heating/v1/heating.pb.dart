@@ -8287,6 +8287,9 @@ class HotWaterScheduleScore extends $pb.GeneratedMessage {
     $core.int? marginCentidegrees,
     $core.bool? addOnHold,
     $core.bool? windows,
+    $core.int? maxBlockMinutes,
+    $core.int? minBlockMinutes,
+    $core.int? maxBlocksPerDay,
   }) {
     final result = create();
     if (plan != null) result.plan = plan;
@@ -8322,6 +8325,9 @@ class HotWaterScheduleScore extends $pb.GeneratedMessage {
       result.marginCentidegrees = marginCentidegrees;
     if (addOnHold != null) result.addOnHold = addOnHold;
     if (windows != null) result.windows = windows;
+    if (maxBlockMinutes != null) result.maxBlockMinutes = maxBlockMinutes;
+    if (minBlockMinutes != null) result.minBlockMinutes = minBlockMinutes;
+    if (maxBlocksPerDay != null) result.maxBlocksPerDay = maxBlocksPerDay;
     return result;
   }
 
@@ -8391,6 +8397,12 @@ class HotWaterScheduleScore extends $pb.GeneratedMessage {
         23, _omitFieldNames ? '' : 'marginCentidegrees', $pb.PbFieldType.OU3)
     ..aOB(24, _omitFieldNames ? '' : 'addOnHold')
     ..aOB(25, _omitFieldNames ? '' : 'windows')
+    ..a<$core.int>(
+        26, _omitFieldNames ? '' : 'maxBlockMinutes', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        27, _omitFieldNames ? '' : 'minBlockMinutes', $pb.PbFieldType.OU3)
+    ..a<$core.int>(
+        28, _omitFieldNames ? '' : 'maxBlocksPerDay', $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -8602,8 +8614,10 @@ class HotWaterScheduleScore extends $pb.GeneratedMessage {
   /// The limits and settings the day was planned with, as they stood (commissioning.v1):
   /// "hot_water.max_windows_per_day", "hot_water.extra_charges_per_day",
   /// "hot_water.block_floor_centidegrees" and whether it was answered (the gateway's value for an
-  /// unanswered floor otherwise), the comfort margin above the floor, the gateway's, and
-  /// "hot_water.rule_add_on_hold" and "hot_water.rule_windows".
+  /// unanswered floor otherwise), the comfort margin above the floor, the gateway's,
+  /// "hot_water.rule_add_on_hold" and "hot_water.rule_windows", and the block limits its holds ran
+  /// within: "plant.max_block_minutes", "plant.min_block_minutes" and "plant.max_blocks_per_day",
+  /// each 0 where it was unanswered and none applied.
   @$pb.TagNumber(19)
   $core.int get maxWindowsPerDay => $_getIZ(18);
   @$pb.TagNumber(19)
@@ -8666,6 +8680,33 @@ class HotWaterScheduleScore extends $pb.GeneratedMessage {
   $core.bool hasWindows() => $_has(24);
   @$pb.TagNumber(25)
   void clearWindows() => $_clearField(25);
+
+  @$pb.TagNumber(26)
+  $core.int get maxBlockMinutes => $_getIZ(25);
+  @$pb.TagNumber(26)
+  set maxBlockMinutes($core.int value) => $_setUnsignedInt32(25, value);
+  @$pb.TagNumber(26)
+  $core.bool hasMaxBlockMinutes() => $_has(25);
+  @$pb.TagNumber(26)
+  void clearMaxBlockMinutes() => $_clearField(26);
+
+  @$pb.TagNumber(27)
+  $core.int get minBlockMinutes => $_getIZ(26);
+  @$pb.TagNumber(27)
+  set minBlockMinutes($core.int value) => $_setUnsignedInt32(26, value);
+  @$pb.TagNumber(27)
+  $core.bool hasMinBlockMinutes() => $_has(26);
+  @$pb.TagNumber(27)
+  void clearMinBlockMinutes() => $_clearField(27);
+
+  @$pb.TagNumber(28)
+  $core.int get maxBlocksPerDay => $_getIZ(27);
+  @$pb.TagNumber(28)
+  set maxBlocksPerDay($core.int value) => $_setUnsignedInt32(27, value);
+  @$pb.TagNumber(28)
+  $core.bool hasMaxBlocksPerDay() => $_has(27);
+  @$pb.TagNumber(28)
+  void clearMaxBlocksPerDay() => $_clearField(28);
 }
 
 /// A plant's busy times as they stand (HOT-WATER BUSY TIMES), in reply to

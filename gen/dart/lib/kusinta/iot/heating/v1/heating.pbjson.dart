@@ -3891,6 +3891,27 @@ const HotWaterScheduleScore$json = {
     },
     {'1': 'add_on_hold', '3': 24, '4': 1, '5': 8, '10': 'addOnHold'},
     {'1': 'windows', '3': 25, '4': 1, '5': 8, '10': 'windows'},
+    {
+      '1': 'max_block_minutes',
+      '3': 26,
+      '4': 1,
+      '5': 13,
+      '10': 'maxBlockMinutes'
+    },
+    {
+      '1': 'min_block_minutes',
+      '3': 27,
+      '4': 1,
+      '5': 13,
+      '10': 'minBlockMinutes'
+    },
+    {
+      '1': 'max_blocks_per_day',
+      '3': 28,
+      '4': 1,
+      '5': 13,
+      '10': 'maxBlocksPerDay'
+    },
   ],
 };
 
@@ -3916,7 +3937,10 @@ final $typed_data.Uint8List hotWaterScheduleScoreDescriptor = $convert.base64Dec
     'JhQ2hhcmdlc1BlckRheRItChJmbG9vcl9jZW50aWRlZ3JlZXMYFSABKA1SEWZsb29yQ2VudGlk'
     'ZWdyZWVzEiUKDmZsb29yX2Fuc3dlcmVkGBYgASgIUg1mbG9vckFuc3dlcmVkEi8KE21hcmdpbl'
     '9jZW50aWRlZ3JlZXMYFyABKA1SEm1hcmdpbkNlbnRpZGVncmVlcxIeCgthZGRfb25faG9sZBgY'
-    'IAEoCFIJYWRkT25Ib2xkEhgKB3dpbmRvd3MYGSABKAhSB3dpbmRvd3M=');
+    'IAEoCFIJYWRkT25Ib2xkEhgKB3dpbmRvd3MYGSABKAhSB3dpbmRvd3MSKgoRbWF4X2Jsb2NrX2'
+    '1pbnV0ZXMYGiABKA1SD21heEJsb2NrTWludXRlcxIqChFtaW5fYmxvY2tfbWludXRlcxgbIAEo'
+    'DVIPbWluQmxvY2tNaW51dGVzEisKEm1heF9ibG9ja3NfcGVyX2RheRgcIAEoDVIPbWF4QmxvY2'
+    'tzUGVyRGF5');
 
 @$core.Deprecated('Use hotWaterBusyTimesDescriptor instead')
 const HotWaterBusyTimes$json = {

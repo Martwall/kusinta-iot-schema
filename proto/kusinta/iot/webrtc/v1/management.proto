@@ -1619,7 +1619,8 @@ message SetComfortWindows {
 //                         false), then "add_on_heater_block" for the add-on hold
 //                         ("hot_water.rule_add_on_hold" not false and
 //                         "plant.add_on_block_covers_hot_water" true, commissioning.v1), the first
-//                         unbound named, and refused only where neither lever is left; for
+//                         unbound named, and refused only where neither lever is left (one
+//                         left is named as commissioning.v1 LIVE HOLDS "rule_lever_undriven"); for
 //                         FLOOR_PRE_HEAT and FLOOR_TIME_SHARE, no floor zone of the plant
 //                         binds an output, and "field" is "output". SHADOW and OFF need no input bound.
 //   "rule_not_drivable"   LIVE for a rule the gateway does not yet drive (it decides it in shadow
@@ -1724,7 +1725,9 @@ message SetPriceRuleMode {
 // held off, and the plant's other blocking rules run on; refused as INVALID_REQUEST with metadata
 // {"reason": "rule"} for a rule that is not a blocking rule run for the plant, and
 // "no_live_block_rule" is judged by that rule alone. HOT WATER NOW is a release of
-// PRICE_RULE_HOT_WATER, both its holds, of which an app offers 120 minutes. Recorded with the rule
+// PRICE_RULE_HOT_WATER, both its holds, of which an app offers 120 minutes; an app says that the
+// tank may then charge on the compressor alone while PRICE_RULE_ADD_ON_HEATER_BLOCK holds the
+// add-on. Recorded with the rule
 // (heating.v1.HeatBlockRelease.rule) and shown as any release is, so that whoever sees the plant's
 // blocks sees who asked for it and until when. A hold of one rule and a hold of every rule run side
 // by side (heating.v1.HeatBlockStatus.hold, rule_holds), each replaced, or ended with

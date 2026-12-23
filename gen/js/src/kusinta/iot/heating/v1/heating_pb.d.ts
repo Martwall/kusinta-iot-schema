@@ -3864,8 +3864,10 @@ export declare type HotWaterScheduleScore = Message<"kusinta.iot.heating.v1.HotW
    * The limits and settings the day was planned with, as they stood (commissioning.v1):
    * "hot_water.max_windows_per_day", "hot_water.extra_charges_per_day",
    * "hot_water.block_floor_centidegrees" and whether it was answered (the gateway's value for an
-   * unanswered floor otherwise), the comfort margin above the floor, the gateway's, and
-   * "hot_water.rule_add_on_hold" and "hot_water.rule_windows".
+   * unanswered floor otherwise), the comfort margin above the floor, the gateway's,
+   * "hot_water.rule_add_on_hold" and "hot_water.rule_windows", and the block limits its holds ran
+   * within: "plant.max_block_minutes", "plant.min_block_minutes" and "plant.max_blocks_per_day",
+   * each 0 where it was unanswered and none applied.
    *
    * @generated from field: uint32 max_windows_per_day = 19;
    */
@@ -3900,6 +3902,21 @@ export declare type HotWaterScheduleScore = Message<"kusinta.iot.heating.v1.HotW
    * @generated from field: bool windows = 25;
    */
   windows: boolean;
+
+  /**
+   * @generated from field: uint32 max_block_minutes = 26;
+   */
+  maxBlockMinutes: number;
+
+  /**
+   * @generated from field: uint32 min_block_minutes = 27;
+   */
+  minBlockMinutes: number;
+
+  /**
+   * @generated from field: uint32 max_blocks_per_day = 28;
+   */
+  maxBlocksPerDay: number;
 };
 
 /**
@@ -4132,7 +4149,8 @@ export enum PriceRule {
    * hold is released at once, for both holds, by an alarm of the heat source (save one
    * the gateway knows for its make to be information only), and stays
    * released until 2 hours after the alarm clears; it is not held where the compressor's state is
-   * not known; and, on a heat pump that takes its heat from the exhaust air, it is lifted as the
+   * not known. Either releases the input whichever rule holds it, PRICE_RULE_ADD_ON_HEATER_BLOCK
+   * included, so that the add-on heats while the compressor may not; and, on a heat pump that takes its heat from the exhaust air, it is lifted as the
    * exhaust air nears the temperature at which the heat source blocks its compressor. LIVE holds
    * no add-on on such a heat pump while its exhaust air is not read; SHADOW scores the hold and
    * counts those quarter hours (HotWaterScheduleScore.add_on_hold_unguarded_quarters).

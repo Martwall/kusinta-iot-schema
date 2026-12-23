@@ -149,7 +149,8 @@ class PriceRule extends $pb.ProtobufEnum {
   /// hold is released at once, for both holds, by an alarm of the heat source (save one
   /// the gateway knows for its make to be information only), and stays
   /// released until 2 hours after the alarm clears; it is not held where the compressor's state is
-  /// not known; and, on a heat pump that takes its heat from the exhaust air, it is lifted as the
+  /// not known. Either releases the input whichever rule holds it, PRICE_RULE_ADD_ON_HEATER_BLOCK
+  /// included, so that the add-on heats while the compressor may not; and, on a heat pump that takes its heat from the exhaust air, it is lifted as the
   /// exhaust air nears the temperature at which the heat source blocks its compressor. LIVE holds
   /// no add-on on such a heat pump while its exhaust air is not read; SHADOW scores the hold and
   /// counts those quarter hours (HotWaterScheduleScore.add_on_hold_unguarded_quarters).

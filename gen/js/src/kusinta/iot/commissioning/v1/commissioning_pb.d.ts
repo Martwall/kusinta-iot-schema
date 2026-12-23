@@ -586,7 +586,7 @@ export declare const PriceRuleReadinessSchema: GenMessage<PriceRuleReadiness>;
 export declare type LiveHold = Message<"kusinta.iot.commissioning.v1.LiveHold"> & {
   /**
    * The refusal's reason: "rule_own_price_function", "rule_hot_water_floor_unanswered" or
-   * "rule_not_drivable". A reason this client
+   * "rule_not_drivable"; or "rule_lever_undriven", which is no refusal (LIVE HOLDS). A reason this client
    * does not know is shown as a step before LIVE, unnamed; a client older than
    * "rule_not_drivable" so shows a rule the gateway cannot drive yet as held by a step, although
    * no step would help.
@@ -597,7 +597,9 @@ export declare type LiveHold = Message<"kusinta.iot.commissioning.v1.LiveHold"> 
 
   /**
    * The refusal's metadata: for "rule_own_price_function", "key" and "state" ("on" or "unknown");
-   * for "rule_hot_water_floor_unanswered", "key"; none for "rule_not_drivable".
+   * for "rule_hot_water_floor_unanswered", "key"; for "rule_lever_undriven", "field", the
+   * undriven lever's input ("hot_water_block" or "add_on_heater_block"); none for
+   * "rule_not_drivable".
    *
    * @generated from field: map<string, string> metadata = 2;
    */
