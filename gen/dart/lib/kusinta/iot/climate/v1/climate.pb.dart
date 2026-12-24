@@ -807,10 +807,19 @@ class RoomClimate extends $pb.GeneratedMessage {
   /// no setback of the other home (a ClimateMode on it, or its vacancy setback) is told by it,
   /// and the zone's explanations are not sent (ClimateExplanation.subject FLOOR_ZONE), nor is
   /// the room told that the other home's window paused the zone (WINDOW_OPEN). The room's
-  /// temperature still follows the zone. It changes only with the heating layout, never with
-  /// the other home's state. Sent with effective_target_centidegrees, to whoever is sent that;
-  /// never with state_withheld. Unset: no such zone heats it, or a gateway that predates this
-  /// field.
+  /// temperature still follows the zone.
+  ///
+  /// Where the other home has no target any longer, its settings cleared at a handover or
+  /// when its rooms are filed elsewhere, effective_target_centidegrees stays the last target
+  /// that home chose for the zone until it chooses a new one: the gateway keeps it, across a
+  /// restart too. The room holds no target (ROOM_CLIMATE_CONDITION_NO_TARGET) only where that
+  /// home has chosen none since the zone was first told to the room.
+  ///
+  /// It changes only with the heating layout and where the rooms are filed, never with the
+  /// other home's state. It is sent to whoever is sent the room's effective target, and set
+  /// whether or not the room holds one: with ROOM_CLIMATE_CONDITION_NO_TARGET,
+  /// effective_target_centidegrees is unset and this still is. Never sent with state_withheld.
+  /// Unset: no such zone heats it, or a gateway that predates this field.
   @$pb.TagNumber(31)
   $core.bool get heldBySharedFloorZone => $_getBF(30);
   @$pb.TagNumber(31)
