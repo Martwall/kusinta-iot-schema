@@ -441,8 +441,9 @@ export declare type RoomClimate = Message<"kusinta.iot.climate.v1.RoomClimate"> 
    * and the zone's explanations are not sent (ClimateExplanation.subject FLOOR_ZONE), nor is
    * the room told that the other home's window paused the zone (WINDOW_OPEN). The room's
    * temperature still follows the zone. It changes only with the heating layout, never with
-   * the other home's state. Sent to whoever is sent the room's climate. Unset: no such zone
-   * heats it, or a gateway that predates this field.
+   * the other home's state. Sent with effective_target_centidegrees, to whoever is sent that;
+   * never with state_withheld. Unset: no such zone heats it, or a gateway that predates this
+   * field.
    *
    * @generated from field: bool held_by_shared_floor_zone = 31;
    */
