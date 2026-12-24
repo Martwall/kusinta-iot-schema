@@ -4131,6 +4131,15 @@ export enum PriceRule {
    * (HEAT_BLOCK_END_PLANNED). On such a plant, LIVE, it drives nothing while the periodic
    * increase is not known, as PRICE_RULE_HOT_WATER says.
    *
+   * It holds nothing while the heat source may need its add-on, the compressor unable to run or
+   * not known to: from an alarm of the heat source (save one the gateway knows for its make to be
+   * information only) until 2 hours after the quarter hour it was last active in, and while the
+   * compressor's state is not known. Each quarter hour is judged as it begins, by the heat
+   * source's state in the quarter hours before it; LIVE also ends a block under way within
+   * seconds of the heat source reporting an alarm active. A block so ended ends
+   * HEAT_BLOCK_END_INTERRUPTED. A heat source that reports no
+   * compressor state is never blocked; one that reports no alarm is released by none.
+   *
    * @generated from enum value: PRICE_RULE_ADD_ON_HEATER_BLOCK = 1;
    */
   ADD_ON_HEATER_BLOCK = 1,
@@ -4340,8 +4349,9 @@ export enum HeatBlockEnd {
 
   /**
    * The gateway stopped holding it for a cause of its own: the input could no longer be driven
-   * (PRICE_RULE_MODE_LIVE), a reading its rule bounds it by was not heard, a commissioning test
-   * took it, or the gateway restarted.
+   * (PRICE_RULE_MODE_LIVE), a reading its rule bounds it by was not heard, the heat source was
+   * in alarm or its compressor's state was not known (PRICE_RULE_ADD_ON_HEATER_BLOCK), a
+   * commissioning test took it, or the gateway restarted.
    *
    * @generated from enum value: HEAT_BLOCK_END_INTERRUPTED = 6;
    */
