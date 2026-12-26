@@ -186,6 +186,7 @@ class RoomClimate extends $pb.GeneratedMessage {
     BuildingLimits? homeBounds,
     SetbackFloor? setbackFloor,
     $core.int? warmUpLeadMinutes,
+    $core.bool? heldBySharedFloorZone,
   }) {
     final result = create();
     if (spaceId != null) result.spaceId = spaceId;
@@ -227,6 +228,8 @@ class RoomClimate extends $pb.GeneratedMessage {
     if (homeBounds != null) result.homeBounds = homeBounds;
     if (setbackFloor != null) result.setbackFloor = setbackFloor;
     if (warmUpLeadMinutes != null) result.warmUpLeadMinutes = warmUpLeadMinutes;
+    if (heldBySharedFloorZone != null)
+      result.heldBySharedFloorZone = heldBySharedFloorZone;
     return result;
   }
 
@@ -310,6 +313,7 @@ class RoomClimate extends $pb.GeneratedMessage {
         subBuilder: SetbackFloor.create)
     ..a<$core.int>(
         30, _omitFieldNames ? '' : 'warmUpLeadMinutes', $pb.PbFieldType.OU3)
+    ..aOB(31, _omitFieldNames ? '' : 'heldBySharedFloorZone')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -797,6 +801,33 @@ class RoomClimate extends $pb.GeneratedMessage {
   $core.bool hasWarmUpLeadMinutes() => $_has(29);
   @$pb.TagNumber(30)
   void clearWarmUpLeadMinutes() => $_clearField(30);
+
+  /// Set where the room is heated alone by a floor zone steered from a room in another home.
+  /// effective_target_centidegrees is then that zone's chosen target, not what it is held at:
+  /// no setback of the other home (a ClimateMode on it, or its vacancy setback) is told by it,
+  /// and the zone's explanations are not sent (ClimateExplanation.subject FLOOR_ZONE), nor is
+  /// the room told that the other home's window paused the zone (WINDOW_OPEN). The room's
+  /// temperature still follows the zone.
+  ///
+  /// Where the other home has no target any longer, its settings cleared at a handover or
+  /// when its rooms are filed elsewhere, effective_target_centidegrees stays the last target
+  /// that home chose for the zone until it chooses a new one: the gateway keeps it, across a
+  /// restart too. The room holds no target (ROOM_CLIMATE_CONDITION_NO_TARGET) only where that
+  /// home has chosen none since the zone was first told to the room.
+  ///
+  /// It changes only with the heating layout and where the rooms are filed, never with the
+  /// other home's state. It is sent to whoever is sent the room's effective target, and set
+  /// whether or not the room holds one: with ROOM_CLIMATE_CONDITION_NO_TARGET,
+  /// effective_target_centidegrees is unset and this still is. Never sent with state_withheld.
+  /// Unset: no such zone heats it, or a gateway that predates this field.
+  @$pb.TagNumber(31)
+  $core.bool get heldBySharedFloorZone => $_getBF(30);
+  @$pb.TagNumber(31)
+  set heldBySharedFloorZone($core.bool value) => $_setBool(30, value);
+  @$pb.TagNumber(31)
+  $core.bool hasHeldBySharedFloorZone() => $_has(30);
+  @$pb.TagNumber(31)
+  void clearHeldBySharedFloorZone() => $_clearField(31);
 }
 
 /// One bound of a room's outer limits, with who set it and when. Shown to the household as the
