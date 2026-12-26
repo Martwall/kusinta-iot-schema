@@ -3221,7 +3221,10 @@ message HotWaterScheduleScore {
 // WHO SEES THEM. Hot water drawn tells when people are home and when they wash.
 //   * A plant in a home: its residents only, as a home's shadow summary is (PRICE RULES, WHO SEES
 //     THEM), each given only what is learnt from their own current residency on, so that one who
-//     joined a household lately is not told when it drew hot water before. Never service, the property owner or the gateway's administrators, an installer
+//     joined a household lately is not told when it drew hot water before. A resident whose
+//     residency has no recorded start is given nothing learnt
+//     (HOT_WATER_BUSY_TIMES_WITHHELD_LEARNING), and sees and sets what is set as any resident
+//     does. Never service, the property owner or the gateway's administrators, an installer
 //     under a commissioning grant or another home, the home empty or not; never named as times
 //     in any notice to anyone else; never in any message the gateway sends the api-server. Part of
 //     the home's climate history: erased by its household's Clear history and by the home's wipe
