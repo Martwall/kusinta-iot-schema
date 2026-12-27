@@ -623,7 +623,9 @@ option optimize_for = SPEED;
 //   * while a test the installer started under it runs, the readings that test is judged by:
 //     the state of the output it drives and, for ZONE_EFFECT, the temperature of the room
 //     the test is judged by (TEST_KIND_ZONE_EFFECT) and the circuit's return probe, from the
-//     test's start to its end and none from before or after;
+//     test's start to its end and none from before or after. What a resident's own device
+//     measures is never given, also where the test is judged by it: the installer is told
+//     how the test ended, and of such a device only the state of an output the test drives;
 //   * the photos a household shares for commissioning, those it shares and only while the
 //     grant is active;
 //   * on a home, its floor backup holds (heating.v1 FLOOR BACKUP HOLDS): which zones are held
