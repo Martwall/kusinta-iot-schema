@@ -2156,8 +2156,8 @@ export declare const BuildingElectricityDisclosureSchema: GenMessage<BuildingEle
  * One kind of party with service reach of a home, and what it sees there. Every service
  * party sees the same kinds of thing of the part of the home it reaches — a whole
  * ServiceStatus, nothing withheld from it — so signals differ between parties only in
- * RESIDENTS. How much of the home that part is, a room or all of it, the disclosure does
- * not say.
+ * LINKS, RESIDENTS and HOME_SETUP. How much of the home that part is, a room or all of it,
+ * the disclosure does not say.
  *
  * @generated from message kusinta.iot.webrtc.v1.ServiceParty
  */

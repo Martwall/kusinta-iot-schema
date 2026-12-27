@@ -18,6 +18,8 @@ import 'package:protobuf/protobuf.dart' as $pb;
 /// Each names part of a webrtc.v1.ServiceStatus, of a device's description, of how the
 /// home is set up, of who lives there, or a problem the gateway reports of it; with the
 /// climate summary the disclosure names separately, nothing else of the home reaches service.
+/// A client that does not know a signal says nothing of it, rather than failing the
+/// disclosure.
 class ServiceSignal extends $pb.ProtobufEnum {
   static const ServiceSignal SERVICE_SIGNAL_UNSPECIFIED =
       ServiceSignal._(0, _omitEnumNames ? '' : 'SERVICE_SIGNAL_UNSPECIFIED');
@@ -96,6 +98,15 @@ class ServiceSignal extends $pb.ProtobufEnum {
   static const ServiceSignal SERVICE_SIGNAL_ADDRESS =
       ServiceSignal._(11, _omitEnumNames ? '' : 'SERVICE_SIGNAL_ADDRESS');
 
+  /// How far the home's heating is set up, as commissioning.v1.HomeSetup tells it: whether it
+  /// is set up, the kinds of step still left while it is not, and whether some room has a fit
+  /// question open. Never which room, which question, how many, nor any answer. Shown to the
+  /// property owner and the gateway administrators only, not to every party with service
+  /// reach: a technician is not given it. An installer's access under a commissioning grant is
+  /// told separately, by the grants themselves.
+  static const ServiceSignal SERVICE_SIGNAL_HOME_SETUP =
+      ServiceSignal._(12, _omitEnumNames ? '' : 'SERVICE_SIGNAL_HOME_SETUP');
+
   static const $core.List<ServiceSignal> values = <ServiceSignal>[
     SERVICE_SIGNAL_UNSPECIFIED,
     SERVICE_SIGNAL_REACHABILITY,
@@ -109,10 +120,11 @@ class ServiceSignal extends $pb.ProtobufEnum {
     SERVICE_SIGNAL_RESIDENTS,
     SERVICE_SIGNAL_FLOOR_ZONE_UNCONTROLLED,
     SERVICE_SIGNAL_ADDRESS,
+    SERVICE_SIGNAL_HOME_SETUP,
   ];
 
   static final $core.List<ServiceSignal?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 11);
+      $pb.ProtobufEnum.$_initByValueList(values, 12);
   static ServiceSignal? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

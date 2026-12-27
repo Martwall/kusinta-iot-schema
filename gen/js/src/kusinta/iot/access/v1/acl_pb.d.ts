@@ -390,6 +390,8 @@ export declare const EffectivePermissionsSchema: GenMessage<EffectivePermissions
  * Each names part of a webrtc.v1.ServiceStatus, of a device's description, of how the
  * home is set up, of who lives there, or a problem the gateway reports of it; with the
  * climate summary the disclosure names separately, nothing else of the home reaches service.
+ * A client that does not know a signal says nothing of it, rather than failing the
+ * disclosure.
  *
  * @generated from enum kusinta.iot.access.v1.ServiceSignal
  */
@@ -504,6 +506,18 @@ export enum ServiceSignal {
    * @generated from enum value: SERVICE_SIGNAL_ADDRESS = 11;
    */
   ADDRESS = 11,
+
+  /**
+   * How far the home's heating is set up, as commissioning.v1.HomeSetup tells it: whether it
+   * is set up, the kinds of step still left while it is not, and whether some room has a fit
+   * question open. Never which room, which question, how many, nor any answer. Shown to the
+   * property owner and the gateway administrators only, not to every party with service
+   * reach: a technician is not given it. An installer's access under a commissioning grant is
+   * told separately, by the grants themselves.
+   *
+   * @generated from enum value: SERVICE_SIGNAL_HOME_SETUP = 12;
+   */
+  HOME_SETUP = 12,
 }
 
 /**
