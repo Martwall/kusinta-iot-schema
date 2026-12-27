@@ -616,14 +616,19 @@ option optimize_for = SPEED;
 //     bounds, lapse value, power-on value, read latency. Only a home's devices gain by this:
 //     the installer otherwise sees them as service, and no device outside homes as service. A
 //     home's device readings stay withheld, save those a running test of the installer's is
-//     judged by (the next entry);
+//     judged by (below) and a test's evidence (CommissioningTest.evidence);
 //   * the outer limits of the rooms there (climate.v1.OuterRoomLimits,
 //     webrtc.v1.ConfigureRoomClimate);
 //   * running commissioning tests there, and concluding PUMP_ALL_ZONES_OFF;
 //   * while a test the installer started under it runs, the readings that test is judged by:
 //     the state of the output it drives and, for ZONE_EFFECT, the temperature of the room
 //     the test is judged by (TEST_KIND_ZONE_EFFECT) and the circuit's return probe, from the
-//     test's start to its end and none from before or after;
+//     test's start to its end and none from before or after. Of these, the room's temperature
+//     and the return probe are not given where they are a resident's own device's, though the
+//     test is judged by them: the installer is told how the test ended. Nor is the room's
+//     temperature from another sensor while a resident's own comes before it in the room's
+//     order (climate.v1.RoomClimate.sensor_ids). This is of the live readings: a test's
+//     evidence is told as CommissioningTest.evidence says, whoever owns the heat source;
 //   * the photos a household shares for commissioning, those it shares and only while the
 //     grant is active;
 //   * on a home, its floor backup holds (heating.v1 FLOOR BACKUP HOLDS): which zones are held
