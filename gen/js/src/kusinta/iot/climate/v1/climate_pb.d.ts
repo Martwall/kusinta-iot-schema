@@ -458,8 +458,8 @@ export declare type RoomClimate = Message<"kusinta.iot.climate.v1.RoomClimate"> 
    * the zone — they are left unset however the room is held: not told to this recipient, and an
    * app MUST NOT show the room as having no target, or as holding nothing, for want of them.
    * Only ROOM_CLIMATE_CONDITION_NO_TARGET says that there is no target; condition is sent to
-   * every recipient of the room alike. Nor is such a recipient sent the room again because that
-   * target changed, so that the timing of an update does not give it away.
+   * every recipient this field is sent to. Nor is such a recipient sent the room again because
+   * that target changed, so that the timing of an update does not give it away.
    *
    * This field changes only with the heating layout and where the rooms are filed, never with
    * the other home's state. It is sent to whoever is sent the room, told its effective target
