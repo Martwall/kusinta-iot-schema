@@ -31,7 +31,8 @@ option optimize_for = SPEED;
 //   * putting the home's heating records and the household's commissioning facts (heating.v1,
 //     commissioning.v1), and opting the home in to its heating features;
 //   * setting its rooms' inner limits (SetInnerRoomLimits, climate.v1.InnerRoomLimits), and
-//     which of its residents' own sensors its rooms measure with (SetResidentSensors);
+//     which of its residents' own sensors its rooms measure with, and in which order
+//     (SetResidentSensors);
 //   * switching the price rules of the home's own heat sources (SetPriceRuleMode, heating.v1
 //     PRICE RULES);
 //   * answering and ending commissioning grants on the home (commissioning.v1, GRANTS);

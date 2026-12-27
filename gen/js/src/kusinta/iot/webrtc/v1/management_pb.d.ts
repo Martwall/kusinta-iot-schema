@@ -1301,16 +1301,24 @@ export declare const SetInnerRoomLimitsSchema: GenMessage<SetInnerRoomLimits>;
  * installer under a commissioning grant among them; so is a room in no home. In a home without
  * a household admin nobody may, and the order in force stays.
  *
- * Refused whole as INVALID_REQUEST, nothing of it applied, where an id is not that of a sensor a
- * resident of the home owns, filed in this room, that can measure a room's temperature — one of
- * the building's included — or is named twice. A sensor the gateway has not heard described yet
- * is accepted.
+ * Refused whole as INVALID_REQUEST {"reason": "sensors"}, nothing of it applied, where an id is
+ * not that of a sensor a resident of the home owns, filed in this room, that can measure a
+ * room's temperature — one of the building's included — or is named twice: the same for every
+ * cause, and whether or not the id exists. A device a resident owns that is filed in the room
+ * but whose description the gateway has not heard yet is accepted; if it turns out to measure no
+ * temperature, it is passed over as one filed elsewhere is.
  *
  * Household data: the order is told to nobody but the home's residents
- * (RoomClimate.resident_sensors_configured), wiped at a handover, and cleared when the room
- * joins or leaves a home. Service is sent nothing of the room for it. What else service is
- * sent that follows the sensors in force may change with it: a link that a thermostat leads
- * because it comes first, and a floor zone reported uncontrolled for want of a sensor.
+ * (RoomClimate.resident_sensors_configured), wiped at a handover, and cleared when the room joins
+ * or leaves a home. Service is sent nothing of the room for it, and nobody is told who set it.
+ * What others are sent because of which sensor the room measures with may still change with it,
+ * and so tell that something did. Service: a link that a thermostat leads because it comes first,
+ * and a floor zone reported uncontrolled when the room is left with no sensor. An installer under
+ * a commissioning grant on the home (commissioning.v1, GRANTS), besides: that zone's
+ * uncontrolled_since at once, never by whom (heating.v1.FloorZone.uncontrolled_by); its feature
+ * blocked as commissioning.v1.BLOCK_REASON_CONTROL_ROOM_NO_SENSOR; and, while their own test of
+ * the zone runs, the reading of the building's sensor coming as no resident's own is before it
+ * any longer, or going as one is.
  *
  * @generated from message kusinta.iot.webrtc.v1.SetResidentSensors
  */
@@ -4997,6 +5005,8 @@ export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.Managemen
     case: "clearHotWaterBusyTimes";
   } | {
     /**
+     * Which of its residents' own sensors a home's room measures with; see SetResidentSensors.
+     *
      * @generated from field: kusinta.iot.webrtc.v1.SetResidentSensors set_resident_sensors = 110;
      */
     value: SetResidentSensors;

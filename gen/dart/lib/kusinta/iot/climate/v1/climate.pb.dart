@@ -851,12 +851,18 @@ class RoomClimate extends $pb.GeneratedMessage {
   /// Whether the residents' part of sensor_ids is an order the household chose
   /// (webrtc.v1.SetResidentSensors), rather than filing order. While it is, only the sensors
   /// chosen are in sensor_ids, which may be none of the residents' own, and one filed in the
-  /// room or claimed by a resident later is not added. A sensor that no resident owns any longer
-  /// leaves the order; one filed elsewhere is not in it until it is filed back. While none of
-  /// the sensors chosen is left, filing order applies and this is false; an order that chose
-  /// none stays until it is changed. An order a gateway holds from before SetResidentSensors
-  /// that names residents' own sensors may still put those first; it leaves none out, and this
-  /// is false.
+  /// room or claimed by a resident later is not added.
+  ///
+  /// A chosen sensor that no resident of the home owns any longer leaves the order for good; one
+  /// filed elsewhere is passed over until it is filed back. While every sensor chosen has left or
+  /// is passed over, filing order applies and this is false; the order applies again, and this is
+  /// true, once one passed over is filed back. An order that chose none is not such an order: it
+  /// stays, and this stays true, until SetResidentSensors changes it.
+  ///
+  /// An order a gateway holds from before SetResidentSensors that names residents' own sensors
+  /// still puts those ahead of the residents' other sensors, leaving none out, and this is false.
+  /// The first SetResidentSensors of the room ends it, one that goes back to filing order
+  /// included.
   ///
   /// Told to every resident of the home the room is in, household admins or not, so that whoever
   /// owns a sensor left out can see it; never to anyone else. Unset otherwise, outside homes, and

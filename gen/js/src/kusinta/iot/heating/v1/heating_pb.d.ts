@@ -440,21 +440,20 @@ export declare type FloorZone = Message<"kusinta.iot.heating.v1.FloorZone"> & {
   rooms: FloorZoneRoom[];
 
   /**
-   * The room whose error, sensor and open window alone steer the zone: one of rooms, or a
-   * room the zone does not heat, such as the room an open kitchen's floor loop opens onto.
-   * Either way a room within its plant's space and on the same side of a home's boundary as
-   * rooms: in the home they lie in, or, for a zone whose rooms lie outside homes, outside homes
-   * too. A home's zone is never steered by a room outside it, nor a zone outside homes by a
-   * room in one. Zones sharing a control room count as one wherever this schema says so,
-   * whether or not they heat it. A put names one, which may hold no room temperature sensor
-   * yet (climate.v1 RoomClimate.sensor_ids empty): it is accepted, and the zone is uncontrolled
-   * (see the file comment, UNCONTROLLED ZONES) until a sensor is filed there or the control
-   * room changes. It is warned of as any uncontrolled zone is (uncontrolled_since), and its
-   * feature is blocked as commissioning.v1.BLOCK_REASON_CONTROL_ROOM_NO_SENSOR so that setup
-   * names the cause; it is driven as any zone without a reading, resting or holding a cautious
-   * estimate of its duty. Unset only once a deletion cleared it, and always while
-   * rooms is empty. A zone without one is uncontrolled (see the file comment, UNCONTROLLED
-   * ZONES).
+   * The room whose error, sensor and open window alone steer the zone: one of rooms, or a room
+   * the zone does not heat, such as the room an open kitchen's floor loop opens onto. Either way
+   * a room within its plant's space and on the same side of a home's boundary as rooms: in the
+   * home they lie in, or, for a zone whose rooms lie outside homes, outside homes too. A home's
+   * zone is never steered by a room outside it, nor a zone outside homes by a room in one. Zones
+   * sharing a control room count as one wherever this schema says so, whether or not they heat
+   * it. A put names one, which may measure with no room temperature sensor yet (climate.v1
+   * RoomClimate.sensor_ids empty): it is accepted, and the zone is uncontrolled (see the file
+   * comment, UNCONTROLLED ZONES) until the room measures with one or the control room changes. It
+   * is warned of as any uncontrolled zone is (uncontrolled_since), and its feature is blocked as
+   * commissioning.v1.BLOCK_REASON_CONTROL_ROOM_NO_SENSOR so that setup names the cause; it is
+   * driven as any zone without a reading, resting or holding a cautious estimate of its duty.
+   * Unset only once a deletion cleared it, and always while rooms is empty. A zone without one is
+   * uncontrolled (see the file comment, UNCONTROLLED ZONES).
    *
    * @generated from field: kusinta.iot.identity.v1.SpaceId control_room_id = 6;
    */
@@ -468,13 +467,15 @@ export declare type FloorZone = Message<"kusinta.iot.heating.v1.FloorZone"> & {
   revision: bigint;
 
   /**
-   * While the zone is uncontrolled — no room, no control room, or a control room holding no
-   * sensor (see the file comment, UNCONTROLLED ZONES): since when it has been so, and the user
-   * whose change left it so — the deletion of its control room or its last room, or a put
-   * naming a control room with no sensor; uncontrolled_by is unset where no user's change did,
-   * as when a sensor leaves the room. Both unset while the zone is controlled. Read-only: set
-   * by the gateway, ignored in a put. A put naming rooms and a control room that holds a
-   * sensor ends it, and so does a sensor filed in its control room.
+   * While the zone is uncontrolled — no room, no control room, or a control room measuring with
+   * no sensor (see the file comment, UNCONTROLLED ZONES): since when it has been so, and the
+   * user whose change left it so — the deletion of its control room or its last room, or a put
+   * naming a control room that measures with no sensor. uncontrolled_by is unset otherwise: when
+   * a sensor leaves the room, whoever moved it, and when the room's order leaves out the last
+   * one, whoever set the order — never the household admin whose SetResidentSensors did
+   * (webrtc.v1 management.proto). Both unset while the zone is controlled. Read-only: set by the
+   * gateway, ignored in a put. A put naming rooms and a control room that measures with a sensor
+   * ends it, and so does its control room measuring with one again.
    *
    * uncontrolled_by is erased at the home's wipe with the record of who did what in the home
    * (webrtc.v1 household.proto, WIPE); uncontrolled_since stays with the zone, which describes
@@ -493,8 +494,8 @@ export declare type FloorZone = Message<"kusinta.iot.heating.v1.FloorZone"> & {
    * gateway administrators who reach it are sent uncontrolled_since, never uncontrolled_by (see
    * the file comment).
    * For a zone outside homes, sent to whoever is given the zone. That rooms is empty, or
-   * control_room_id unset, says the zone is uncontrolled; a control room with no sensor is
-   * told by uncontrolled_since alone, where the recipient is given it. These say only since
+   * control_room_id unset, says the zone is uncontrolled; a control room measuring with no sensor
+   * is told by uncontrolled_since alone, where the recipient is given it. These say only since
    * when and by whom, never which of those it is.
    *
    * @generated from field: google.protobuf.Timestamp uncontrolled_since = 8;
