@@ -1343,11 +1343,11 @@ export declare type RoomHistory = Message<"kusinta.iot.climate.v1.RoomHistory"> 
    * this answer reaches that far. Always set: where nothing is held for the recipient at this
    * resolution, it is no earlier than covered_to.
    *
-   * For a room outside homes, a bucket that holds nothing but what a floor zone steered from
-   * a home held the room at counts as not held, for every recipient: it bounds neither
-   * kept_from nor the covered range, nor counts towards what one answer gives, so that no
-   * answer tells when that home chose a target (RoomClimate.held_by_shared_floor_zone, WHO IS
-   * TOLD THE TARGET).
+   * A bucket from while the room was outside homes that holds nothing but what a floor zone
+   * steered from a home held the room at counts as not held, for every recipient: it bounds
+   * neither kept_from nor the covered range, nor counts towards what one answer gives, so that
+   * no answer tells when that home chose a target (RoomClimate.held_by_shared_floor_zone, WHO
+   * IS TOLD THE TARGET).
    *
    * @generated from field: google.protobuf.Timestamp kept_from = 2;
    */

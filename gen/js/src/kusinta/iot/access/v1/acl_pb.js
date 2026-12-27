@@ -66,8 +66,9 @@ export const ServiceSignalSchema = /*@__PURE__*/
  * Each names part of a webrtc.v1.ServiceStatus, of a device's description, of how the
  * home is set up, of who lives there, or a problem the gateway reports of it; with the
  * climate summary the disclosure names separately, nothing else of the home reaches service.
- * A client that does not know a signal says nothing of it, rather than failing the
- * disclosure.
+ * A client that does not know a signal tells the reader that something more is shown,
+ * without naming it: neither failing the disclosure, nor passing it over, which would
+ * understate what service sees.
  *
  * @generated from enum kusinta.iot.access.v1.ServiceSignal
  */
