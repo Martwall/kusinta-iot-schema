@@ -2331,10 +2331,9 @@ class SetRoomTarget extends $pb.GeneratedMessage {
 }
 
 /// The sensors a room measures with, in order of preference. A message of its own so that
-/// "leave the sensors alone" (unset) differs from "set" on the wire. It orders the
-/// building's sensors only (see climate.v1.RoomClimate.sensor_ids); set but empty returns
-/// them to the default, every building temperature sensor filed in the room in filing
-/// order.
+/// "leave the sensors alone" (unset) differs from "set" on the wire. Which sensors it orders,
+/// and what set but empty means, is the request's: the building's in ConfigureRoomClimate, the
+/// residents' own in SetResidentSensors (see climate.v1.RoomClimate.sensor_ids).
 class RoomSensors extends $pb.GeneratedMessage {
   factory RoomSensors({
     $core.Iterable<$0.DeviceId>? sensorIds,
@@ -2526,7 +2525,7 @@ class RoomLimitValue extends $pb.GeneratedMessage {
 ///     active commissioning grant covering it (commissioning.v1, GRANTS), in a home or not. A
 ///     household's own limits are SetInnerRoomLimits;
 ///   * sensors — ROLE_PROPERTY_OWNER or a filing role. It orders only the building's own
-///     sensors (see RoomClimate.sensor_ids);
+///     sensors (see RoomClimate.sensor_ids); the residents' own are SetResidentSensors;
 ///   * lock_device_controls — in a home, its residents', who may send this request with nothing
 ///     else set, and in an empty home the property owner's and the gateway administrators' who
 ///     reach it (household.proto, EMPTY HOME); outside homes, ROLE_PROPERTY_OWNER's or a filing
@@ -2662,7 +2661,9 @@ class ConfigureRoomClimate extends $pb.GeneratedMessage {
   RoomLimits ensureLimits() => $_ensure(1);
 
   /// Only the building's sensors filed in this room; any other — including a sensor a
-  /// resident owns — is refused, the same way whether or not it exists.
+  /// resident owns — is refused as INVALID_REQUEST, the same way whether or not it exists. Set
+  /// but empty returns them to the default, every building temperature sensor filed in the room
+  /// in filing order. The residents' own are never changed by it (SetResidentSensors).
   @$pb.TagNumber(3)
   RoomSensors get sensors => $_getN(2);
   @$pb.TagNumber(3)
@@ -2799,6 +2800,107 @@ class SetInnerRoomLimits extends $pb.GeneratedMessage {
   void clearLimits() => $_clearField(2);
   @$pb.TagNumber(2)
   $5.InnerRoomLimits ensureLimits() => $_ensure(1);
+}
+
+/// Sets which of the residents' own sensors a room measures with, and in which order
+/// (climate.v1.RoomClimate.sensor_ids). They come before the building's whatever is chosen, and
+/// the building's part is never changed by it (ConfigureRoomClimate). Answered with
+/// ManagementAck; the room is sent again to the home's residents (RoomClimateChanged).
+///
+/// A household admin of the home the room is in only (household.proto, HOUSEHOLD ADMIN), for the
+/// own sensors of every resident of it. Anyone else is refused as NOT_ENTITLED: a resident who is
+/// no household admin, the property owner, a gateway administrator, a technician and an
+/// installer under a commissioning grant among them; so is a room in no home. In a home without
+/// a household admin nobody may, and the order in force stays.
+///
+/// Refused whole as INVALID_REQUEST, nothing of it applied, where an id is not that of a sensor a
+/// resident of the home owns, filed in this room, that can measure a room's temperature — one of
+/// the building's included — or is named twice. A sensor the gateway has not heard described yet
+/// is accepted.
+///
+/// Household data: the order is told to nobody but the home's residents
+/// (RoomClimate.resident_sensors_configured), wiped at a handover, and cleared when the room
+/// joins or leaves a home. Service is sent nothing of the room for it. What else service is
+/// sent that follows the sensors in force may change with it: a link that a thermostat leads
+/// because it comes first, and a floor zone reported uncontrolled for want of a sensor.
+class SetResidentSensors extends $pb.GeneratedMessage {
+  factory SetResidentSensors({
+    $0.SpaceId? roomId,
+    RoomSensors? sensors,
+  }) {
+    final result = create();
+    if (roomId != null) result.roomId = roomId;
+    if (sensors != null) result.sensors = sensors;
+    return result;
+  }
+
+  SetResidentSensors._();
+
+  factory SetResidentSensors.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory SetResidentSensors.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SetResidentSensors',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.webrtc.v1'),
+      createEmptyInstance: create)
+    ..aOM<$0.SpaceId>(1, _omitFieldNames ? '' : 'roomId',
+        subBuilder: $0.SpaceId.create)
+    ..aOM<RoomSensors>(2, _omitFieldNames ? '' : 'sensors',
+        subBuilder: RoomSensors.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetResidentSensors clone() => SetResidentSensors()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetResidentSensors copyWith(void Function(SetResidentSensors) updates) =>
+      super.copyWith((message) => updates(message as SetResidentSensors))
+          as SetResidentSensors;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static SetResidentSensors create() => SetResidentSensors._();
+  @$core.override
+  SetResidentSensors createEmptyInstance() => create();
+  static $pb.PbList<SetResidentSensors> createRepeated() =>
+      $pb.PbList<SetResidentSensors>();
+  @$core.pragma('dart2js:noInline')
+  static SetResidentSensors getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SetResidentSensors>(create);
+  static SetResidentSensors? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.SpaceId get roomId => $_getN(0);
+  @$pb.TagNumber(1)
+  set roomId($0.SpaceId value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRoomId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRoomId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.SpaceId ensureRoomId() => $_ensure(0);
+
+  /// Unset: back to the default, every temperature sensor a resident owns filed in the room, in
+  /// filing order. Set: exactly these, in this order, those not named left out. Set but empty:
+  /// none of the residents' own, so the room measures with the building's sensors, or, where it
+  /// has none, with none (climate.v1 ROOM_CLIMATE_CONDITION_NO_SENSOR); a client says so before
+  /// it is sent.
+  @$pb.TagNumber(2)
+  RoomSensors get sensors => $_getN(1);
+  @$pb.TagNumber(2)
+  set sensors(RoomSensors value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSensors() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSensors() => $_clearField(2);
+  @$pb.TagNumber(2)
+  RoomSensors ensureSensors() => $_ensure(1);
 }
 
 /// Sets the comfort preference of a home or of one of its rooms (climate.v1.ComfortPreference),
@@ -9903,6 +10005,7 @@ enum ManagementRequest_Request {
   getHotWaterBusyTimes,
   setHotWaterBusyTimes,
   clearHotWaterBusyTimes,
+  setResidentSensors,
   notSet
 }
 
@@ -10018,6 +10121,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
     GetHotWaterBusyTimes? getHotWaterBusyTimes,
     SetHotWaterBusyTimes? setHotWaterBusyTimes,
     ClearHotWaterBusyTimes? clearHotWaterBusyTimes,
+    SetResidentSensors? setResidentSensors,
   }) {
     final result = create();
     if (createSpace != null) result.createSpace = createSpace;
@@ -10187,6 +10291,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
       result.setHotWaterBusyTimes = setHotWaterBusyTimes;
     if (clearHotWaterBusyTimes != null)
       result.clearHotWaterBusyTimes = clearHotWaterBusyTimes;
+    if (setResidentSensors != null)
+      result.setResidentSensors = setResidentSensors;
     return result;
   }
 
@@ -10310,6 +10416,7 @@ class ManagementRequest extends $pb.GeneratedMessage {
     107: ManagementRequest_Request.getHotWaterBusyTimes,
     108: ManagementRequest_Request.setHotWaterBusyTimes,
     109: ManagementRequest_Request.clearHotWaterBusyTimes,
+    110: ManagementRequest_Request.setResidentSensors,
     0: ManagementRequest_Request.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -10426,7 +10533,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
       106,
       107,
       108,
-      109
+      109,
+      110
     ])
     ..aOM<CreateSpace>(1, _omitFieldNames ? '' : 'createSpace',
         subBuilder: CreateSpace.create)
@@ -10689,6 +10797,8 @@ class ManagementRequest extends $pb.GeneratedMessage {
     ..aOM<ClearHotWaterBusyTimes>(
         109, _omitFieldNames ? '' : 'clearHotWaterBusyTimes',
         subBuilder: ClearHotWaterBusyTimes.create)
+    ..aOM<SetResidentSensors>(110, _omitFieldNames ? '' : 'setResidentSensors',
+        subBuilder: SetResidentSensors.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -11981,6 +12091,17 @@ class ManagementRequest extends $pb.GeneratedMessage {
   void clearClearHotWaterBusyTimes() => $_clearField(109);
   @$pb.TagNumber(109)
   ClearHotWaterBusyTimes ensureClearHotWaterBusyTimes() => $_ensure(108);
+
+  @$pb.TagNumber(110)
+  SetResidentSensors get setResidentSensors => $_getN(109);
+  @$pb.TagNumber(110)
+  set setResidentSensors(SetResidentSensors value) => $_setField(110, value);
+  @$pb.TagNumber(110)
+  $core.bool hasSetResidentSensors() => $_has(109);
+  @$pb.TagNumber(110)
+  void clearSetResidentSensors() => $_clearField(110);
+  @$pb.TagNumber(110)
+  SetResidentSensors ensureSetResidentSensors() => $_ensure(109);
 }
 
 const $core.bool _omitFieldNames =

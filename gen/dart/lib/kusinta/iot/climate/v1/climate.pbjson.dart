@@ -536,6 +536,15 @@ const RoomClimate$json = {
       '5': 8,
       '10': 'heldBySharedFloorZone'
     },
+    {
+      '1': 'resident_sensors_configured',
+      '3': 32,
+      '4': 1,
+      '5': 8,
+      '9': 8,
+      '10': 'residentSensorsConfigured',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_target_centidegrees'},
@@ -546,6 +555,7 @@ const RoomClimate$json = {
     {'1': '_comfort_band_low_centidegrees'},
     {'1': '_comfort_band_high_centidegrees'},
     {'1': '_warm_up_lead_minutes'},
+    {'1': '_resident_sensors_configured'},
   ],
 };
 
@@ -589,11 +599,13 @@ final $typed_data.Uint8List roomClimateDescriptor = $convert.base64Decode(
     'kKDXNldGJhY2tfZmxvb3IYHSABKAsyJC5rdXNpbnRhLmlvdC5jbGltYXRlLnYxLlNldGJhY2tG'
     'bG9vclIMc2V0YmFja0Zsb29yEjQKFHdhcm1fdXBfbGVhZF9taW51dGVzGB4gASgNSAdSEXdhcm'
     '1VcExlYWRNaW51dGVziAEBEjgKGWhlbGRfYnlfc2hhcmVkX2Zsb29yX3pvbmUYHyABKAhSFWhl'
-    'bGRCeVNoYXJlZEZsb29yWm9uZUIWChRfdGFyZ2V0X2NlbnRpZGVncmVlc0IgCh5fZWZmZWN0aX'
-    'ZlX3RhcmdldF9jZW50aWRlZ3JlZXNCEwoRX21pbl9jZW50aWRlZ3JlZXNCEwoRX21heF9jZW50'
-    'aWRlZ3JlZXNCGAoWX21lYXN1cmVkX2NlbnRpZGVncmVlc0IgCh5fY29tZm9ydF9iYW5kX2xvd1'
-    '9jZW50aWRlZ3JlZXNCIQofX2NvbWZvcnRfYmFuZF9oaWdoX2NlbnRpZGVncmVlc0IXChVfd2Fy'
-    'bV91cF9sZWFkX21pbnV0ZXM=');
+    'bGRCeVNoYXJlZEZsb29yWm9uZRJDChtyZXNpZGVudF9zZW5zb3JzX2NvbmZpZ3VyZWQYICABKA'
+    'hICFIZcmVzaWRlbnRTZW5zb3JzQ29uZmlndXJlZIgBAUIWChRfdGFyZ2V0X2NlbnRpZGVncmVl'
+    'c0IgCh5fZWZmZWN0aXZlX3RhcmdldF9jZW50aWRlZ3JlZXNCEwoRX21pbl9jZW50aWRlZ3JlZX'
+    'NCEwoRX21heF9jZW50aWRlZ3JlZXNCGAoWX21lYXN1cmVkX2NlbnRpZGVncmVlc0IgCh5fY29t'
+    'Zm9ydF9iYW5kX2xvd19jZW50aWRlZ3JlZXNCIQofX2NvbWZvcnRfYmFuZF9oaWdoX2NlbnRpZG'
+    'VncmVlc0IXChVfd2FybV91cF9sZWFkX21pbnV0ZXNCHgocX3Jlc2lkZW50X3NlbnNvcnNfY29u'
+    'ZmlndXJlZA==');
 
 @$core.Deprecated('Use outerLimitDescriptor instead')
 const OuterLimit$json = {
