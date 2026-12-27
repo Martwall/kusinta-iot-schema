@@ -391,7 +391,9 @@ class RoomClimate extends $pb.GeneratedMessage {
   /// overrides_mode) — or the vacancy setback holds it (webrtc.v1 household.proto, VACANCY), or
   /// an outer bound clamps it (outer_limit_clamp). Where the outer limits bind some of the
   /// room's outputs and not others, what those they bind are held at (OuterRoomLimits, HELD).
-  /// Unset while nothing is being held.
+  /// Unset while nothing is being held, and to a recipient who is not told it
+  /// (held_by_shared_floor_zone). Unset, it never says that the room has no target: condition
+  /// does (ROOM_CLIMATE_CONDITION_NO_TARGET).
   @$pb.TagNumber(4)
   $core.int get effectiveTargetCentidegrees => $_getIZ(3);
   @$pb.TagNumber(4)
@@ -611,7 +613,7 @@ class RoomClimate extends $pb.GeneratedMessage {
   /// neither, low no higher than high, and within the inner limits where those are set; at the
   /// outputs the outer limits bind, a plan holds within them too (OuterRoomLimits, HELD). Absent:
   /// no band — the room has no effective target — and a plan holds the room at its target —
-  /// never 0 °C.
+  /// never 0 °C; or the recipient is not told it (held_by_shared_floor_zone).
   @$pb.TagNumber(19)
   $core.int get comfortBandLowCentidegrees => $_getIZ(18);
   @$pb.TagNumber(19)
@@ -815,11 +817,21 @@ class RoomClimate extends $pb.GeneratedMessage {
   /// restart too. The room holds no target (ROOM_CLIMATE_CONDITION_NO_TARGET) only where that
   /// home has chosen none since the zone was first told to the room.
   ///
-  /// It changes only with the heating layout and where the rooms are filed, never with the
-  /// other home's state. It is sent to whoever is sent the room's effective target, and set
-  /// whether or not the room holds one: with ROOM_CLIMATE_CONDITION_NO_TARGET,
-  /// effective_target_centidegrees is unset and this still is. Never sent with state_withheld.
-  /// Unset: no such zone heats it, or a gateway that predates this field.
+  /// WHO IS TOLD THE TARGET. effective_target_centidegrees and the comfort band worked out
+  /// around it (comfort_band_low_centidegrees, comfort_band_high_centidegrees) are what the
+  /// other household chose, so they are sent only to the residents of the room's own home, and
+  /// for a room outside homes to no one. To any other recipient — the property owner, a gateway
+  /// administrator or a technician, a resident of a common area, a resident of the home steering
+  /// the zone — they are left unset however the room is held: not told to this recipient, and an
+  /// app MUST NOT show the room as having no target, or as holding nothing, for want of them.
+  /// Only ROOM_CLIMATE_CONDITION_NO_TARGET says that there is no target; condition is sent to
+  /// every recipient this field is sent to. Nor is such a recipient sent the room again because
+  /// that target changed, so that the timing of an update does not give it away.
+  ///
+  /// This field changes only with the heating layout and where the rooms are filed, never with
+  /// the other home's state. It is sent to whoever is sent the room, told its effective target
+  /// or not, and set whether or not the room holds one. Never sent with state_withheld. Unset:
+  /// no such zone heats it, or a gateway that predates this field.
   @$pb.TagNumber(31)
   $core.bool get heldBySharedFloorZone => $_getBF(30);
   @$pb.TagNumber(31)
@@ -2148,6 +2160,11 @@ class RoomHistorySample extends $pb.GeneratedMessage {
   /// RoomClimate.target_centidegrees and .effective_target_centidegrees as they were in
   /// force at the bucket's start, in centidegrees. An hour: its first quarter hour's, and so
   /// absent when that quarter hour did not know them, whatever the later ones knew.
+  ///
+  /// The effective target is also absent to a recipient not told it: where the room was held by
+  /// a floor zone steered from another home, to anyone but the residents of the room's own home
+  /// (RoomClimate.held_by_shared_floor_zone, WHO IS TOLD THE TARGET). Absent, it never says that
+  /// the room had no target.
   @$pb.TagNumber(3)
   $core.int get targetCentidegrees => $_getIZ(2);
   @$pb.TagNumber(3)
