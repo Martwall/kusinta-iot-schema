@@ -940,6 +940,35 @@ final $typed_data.Uint8List setInnerRoomLimitsDescriptor = $convert.base64Decode
     '50aXR5LnYxLlNwYWNlSWRSBnJvb21JZBI/CgZsaW1pdHMYAiABKAsyJy5rdXNpbnRhLmlvdC5j'
     'bGltYXRlLnYxLklubmVyUm9vbUxpbWl0c1IGbGltaXRz');
 
+@$core.Deprecated('Use setResidentSensorsDescriptor instead')
+const SetResidentSensors$json = {
+  '1': 'SetResidentSensors',
+  '2': [
+    {
+      '1': 'room_id',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'roomId'
+    },
+    {
+      '1': 'sensors',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.RoomSensors',
+      '10': 'sensors'
+    },
+  ],
+};
+
+/// Descriptor for `SetResidentSensors`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List setResidentSensorsDescriptor = $convert.base64Decode(
+    'ChJTZXRSZXNpZGVudFNlbnNvcnMSOQoHcm9vbV9pZBgBIAEoCzIgLmt1c2ludGEuaW90LmlkZW'
+    '50aXR5LnYxLlNwYWNlSWRSBnJvb21JZBI8CgdzZW5zb3JzGAIgASgLMiIua3VzaW50YS5pb3Qu'
+    'd2VicnRjLnYxLlJvb21TZW5zb3JzUgdzZW5zb3Jz');
+
 @$core.Deprecated('Use setComfortPreferenceDescriptor instead')
 const SetComfortPreference$json = {
   '1': 'SetComfortPreference',
@@ -4009,6 +4038,15 @@ const ManagementRequest$json = {
       '9': 0,
       '10': 'clearHotWaterBusyTimes'
     },
+    {
+      '1': 'set_resident_sensors',
+      '3': 110,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.webrtc.v1.SetResidentSensors',
+      '9': 0,
+      '10': 'setResidentSensors'
+    },
   ],
   '8': [
     {'1': 'request'},
@@ -4202,5 +4240,6 @@ final $typed_data.Uint8List managementRequestDescriptor = $convert.base64Decode(
     'QnVzeVRpbWVzEmUKGHNldF9ob3Rfd2F0ZXJfYnVzeV90aW1lcxhsIAEoCzIrLmt1c2ludGEuaW'
     '90LndlYnJ0Yy52MS5TZXRIb3RXYXRlckJ1c3lUaW1lc0gAUhRzZXRIb3RXYXRlckJ1c3lUaW1l'
     'cxJrChpjbGVhcl9ob3Rfd2F0ZXJfYnVzeV90aW1lcxhtIAEoCzItLmt1c2ludGEuaW90LndlYn'
-    'J0Yy52MS5DbGVhckhvdFdhdGVyQnVzeVRpbWVzSABSFmNsZWFySG90V2F0ZXJCdXN5VGltZXNC'
-    'CQoHcmVxdWVzdA==');
+    'J0Yy52MS5DbGVhckhvdFdhdGVyQnVzeVRpbWVzSABSFmNsZWFySG90V2F0ZXJCdXN5VGltZXMS'
+    'XQoUc2V0X3Jlc2lkZW50X3NlbnNvcnMYbiABKAsyKS5rdXNpbnRhLmlvdC53ZWJydGMudjEuU2'
+    'V0UmVzaWRlbnRTZW5zb3JzSABSEnNldFJlc2lkZW50U2Vuc29yc0IJCgdyZXF1ZXN0');

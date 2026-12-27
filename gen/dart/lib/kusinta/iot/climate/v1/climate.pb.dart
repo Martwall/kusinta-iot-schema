@@ -187,6 +187,7 @@ class RoomClimate extends $pb.GeneratedMessage {
     SetbackFloor? setbackFloor,
     $core.int? warmUpLeadMinutes,
     $core.bool? heldBySharedFloorZone,
+    $core.bool? residentSensorsConfigured,
   }) {
     final result = create();
     if (spaceId != null) result.spaceId = spaceId;
@@ -230,6 +231,8 @@ class RoomClimate extends $pb.GeneratedMessage {
     if (warmUpLeadMinutes != null) result.warmUpLeadMinutes = warmUpLeadMinutes;
     if (heldBySharedFloorZone != null)
       result.heldBySharedFloorZone = heldBySharedFloorZone;
+    if (residentSensorsConfigured != null)
+      result.residentSensorsConfigured = residentSensorsConfigured;
     return result;
   }
 
@@ -314,6 +317,7 @@ class RoomClimate extends $pb.GeneratedMessage {
     ..a<$core.int>(
         30, _omitFieldNames ? '' : 'warmUpLeadMinutes', $pb.PbFieldType.OU3)
     ..aOB(31, _omitFieldNames ? '' : 'heldBySharedFloorZone')
+    ..aOB(32, _omitFieldNames ? '' : 'residentSensorsConfigured')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -448,13 +452,15 @@ class RoomClimate extends $pb.GeneratedMessage {
   /// The sensors the room measures with, in order: the first is used, each later one
   /// takes over while those before it are quiet. Only devices filed in this room.
   ///
-  /// In a home, sensors its residents own come first, in the order they were filed, and then
-  /// the building's; outside homes a room measures with the building's sensors only. The
-  /// building's are by default every building temperature sensor filed in the room, in the
-  /// order it was filed, so a sensor filed later joins at the end without anyone configuring
-  /// anything; an owner can set their order explicitly (see sensors_configured). Empty: the
-  /// room has no temperature sensor, and its valves regulate on their own probes
-  /// (NO_SENSOR).
+  /// In a home, sensors its residents own come first, and then the building's; outside homes a
+  /// room measures with the building's sensors only. The residents' are by default every
+  /// temperature sensor a resident owns filed in the room, in the order it was filed; the
+  /// household can set their order, and leave some or all of them out
+  /// (resident_sensors_configured, webrtc.v1.SetResidentSensors). The building's are by default
+  /// every building temperature sensor filed in the room, in the order it was filed, so a sensor
+  /// filed later joins at the end without anyone configuring anything; an owner can set their
+  /// order explicitly (see sensors_configured). Empty: the room measures with no sensor, and its
+  /// valves regulate on their own probes (NO_SENSOR).
   @$pb.TagNumber(8)
   $pb.PbList<$1.DeviceId> get sensorIds => $_getList(7);
 
@@ -524,8 +530,8 @@ class RoomClimate extends $pb.GeneratedMessage {
 
   /// Whether the building's part of sensor_ids is an order an owner chose, rather than the
   /// default of filing order. A building sensor filed into a room with a chosen order is
-  /// not added to it; a resident's own always is. A sensor that becomes the building's in a
-  /// room — released by its owner — counts as filed there at that moment.
+  /// not added to it. A sensor that becomes the building's in a room — released by its owner —
+  /// counts as filed there at that moment. It says nothing of the residents' part, chosen or not.
   @$pb.TagNumber(14)
   $core.bool get sensorsConfigured => $_getBF(13);
   @$pb.TagNumber(14)
@@ -542,8 +548,9 @@ class RoomClimate extends $pb.GeneratedMessage {
   /// outside homes are, and at MOVE-IN sent them again with it set. When it is set,
   /// target_centidegrees, target_change, effective_target_centidegrees, overrides_mode,
   /// mode_space_id, measured_centidegrees, measured_by, condition, lock_device_controls,
-  /// inner_limits, outer_limit_clamp, outer_limits_coverage and outer_bound_device_ids are all
-  /// left unset, and sensor_ids leaves out sensors a resident owns.
+  /// inner_limits, outer_limit_clamp, outer_limits_coverage, outer_bound_device_ids and
+  /// resident_sensors_configured are all left unset, and sensor_ids leaves out sensors a
+  /// resident owns.
   ///
   /// Unset because withheld, not because unknown: an app must not render them as NO_TARGET or
   /// a lost sensor. A withheld room is sent again only when something that IS sent changes,
@@ -840,6 +847,35 @@ class RoomClimate extends $pb.GeneratedMessage {
   $core.bool hasHeldBySharedFloorZone() => $_has(30);
   @$pb.TagNumber(31)
   void clearHeldBySharedFloorZone() => $_clearField(31);
+
+  /// Whether the residents' part of sensor_ids is an order the household chose
+  /// (webrtc.v1.SetResidentSensors), rather than filing order. While it is, only the sensors
+  /// chosen are in sensor_ids, which may be none of the residents' own, and one filed in the
+  /// room or claimed by a resident later is not added.
+  ///
+  /// A chosen sensor that no resident of the home owns any longer leaves the order for good; one
+  /// filed elsewhere is passed over until it is filed back. While every sensor chosen has left or
+  /// is passed over, filing order applies and this is false; the order applies again, and this is
+  /// true, once one passed over is filed back. An order that chose none is not such an order: it
+  /// stays, and this stays true, until SetResidentSensors changes it.
+  ///
+  /// An order a gateway holds from before SetResidentSensors that names residents' own sensors
+  /// still puts those ahead of the residents' other sensors, leaving none out, and this is false.
+  /// The first SetResidentSensors of the room ends it, one that goes back to filing order
+  /// included.
+  ///
+  /// Told to every resident of the home the room is in, household admins or not, so that whoever
+  /// owns a sensor left out can see it; never to anyone else. Unset otherwise, outside homes, and
+  /// from a gateway that does not know SetResidentSensors: a client offers it only where this is
+  /// set, true or false, and to the home's household admins.
+  @$pb.TagNumber(32)
+  $core.bool get residentSensorsConfigured => $_getBF(31);
+  @$pb.TagNumber(32)
+  set residentSensorsConfigured($core.bool value) => $_setBool(31, value);
+  @$pb.TagNumber(32)
+  $core.bool hasResidentSensorsConfigured() => $_has(31);
+  @$pb.TagNumber(32)
+  void clearResidentSensorsConfigured() => $_clearField(32);
 }
 
 /// One bound of a room's outer limits, with who set it and when. Shown to the household as the

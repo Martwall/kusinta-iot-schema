@@ -57,8 +57,9 @@ class RoomClimateCondition extends $pb.ProtobufEnum {
       RoomClimateCondition._(6,
           _omitEnumNames ? '' : 'ROOM_CLIMATE_CONDITION_HEATING_UNREACHABLE');
 
-  /// The room has no temperature sensor, so its valves regulate on their own probes
-  /// towards the target. Not a fault; a room can be set up that way.
+  /// The room measures with no temperature sensor (RoomClimate.sensor_ids empty), so its valves
+  /// regulate on their own probes towards the target. Not a fault; a room can be set up that
+  /// way, one filed in it left out of its order included.
   static const RoomClimateCondition ROOM_CLIMATE_CONDITION_NO_SENSOR =
       RoomClimateCondition._(
           7, _omitEnumNames ? '' : 'ROOM_CLIMATE_CONDITION_NO_SENSOR');

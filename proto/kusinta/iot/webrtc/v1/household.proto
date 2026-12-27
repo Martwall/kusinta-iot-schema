@@ -30,7 +30,9 @@ option optimize_for = SPEED;
 //     files;
 //   * putting the home's heating records and the household's commissioning facts (heating.v1,
 //     commissioning.v1), and opting the home in to its heating features;
-//   * setting its rooms' inner limits (SetInnerRoomLimits, climate.v1.InnerRoomLimits);
+//   * setting its rooms' inner limits (SetInnerRoomLimits, climate.v1.InnerRoomLimits), and
+//     which of its residents' own sensors its rooms measure with, and in which order
+//     (SetResidentSensors);
 //   * switching the price rules of the home's own heat sources (SetPriceRuleMode, heating.v1
 //     PRICE RULES);
 //   * answering and ending commissioning grants on the home (commissioning.v1, GRANTS);
@@ -305,14 +307,14 @@ option optimize_for = SPEED;
 // effects outside them that it queues; nothing in the step waits on a network or a device.
 //
 // The step deletes or anonymises, together:
-//   * everything recorded per home: its climate history (CLIMATE HISTORY) and when it was last
-//     cleared (space.v1.Space.climate_history_cleared_at), its rooms' targets, inner limits,
-//     modes and comfort settings, the comfort preferences of the home and its rooms
-//     (climate.v1.ComfortPreference), its device events, the household's name for it
-//     (space.v1.Space.home_name), and its energy price adder, which goes back to the default
-//     (heating.v1 ENERGY PRICE ADDER), the answers on its heat sources' holidays
-//     (heating.v1 HEAT SOURCE HOLIDAY), and its plants' hot-water busy times, learnt and set
-//     (heating.v1 HOT-WATER BUSY TIMES);
+//   * everything recorded per home: its climate history (CLIMATE HISTORY) and when it was
+//     last cleared (space.v1.Space.climate_history_cleared_at), its rooms' targets, inner
+//     limits, the order of its residents' own sensors, modes and comfort settings, the
+//     comfort preferences of the home and its rooms (climate.v1.ComfortPreference), its
+//     device events, the household's name for it (space.v1.Space.home_name), and its energy
+//     price adder, which goes back to the default (heating.v1 ENERGY PRICE ADDER), the
+//     answers on its heat sources' holidays (heating.v1 HEAT SOURCE HOLIDAY), and its plants'
+//     hot-water busy times, learnt and set (heating.v1 HOT-WATER BUSY TIMES);
 //   * everything about its people: memberships, invites, join requests, promotion requests,
 //     commissioning grants on the home (commissioning.v1, GRANTS), names and email
 //     addresses, and the record of who did what in the home, heating.v1.FloorZone

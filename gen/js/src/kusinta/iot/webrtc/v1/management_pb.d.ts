@@ -1089,10 +1089,9 @@ export declare const SetRoomTargetSchema: GenMessage<SetRoomTarget>;
 
 /**
  * The sensors a room measures with, in order of preference. A message of its own so that
- * "leave the sensors alone" (unset) differs from "set" on the wire. It orders the
- * building's sensors only (see climate.v1.RoomClimate.sensor_ids); set but empty returns
- * them to the default, every building temperature sensor filed in the room in filing
- * order.
+ * "leave the sensors alone" (unset) differs from "set" on the wire. Which sensors it orders,
+ * and what set but empty means, is the request's: the building's in ConfigureRoomClimate, the
+ * residents' own in SetResidentSensors (see climate.v1.RoomClimate.sensor_ids).
  *
  * @generated from message kusinta.iot.webrtc.v1.RoomSensors
  */
@@ -1162,7 +1161,7 @@ export declare const RoomLimitValueSchema: GenMessage<RoomLimitValue>;
  *     active commissioning grant covering it (commissioning.v1, GRANTS), in a home or not. A
  *     household's own limits are SetInnerRoomLimits;
  *   * sensors — ROLE_PROPERTY_OWNER or a filing role. It orders only the building's own
- *     sensors (see RoomClimate.sensor_ids);
+ *     sensors (see RoomClimate.sensor_ids); the residents' own are SetResidentSensors;
  *   * lock_device_controls — in a home, its residents', who may send this request with nothing
  *     else set, and in an empty home the property owner's and the gateway administrators' who
  *     reach it (household.proto, EMPTY HOME); outside homes, ROLE_PROPERTY_OWNER's or a filing
@@ -1219,7 +1218,9 @@ export declare type ConfigureRoomClimate = Message<"kusinta.iot.webrtc.v1.Config
 
   /**
    * Only the building's sensors filed in this room; any other — including a sensor a
-   * resident owns — is refused, the same way whether or not it exists.
+   * resident owns — is refused as INVALID_REQUEST, the same way whether or not it exists. Set
+   * but empty returns them to the default, every building temperature sensor filed in the room
+   * in filing order. The residents' own are never changed by it (SetResidentSensors).
    *
    * @generated from field: kusinta.iot.webrtc.v1.RoomSensors sensors = 3;
    */
@@ -1287,6 +1288,63 @@ export declare type SetInnerRoomLimits = Message<"kusinta.iot.webrtc.v1.SetInner
  * Use `create(SetInnerRoomLimitsSchema)` to create a new message.
  */
 export declare const SetInnerRoomLimitsSchema: GenMessage<SetInnerRoomLimits>;
+
+/**
+ * Sets which of the residents' own sensors a room measures with, and in which order
+ * (climate.v1.RoomClimate.sensor_ids). They come before the building's whatever is chosen, and
+ * the building's part is never changed by it (ConfigureRoomClimate). Answered with
+ * ManagementAck; the room is sent again to the home's residents (RoomClimateChanged).
+ *
+ * A household admin of the home the room is in only (household.proto, HOUSEHOLD ADMIN), for the
+ * own sensors of every resident of it. Anyone else is refused as NOT_ENTITLED: a resident who is
+ * no household admin, the property owner, a gateway administrator, a technician and an
+ * installer under a commissioning grant among them; so is a room in no home. In a home without
+ * a household admin nobody may, and the order in force stays.
+ *
+ * Refused whole as INVALID_REQUEST {"reason": "sensors"}, nothing of it applied, where an id is
+ * not that of a sensor a resident of the home owns, filed in this room, that can measure a
+ * room's temperature — one of the building's included — or is named twice: the same for every
+ * cause, and whether or not the id exists. A device a resident owns that is filed in the room
+ * but whose description the gateway has not heard yet is accepted; if it turns out to measure no
+ * temperature, it is passed over as one filed elsewhere is.
+ *
+ * Household data: the order is told to nobody but the home's residents
+ * (RoomClimate.resident_sensors_configured), wiped at a handover, and cleared when the room joins
+ * or leaves a home. Service is sent nothing of the room for it, and nobody is told who set it.
+ * What others are sent because of which sensor the room measures with may still change with it,
+ * and so tell that something did. Service: a link that a thermostat leads because it comes first,
+ * and a floor zone reported uncontrolled when the room is left with no sensor. An installer under
+ * a commissioning grant on the home (commissioning.v1, GRANTS), besides: that zone's
+ * uncontrolled_since at once, never by whom (heating.v1.FloorZone.uncontrolled_by); its feature
+ * blocked as commissioning.v1.BLOCK_REASON_CONTROL_ROOM_NO_SENSOR; and, while their own test of
+ * the zone runs, the reading of the building's sensor coming as no resident's own is before it
+ * any longer, or going as one is.
+ *
+ * @generated from message kusinta.iot.webrtc.v1.SetResidentSensors
+ */
+export declare type SetResidentSensors = Message<"kusinta.iot.webrtc.v1.SetResidentSensors"> & {
+  /**
+   * @generated from field: kusinta.iot.identity.v1.SpaceId room_id = 1;
+   */
+  roomId?: SpaceId | undefined;
+
+  /**
+   * Unset: back to the default, every temperature sensor a resident owns filed in the room, in
+   * filing order. Set: exactly these, in this order, those not named left out. Set but empty:
+   * none of the residents' own, so the room measures with the building's sensors, or, where it
+   * has none, with none (climate.v1 ROOM_CLIMATE_CONDITION_NO_SENSOR); a client says so before
+   * it is sent.
+   *
+   * @generated from field: kusinta.iot.webrtc.v1.RoomSensors sensors = 2;
+   */
+  sensors?: RoomSensors | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.webrtc.v1.SetResidentSensors.
+ * Use `create(SetResidentSensorsSchema)` to create a new message.
+ */
+export declare const SetResidentSensorsSchema: GenMessage<SetResidentSensors>;
 
 /**
  * Sets the comfort preference of a home or of one of its rooms (climate.v1.ComfortPreference),
@@ -4945,6 +5003,14 @@ export declare type ManagementRequest = Message<"kusinta.iot.webrtc.v1.Managemen
      */
     value: ClearHotWaterBusyTimes;
     case: "clearHotWaterBusyTimes";
+  } | {
+    /**
+     * Which of its residents' own sensors a home's room measures with; see SetResidentSensors.
+     *
+     * @generated from field: kusinta.iot.webrtc.v1.SetResidentSensors set_resident_sensors = 110;
+     */
+    value: SetResidentSensors;
+    case: "setResidentSensors";
   } | { case: undefined; value?: undefined };
 };
 
