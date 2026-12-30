@@ -834,6 +834,13 @@ enum AttentionReason {
   // what it reports of its opening is not used. Calibrating it again — refitting it on the
   // valve, as its maker says — clears it.
   ATTENTION_REASON_VALVE_NOT_CALIBRATED = 1;
+
+  // A device that says its own temperature sensor has failed. The temperature that sensor
+  // gives is not used: while this holds the connector reports it as unknown
+  // (PropertyUpdate.null_value), never the last good value. Nothing else the device reports
+  // is in doubt because of it. A report from the device that its sensor works again clears
+  // it; a sensor that stays broken is a matter of repairing or replacing the device.
+  ATTENTION_REASON_TEMPERATURE_SENSOR_FAILED = 2;
 }
 
 // What a device needs before it works as it should, as its connector judges it from the

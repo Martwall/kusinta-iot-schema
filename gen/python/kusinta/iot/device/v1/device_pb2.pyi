@@ -70,6 +70,7 @@ class AttentionReason(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     ATTENTION_REASON_UNSPECIFIED: _ClassVar[AttentionReason]
     ATTENTION_REASON_VALVE_NOT_CALIBRATED: _ClassVar[AttentionReason]
+    ATTENTION_REASON_TEMPERATURE_SENSOR_FAILED: _ClassVar[AttentionReason]
 HEAT_SOURCE_PRODUCTION_UNSPECIFIED: HeatSourceProduction
 HEAT_SOURCE_PRODUCTION_OFF: HeatSourceProduction
 HEAT_SOURCE_PRODUCTION_SPACE_HEATING: HeatSourceProduction
@@ -105,6 +106,7 @@ RADIO_QUALITY_FAIR: RadioQuality
 RADIO_QUALITY_POOR: RadioQuality
 ATTENTION_REASON_UNSPECIFIED: AttentionReason
 ATTENTION_REASON_VALVE_NOT_CALIBRATED: AttentionReason
+ATTENTION_REASON_TEMPERATURE_SENSOR_FAILED: AttentionReason
 
 class Endpoint(_message.Message):
     __slots__ = ("endpoint_id", "matter_device_type_id", "thermostat", "temperature_sensor", "humidity_sensor", "occupancy_sensor", "contact_sensor", "window_covering", "door_lock", "on_off_light", "dimmable_light", "color_temp_light", "energy_sensor", "pressure_sensor", "power_source", "hm_thermostat", "hm_maintenance", "radio_link", "heat_source", "attention", "clusters", "vendor_attribute_names", "vendor_attribute_behaviours")

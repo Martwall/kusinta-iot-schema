@@ -139,13 +139,15 @@ const AttentionReason$json = {
   '2': [
     {'1': 'ATTENTION_REASON_UNSPECIFIED', '2': 0},
     {'1': 'ATTENTION_REASON_VALVE_NOT_CALIBRATED', '2': 1},
+    {'1': 'ATTENTION_REASON_TEMPERATURE_SENSOR_FAILED', '2': 2},
   ],
 };
 
 /// Descriptor for `AttentionReason`. Decode as a `google.protobuf.EnumDescriptorProto`.
 final $typed_data.Uint8List attentionReasonDescriptor = $convert.base64Decode(
     'Cg9BdHRlbnRpb25SZWFzb24SIAocQVRURU5USU9OX1JFQVNPTl9VTlNQRUNJRklFRBAAEikKJU'
-    'FUVEVOVElPTl9SRUFTT05fVkFMVkVfTk9UX0NBTElCUkFURUQQAQ==');
+    'FUVEVOVElPTl9SRUFTT05fVkFMVkVfTk9UX0NBTElCUkFURUQQARIuCipBVFRFTlRJT05fUkVB'
+    'U09OX1RFTVBFUkFUVVJFX1NFTlNPUl9GQUlMRUQQAg==');
 
 @$core.Deprecated('Use endpointDescriptor instead')
 const Endpoint$json = {
