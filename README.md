@@ -710,14 +710,16 @@ a `.proto` and running the tests without regenerating tests the old schema, and 
 
 ```bash
 ./check.sh            # everything
-./check.sh proto      # buf lint + format + breaking + version match
+./check.sh proto      # buf lint + format + version + the last release
 ./check.sh js         # vitest
 ./check.sh python     # pytest
 ./check.sh dart       # dart analyze
 ```
 
-A failing suite does not stop the run; failures are listed at the end. It uses `buf` from
-PATH when present and `npx @bufbuild/buf` otherwise, so it needs no local install.
+A failing suite does not stop the run; failures are listed at the end. `check.sh` and
+Jenkins both run the `buf` that `./buf.sh` pins, so it needs no local install. Generation
+that changes a file under `gen/` fails: the Dart package is read from the git tag, so what
+is committed is what a consumer gets.
 
 The individual commands, if you want one directly:
 
@@ -733,15 +735,23 @@ puts it on the path — `pytest` alone will not find it. Dart has no test suite;
 the check, and it is what catches an ambiguous export across the leg barrels, which `buf`
 and the other two suites cannot see.
 
-## Linting and breaking-change detection
+## Linting and what is held to the releases
 
 ```bash
-buf lint
-buf breaking --against ".git#branch=main"
+./buf.sh lint
+./release-checks.sh version    # the manifests agree; a changed package has a new version
+./release-checks.sh compare    # nothing of the newest release is broken or lost
 ```
 
-`buf breaking` compares against `main`, so it says nothing when run on `main` — `check.sh`
-skips it there, as Jenkins does.
+Both release checks run on every branch and on `main`, before a release is tagged.
+
+- **version**: where the tag for the manifests' version exists, `proto/`, the generated code
+  and the manifests must equal what it holds. Tests and documents need no new version.
+- **compare**: `buf breaking` against the newest release tag; no annotation of a published
+  name changed or removed, which `buf breaking` does not look at; no export of the npm
+  package removed or pointed elsewhere.
+
+`compare` needs the release tags (`git fetch --tags`) and `gen/python/.venv`.
 
 ## Proto rules
 

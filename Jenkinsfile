@@ -16,10 +16,8 @@ pipeline {
         checkout([
           $class: 'GitSCM',
           branches: [[name: env.BRANCH_NAME ?: env.TAG_NAME]],
-          // Every branch, so refs/remotes/origin/main is here for Breaking Check. Stated
-          // rather than left to the plugin's default: that stage depends on it, and
-          // fetching main there instead would put the PAT in a stage that runs after
-          // the branch's own code (npm ci, scripts) has had the workspace.
+          // Stated rather than left to the plugin's default. The tags come with it, and
+          // the checks against a release depend on them.
           userRemoteConfigs: [[
             url: 'https://github.com/Martwall/kusinta-iot-schema.git',
             credentialsId: 'iot-schema-github-pat',
@@ -39,45 +37,48 @@ pipeline {
       }
     }
 
+    // The manifests agree, and a package that differs from the release its version names
+    // has a new one: without it nothing is published, and the build would be green.
     stage('Version check') {
       steps {
-        sh '''
-          VERSION=$(python3 -c "import json; print(json.load(open('gen/js/package.json'))['version'])")
-          grep -q "^version = \\"$VERSION\\"" gen/python/pyproject.toml || { echo "gen/python/pyproject.toml version does not match gen/js/package.json ($VERSION)"; exit 1; }
-          grep -q "^version: $VERSION" gen/dart/pubspec.yaml            || { echo "gen/dart/pubspec.yaml version does not match gen/js/package.json ($VERSION)"; exit 1; }
-          echo "All versions match: $VERSION"
-        '''
+        sh './release-checks.sh version'
       }
     }
 
     stage('Lint') {
       steps {
-        sh 'buf lint'
-      }
-    }
-
-    stage('Breaking Check') {
-      when { not { branch 'main' } }
-      // The checkout creates no local `main`, and `.git#branch=main` looks for
-      // refs/heads/main, so it failed with "couldn't find remote ref main". Compare
-      // against the remote-tracking ref Checkout fetched, which is current main as of
-      // this build. No credentials here: this runs after the branch's own code, so the
-      // PAT stays in Checkout and in the main-only stages. If the ref is missing, buf
-      // fails the build rather than passing it.
-      steps {
-        sh 'buf breaking --against ".git#ref=refs/remotes/origin/main"'
+        sh '''
+          . "$NVM_DIR/nvm.sh"
+          nvm use 24
+          ./buf.sh lint
+        '''
       }
     }
 
     stage('Generate') {
       steps {
-        sh 'buf generate'
-        // Dart is generated separately: it needs --include-imports --include-wkt
-        // to emit well-known types locally (protobuf ^4.x doesn't bundle them).
-        sh 'buf generate --template buf.gen.dart.yaml --include-imports --include-wkt'
+        sh '''
+          . "$NVM_DIR/nvm.sh"
+          nvm use 24
+          ./buf.sh generate
+          # Dart is generated separately: it needs --include-imports --include-wkt
+          # to emit well-known types locally (protobuf ^4.x doesn't bundle them).
+          ./buf.sh generate --template buf.gen.dart.yaml --include-imports --include-wkt
+        '''
         // The Dart leg barrels are derived from what buf just emitted, so a new
         // proto reaches them without anyone remembering to edit a list.
         sh 'python3 gen-dart-barrels.py'
+      }
+    }
+
+    // Dart is read from the git tag, so it gets the committed code and not what was just
+    // generated: the two must be the same.
+    stage('Generated code is committed') {
+      steps {
+        sh '''
+          STALE=$(git status --porcelain -- gen)
+          [ -z "$STALE" ] || { echo "$STALE"; echo "gen/ is stale: generate and commit it"; exit 1; }
+        '''
       }
     }
 
@@ -122,6 +123,20 @@ pipeline {
           cd gen/dart
           dart pub get
           dart analyze --no-fatal-warnings
+        '''
+      }
+    }
+
+    // On every branch and on main, before the tag is set: a tag cannot be taken back. No
+    // credentials here: this runs after the branch's own code, so the PAT stays in
+    // Checkout, which fetches the tags, and in the main-only stages.
+    stage('Compare with last release') {
+      when { not { buildingTag() } }
+      steps {
+        sh '''
+          . "$NVM_DIR/nvm.sh"
+          nvm use 24
+          ./release-checks.sh compare
         '''
       }
     }
