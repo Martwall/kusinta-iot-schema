@@ -26,7 +26,7 @@ manifest = json.load(sys.stdin)
 manifest.pop("devDependencies", None)
 print(json.dumps(manifest, sort_keys=True))'
 }
-published_toml() { sed '/^dev = \[/,/^]/d'; }
+published_toml() { sed -e '/^dev = \[.*]$/d' -e '/^dev = \[/,/^]/d'; }
 
 # Whether what a consumer gets here is what release $1 holds. Tests, documents and
 # development dependencies are not part of it.

@@ -145,6 +145,18 @@ def test_a_development_dependency_needs_no_new_version(repo, path, content):
     assert _version_check(repo) == 0
 
 
+def test_a_change_after_development_dependencies_on_one_line_is_seen(repo):
+    released = 'version = "1.0.0-beta.10"\ndev = ["pytest>=8"]\nrequires-python = ">=3.12"\n'
+    _write(repo, "gen/python/pyproject.toml", released)
+    _write(repo, "gen/js/package.json", '{"version": "1.0.0-beta.10"}\n')
+    _write(repo, "gen/dart/pubspec.yaml", "version: 1.0.0-beta.10\n")
+    _git(repo, "commit", "-qam", "release")
+    _git(repo, "tag", "v1.0.0-beta.10")
+    _write(repo, "gen/python/pyproject.toml", released.replace("3.12", "3.13"))
+
+    assert _version_check(repo) != 0
+
+
 @pytest.mark.parametrize("version", ["1.0.0-beta.7", "0.9.0"])
 def test_an_unreleased_version_older_than_the_newest_release_fails(repo, version):
     _set_version(repo, version)

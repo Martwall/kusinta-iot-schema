@@ -90,14 +90,17 @@ def _annotations(image):
 
 
 def _repeated_numbers(files):
-    """The numbers of the repeated annotations whose values can be packed."""
+    """The numbers of the repeated annotations whose packed values are varints."""
     field = descriptor_pb2.FieldDescriptorProto
-    unpackable = (field.TYPE_STRING, field.TYPE_BYTES, field.TYPE_MESSAGE, field.TYPE_GROUP)
+    varint = {
+        getattr(field, f"TYPE_{kind}")
+        for kind in "INT32 INT64 UINT32 UINT64 SINT32 SINT64 BOOL ENUM".split()
+    }
     return {
         x.number
         for f in files.file
         for x in f.extension
-        if x.label == field.LABEL_REPEATED and x.type not in unpackable
+        if x.label == field.LABEL_REPEATED and x.type in varint
     }
 
 

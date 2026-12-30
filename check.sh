@@ -74,7 +74,9 @@ if [ "$TARGET" = "all" ]; then
       fail "stale gen/"
     fi
   else
-    echo "gen/ is left incomplete: git checkout -- gen, or run this again"
+    # Generation failed with its own files removed: put the committed ones back. Only the
+    # directories it writes, so that nothing written by hand is lost.
+    git checkout -q -- gen/js/src/kusinta gen/python/kusinta gen/dart/lib
     fail "generate"
   fi
 fi

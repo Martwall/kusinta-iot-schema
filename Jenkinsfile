@@ -41,6 +41,9 @@ pipeline {
     // has a new one: without it nothing is published, and the build would be green.
     stage('Version check') {
       steps {
+        // The workspace is reused: what an earlier build generated and never committed
+        // would count as part of this package.
+        sh 'git clean -fdq -- proto gen'
         sh './release-checks.sh version'
       }
     }
