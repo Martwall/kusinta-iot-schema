@@ -310,13 +310,23 @@ class AttentionReason extends $pb.ProtobufEnum {
       AttentionReason._(
           1, _omitEnumNames ? '' : 'ATTENTION_REASON_VALVE_NOT_CALIBRATED');
 
+  /// A device that says its own temperature sensor has failed. The temperature that sensor
+  /// gives is not used: while this holds the connector reports it as unknown
+  /// (PropertyUpdate.null_value), never the last good value. Nothing else the device reports
+  /// is in doubt because of it. A report from the device that its sensor works again clears
+  /// it; a sensor that stays broken is a matter of repairing or replacing the device.
+  static const AttentionReason ATTENTION_REASON_TEMPERATURE_SENSOR_FAILED =
+      AttentionReason._(2,
+          _omitEnumNames ? '' : 'ATTENTION_REASON_TEMPERATURE_SENSOR_FAILED');
+
   static const $core.List<AttentionReason> values = <AttentionReason>[
     ATTENTION_REASON_UNSPECIFIED,
     ATTENTION_REASON_VALVE_NOT_CALIBRATED,
+    ATTENTION_REASON_TEMPERATURE_SENSOR_FAILED,
   ];
 
   static final $core.List<AttentionReason?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 1);
+      $pb.ProtobufEnum.$_initByValueList(values, 2);
   static AttentionReason? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

@@ -668,6 +668,10 @@ def test_a_valve_not_calibrated_keeps_its_wire_number():
     assert device_pb2.ATTENTION_REASON_VALVE_NOT_CALIBRATED == 1
 
 
+def test_a_failed_temperature_sensor_keeps_its_wire_number():
+    assert device_pb2.ATTENTION_REASON_TEMPERATURE_SENSOR_FAILED == 2
+
+
 def test_device_attention_rides_beside_a_vendor_extension_on_one_endpoint():
     endpoint = device_pb2.Endpoint(
         hm_maintenance=homematic_pb2.HmMaintenanceProps(),

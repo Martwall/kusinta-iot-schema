@@ -1315,6 +1315,17 @@ export enum AttentionReason {
    * @generated from enum value: ATTENTION_REASON_VALVE_NOT_CALIBRATED = 1;
    */
   VALVE_NOT_CALIBRATED = 1,
+
+  /**
+   * A device that says its own temperature sensor has failed. The temperature that sensor
+   * gives is not used: while this holds the connector reports it as unknown
+   * (PropertyUpdate.null_value), never the last good value. Nothing else the device reports
+   * is in doubt because of it. A report from the device that its sensor works again clears
+   * it; a sensor that stays broken is a matter of repairing or replacing the device.
+   *
+   * @generated from enum value: ATTENTION_REASON_TEMPERATURE_SENSOR_FAILED = 2;
+   */
+  TEMPERATURE_SENSOR_FAILED = 2,
 }
 
 /**
