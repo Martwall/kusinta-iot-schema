@@ -1,11 +1,11 @@
 """The exact fields of the messages that carry something of a home to someone who does not
-live in it, or off the gateway, and of those kept to its residents.
+live in it, or off the gateway, and of some that are kept to its residents.
 
 Most are narrowed views: something of the home is deliberately not in them. `buf breaking`
 passes a new field, and a test that looks for one forbidden name passes it under any other.
 So a new field fails here until it is added to the table, which is the moment to decide
 whether everyone who receives the message may have it. A message one of them holds is
-listed too.
+listed too, save a device's readings.
 """
 
 import pytest
@@ -14,6 +14,7 @@ from kusinta.iot.access.v1 import acl_pb2
 from kusinta.iot.accountlink.v1 import account_link_pb2
 from kusinta.iot.climate.v1 import climate_pb2
 from kusinta.iot.commissioning.v1 import commissioning_pb2
+from kusinta.iot.common.v1 import pairing_pb2
 from kusinta.iot.common.v1 import types_pb2
 from kusinta.iot.connector.v1 import connector_pb2
 from kusinta.iot.device.v1 import cluster_state_pb2
@@ -31,6 +32,7 @@ from kusinta.iot.signaling.v1 import signaling_pb2
 from kusinta.iot.space.v1 import space_pb2
 from kusinta.iot.vendor.homematic.v1 import homematic_pb2
 from kusinta.iot.vendor.lorawan.v1 import lorawan_pb2
+from kusinta.iot.webrtc.v1 import command_pb2
 from kusinta.iot.webrtc.v1 import device_state_pb2
 from kusinta.iot.webrtc.v1 import envelope_pb2
 from kusinta.iot.webrtc.v1 import household_pb2
@@ -69,8 +71,8 @@ FIELDS = {
     reporting_pb2.ReportSoftwareRequest: "release build schema_version reported_at",
     reporting_pb2.SendNoticesRequest: "notices",
 
-    # The rest of what leaves the gateway: signaling, planning, registration and account
-    # linking.
+    # The rest of what the gateway sends the api-server: signaling, planning, registration and
+    # account linking.
     signaling_pb2.GatewayConnectRequest: (
         "target_user_id session_id answer ice_candidate heartbeat redeem_invite_result "
         "vouched_administrators_applied transfer_outcome_applied wiped account_link_result "
@@ -101,12 +103,19 @@ FIELDS = {
     connector_pb2.CredentialsRevoked: "account_link_id",
     connector_pb2.RegisterDevice: "request_id lorawan",
     connector_pb2.UnregisterDevice: "request_id lorawan_dev_eui",
+    connector_pb2.SessionResponse: (
+        "message_id sent_at handshake_ack subscribe unsubscribe error execute_command "
+        "execute_attribute_write enter_pairing_mode create_link remove_link list_links "
+        "reinitialize_backend credentials_update credentials_revoked credentials_snapshot "
+        "register_device unregister_device"
+    ),
 
     # Given to a session about a home it does not live in, or about a building or a plant that
     # homes are behind.
     device_state_pb2.DeviceStateSnapshot: (
         "devices permissions snapshotted_at service_statuses session_roles"
     ),
+    device_state_pb2.DeviceAdded: "device",
     device_state_pb2.DeviceRemoved: "device_id reason",
     device_state_pb2.ServiceStatus: (
         "device_id as_of reachable unreachable_since battery_percent battery_low "
@@ -151,6 +160,7 @@ FIELDS = {
     management_pb2.BuildingPlanning: (
         "space_id bidding_zone forecast_cell inputs_off prices_through forecast_issued_at stale"
     ),
+    management_pb2.BuildingRoomLimits: "space_id homes common_areas rooms_applied",
     members_pb2.GatewayMembers: "members owner_organisation",
     members_pb2.MemberDetail: (
         "user_id name roles memberships access_until registering_admin email vouched_admin"
@@ -184,6 +194,7 @@ FIELDS = {
         "supports_backend_reinitialize provisioning_models"
     ),
     envelope_pb2.RoomClimateChanged: "room",
+    envelope_pb2.ClimateModeChanged: "mode ended",
     envelope_pb2.LinkChanged: "link removed",
     types_pb2.BackendHealth: "state reason",
     climate_pb2.RoomClimate: (
@@ -209,6 +220,12 @@ FIELDS = {
         "outdoor_max_centidegrees degree_minutes add_on_heat_watts space_heating_permille "
         "hot_water_permille producing_nothing_permille compressor_running_permille "
         "compressor_blocked_permille alarms_begun meter_imported_mwh last_alarm_code"
+    ),
+    climate_pb2.RoomHistory: "room_id kept_from samples resolution covered_from covered_to",
+    climate_pb2.RoomHistorySample: (
+        "at measured_centidegrees target_centidegrees effective_target_centidegrees "
+        "valve_open_permille valve_open_seconds floor_heating_seconds valve_probe_centidegrees "
+        "dominant_floor_zone_reason dominant_room_reason reasons"
     ),
     link_pb2.DeviceLink: (
         "link_id sender receiver function mode state created_at state_detail settings "
@@ -257,9 +274,12 @@ FIELDS = {
         "floor_zone_ids_together"
     ),
     heating_pb2.HotWaterBusyTimes: "plant_id learnt set set_weekdays withheld learnt_days revision",
+    heating_pb2.FloorBackupHolds: "home_id holds",
+    heating_pb2.FloorBackupHold: "zone_ids until",
+    heating_pb2.HeatingLayoutChanged: "root_space_id layout",
 
-    # Given to a home's residents and kept from everyone else: a field added here is not yet one
-    # for a service role.
+    # Given to a home's residents, and to whoever has just moved out of it, never to a service
+    # role: a field added here is not yet one for staff.
     management_pb2.BuildingElectricityDisclosure: (
         "common_area includes_homes finest_resolution live_given"
     ),
@@ -285,6 +305,7 @@ FIELDS = {
     climate_pb2.OuterRoomLimits: (
         "min max away_min move_in_target min_accepted_threshold_centidegrees"
     ),
+    climate_pb2.ReasonTally: "kind count seconds continued",
     climate_pb2.SetbackFloor: "centidegrees kind exhaust_air_limit_centidegrees",
     climate_pb2.TargetChange: "at user device move_in",
     commissioning_pb2.BindingRef: "record_id field",
@@ -314,7 +335,19 @@ FIELDS = {
     commissioning_pb2.TemplateRef: "template_id version",
     commissioning_pb2.TestEvidence: "reading value observed_at",
     types_pb2.AssetOwner: "owner_organisation household_home_id",
+    pairing_pb2.PairingWindow: "duration_seconds device_hint max_devices",
     types_pb2.ProvisioningModel: "model_id display_name",
+    connector_pb2.CreateLink: "link_id sender receiver function",
+    connector_pb2.EnterPairingMode: "request_id window",
+    connector_pb2.GatewayError: "code message request_id",
+    connector_pb2.HandshakeAck: (
+        "accepted reason gateway_id supports_backend_health sends_credentials"
+    ),
+    connector_pb2.ListLinks: "device_id",
+    connector_pb2.ReinitializeBackend: "request_id",
+    connector_pb2.RemoveLink: "link_id sender receiver function",
+    connector_pb2.SubscribeDevice: "device_id",
+    connector_pb2.UnsubscribeDevice: "device_id",
     cluster_state_pb2.AttributeBehaviour: "sticky leased power_on_value read_latency reports_back",
     cluster_state_pb2.AttributeState: "attribute_id value",
     cluster_state_pb2.AttributeValue: (
@@ -458,12 +491,24 @@ FIELDS = {
     signaling_pb2.SdpAnswer: "sdp",
     homematic_pb2.HomematicDeviceIdentity: "address type",
     lorawan_pb2.LorawanProvisioning: "dev_eui app_key join_eui model_id",
+    command_pb2.AttributeWriteRequest: "request_id device_id target value lease_seconds",
+    command_pb2.DeviceCommand: (
+        "request_id device_id command_name cluster_id matter_command_id endpoint_id "
+        "thermostat_setpoint level_control on_off window_covering_lift door_lock raw_tlv "
+        "lease_seconds"
+    ),
+    command_pb2.DoorLockParams: "pin_code",
+    command_pb2.LevelControlParams: "level transition_time",
+    command_pb2.OnOffParams: "",
     permission_push_pb2.SessionRoles: "roles",
+    command_pb2.ThermostatSetpointParams: "mode amount",
+    command_pb2.WindowCoveringLiftParams: "lift_percent100ths",
 }
 
 
-# A device's readings. A session that is given the device as its description only gets none
-# of them, so a new reading is not a new disclosure.
+# A device's readings, not held here: a session given the device as its description only
+# gets none of them. Who else gets a reading, a building meter's live ones included, is
+# decided where it is declared.
 _READINGS = {
     *properties_pb2.DESCRIPTOR.message_types_by_name.values(),
     homematic_pb2.HmThermostatProps.DESCRIPTOR,
