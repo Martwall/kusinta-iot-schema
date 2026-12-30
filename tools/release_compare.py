@@ -11,6 +11,7 @@ npm package may be neither removed nor pointed elsewhere: consumers import by it
 
 import json
 import sys
+from collections import Counter
 
 from google.protobuf import descriptor_pb2
 
@@ -19,12 +20,15 @@ _FIRST_CUSTOM = 50000
 
 
 def lost_annotations(old, new):
-    """What of [old]'s annotations [new] changes or drops; both serialised FileDescriptorSets."""
+    """What of [old]'s annotations [new] changes or drops; both serialised FileDescriptorSets.
+
+    Each value the old one had must still be there, so a repeated annotation may grow.
+    """
     before, after = _annotations(old), _annotations(new)
     return [
-        f"{kind} {name}: annotation {number} was {value}, is now {after.get((kind, name, number))}"
-        for (kind, name, number), value in before.items()
-        if after.get((kind, name, number)) != value
+        f"{kind} {name}: annotation {number} was {values}, is now {after.get((kind, name, number))}"
+        for (kind, name, number), values in before.items()
+        if Counter(values) - Counter(after.get((kind, name, number), []))
     ]
 
 
@@ -41,17 +45,23 @@ def _annotations(image):
     # Options this script does not know stay unknown fields, and are kept in the bytes.
     files = descriptor_pb2.FileDescriptorSet.FromString(image)
     out = {}
+    packable = _repeated_numbers(files)
 
     def note(kind, name, options):
         for number, value in _raw_fields(options.SerializeToString(deterministic=True)):
-            if number >= _FIRST_CUSTOM:
-                out.setdefault((kind, name, number), []).append(value)
+            if number < _FIRST_CUSTOM:
+                continue
+            # A repeated number is written packed: one field holding every value.
+            values = _varints(value) if number in packable and isinstance(value, bytes) else [value]
+            out.setdefault((kind, name, number), []).extend(values)
 
     def message(m, prefix):
         name = f"{prefix}.{m.name}"
         note("message", name, m.options)
         for f in m.field:
             note("field", f"{name}.{f.name}", f.options)
+        for o in m.oneof_decl:
+            note("oneof", f"{name}.{o.name}", o.options)
         for e in m.enum_type:
             enum(e, name)
         for n in m.nested_type:
@@ -63,14 +73,43 @@ def _annotations(image):
             note("value", f"{prefix}.{v.name}", v.options)
 
     for f in files.file:
+        note("file", f.name, f.options)
         for m in f.message_type:
             message(m, f.package)
         for e in f.enum_type:
             enum(e, f.package)
+        for service in f.service:
+            name = f"{f.package}.{service.name}"
+            note("service", name, service.options)
+            for method in service.method:
+                note("method", f"{name}.{method.name}", method.options)
         # The number an annotation is written under is part of every one already written.
         for x in f.extension:
             out[("annotation", f"{f.package}.{x.name}", 0)] = [x.number]
     return out
+
+
+def _repeated_numbers(files):
+    """The numbers of the repeated annotations whose values can be packed."""
+    field = descriptor_pb2.FieldDescriptorProto
+    unpackable = (field.TYPE_STRING, field.TYPE_BYTES, field.TYPE_MESSAGE, field.TYPE_GROUP)
+    return {
+        x.number
+        for f in files.file
+        for x in f.extension
+        if x.label == field.LABEL_REPEATED and x.type not in unpackable
+    }
+
+
+def _varints(data):
+    values, value, shift = [], 0, 0
+    for byte in data:
+        value |= (byte & 0x7F) << shift
+        shift += 7
+        if not byte & 0x80:
+            values.append(value)
+            value, shift = 0, 0
+    return values
 
 
 def _raw_fields(data):

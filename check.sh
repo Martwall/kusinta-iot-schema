@@ -53,10 +53,9 @@ if wants proto; then
     fail "buf format"
   fi
 
-  run "version" "version" "./release-checks.sh version"
-
-  # Without the newest tags a break of something released since is not seen.
+  # Without the newest tags, what was released since is not seen.
   git fetch --quiet --tags origin || echo "NOTE: could not fetch tags; comparing with the ones here"
+  run "version" "version" "./release-checks.sh version"
   run "last release" "compare with the last release" "venv && ./release-checks.sh compare"
 fi
 
@@ -66,7 +65,8 @@ if [ "$TARGET" = "all" ]; then
   step "generate"
   tree() { { git status --porcelain -- gen; git diff -- gen; } | cksum; }
   BEFORE=$(tree)
-  if $BUF generate \
+  if ./release-checks.sh clear \
+     && $BUF generate \
      && $BUF generate --template buf.gen.dart.yaml --include-imports --include-wkt \
      && python3 gen-dart-barrels.py; then
     if [ "$(tree)" != "$BEFORE" ]; then
@@ -74,6 +74,7 @@ if [ "$TARGET" = "all" ]; then
       fail "stale gen/"
     fi
   else
+    echo "gen/ is left incomplete: git checkout -- gen, or run this again"
     fail "generate"
   fi
 fi

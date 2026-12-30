@@ -60,6 +60,7 @@ pipeline {
         sh '''
           . "$NVM_DIR/nvm.sh"
           nvm use 24
+          ./release-checks.sh clear
           ./buf.sh generate
           # Dart is generated separately: it needs --include-imports --include-wkt
           # to emit well-known types locally (protobuf ^4.x doesn't bundle them).
@@ -153,7 +154,8 @@ pipeline {
               echo "Tag $TAG already exists — skipping."
             else
               git tag "$TAG"
-              git push origin "$TAG"
+              # A tag that stayed here alone would read as a release to the next build.
+              git push origin "$TAG" || { git tag -d "$TAG"; git config --local --unset-all credential.helper; exit 1; }
               echo "Tagged $TAG"
             fi
             git config --local --unset-all credential.helper || true

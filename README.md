@@ -746,10 +746,14 @@ and the other two suites cannot see.
 Both release checks run on every branch and on `main`, before a release is tagged.
 
 - **version**: where the tag for the manifests' version exists, `proto/`, the generated code
-  and the manifests must equal what it holds. Tests and documents need no new version.
+  and the manifests must equal what it holds. Tests, documents and development dependencies
+  need no new version. A version with no tag must be newer than every release.
 - **compare**: `buf breaking` against the newest release tag; no annotation of a published
   name changed or removed, which `buf breaking` does not look at; no export of the npm
   package removed or pointed elsewhere.
+
+Before generating, `./release-checks.sh clear` removes what generation writes: `buf`
+removes nothing, so the code of a deleted proto would otherwise stay committed.
 
 `compare` needs the release tags (`git fetch --tags`) and `gen/python/.venv`.
 
