@@ -1675,18 +1675,23 @@ message SetComfortWindows {
 //                         whose pass stops being current stays LIVE and drives nothing until a
 //                         new pass is held.
 //   "rule_periodic_increase_unknown"
-//                         LIVE for HOT_WATER, or for ADD_ON_HEATER_BLOCK on a plant with a
-//                         hot-water tank, while the heat source's periodic increase is not known
-//                         (heating.v1 PRICE_RULE_HOT_WATER), since the rule would drive nothing:
-//                         metadata "key" names the first commissioning.v1 key neither reported
-//                         nor answered with a value, of "hot_water.periodic_increase",
+//                         LIVE for HOT_WATER, or for ADD_ON_HEATER_BLOCK on a plant not known to
+//                         have no hot-water tank, while the heat source's periodic increase is not
+//                         known (heating.v1 PRICE_RULE_HOT_WATER), since the rule would drive
+//                         nothing: metadata "key" names the first commissioning.v1 key neither
+//                         reported nor answered with a value, of "hot_water.heated_by_heat_source"
+//                         (for ADD_ON_HEATER_BLOCK, and for HOT_WATER, where no tank is reported or
+//                         bound and the question is not answered with a value),
+//                         "hot_water.periodic_increase",
 //                         "hot_water.periodic_increase_interval_days" and
 //                         "hot_water.periodic_increase_start_minute" in that order. Checked after
 //                         rule_input_untested. "hot_water.periodic_increase" false, reported or
-//                         answered, is an answer and lets LIVE through. SHADOW and OFF need it
-//                         not. A rule already LIVE whose periodic increase stops being known
-//                         stays LIVE and drives nothing until it is known again, the plant's
-//                         feature status naming the keys as needs.
+//                         answered, is an answer and lets LIVE through. SHADOW and OFF need it not.
+//                         A rule already LIVE whose periodic increase stops being known stays LIVE
+//                         and drives nothing until it is known again, the plant's feature status
+//                         naming the keys as needs. The rule's readiness names it beside its gates,
+//                         with the same reason and metadata (commissioning.v1
+//                         PriceRuleReadiness.live_holds).
 //   "rule_own_price_function"
 //                         LIVE for a rule steered by price (any but FLOOR_TIME_SHARE) while the
 //                         heat source's own price function is not answered off
@@ -2234,8 +2239,8 @@ message SetHomeTemplate {
 //   "HOLD_DAY_FULL"     as many holds and LIVE blocks as a day allows have run, counted as
 //                       commissioning.v1 OUTPUT HOLDS says.
 //   "HOLD_ALARM"        the heat source has an alarm, or had one in the last two hours.
-//   "HOLD_READING_MISSING" a reading that guards it is not there: metadata "reading" names the
-//                       first of "alarm_active", "compressor_state", "hot_water_top_centidegrees"
+//   "HOLD_READING_MISSING" a reading that guards it is not there: metadata "reading" names the first
+//                       of "alarm_active", "compressor_state", "hot_water_top_centidegrees"
 //                       (device.v1.HeatSourceReadings), "room_temperature", "producing" and
 //                       "hot_water_usual_stop", and "state" is "never" where the plant has not
 //                       reported it, "not_heard" where it has. Judged last, with the tank, and so
@@ -2250,10 +2255,12 @@ message SetHomeTemplate {
 //                       reports neither what it produces nor "hot_water_charging_centidegrees", so
 //                       it cannot be told; this is told to every caller, and judged after the
 //                       periodic increase's schedule. "hot_water_usual_stop": how hot a usual
-//                       charge leaves the tank is neither reported nor learnt yet. A plant
-//                       answered to heat its hot water, with no tank reported, misses
-//                       "hot_water_top_centidegrees" as "never". A client that does not know a
-//                       name says that a reading is missing.
+//                       charge leaves the tank is neither reported nor learnt yet. A plant that has
+//                       a tank its heat source has never reported a temperature of misses
+//                       "hot_water_top_centidegrees" as "never". That is judged straight after
+//                       "hot_water.heated_by_heat_source" and before the other keys of
+//                       HOLD_NEEDS_ANSWER, so that nothing is asked in vain, and is told to every
+//                       caller. A client that does not know a name says that a reading is missing.
 //   "HOLD_PERIODIC_INCREASE" the heat source's periodic increase falls, by its schedule, within the
 //                       hold or the two hours after it, or its hours are kept clear as the day it
 //                       runs on is not known. Judged last of all, with the tank: an increase that

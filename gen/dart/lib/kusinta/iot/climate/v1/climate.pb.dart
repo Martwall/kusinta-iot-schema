@@ -2324,8 +2324,10 @@ class RoomHistorySample extends $pb.GeneratedMessage {
   /// zones, those in which at least one was known. Set only beside floor_heating_seconds; unset beside
   /// it where the gateway does not say, and a client then takes the whole bucket as known. A client
   /// that shows a share divides by this and not by the bucket's length: a floor on throughout and
-  /// known for a quarter of the hour was on all of what is known. An hour: the sum of its quarter
-  /// hours', as floor_heating_seconds.
+  /// known for a quarter of the hour was on all of what is known. Never less than
+  /// floor_heating_seconds, and never 0: where nothing was known, both are absent. An hour: the sum
+  /// of its quarter hours', as floor_heating_seconds; unset where any of them with
+  /// floor_heating_seconds lacks it.
   @$pb.TagNumber(12)
   $core.int get floorHeatingKnownSeconds => $_getIZ(11);
   @$pb.TagNumber(12)

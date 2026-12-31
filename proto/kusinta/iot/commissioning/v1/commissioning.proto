@@ -149,21 +149,26 @@ option optimize_for = SPEED;
 //       INSPECTED (read at the heat source), STATED (a household admin, from the heat source's
 //       menu).
 //   "hot_water.heated_by_heat_source"  bool; a plant steered through its heat pump's inputs
-//       (heating.v1.HeatPumpControl). Whether the heat source heats the hot water that is drawn,
-//       and not a water heater of its own or an exchanger beside it. A tank the heat source
-//       reports (device.v1.HeatSourceReadings: a hot-water temperature, or its periodic
-//       increase), or hot_water_block bound, is believed over this answer. True: the plant has a
-//       hot-water tank wherever this schema asks for one, whether or not its heat source reports
-//       it. False, and none reported or bound: it has none, the keys of a plant with a hot-water
-//       tank are not asked of it, and an output hold of the add-on heater is guarded neither by a
-//       tank nor by the periodic increase (OUTPUT HOLDS). So a client that asks it says what a
-//       wrong "no" costs: nothing then looks after the hot water during such a hold, which may
-//       also fall on the heat source's periodic increase. Unknown, "Don't know" included, is
-//       never taken as false: no output hold of the add-on heater starts
-//       (webrtc.v1.RunCommissioningTest, "HOLD_NEEDS_ANSWER"); a price rule takes such a plant as
-//       heating.v1 PRICE_RULE_ADD_ON_HEATER_BLOCK says. Answered as "hot_water.periodic_increase"
-//       is, by a person alone. HEAT_SOURCE; OPTIONAL; STATED (a household admin, or outside homes
-//       the owner organisation), INSPECTED.
+//       (heating.v1.HeatPumpControl). Whether the heat source heats the hot water that is drawn, in
+//       whole or in part, also through an exchanger: one that only preheats it, or whose tank feeds
+//       a fresh-water station, does. False where something else heats all of it, a water heater of
+//       its own or district heating. A tank the heat source reports (device.v1.HeatSourceReadings:
+//       a hot-water temperature, or its periodic increase), or hot_water_block bound, is believed
+//       over this answer. Asked only while no tank is reported or bound. A put is taken all the
+//       same, never refused as REPORTED, and is not read while one is. True: the plant has a hot-water
+//       tank wherever this schema asks for one, whether or not its heat source reports it. False,
+//       and none reported or bound: it has none, the keys of a plant with a hot-water tank are not
+//       asked of it, and an output hold of the add-on heater is guarded neither by a tank nor by
+//       the periodic increase (OUTPUT HOLDS). So a client that asks it says what a wrong "no"
+//       costs: nothing then looks after the hot water during such a hold, which may also fall on
+//       the heat source's periodic increase. Unknown, "Don't know" included, is never taken as
+//       false: no output hold of the add-on heater starts (webrtc.v1.RunCommissioningTest,
+//       "HOLD_NEEDS_ANSWER"); and heating.v1 PRICE_RULE_ADD_ON_HEATER_BLOCK is not put LIVE, and
+//       drives nothing where it is LIVE already (webrtc.v1 SetPriceRuleMode,
+//       "rule_periodic_increase_unknown"). Its necessity is then FOR_FEATURE PLANT while that rule
+//       is LIVE, as the periodic increase's keys are. Answered by a person alone, by whoever
+//       answers "hot_water.periodic_increase". HEAT_SOURCE; OPTIONAL; STATED (a household admin, or
+//       outside homes the owner organisation), INSPECTED.
 //   "hot_water.block_floor_centidegrees"  uint, 3500 to 5500; a plant with a hot-water tank
 //       that binds hot_water_block or add_on_heater_block, or whose hot-water rule (heating.v1
 //       PRICE_RULE_HOT_WATER) is SHADOW or LIVE. The tank's top temperature, in centidegrees,
@@ -649,8 +654,10 @@ option optimize_for = SPEED;
 // 1 °C under the target in force; on a heat source that has a compressor, its state blocked or not
 // known, or stopped where the hold needs it; the heat source's periodic increase coming near, or a
 // tank hotter than a usual charge leaves it; a write not taken, or the output at rest unasked; its
-// grant's end; a person. A gateway that restarts does not take it up again. The margins and times
-// are the gateway's, and may change.
+// grant's end; a person. A gateway that restarts does not take it up again. The tank and the
+// periodic increase guard a hold on add_on_heater_block where the plant has a hot-water tank: where
+// it is not known whether it has one, no hold starts, and where it is known to have none, neither
+// guards the hold. The margins and times are the gateway's, and may change.
 //
 // ITS END IS SEEN, NOT ASSUMED. Whatever ends it, the gateway writes the output its lapse value at
 // once and the test is ABORTED; OutputHold.seen_at_rest_at is set when the output itself reports
@@ -1067,16 +1074,17 @@ message FeatureStatus {
 // told so (reporting.v1 NOTICE_KIND_PRICE_RULE_READY_ONCE_OWN_PRICE_FUNCTION_OFF). For a rule LIVE
 // it names why the rule drives nothing meanwhile. Named now: "rule_own_price_function", for a rule
 // steered by price while "plant.own_price_function" is not answered false;
-// "rule_hot_water_floor_unanswered", for PRICE_RULE_HOT_WATER while
-// "hot_water.block_floor_centidegrees" is not answered; "rule_lever_undriven", for
-// PRICE_RULE_HOT_WATER LIVE on one lever while the other's input is unbound or holds no current pass
-// of its commissioning test, so that the household is told which lever LIVE leaves undriven
-// (never a refusal: LIVE runs the lever it can); and
+// "rule_periodic_increase_unknown", for a rule that needs the periodic increase known while it is
+// not, or while it is not known whether the plant has a tank; "rule_hot_water_floor_unanswered",
+// for PRICE_RULE_HOT_WATER while "hot_water.block_floor_centidegrees" is not answered;
+// "rule_lever_undriven", for PRICE_RULE_HOT_WATER LIVE on one lever while the other's input is
+// unbound or holds no current pass of its commissioning test, so that the household is told which
+// lever LIVE leaves undriven (never a refusal: LIVE runs the lever it can); and
 // "rule_not_drivable", for a rule the gateway decides in SHADOW only and does not yet drive
-// (webrtc.v1.SetPriceRuleMode refuses LIVE for it whatever its evidence), so that a client says
-// it cannot run live yet and offers no LIVE. A precondition a
-// client works out from what it is given already (an input unbound, or without a current pass of
-// its commissioning test) is not named here.
+// (webrtc.v1.SetPriceRuleMode refuses LIVE for it whatever its evidence), so that a client says it
+// cannot run live yet and offers no LIVE. A precondition a client works out from what it is given
+// already (an input unbound, or without a current pass of its commissioning test) is not named
+// here.
 //
 // WHO SEES IT. As the shadow summary it is worked out from (heating.v1 PRICE RULES, WHO SEES
 // THEM): the home's residents only, never service, the property owner, the gateway's
@@ -1180,17 +1188,17 @@ message PriceRuleReadiness {
 // One precondition of LIVE that holds a price rule from driving (READINESS, LIVE HOLDS), named as
 // webrtc.v1.SetPriceRuleMode names its refusal, so that a client words both alike.
 message LiveHold {
-  // The refusal's reason: "rule_own_price_function", "rule_hot_water_floor_unanswered" or
-  // "rule_not_drivable"; or "rule_lever_undriven", which is no refusal (LIVE HOLDS). A reason this client
-  // does not know is shown as a step before LIVE, unnamed; a client older than
-  // "rule_not_drivable" so shows a rule the gateway cannot drive yet as held by a step, although
-  // no step would help.
+  // The refusal's reason: "rule_own_price_function", "rule_periodic_increase_unknown",
+  // "rule_hot_water_floor_unanswered" or "rule_not_drivable"; or "rule_lever_undriven", which is no
+  // refusal (LIVE HOLDS). A reason this client does not know is shown as a step before LIVE,
+  // unnamed; a client older than "rule_not_drivable" so shows a rule the gateway cannot drive yet
+  // as held by a step, although no step would help.
   string reason = 1;
 
   // The refusal's metadata: for "rule_own_price_function", "key" and "state" ("on" or "unknown");
-  // for "rule_hot_water_floor_unanswered", "key"; for "rule_lever_undriven", "field", the
-  // undriven lever's input ("hot_water_block" or "add_on_heater_block"); none for
-  // "rule_not_drivable".
+  // for "rule_periodic_increase_unknown" and "rule_hot_water_floor_unanswered", "key"; for
+  // "rule_lever_undriven", "field", the undriven lever's input ("hot_water_block" or
+  // "add_on_heater_block"); none for "rule_not_drivable".
   map<string, string> metadata = 2;
 }
 

@@ -1487,7 +1487,9 @@ export enum NoticeKind {
   /**
    * A price rule LIVE on a home's own plant was seen to cost comfort
    * (commissioning.v1.PriceRuleReadiness.comfort_cost_seen_on): once for each stretch the rule is
-   * LIVE. To the home's household admins, and never to anyone else.
+   * LIVE. To the home's household admins, and never to anyone else. It warns of a rule the household
+   * turned on and suggests nothing, so a recipient's choice not to be sent heating suggestions does
+   * not apply to it.
    *
    * @generated from enum value: NOTICE_KIND_PRICE_RULE_COMFORT_COST = 6;
    */

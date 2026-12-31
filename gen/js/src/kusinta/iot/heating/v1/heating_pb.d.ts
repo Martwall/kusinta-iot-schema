@@ -2248,8 +2248,9 @@ export declare type HeatCurveView = Message<"kusinta.iot.heating.v1.HeatCurveVie
   /**
    * Today's estimate, appliable by hand (PREVIEW). Unset where no optimised curve is worked out,
    * where the curve in force is already as it would set it, while rooms are short of heat in
-   * some band, for a plant outside homes while a cause holds that PREVIEW names, where the heat
-   * source has no own curve to set, and where figures are withheld.
+   * some band, beside a step back, declined or not (STEP DOWN), for a plant outside homes while a
+   * cause holds that PREVIEW names, where the heat source has no own curve to set, and where
+   * figures are withheld.
    *
    * @generated from field: kusinta.iot.heating.v1.HeatCurvePreview preview = 19;
    */
@@ -2941,7 +2942,9 @@ export declare type HeatCurveSuggestion = Message<"kusinta.iot.heating.v1.HeatCu
   savingPermille?: number | undefined;
 
   /**
-   * When the suggestion was first made with its present settings.
+   * When the suggestion was first made with its present settings. For a home's own plant never from
+   * before its household's start nor, to a resident, from before their current residency: the later
+   * of those is given instead.
    *
    * @generated from field: google.protobuf.Timestamp suggested_at = 9;
    */
@@ -4245,7 +4248,10 @@ export enum PriceRule {
    * heater may be what lifts the tank to the step's temperature: no block starts in a quarter
    * hour of a scheduled step, and one that would run into it is planned to end at its start
    * (HEAT_BLOCK_END_PLANNED). On such a plant, LIVE, it drives nothing while the periodic
-   * increase is not known, as PRICE_RULE_HOT_WATER says.
+   * increase is not known, as PRICE_RULE_HOT_WATER says. So it does where it is not known whether
+   * the plant has a hot-water tank (none reported or bound, and the question unanswered or answered
+   * "Don't know"): a block could then run across a periodic increase nobody knows of. In SHADOW the
+   * rule is scored there as on a plant without a tank.
    *
    * It holds nothing while the heat source may need its add-on, the compressor unable to run or
    * not known to: from an alarm of the heat source (save one the gateway knows for its make to be
@@ -5022,11 +5028,13 @@ export enum HeatCurveNoSuggestionReason {
   /**
    * The rooms are set back so often, by times away, a night or a schedule, that they do not get
    * warm again in between, so they are never seen as they are lived in, and the curve cannot be
-   * judged. Given to the residents of the home whose own plant it is, and of setbacks during their
-   * current residency alone; never for a plant outside homes. It tells of the household's days, so
-   * anyone else is given the reason after it that holds, judged as if this one did not exist. No
-   * reason is given in its place, TOO_LITTLE_SEEN neither, so that nothing they are given begins or
-   * ends with it.
+   * judged. Never for a plant outside homes. For a home's own plant, given to those of the home's
+   * residents who are given the view's figures (WHO SEES IT), and of setbacks since the latest of
+   * their current residency's start, the home's last Clear history and its wipe. It tells of the
+   * household's days: anyone else is given the first reason after it that holds by itself,
+   * TOO_LITTLE_SEEN among them, as if this value did not exist, and never UNSPECIFIED because of it.
+   * It only explains: no suggestion, preview or figure is withheld or changed for it, so nothing
+   * anyone else is given begins or ends with it.
    *
    * @generated from enum value: HEAT_CURVE_NO_SUGGESTION_REASON_SET_BACK_TOO_OFTEN = 18;
    */

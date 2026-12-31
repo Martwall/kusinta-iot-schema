@@ -657,7 +657,10 @@ enum PriceRule {
   // heater may be what lifts the tank to the step's temperature: no block starts in a quarter
   // hour of a scheduled step, and one that would run into it is planned to end at its start
   // (HEAT_BLOCK_END_PLANNED). On such a plant, LIVE, it drives nothing while the periodic
-  // increase is not known, as PRICE_RULE_HOT_WATER says.
+  // increase is not known, as PRICE_RULE_HOT_WATER says. So it does where it is not known whether
+  // the plant has a hot-water tank (none reported or bound, and the question unanswered or answered
+  // "Don't know"): a block could then run across a periodic increase nobody knows of. In SHADOW the
+  // rule is scored there as on a plant without a tank.
   //
   // It holds nothing while the heat source may need its add-on, the compressor unable to run or
   // not known to: from an alarm of the heat source (save one the gateway knows for its make to be
@@ -1643,8 +1646,9 @@ message HeatCurveView {
 
   // Today's estimate, appliable by hand (PREVIEW). Unset where no optimised curve is worked out,
   // where the curve in force is already as it would set it, while rooms are short of heat in
-  // some band, for a plant outside homes while a cause holds that PREVIEW names, where the heat
-  // source has no own curve to set, and where figures are withheld.
+  // some band, beside a step back, declined or not (STEP DOWN), for a plant outside homes while a
+  // cause holds that PREVIEW names, where the heat source has no own curve to set, and where
+  // figures are withheld.
   HeatCurvePreview preview = 19;
 
   // The plant's update mode (UPDATES). Unspecified where figures are withheld.
@@ -1811,13 +1815,16 @@ message HeatCurveViews {
 // Where nothing is suggested, the view says why (HeatCurveView.no_suggestion_reason), so that a
 // client says so rather than that the curve suits what has been seen: too little seen yet, the
 // curve in force not known where it matters, the curve in force already close, rooms short of
-// heat, a room with no sensor or not heard, a slope too flat, the last lower curve too low, a
-// cause this caller is not given, or the shift at the end of its range or not known.
+// heat, a room with no sensor or not heard, rooms set back too often to be judged, a slope too
+// flat, the last lower curve too low, a cause this caller is not given, or the shift at the end of
+// its range or not known.
 // A suggestion carries an identity (suggestion_id), so that an apply or a decline acts on what
 // was shown. The gateway gives a new one only on a material change, and no sooner than UPDATES
 // allows: a point of the suggested curve changing (rounded to whole degrees, any change is one
 // of 1 °C or more), the suggestion changing kind, or a shift suggestion moving to another step.
-// A point becoming firm without moving is no material change.
+// A point becoming firm without moving is no material change. A step back (STEP DOWN) belongs to
+// the apply it sets back: a step back of another apply, and an ordinary suggestion after a step
+// back, is always a new suggestion, whatever it sets.
 // A suggestion refreshed without one keeps its identity, its settings updated, and with it any
 // decline, so that a decline is not asked again for the same suggestion. A home's wipe, and a
 // new household's residency in it, clear every decline of a heat source in the home, so that
@@ -2013,12 +2020,13 @@ message HeatCurveViews {
 // None is made for the first time after the 14 days, but one made stands past them, declined or
 // not, with its suggestion_id, so that a decline can be withdrawn. It ends once applied, once the
 // curve is changed at the heat source or by a later apply, and for good 14 days after the last time
-// a zone was starved where the rooms were seen warm since, or 42 days after it whether they could be
-// judged or not. Until then a room not heard, switched off or away does not end it: gone and back
-// with a household, it would tell of the household. Declined for 14 days, it gives way to another
-// suggestion that raises the curve, if one is found. On a home's own plant, a new household and
-// the home's Clear history end it, as it would tell that a room was cold before; for a plant outside
-// homes neither does, as its going would tell of them.
+// a zone was starved where the rooms were seen warm since (each room that can be judged, judged for
+// at least half of those days), or 42 days after it whether they could be judged or not. Until then a
+// room not heard, switched off or away does not end it: gone and back with a household, it would
+// tell of the household. Declined for 14 days, it gives way to another suggestion that raises the
+// curve, if one is found. On a home's own plant, a new household, the home's Clear history and its
+// wipe end it, as it would tell that a room was cold before; for a plant outside homes none of them
+// does, as its going would tell of them.
 //
 // OUTDOOR READING (HeatCurveView.outdoor_reading). Whether the heat source's own outdoor
 // reading rises above the weather, as an outdoor sensor does in direct sun, or in air that
@@ -2469,11 +2477,13 @@ enum HeatCurveNoSuggestionReason {
 
   // The rooms are set back so often, by times away, a night or a schedule, that they do not get
   // warm again in between, so they are never seen as they are lived in, and the curve cannot be
-  // judged. Given to the residents of the home whose own plant it is, and of setbacks during their
-  // current residency alone; never for a plant outside homes. It tells of the household's days, so
-  // anyone else is given the reason after it that holds, judged as if this one did not exist. No
-  // reason is given in its place, TOO_LITTLE_SEEN neither, so that nothing they are given begins or
-  // ends with it.
+  // judged. Never for a plant outside homes. For a home's own plant, given to those of the home's
+  // residents who are given the view's figures (WHO SEES IT), and of setbacks since the latest of
+  // their current residency's start, the home's last Clear history and its wipe. It tells of the
+  // household's days: anyone else is given the first reason after it that holds by itself,
+  // TOO_LITTLE_SEEN among them, as if this value did not exist, and never UNSPECIFIED because of it.
+  // It only explains: no suggestion, preview or figure is withheld or changed for it, so nothing
+  // anyone else is given begins or ends with it.
   HEAT_CURVE_NO_SUGGESTION_REASON_SET_BACK_TOO_OFTEN = 18;
 }
 
@@ -2563,7 +2573,9 @@ message HeatCurveSuggestion {
   // shows first. Unset where not known.
   optional uint32 saving_permille = 8;
 
-  // When the suggestion was first made with its present settings.
+  // When the suggestion was first made with its present settings. For a home's own plant never from
+  // before its household's start nor, to a resident, from before their current residency: the later
+  // of those is given instead.
   google.protobuf.Timestamp suggested_at = 9;
 
   // Set once declined (webrtc.v1.DeclineHeatCurve), until the decline is withdrawn. It holds

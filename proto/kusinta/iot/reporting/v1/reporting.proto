@@ -772,7 +772,8 @@ message ReportInviteRoutesResponse {
 // organisation (owner_organisation). The api-server sends to a named user only while they are
 // a member of the gateway as last reported, or an administrator of its owning organisation,
 // and drops anyone else unsaid. It applies each recipient's own choice not to be sent notices
-// of a kind, which it keeps, save for the kinds NEVER HELD BACK names; the gateway never learns it.
+// of a kind, which it keeps, save for the kinds NEVER HELD BACK names and those whose own comment
+// says that the choice does not apply to them; the gateway never learns it.
 //
 // WHAT. A notice names its kind and nothing else: no plant, home, room, space, device or
 // figure, here or in what is pushed. The push says, in the recipient's language, only that
@@ -828,7 +829,9 @@ enum NoticeKind {
 
   // A price rule LIVE on a home's own plant was seen to cost comfort
   // (commissioning.v1.PriceRuleReadiness.comfort_cost_seen_on): once for each stretch the rule is
-  // LIVE. To the home's household admins, and never to anyone else.
+  // LIVE. To the home's household admins, and never to anyone else. It warns of a rule the household
+  // turned on and suggests nothing, so a recipient's choice not to be sent heating suggestions does
+  // not apply to it.
   NOTICE_KIND_PRICE_RULE_COMFORT_COST = 6;
 
   // As NOTICE_KIND_PRICE_RULE_READY, told instead of it where, as the rule became ready, the heat
