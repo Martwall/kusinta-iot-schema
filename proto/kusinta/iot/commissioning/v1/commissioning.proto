@@ -155,19 +155,20 @@ option optimize_for = SPEED;
 //       its own or district heating. A tank the heat source reports (device.v1.HeatSourceReadings:
 //       a hot-water temperature, or its periodic increase), or hot_water_block bound, is believed
 //       over this answer. Asked only while no tank is reported or bound. A put is taken all the
-//       same, never refused as REPORTED, and is not read while one is. True: the plant has a hot-water
-//       tank wherever this schema asks for one, whether or not its heat source reports it. False,
-//       and none reported or bound: it has none, the keys of a plant with a hot-water tank are not
-//       asked of it, and an output hold of the add-on heater is guarded neither by a tank nor by
-//       the periodic increase (OUTPUT HOLDS). So a client that asks it says what a wrong "no"
-//       costs: nothing then looks after the hot water during such a hold, which may also fall on
-//       the heat source's periodic increase. Unknown, "Don't know" included, is never taken as
-//       false: no output hold of the add-on heater starts (webrtc.v1.RunCommissioningTest,
+//       same, never refused as REPORTED, and is not read while one is. True: the plant has a
+//       hot-water tank wherever this schema asks for one, whether or not its heat source reports
+//       it. False, and none reported or bound: it has none, the keys of a plant with a hot-water
+//       tank are not asked of it, and an output hold of the add-on heater is guarded neither by a
+//       tank nor by the periodic increase (OUTPUT HOLDS). So a client that asks it says what a
+//       wrong "no" costs: nothing then looks after the hot water during such a hold, which may also
+//       fall on the heat source's periodic increase. Unknown, "Don't know" included, is never taken
+//       as false: no output hold of the add-on heater starts (webrtc.v1.RunCommissioningTest,
 //       "HOLD_NEEDS_ANSWER"); and heating.v1 PRICE_RULE_ADD_ON_HEATER_BLOCK is not put LIVE, and
 //       drives nothing where it is LIVE already (webrtc.v1 SetPriceRuleMode,
-//       "rule_periodic_increase_unknown"). Its necessity is then FOR_FEATURE PLANT while that rule
-//       is LIVE, as the periodic increase's keys are. Answered by a person alone, by whoever
-//       answers "hot_water.periodic_increase". HEAT_SOURCE; OPTIONAL; STATED (a household admin, or
+//       "rule_periodic_increase_unknown"). Answered by a person alone, by whoever answers
+//       "hot_water.periodic_increase". A client that asks this key ships before or with the gateway
+//       that holds the rule for it. HEAT_SOURCE; OPTIONAL, save FOR_FEATURE PLANT, while asked, for
+//       a plant whose HOT_WATER or ADD_ON_HEATER_BLOCK rule is LIVE; STATED (a household admin, or
 //       outside homes the owner organisation), INSPECTED.
 //   "hot_water.block_floor_centidegrees"  uint, 3500 to 5500; a plant with a hot-water tank
 //       that binds hot_water_block or add_on_heater_block, or whose hot-water rule (heating.v1
@@ -259,13 +260,14 @@ option optimize_for = SPEED;
 //       giving advice alone; on a home with no installer under a commissioning grant it stays
 //       unknown. HEAT_SOURCE; OPTIONAL; INSPECTED.
 //
-// PERIODIC INCREASE. The three keys above are FOR_FEATURE PLANT, rather than OPTIONAL, for a
+// PERIODIC INCREASE. "hot_water.periodic_increase", "hot_water.periodic_increase_interval_days" and
+// "hot_water.periodic_increase_start_minute" are FOR_FEATURE PLANT, rather than OPTIONAL, for a
 // plant while a rule that needs its periodic increase known is LIVE on it (heating.v1
-// PRICE_RULE_MODE_LIVE): a need of the plant feature (FeatureStatus.needs) while not known, so
-// that the feature status says why the rule drives nothing. A key the heat source reports is
-// known by its reading and is never a need, nor is a key not asked: the interval and the start
-// once "hot_water.periodic_increase" is false. A stored fact is sent with the necessity and
-// feature that hold for its plant as it is sent.
+// PRICE_RULE_MODE_LIVE): a need of the plant feature (FeatureStatus.needs) while not known, so that
+// the feature status says why the rule drives nothing. A key the heat source reports is known by
+// its reading and is never a need, nor is a key not asked: the interval and the start once
+// "hot_water.periodic_increase" is false. A stored fact is sent with the necessity and feature that
+// hold for its plant as it is sent.
 //
 // Where the heat source reports "hot_water.periodic_increase" or its interval, the fact sent for
 // that key is the reading: the value the gateway acts on, so that no answer is shown that has no

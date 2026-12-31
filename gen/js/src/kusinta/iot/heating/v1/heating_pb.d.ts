@@ -4284,21 +4284,21 @@ export enum PriceRule {
    * "hot_water.rule_windows"). A blocking rule, whose inputs are hot_water_block and
    * add_on_heater_block; SHADOW models them whether or not they are bound. Each hold of the hot
    * water, and each of the add-on through a charge, is within "plant.max_block_minutes", the hot
-   * water's within the rules of a block that stops the compressor
-   * (commissioning.v1, BLOCKS ON A COMPRESSOR), ended early where the tank's top falls to
-   * "hot_water.block_floor_centidegrees" (HEAT_BLOCK_END_HOT_WATER_LOW) or is not heard
-   * (HEAT_BLOCK_END_INTERRUPTED), and never across the heat source's periodic increase, whose
-   * quarter hours and the hour before them are released with the add-on not held. It holds
-   * nothing where the plant does not report its tank's top, or that report is not heard: without
-   * it the floor cannot be kept. LIVE, it drives nothing while the periodic increase is not known,
-   * since it could not keep clear of a step it does not know the time of. The periodic increase
-   * is known where "hot_water.periodic_increase" is false, or true with its interval and its
-   * start known: each read from the heat source where its readings report it
-   * (device.v1.HeatSourceReadings, periodic_increase_*), the reading standing over an answer, and
-   * otherwise answered with a value (commissioning.v1). False, whether reported or answered, is
-   * an answer: no periodic increase to keep clear of. It is put LIVE only while
-   * "hot_water.block_floor_centidegrees" is answered; SHADOW runs on the gateway's value for an
-   * unanswered floor, and says so (HotWaterScheduleScore.floor_answered).
+   * water's within the rules of a block that stops the compressor (commissioning.v1, BLOCKS ON A
+   * COMPRESSOR), ended early where the tank's top falls to "hot_water.block_floor_centidegrees"
+   * (HEAT_BLOCK_END_HOT_WATER_LOW) or is not heard (HEAT_BLOCK_END_INTERRUPTED), and never across
+   * the heat source's periodic increase, whose quarter hours and the hour before them are released
+   * with the add-on not held. It holds nothing where the plant does not report its tank's top, or
+   * that report is not heard: without it the floor cannot be kept. LIVE, it drives nothing while
+   * the periodic increase is not known, since it could not keep clear of a step it does not know
+   * the time of. The periodic increase is known where "hot_water.periodic_increase" is false, or
+   * true with its interval and its start known: each read from the heat source where its readings
+   * report it (device.v1.HeatSourceReadings, periodic_increase_*), the reading standing over an
+   * answer, and otherwise answered with a value (commissioning.v1). False, whether reported or
+   * answered, is an answer: no periodic increase to keep clear of. While it is not known whether
+   * the plant has a hot-water tank, it is not known either, whatever is answered of it. It is put
+   * LIVE only while "hot_water.block_floor_centidegrees" is answered; SHADOW runs on the gateway's
+   * value for an unanswered floor, and says so (HotWaterScheduleScore.floor_answered).
    *
    * The add-on heater block is shared with PRICE_RULE_ADD_ON_HEATER_BLOCK: it is held while either
    * rule, LIVE and not held off, holds it, and goes back to rest only once neither does. The add-on
@@ -4397,19 +4397,19 @@ export enum PriceRuleMode {
    * The rule decides and drives. It drives only while the gateway may drive the input it steers:
    * bound, under a current pass of its commissioning test, the plant's feature not blocked
    * (commissioning.v1 FEATURE_PLANT), "plant.max_block_minutes" answered for a blocking rule, the
-   * periodic increase known for HOT_WATER and for ADD_ON_HEATER_BLOCK on a plant with a
-   * hot-water tank (PRICE_RULE_HOT_WATER, PRICE_RULE_ADD_ON_HEATER_BLOCK), the heat source's own
+   * periodic increase known for HOT_WATER and for ADD_ON_HEATER_BLOCK on a plant not known to have
+   * no hot-water tank (PRICE_RULE_HOT_WATER, PRICE_RULE_ADD_ON_HEATER_BLOCK), the heat source's own
    * price function answered off for a rule steered by price ("plant.own_price_function" false,
    * commissioning.v1; every rule but PRICE_RULE_FLOOR_TIME_SHARE), no hold running
    * (HeatBlockRelease), and no output hold on the input nor its rest after one (commissioning.v1
-   * OUTPUT HOLDS). Meanwhile it drives nothing and stays LIVE, and the plant's feature
-   * status says why, or, for the heat source's own price function answered on, the rule's
-   * readiness (commissioning.v1 PriceRuleReadiness.live_holds). A rule is put LIVE only while the input it steers is bound and holds a
-   * current pass of its commissioning test, where it needs the periodic increase known, while it
-   * is, and, steered by price, while the heat source's own price function is answered off
-   * (webrtc.v1.SetPriceRuleMode); one whose pass stops being current, whose periodic increase
-   * stops being known, or whose heat source's own price function stops being answered off, later
-   * stays LIVE and drives nothing until all hold again.
+   * OUTPUT HOLDS). Meanwhile it drives nothing and stays LIVE, and the plant's feature status says
+   * why, or, for the heat source's own price function answered on, the rule's readiness
+   * (commissioning.v1 PriceRuleReadiness.live_holds). A rule is put LIVE only while the input it
+   * steers is bound and holds a current pass of its commissioning test, where it needs the periodic
+   * increase known, while it is, and, steered by price, while the heat source's own price function
+   * is answered off (webrtc.v1.SetPriceRuleMode); one whose pass stops being current, whose
+   * periodic increase stops being known, or whose heat source's own price function stops being
+   * answered off, later stays LIVE and drives nothing until all hold again.
    *
    * @generated from enum value: PRICE_RULE_MODE_LIVE = 3;
    */
