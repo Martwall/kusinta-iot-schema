@@ -244,8 +244,9 @@ class PriceRuleMode extends $pb.ProtobufEnum {
   /// periodic increase known for HOT_WATER and for ADD_ON_HEATER_BLOCK on a plant with a
   /// hot-water tank (PRICE_RULE_HOT_WATER, PRICE_RULE_ADD_ON_HEATER_BLOCK), the heat source's own
   /// price function answered off for a rule steered by price ("plant.own_price_function" false,
-  /// commissioning.v1; every rule but PRICE_RULE_FLOOR_TIME_SHARE), and no hold running
-  /// (HeatBlockRelease). Meanwhile it drives nothing and stays LIVE, and the plant's feature
+  /// commissioning.v1; every rule but PRICE_RULE_FLOOR_TIME_SHARE), no hold running
+  /// (HeatBlockRelease), and no output hold on the input nor its rest after one (commissioning.v1
+  /// OUTPUT HOLDS). Meanwhile it drives nothing and stays LIVE, and the plant's feature
   /// status says why, or, for the heat source's own price function answered on, the rule's
   /// readiness (commissioning.v1 PriceRuleReadiness.live_holds). A rule is put LIVE only while the input it steers is bound and holds a
   /// current pass of its commissioning test, where it needs the periodic increase known, while it

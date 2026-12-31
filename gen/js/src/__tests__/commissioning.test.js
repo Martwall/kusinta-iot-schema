@@ -20,6 +20,7 @@ import {
   TestKind,
   TestState,
   TestFailure,
+  OutputHoldEnd,
 } from '../kusinta/iot/commissioning/v1/commissioning_pb.js'
 import { AttributeValueSchema } from '../kusinta/iot/device/v1/cluster_state_pb.js'
 import { ManagementRequestSchema } from '../kusinta/iot/webrtc/v1/management_pb.js'
@@ -272,6 +273,20 @@ describe('commissioning test', () => {
   it('marks a pass that no longer holds', () => {
     expect(onTheWire(CommissioningTestSchema, { state: TestState.PASSED, superseded: true }).superseded).toBe(true)
   })
+
+  it('says why an output hold ended and until when its input rests', () => {
+    const decoded = onTheWire(CommissioningTestSchema, {
+      kind: TestKind.OUTPUT_HOLD,
+      state: TestState.ABORTED,
+      outputHold: { minutes: 60, end: OutputHoldEnd.TANK_LOW, restsUntil: { seconds: 1_790_003_600n } },
+    })
+    expect(decoded.outputHold).toMatchObject({ minutes: 60, end: OutputHoldEnd.TANK_LOW, restsUntil: { seconds: 1_790_003_600n } })
+  })
+
+  it('tells an output hold not yet seen at rest from one that was', () => {
+    const decoded = onTheWire(CommissioningTestSchema, { outputHold: { end: OutputHoldEnd.COMPLETED, notSeenAtRest: true } })
+    expect([decoded.outputHold?.seenAtRestAt, decoded.outputHold?.notSeenAtRest]).toEqual([undefined, true])
+  })
 })
 
 describe('commissioning requests', () => {
@@ -290,6 +305,16 @@ describe('commissioning requests', () => {
       },
     })
     expect(decoded.request).toMatchObject({ case: 'runCommissioningTest', value: { binding: { field: 'sg_ready_block' } } })
+  })
+
+  it('holds one output for the minutes asked for', () => {
+    const decoded = onTheWire(ManagementRequestSchema, {
+      request: {
+        case: 'runCommissioningTest',
+        value: { kind: TestKind.OUTPUT_HOLD, binding: { recordId: 'plant-1', field: 'hot_water_block' }, holdMinutes: 45 },
+      },
+    })
+    expect(decoded.request).toMatchObject({ value: { kind: TestKind.OUTPUT_HOLD, holdMinutes: 45 } })
   })
 
   it('concludes an observed test with the installer’s verdict', () => {

@@ -301,8 +301,8 @@ A zone's rooms lie in one home, or all outside homes.
 
 - **Plant:** one heat source, the device its own readings come from, its meter and its
   `control`. A heat pump is steered through its two **SG Ready** inputs (named by what each
-  means closed alone) and its **add-on heater block**. All three rest open, so the heat pump
-  runs normally whenever the gateway stops. A plant without control is read only.
+  means closed alone), its **add-on heater block** and its **hot-water block**. All rest open,
+  so the heat pump runs normally whenever the gateway stops. A plant without control is read only.
 - **Circuit:** a radiator or a floor circuit. A floor circuit has its own mixing, supply cap
   and supply and return probes.
 - **Floor zone:** one output on the wiring centre's thermostat input of a floor circuit. It
@@ -362,7 +362,9 @@ built, the tests the gateway has run on its outputs, and which features work bec
   a floor zone's rooms or control room change. **ZONE_EFFECT** (C2) checks that a zone heats
   its control room. **PUMP_ALL_ZONES_OFF** (C3) holds a floor circuit's zones off while an
   installer watches the pump, and their verdict (`ConcludeCommissioningTest`) sets the pump
-  fact. State changes are pushed (`GatewayMessage.commissioning_test`).
+  fact. **OUTPUT_HOLD** proves nothing: it holds the add-on heater block or the hot-water block
+  for a time a person chose, on leases of at most 15 minutes, and records what the heat source
+  did (`CommissioningTest.output_hold`, OUTPUT HOLDS). State changes are pushed (`GatewayMessage.commissioning_test`).
 
 ## Linking a third-party account
 

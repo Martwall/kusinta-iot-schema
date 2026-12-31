@@ -803,12 +803,14 @@ class SetHomeTemplate(_message.Message):
     def __init__(self, home_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., template_id: _Optional[str] = ...) -> None: ...
 
 class RunCommissioningTest(_message.Message):
-    __slots__ = ("kind", "binding")
+    __slots__ = ("kind", "binding", "hold_minutes")
     KIND_FIELD_NUMBER: _ClassVar[int]
     BINDING_FIELD_NUMBER: _ClassVar[int]
+    HOLD_MINUTES_FIELD_NUMBER: _ClassVar[int]
     kind: _commissioning_pb2.TestKind
     binding: _commissioning_pb2.BindingRef
-    def __init__(self, kind: _Optional[_Union[_commissioning_pb2.TestKind, str]] = ..., binding: _Optional[_Union[_commissioning_pb2.BindingRef, _Mapping]] = ...) -> None: ...
+    hold_minutes: int
+    def __init__(self, kind: _Optional[_Union[_commissioning_pb2.TestKind, str]] = ..., binding: _Optional[_Union[_commissioning_pb2.BindingRef, _Mapping]] = ..., hold_minutes: _Optional[int] = ...) -> None: ...
 
 class ConcludeCommissioningTest(_message.Message):
     __slots__ = ("test_id", "verdict")

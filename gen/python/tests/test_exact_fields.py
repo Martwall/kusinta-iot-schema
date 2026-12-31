@@ -258,7 +258,10 @@ FIELDS = {
     heating_pb2.HeatBlock: (
         "block_id rule mode reason started_at planned_end_at ended_at end add_on_heater"
     ),
-    heating_pb2.HeatBlockStatus: "plant_id space_id plant_name current hold price_rules rule_holds",
+    heating_pb2.HeatBlockStatus: (
+        "plant_id space_id plant_name current hold price_rules rule_holds output_holds"
+    ),
+    heating_pb2.RunningOutputHold: "test_id field started_at ends_at ended_at not_seen_at_rest",
     heating_pb2.HeatBlockStatuses: "statuses",
     heating_pb2.HeatBlockHistory: "plant_id kept_from blocks releases rule_changes",
     heating_pb2.HeatCurveViews: "views",
@@ -315,7 +318,7 @@ FIELDS = {
     ),
     commissioning_pb2.CommissioningTest: (
         "test_id kind binding device_id state failure started_at ends_at finished_at provenance "
-        "superseded conclude_by evidence output"
+        "superseded conclude_by evidence output output_hold"
     ),
     commissioning_pb2.FeatureBlock: "reason device_id binding",
     commissioning_pb2.FeatureStatus: "feature state needs blocks price_rule_readiness",
@@ -324,6 +327,9 @@ FIELDS = {
     commissioning_pb2.LiveHold: "reason metadata",
     commissioning_pb2.ModelFit: "room_id floor_zone_id band gap",
     commissioning_pb2.Need: "fact_key test space_id answerer binding fact_topic",
+    commissioning_pb2.OutputHold: (
+        "minutes end end_room_id seen_at_rest_at not_seen_at_rest rests_until recorded_until"
+    ),
     commissioning_pb2.PriceRuleReadiness: (
         "plant_id rule ready gates rooms_left_out days_without_prices window_days ready_since "
         "wider_comfort peak_charge_included comfort_cost_seen_on own_band_room_ids live_holds "

@@ -652,6 +652,75 @@ export declare type ReadinessGate = Message<"kusinta.iot.commissioning.v1.Readin
 export declare const ReadinessGateSchema: GenMessage<ReadinessGate>;
 
 /**
+ * What an OUTPUT_HOLD test has beside every test's fields (OUTPUT HOLDS).
+ *
+ * @generated from message kusinta.iot.commissioning.v1.OutputHold
+ */
+export declare type OutputHold = Message<"kusinta.iot.commissioning.v1.OutputHold"> & {
+  /**
+   * The time chosen. The test's ends_at is its started_at plus this.
+   *
+   * @generated from field: uint32 minutes = 1;
+   */
+  minutes: number;
+
+  /**
+   * Why it ended; UNSPECIFIED while it runs. The test's finished_at says when.
+   *
+   * @generated from field: kusinta.iot.commissioning.v1.OutputHoldEnd end = 2;
+   */
+  end: OutputHoldEnd;
+
+  /**
+   * For ROOM_COLD on a home's own plant, the room. Given to the home's residents alone.
+   *
+   * @generated from field: kusinta.iot.identity.v1.SpaceId end_room_id = 3;
+   */
+  endRoomId?: SpaceId | undefined;
+
+  /**
+   * When the output reported that it is at rest, after the hold ended. Unset while it runs, and
+   * until that report comes; it never comes from an output no longer bound to the input.
+   *
+   * @generated from field: google.protobuf.Timestamp seen_at_rest_at = 4;
+   */
+  seenAtRestAt?: Timestamp | undefined;
+
+  /**
+   * No such report came within 5 minutes of the end: the lapse value was written again, and the
+   * relay is to be checked on site. Goes back to false once the output is seen at rest.
+   *
+   * @generated from field: bool not_seen_at_rest = 5;
+   */
+  notSeenAtRest: boolean;
+
+  /**
+   * Until when the input rests after this hold: no output hold and no price rule's block starts on
+   * it before. Counted from seen_at_rest_at, or from when the output was no longer bound, and unset
+   * until then: nothing starts on the input meanwhile. This hold's own rest alone: never a release
+   * by hand, which is told to those given the plant's blocks. A hold on hot_water_block may wait
+   * longer, until the tank is warm again.
+   *
+   * @generated from field: google.protobuf.Timestamp rests_until = 6;
+   */
+  restsUntil?: Timestamp | undefined;
+
+  /**
+   * Until when the heat source's readings are recorded as the test's evidence: 90 minutes after
+   * the hold ended. Set once it has ended.
+   *
+   * @generated from field: google.protobuf.Timestamp recorded_until = 7;
+   */
+  recordedUntil?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message kusinta.iot.commissioning.v1.OutputHold.
+ * Use `create(OutputHoldSchema)` to create a new message.
+ */
+export declare const OutputHoldSchema: GenMessage<OutputHold>;
+
+/**
  * @generated from message kusinta.iot.commissioning.v1.CommissioningTest
  */
 export declare type CommissioningTest = Message<"kusinta.iot.commissioning.v1.CommissioningTest"> & {
@@ -668,8 +737,8 @@ export declare type CommissioningTest = Message<"kusinta.iot.commissioning.v1.Co
   kind: TestKind;
 
   /**
-   * What it runs on: for OUTPUT_LEASE one binding; for ZONE_EFFECT and PUMP_ALL_ZONES_OFF
-   * the record, field empty.
+   * What it runs on: for OUTPUT_LEASE and OUTPUT_HOLD one binding; for ZONE_EFFECT and
+   * PUMP_ALL_ZONES_OFF the record, field empty.
    *
    * @generated from field: kusinta.iot.commissioning.v1.BindingRef binding = 13;
    */
@@ -752,24 +821,36 @@ export declare type CommissioningTest = Message<"kusinta.iot.commissioning.v1.Co
    * homes, the home's residents, and whoever ran the test — and erased with the home's wipe
    * and with a wipe of people, while the verdict stays.
    *
+   * For OUTPUT_HOLD, a reading of each kind as the hold starts, with the time it was reported, and
+   * then every change until OutputHold.recorded_until. To an installer who ran one in a home, only
+   * the readings OUTPUT HOLDS names, and none from after it ended; and in a home it goes with the
+   * whole hold, at a Clear history too.
+   *
    * @generated from field: repeated kusinta.iot.commissioning.v1.TestEvidence evidence = 15;
    */
   evidence: TestEvidence[];
 
   /**
-   * For OUTPUT_LEASE, the output it drove: the binding's output (heating.v1.ContactBinding)
-   * as it stood when the test started. A home's set-up counts a pass on the output now bound
-   * to its binding, a pass superseded since included (HomeSetup), so a client tells a pass on
-   * the output bound now from one on an output bound before by whether this is the same output
-   * as the binding's: the same device_id and endpoint_id (unset is not 0), and the same
-   * cluster_id and attribute_id on the Matter branch, or vendor_extension and attribute_name on
-   * the vendor branch. A Matter attribute_name is advisory and not compared, and may be unset
-   * here. A floor zone moved to another channel of the same device keeps its device_id and
-   * needs a pass again. Unset for the other kinds.
+   * For OUTPUT_LEASE and OUTPUT_HOLD, the output it drove: the binding's output
+   * (heating.v1.ContactBinding) as it stood when the test started. A home's set-up counts a pass
+   * on the output now bound to its binding, a pass superseded since included (HomeSetup), so a
+   * client tells a pass on the output bound now from one on an output bound before by whether this
+   * is the same output as the binding's: the same device_id and endpoint_id (unset is not 0), and
+   * the same cluster_id and attribute_id on the Matter branch, or vendor_extension and
+   * attribute_name on the vendor branch. A Matter attribute_name is advisory and not compared, and
+   * may be unset here. A floor zone moved to another channel of the same device keeps its
+   * device_id and needs a pass again. Unset for the other kinds.
    *
    * @generated from field: kusinta.iot.heating.v1.DeviceAttribute output = 16;
    */
   output?: DeviceAttribute | undefined;
+
+  /**
+   * For OUTPUT_HOLD alone.
+   *
+   * @generated from field: kusinta.iot.commissioning.v1.OutputHold output_hold = 17;
+   */
+  outputHold?: OutputHold | undefined;
 };
 
 /**
@@ -831,7 +912,8 @@ export declare type CommissioningProfile = Message<"kusinta.iot.commissioning.v1
   facts: CommissioningFact[];
 
   /**
-   * The latest test of each kind on each binding.
+   * The latest test of each kind on each binding; and every OUTPUT_HOLD kept (7 days, OUTPUT
+   * HOLDS), so that a repeat, or one by somebody else, does not hide the one before.
    *
    * @generated from field: repeated kusinta.iot.commissioning.v1.CommissioningTest tests = 3;
    */
@@ -1926,6 +2008,17 @@ export enum TestKind {
    * @generated from enum value: TEST_KIND_PUMP_ALL_ZONES_OFF = 3;
    */
   PUMP_ALL_ZONES_OFF = 3,
+
+  /**
+   * On one plant input, "add_on_heater_block" or "hot_water_block", with a current OUTPUT_LEASE
+   * pass: held away from rest for the minutes asked for (webrtc.v1.RunCommissioningTest
+   * .hold_minutes), renewed as it goes, and let go earlier by what the file comment names (OUTPUT
+   * HOLDS). Always ends ABORTED. A client that does not know this kind shows a test, unnamed, and
+   * whoever may stop a test may stop it there.
+   *
+   * @generated from enum value: TEST_KIND_OUTPUT_HOLD = 4;
+   */
+  OUTPUT_HOLD = 4,
 }
 
 /**
@@ -1959,7 +2052,8 @@ export enum TestState {
 
   /**
    * Stopped by a caller; ended at ends_at; or, for a test an installer concludes
-   * (PUMP_ALL_ZONES_OFF), ended at conclude_by without a verdict. Proves nothing.
+   * (PUMP_ALL_ZONES_OFF), ended at conclude_by without a verdict; or an OUTPUT_HOLD, however it
+   * ended, its chosen end included (OutputHold.end). Proves nothing.
    *
    * @generated from enum value: TEST_STATE_ABORTED = 4;
    */
@@ -2028,6 +2122,122 @@ export enum TestFailure {
  * Describes the enum kusinta.iot.commissioning.v1.TestFailure.
  */
 export declare const TestFailureSchema: GenEnum<TestFailure>;
+
+/**
+ * Why an output hold ended (OUTPUT HOLDS). A closed list that grows only by a release of this
+ * schema.
+ *
+ * @generated from enum kusinta.iot.commissioning.v1.OutputHoldEnd
+ */
+export enum OutputHoldEnd {
+  /**
+   * Under way, or a cause this client's schema does not know: a client shows that it ended,
+   * without a cause.
+   *
+   * @generated from enum value: OUTPUT_HOLD_END_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * It ran for the time chosen.
+   *
+   * @generated from enum value: OUTPUT_HOLD_END_COMPLETED = 1;
+   */
+  COMPLETED = 1,
+
+  /**
+   * Stopped by a person: webrtc.v1.ConcludeCommissioningTest, a release of the plant's blocks
+   * (webrtc.v1.ReleaseHeatBlock), or a Clear history or wipe of the home. Never says who; to an
+   * installer, of a hold in a home, only where they stopped it themselves.
+   *
+   * @generated from enum value: OUTPUT_HOLD_END_STOPPED = 2;
+   */
+  STOPPED = 2,
+
+  /**
+   * The heat source reported an alarm.
+   *
+   * @generated from enum value: OUTPUT_HOLD_END_ALARM = 3;
+   */
+  ALARM = 3,
+
+  /**
+   * The tank came near its floor.
+   *
+   * @generated from enum value: OUTPUT_HOLD_END_TANK_LOW = 4;
+   */
+  TANK_LOW = 4,
+
+  /**
+   * A room the plant heats came too far under its target (OutputHold.end_room_id).
+   *
+   * @generated from enum value: OUTPUT_HOLD_END_ROOM_COLD = 5;
+   */
+  ROOM_COLD = 5,
+
+  /**
+   * The compressor was blocked, or stopped where the hold needs it running, or the heat source was
+   * set to run on its add-on heat alone.
+   *
+   * @generated from enum value: OUTPUT_HOLD_END_COMPRESSOR = 6;
+   */
+  COMPRESSOR = 6,
+
+  /**
+   * The heat source's periodic increase came near, by its schedule. Also a tank heated as by one
+   * that no schedule named: that may be a person's doing, and is UNSTATED to an installer in a
+   * home, and to anyone for a plant outside homes that fewer than three homes share.
+   *
+   * @generated from enum value: OUTPUT_HOLD_END_PERIODIC_INCREASE = 7;
+   */
+  PERIODIC_INCREASE = 7,
+
+  /**
+   * A reading or an answer that guards the hold was no longer there: the heat source silent, the
+   * tank or every room not heard, the state of a compressor it has not heard, or the periodic
+   * increase's schedule no longer known.
+   *
+   * @generated from enum value: OUTPUT_HOLD_END_READING_MISSING = 8;
+   */
+  READING_MISSING = 8,
+
+  /**
+   * The output could no longer be held: a write refused or not taken, its binding or its pass
+   * changed, the heat source's own price function no longer answered off, or the output at rest
+   * unasked.
+   *
+   * @generated from enum value: OUTPUT_HOLD_END_OUTPUT = 9;
+   */
+  OUTPUT = 9,
+
+  /**
+   * The commissioning grant it ran under ended.
+   *
+   * @generated from enum value: OUTPUT_HOLD_END_GRANT_ENDED = 10;
+   */
+  GRANT_ENDED = 10,
+
+  /**
+   * The gateway restarted.
+   *
+   * @generated from enum value: OUTPUT_HOLD_END_GATEWAY_RESTARTED = 11;
+   */
+  GATEWAY_RESTARTED = 11,
+
+  /**
+   * Ended early for a cause not told to the recipient: the tank, a room, the compressor or somebody
+   * else, as OUTPUT HOLDS names them. To an installer, of a hold in a home; and to anyone, of one
+   * on a plant outside homes that fewer than three homes share.
+   *
+   * @generated from enum value: OUTPUT_HOLD_END_UNSTATED = 12;
+   */
+  UNSTATED = 12,
+}
+
+/**
+ * Describes the enum kusinta.iot.commissioning.v1.OutputHoldEnd.
+ */
+export declare const OutputHoldEndSchema: GenEnum<OutputHoldEnd>;
 
 /**
  * How well a model predicts its room or zone.

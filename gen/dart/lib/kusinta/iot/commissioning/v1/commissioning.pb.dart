@@ -1540,6 +1540,163 @@ class ReadinessGate extends $pb.GeneratedMessage {
   void clearNeed() => $_clearField(4);
 }
 
+/// What an OUTPUT_HOLD test has beside every test's fields (OUTPUT HOLDS).
+class OutputHold extends $pb.GeneratedMessage {
+  factory OutputHold({
+    $core.int? minutes,
+    OutputHoldEnd? end,
+    $1.SpaceId? endRoomId,
+    $0.Timestamp? seenAtRestAt,
+    $core.bool? notSeenAtRest,
+    $0.Timestamp? restsUntil,
+    $0.Timestamp? recordedUntil,
+  }) {
+    final result = create();
+    if (minutes != null) result.minutes = minutes;
+    if (end != null) result.end = end;
+    if (endRoomId != null) result.endRoomId = endRoomId;
+    if (seenAtRestAt != null) result.seenAtRestAt = seenAtRestAt;
+    if (notSeenAtRest != null) result.notSeenAtRest = notSeenAtRest;
+    if (restsUntil != null) result.restsUntil = restsUntil;
+    if (recordedUntil != null) result.recordedUntil = recordedUntil;
+    return result;
+  }
+
+  OutputHold._();
+
+  factory OutputHold.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory OutputHold.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'OutputHold',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.commissioning.v1'),
+      createEmptyInstance: create)
+    ..a<$core.int>(1, _omitFieldNames ? '' : 'minutes', $pb.PbFieldType.OU3)
+    ..e<OutputHoldEnd>(2, _omitFieldNames ? '' : 'end', $pb.PbFieldType.OE,
+        defaultOrMaker: OutputHoldEnd.OUTPUT_HOLD_END_UNSPECIFIED,
+        valueOf: OutputHoldEnd.valueOf,
+        enumValues: OutputHoldEnd.values)
+    ..aOM<$1.SpaceId>(3, _omitFieldNames ? '' : 'endRoomId',
+        subBuilder: $1.SpaceId.create)
+    ..aOM<$0.Timestamp>(4, _omitFieldNames ? '' : 'seenAtRestAt',
+        subBuilder: $0.Timestamp.create)
+    ..aOB(5, _omitFieldNames ? '' : 'notSeenAtRest')
+    ..aOM<$0.Timestamp>(6, _omitFieldNames ? '' : 'restsUntil',
+        subBuilder: $0.Timestamp.create)
+    ..aOM<$0.Timestamp>(7, _omitFieldNames ? '' : 'recordedUntil',
+        subBuilder: $0.Timestamp.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  OutputHold clone() => OutputHold()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  OutputHold copyWith(void Function(OutputHold) updates) =>
+      super.copyWith((message) => updates(message as OutputHold)) as OutputHold;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static OutputHold create() => OutputHold._();
+  @$core.override
+  OutputHold createEmptyInstance() => create();
+  static $pb.PbList<OutputHold> createRepeated() => $pb.PbList<OutputHold>();
+  @$core.pragma('dart2js:noInline')
+  static OutputHold getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<OutputHold>(create);
+  static OutputHold? _defaultInstance;
+
+  /// The time chosen. The test's ends_at is its started_at plus this.
+  @$pb.TagNumber(1)
+  $core.int get minutes => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set minutes($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMinutes() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMinutes() => $_clearField(1);
+
+  /// Why it ended; UNSPECIFIED while it runs. The test's finished_at says when.
+  @$pb.TagNumber(2)
+  OutputHoldEnd get end => $_getN(1);
+  @$pb.TagNumber(2)
+  set end(OutputHoldEnd value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasEnd() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearEnd() => $_clearField(2);
+
+  /// For ROOM_COLD on a home's own plant, the room. Given to the home's residents alone.
+  @$pb.TagNumber(3)
+  $1.SpaceId get endRoomId => $_getN(2);
+  @$pb.TagNumber(3)
+  set endRoomId($1.SpaceId value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasEndRoomId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearEndRoomId() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $1.SpaceId ensureEndRoomId() => $_ensure(2);
+
+  /// When the output reported that it is at rest, after the hold ended. Unset while it runs, and
+  /// until that report comes; it never comes from an output no longer bound to the input.
+  @$pb.TagNumber(4)
+  $0.Timestamp get seenAtRestAt => $_getN(3);
+  @$pb.TagNumber(4)
+  set seenAtRestAt($0.Timestamp value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasSeenAtRestAt() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearSeenAtRestAt() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $0.Timestamp ensureSeenAtRestAt() => $_ensure(3);
+
+  /// No such report came within 5 minutes of the end: the lapse value was written again, and the
+  /// relay is to be checked on site. Goes back to false once the output is seen at rest.
+  @$pb.TagNumber(5)
+  $core.bool get notSeenAtRest => $_getBF(4);
+  @$pb.TagNumber(5)
+  set notSeenAtRest($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasNotSeenAtRest() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearNotSeenAtRest() => $_clearField(5);
+
+  /// Until when the input rests after this hold: no output hold and no price rule's block starts on
+  /// it before. Counted from seen_at_rest_at, or from when the output was no longer bound, and unset
+  /// until then: nothing starts on the input meanwhile. This hold's own rest alone: never a release
+  /// by hand, which is told to those given the plant's blocks. A hold on hot_water_block may wait
+  /// longer, until the tank is warm again.
+  @$pb.TagNumber(6)
+  $0.Timestamp get restsUntil => $_getN(5);
+  @$pb.TagNumber(6)
+  set restsUntil($0.Timestamp value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasRestsUntil() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearRestsUntil() => $_clearField(6);
+  @$pb.TagNumber(6)
+  $0.Timestamp ensureRestsUntil() => $_ensure(5);
+
+  /// Until when the heat source's readings are recorded as the test's evidence: 90 minutes after
+  /// the hold ended. Set once it has ended.
+  @$pb.TagNumber(7)
+  $0.Timestamp get recordedUntil => $_getN(6);
+  @$pb.TagNumber(7)
+  set recordedUntil($0.Timestamp value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasRecordedUntil() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearRecordedUntil() => $_clearField(7);
+  @$pb.TagNumber(7)
+  $0.Timestamp ensureRecordedUntil() => $_ensure(6);
+}
+
 class CommissioningTest extends $pb.GeneratedMessage {
   factory CommissioningTest({
     $core.String? testId,
@@ -1556,6 +1713,7 @@ class CommissioningTest extends $pb.GeneratedMessage {
     $0.Timestamp? concludeBy,
     $core.Iterable<TestEvidence>? evidence,
     $4.DeviceAttribute? output,
+    OutputHold? outputHold,
   }) {
     final result = create();
     if (testId != null) result.testId = testId;
@@ -1572,6 +1730,7 @@ class CommissioningTest extends $pb.GeneratedMessage {
     if (concludeBy != null) result.concludeBy = concludeBy;
     if (evidence != null) result.evidence.addAll(evidence);
     if (output != null) result.output = output;
+    if (outputHold != null) result.outputHold = outputHold;
     return result;
   }
 
@@ -1622,6 +1781,8 @@ class CommissioningTest extends $pb.GeneratedMessage {
         subBuilder: TestEvidence.create)
     ..aOM<$4.DeviceAttribute>(16, _omitFieldNames ? '' : 'output',
         subBuilder: $4.DeviceAttribute.create)
+    ..aOM<OutputHold>(17, _omitFieldNames ? '' : 'outputHold',
+        subBuilder: OutputHold.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1751,8 +1912,8 @@ class CommissioningTest extends $pb.GeneratedMessage {
   @$pb.TagNumber(12)
   void clearSuperseded() => $_clearField(12);
 
-  /// What it runs on: for OUTPUT_LEASE one binding; for ZONE_EFFECT and PUMP_ALL_ZONES_OFF
-  /// the record, field empty.
+  /// What it runs on: for OUTPUT_LEASE and OUTPUT_HOLD one binding; for ZONE_EFFECT and
+  /// PUMP_ALL_ZONES_OFF the record, field empty.
   @$pb.TagNumber(13)
   BindingRef get binding => $_getN(10);
   @$pb.TagNumber(13)
@@ -1794,18 +1955,23 @@ class CommissioningTest extends $pb.GeneratedMessage {
   /// (never given to service): told only to whoever is shown the test's provenance.by — outside
   /// homes, the home's residents, and whoever ran the test — and erased with the home's wipe
   /// and with a wipe of people, while the verdict stays.
+  ///
+  /// For OUTPUT_HOLD, a reading of each kind as the hold starts, with the time it was reported, and
+  /// then every change until OutputHold.recorded_until. To an installer who ran one in a home, only
+  /// the readings OUTPUT HOLDS names, and none from after it ended; and in a home it goes with the
+  /// whole hold, at a Clear history too.
   @$pb.TagNumber(15)
   $pb.PbList<TestEvidence> get evidence => $_getList(12);
 
-  /// For OUTPUT_LEASE, the output it drove: the binding's output (heating.v1.ContactBinding)
-  /// as it stood when the test started. A home's set-up counts a pass on the output now bound
-  /// to its binding, a pass superseded since included (HomeSetup), so a client tells a pass on
-  /// the output bound now from one on an output bound before by whether this is the same output
-  /// as the binding's: the same device_id and endpoint_id (unset is not 0), and the same
-  /// cluster_id and attribute_id on the Matter branch, or vendor_extension and attribute_name on
-  /// the vendor branch. A Matter attribute_name is advisory and not compared, and may be unset
-  /// here. A floor zone moved to another channel of the same device keeps its device_id and
-  /// needs a pass again. Unset for the other kinds.
+  /// For OUTPUT_LEASE and OUTPUT_HOLD, the output it drove: the binding's output
+  /// (heating.v1.ContactBinding) as it stood when the test started. A home's set-up counts a pass
+  /// on the output now bound to its binding, a pass superseded since included (HomeSetup), so a
+  /// client tells a pass on the output bound now from one on an output bound before by whether this
+  /// is the same output as the binding's: the same device_id and endpoint_id (unset is not 0), and
+  /// the same cluster_id and attribute_id on the Matter branch, or vendor_extension and
+  /// attribute_name on the vendor branch. A Matter attribute_name is advisory and not compared, and
+  /// may be unset here. A floor zone moved to another channel of the same device keeps its
+  /// device_id and needs a pass again. Unset for the other kinds.
   @$pb.TagNumber(16)
   $4.DeviceAttribute get output => $_getN(13);
   @$pb.TagNumber(16)
@@ -1816,6 +1982,18 @@ class CommissioningTest extends $pb.GeneratedMessage {
   void clearOutput() => $_clearField(16);
   @$pb.TagNumber(16)
   $4.DeviceAttribute ensureOutput() => $_ensure(13);
+
+  /// For OUTPUT_HOLD alone.
+  @$pb.TagNumber(17)
+  OutputHold get outputHold => $_getN(14);
+  @$pb.TagNumber(17)
+  set outputHold(OutputHold value) => $_setField(17, value);
+  @$pb.TagNumber(17)
+  $core.bool hasOutputHold() => $_has(14);
+  @$pb.TagNumber(17)
+  void clearOutputHold() => $_clearField(17);
+  @$pb.TagNumber(17)
+  OutputHold ensureOutputHold() => $_ensure(14);
 }
 
 /// One reading a heat source reported during a test (CommissioningTest.evidence).
@@ -2013,7 +2191,8 @@ class CommissioningProfile extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   $pb.PbList<CommissioningFact> get facts => $_getList(1);
 
-  /// The latest test of each kind on each binding.
+  /// The latest test of each kind on each binding; and every OUTPUT_HOLD kept (7 days, OUTPUT
+  /// HOLDS), so that a repeat, or one by somebody else, does not hide the one before.
   @$pb.TagNumber(3)
   $pb.PbList<CommissioningTest> get tests => $_getList(2);
 

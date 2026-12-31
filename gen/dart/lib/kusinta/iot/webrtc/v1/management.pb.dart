@@ -6345,11 +6345,14 @@ class SetPriceRuleMode extends $pb.GeneratedMessage {
 /// now. A hold already running is replaced, sooner or later. It needs no block under way: a hold
 /// set ahead keeps the next from starting. It never shortens what a compressor block's release
 /// keeps released (commissioning.v1, BLOCKS ON A COMPRESSOR). SHADOW rules are not held: they
-/// drive nothing.
+/// drive nothing. It also stops an output hold under way on the plant (commissioning.v1 OUTPUT
+/// HOLDS), and none starts until hold_off_minutes from now; with one under way the release is taken
+/// whether or not a rule is LIVE. With rule set, this goes only for an output hold on an input that
+/// rule holds.
 ///
-/// With hold_off_minutes 0: a hold running ends at once, and blocks may start again as the rules
-/// plan them; with none running, acked as it stands and recorded nothing. So a release made by
-/// mistake is undone.
+/// With hold_off_minutes 0: a hold a release set ends at once, never an output hold, and blocks may
+/// start again as the rules plan them; with none running, acked as it stands and recorded nothing.
+/// So a release made by mistake is undone.
 ///
 /// Who may:
 ///   * a plant in a home — the home's own heat source: any resident of the home, household
@@ -6362,13 +6365,15 @@ class SetPriceRuleMode extends $pb.GeneratedMessage {
 /// Anyone else, and a plant that does not exist, are refused as NOT_ENTITLED with the same
 /// metadata. Refused as INVALID_REQUEST with metadata {"reason": "hold_off_minutes"} for a value
 /// that is not a whole number of quarter hours or is above 1440, and as FAILED_PRECONDITION with
-/// metadata {"reason": "no_live_block_rule"} where hold_off_minutes is above 0 and no blocking
-/// rule of the plant is LIVE (heating.v1.PriceRule): nothing would be held.
+/// metadata {"reason": "no_live_block_rule"} where hold_off_minutes is above 0, no blocking
+/// rule of the plant is LIVE (heating.v1.PriceRule) and no output hold is under way: nothing would
+/// be held.
 ///
 /// With rule set, the release is of that rule alone: only its blocks under way end, only it is
 /// held off, and the plant's other blocking rules run on; refused as INVALID_REQUEST with metadata
 /// {"reason": "rule"} for a rule that is not a blocking rule run for the plant, and
-/// "no_live_block_rule" is judged by that rule alone. HOT WATER NOW is a release of
+/// "no_live_block_rule" is judged by that rule alone: refused where it is not LIVE and no output
+/// hold is under way on an input it holds. HOT WATER NOW is a release of
 /// PRICE_RULE_HOT_WATER, both its holds, of which an app offers 120 minutes; an app says that the
 /// tank may then charge on the compressor alone while PRICE_RULE_ADD_ON_HEATER_BLOCK holds the
 /// add-on. Recorded with the rule
@@ -8242,12 +8247,21 @@ class SetHomeTemplate extends $pb.GeneratedMessage {
 /// with metadata "reason":
 ///
 ///   INVALID_REQUEST
-///   "TEST_SUBJECT"      a kind that does not run on that record, or for OUTPUT_LEASE a
-///                       binding field that is empty or not a bound output of it; for the
-///                       other kinds, a binding field that is not empty.
+///   "TEST_SUBJECT"      a kind that does not run on that record; for OUTPUT_LEASE and
+///                       OUTPUT_HOLD a binding field that is empty or not a bound output of it,
+///                       and for OUTPUT_HOLD one that is neither "add_on_heater_block" nor
+///                       "hot_water_block"; for the other kinds, a binding field that is not
+///                       empty.
+///   "HOLD_MINUTES"      OUTPUT_HOLD with hold_minutes not a whole number of quarter hours, or
+///                       fewer or more than the gateway allows on that input: metadata
+///                       "min_minutes" and "max_minutes" say what it allows, which a client words
+///                       rather than a number of its own. Also hold_minutes set for another kind,
+///                       without them.
 ///
 ///   FAILED_PRECONDITION
-///   "TEST_RUNNING"      a test already drives one of its outputs.
+///   "TEST_RUNNING"      a test already drives one of its outputs; for OUTPUT_HOLD also a test on
+///                       another output of the device, or another output hold on the plant; and for
+///                       any other kind an output hold on an output of the device.
 ///   "SG_READY_ORDER"    OUTPUT_LEASE on one SG Ready input while a running test drives the
 ///                       other input of the same plant, in either order: both held away from
 ///                       rest is a state of the heat pump no test asks for. metadata "field"
@@ -8263,24 +8277,82 @@ class SetHomeTemplate extends $pb.GeneratedMessage {
 ///                       number its "floor.max_zones_switching_on" (commissioning.v1): their
 ///                       leases would end together and their actuators open at once.
 ///                       metadata "record_id" names the circuit.
-///   "NEEDS_PASS"        ZONE_EFFECT or PUMP_ALL_ZONES_OFF on outputs without a current
-///                       OUTPUT_LEASE pass; metadata "record_id" names one.
+///   "NEEDS_PASS"        ZONE_EFFECT, PUMP_ALL_ZONES_OFF or OUTPUT_HOLD on outputs without a
+///                       current OUTPUT_LEASE pass; metadata "record_id" names one.
 ///   "OUTPUT_NOT_LEASED" an output its producer does not state as leased, with a lapse value
 ///                       at rest (heating.v1), so no test could leave it at rest.
 ///   "READ_LATENCY"      OUTPUT_LEASE on an output whose producer does not state its reads
 ///                       REAL_TIME: a pass judged against a guessed latency is none.
 ///   "LEASE_BOUNDS"      OUTPUT_LEASE on an output whose lease bounds admit no lease of 60
-///                       seconds to 5 minutes, so the test could not end by its ends_at.
+///                       seconds to 5 minutes, so the test could not end by its ends_at; or
+///                       OUTPUT_HOLD on one that cannot be held on leases as short as
+///                       commissioning.v1 OUTPUT HOLDS asks, one that renews none among them.
+///
+///   FAILED_PRECONDITION, for OUTPUT_HOLD alone (commissioning.v1 OUTPUT HOLDS). Judged after the
+///   reasons above, in this order, the first that holds: how the plant is set up, what ran on it,
+///   the heat source, and last what is read of the homes at that moment.
+///   "HOLD_NEEDS_ANSWER" a fact it is bounded by is not answered with a value, whatever its
+///                       "Unknown" says: metadata "key" names the first of
+///                       "plant.own_price_function", "plant.max_block_minutes" and, for
+///                       hot_water_block or a plant with a tank,
+///                       "hot_water.block_floor_centidegrees" and what is not known of the periodic
+///                       increase: "hot_water.periodic_increase", its "_interval_days" and
+///                       "_start_minute".
+///   "HOLD_OVER_CAP"     hold_minutes above "plant.max_block_minutes": metadata "max_minutes", that
+///                       cap rounded down to whole quarter hours.
+///   "HOLD_OWN_PRICE_FUNCTION" the heat source's own price function is answered on.
+///   "HOLD_ONLY_HEAT"    the add-on heater is the plant's only heat, by the kind of its heat source.
+///   "HOLD_NOTICE"       an installer asks for one in a home, and the gateway has no connection to
+///                       send the notice that it started (reporting.v1
+///                       NOTICE_KIND_OUTPUT_HOLD_STARTED), without which none starts. It speaks of
+///                       the connection alone, never of whom the notice is for. The connection is
+///                       judged here; where only the sending fails, after all else was judged, this
+///                       is the answer until the gateway has had its connection again, and nothing
+///                       below is judged meanwhile. So asking again and again, told to nobody,
+///                       shows nothing of the home.
+///   "HOLD_RESTING"      the input rests after its last hold or LIVE block, or the output of one is
+///                       not yet seen at rest; or its blocks are held off by a release; or a LIVE
+///                       block is under way that together with the hold would pass
+///                       "plant.max_block_minutes"; or, for hot_water_block, sg_ready_block is held
+///                       or rests.
+///   "HOLD_DAY_FULL"     as many holds and LIVE blocks as a day allows have run, counted as
+///                       commissioning.v1 OUTPUT HOLDS says.
+///   "HOLD_ALARM"        the heat source has an alarm, or had one in the last two hours.
+///   "HOLD_READING_MISSING" a reading that guards it is not there: metadata "reading" names the first
+///                       of "alarm_active", "compressor_state", "hot_water_top_centidegrees"
+///                       (device.v1.HeatSourceReadings) and "room_temperature", and "state" is
+///                       "never" where the plant has not reported it, "not_heard" where it has.
+///   "HOLD_PERIODIC_INCREASE" the heat source's periodic increase falls, by its schedule, within the
+///                       hold or the two hours after it, or one that was due is not yet seen done.
+///                       Judged last of all, with the tank: for the add-on heater, a tank heated as
+///                       by one that no schedule named.
+///   "HOLD_COMPRESSOR"   the compressor is blocked, or, for the add-on heater, stopped, or the heat
+///                       source is set to run on its add-on heat alone; or, for the hot water, the
+///                       compressor started less than 6 minutes ago.
+///   "HOLD_ROOM_COLD"    for the add-on heater, a room the plant heats is already under its target:
+///                       metadata "room_id" names it to a resident of the home alone.
+///   "HOLD_TANK_LOW"     the tank is not far enough above its floor.
+///   "HOLD_NOT_NOW"      a cause not told to this caller. To an installer in a home, and to anyone
+///                       for a plant outside homes that fewer than three homes share:
+///                       HOLD_COMPRESSOR, HOLD_ROOM_COLD, HOLD_TANK_LOW, and HOLD_PERIODIC_INCREASE
+///                       where no schedule named it. To an installer in a home also HOLD_RESTING,
+///                       save for the rest of a hold they are given; and HOLD_DAY_FULL, save where
+///                       holds they are given fill the day alone.
+///
+/// A client words a "HOLD_" reason it does not know as "can't start now". A gateway that predates
+/// OUTPUT_HOLD refuses the kind as INVALID_REQUEST "TEST_SUBJECT" on either input.
 ///
 /// A record the caller cannot reach is refused as NOT_ENTITLED.
 class RunCommissioningTest extends $pb.GeneratedMessage {
   factory RunCommissioningTest({
     $8.TestKind? kind,
     $8.BindingRef? binding,
+    $core.int? holdMinutes,
   }) {
     final result = create();
     if (kind != null) result.kind = kind;
     if (binding != null) result.binding = binding;
+    if (holdMinutes != null) result.holdMinutes = holdMinutes;
     return result;
   }
 
@@ -8304,6 +8376,7 @@ class RunCommissioningTest extends $pb.GeneratedMessage {
         enumValues: $8.TestKind.values)
     ..aOM<$8.BindingRef>(4, _omitFieldNames ? '' : 'binding',
         subBuilder: $8.BindingRef.create)
+    ..a<$core.int>(5, _omitFieldNames ? '' : 'holdMinutes', $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -8337,7 +8410,7 @@ class RunCommissioningTest extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   void clearKind() => $_clearField(1);
 
-  /// binding.field for OUTPUT_LEASE only.
+  /// binding.field for OUTPUT_LEASE and OUTPUT_HOLD only.
   @$pb.TagNumber(4)
   $8.BindingRef get binding => $_getN(1);
   @$pb.TagNumber(4)
@@ -8348,16 +8421,29 @@ class RunCommissioningTest extends $pb.GeneratedMessage {
   void clearBinding() => $_clearField(4);
   @$pb.TagNumber(4)
   $8.BindingRef ensureBinding() => $_ensure(1);
+
+  /// For OUTPUT_HOLD, how long to hold: in whole quarter hours, at least 15, or the more that
+  /// hot_water_block may need, and at most what the gateway allows ("HOLD_MINUTES"). 0 for every
+  /// other kind.
+  @$pb.TagNumber(5)
+  $core.int get holdMinutes => $_getIZ(2);
+  @$pb.TagNumber(5)
+  set holdMinutes($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(5)
+  $core.bool hasHoldMinutes() => $_has(2);
+  @$pb.TagNumber(5)
+  void clearHoldMinutes() => $_clearField(5);
 }
 
 /// Ends a running test. verdict ABORTED stops any test, from whoever started it or may run
-/// it; PASSED or FAILED concludes a PUMP_ALL_ZONES_OFF test, from an installer under a
-/// commissioning grant only, until the test's conclude_by. Any other verdict, or PASSED or
-/// FAILED on another kind, is refused as INVALID_REQUEST "VERDICT". Its outputs return to
-/// their normal control at once, floor zones switching on no faster than
-/// "floor.max_zones_switching_on" allows. Answered
-/// with the CommissioningRecord of the test. A test that has ended is refused as
-/// FAILED_PRECONDITION "TEST_ENDED".
+/// it, and an OUTPUT_HOLD also from any resident of the home, or, for a plant outside homes, a
+/// technician who reaches its space; PASSED or FAILED concludes a PUMP_ALL_ZONES_OFF test, from
+/// an installer under a commissioning grant only, until the test's conclude_by. Any other
+/// verdict, or PASSED or FAILED on another kind, is refused as INVALID_REQUEST "VERDICT". Its
+/// outputs return to their normal control at once, floor zones switching on no faster than
+/// "floor.max_zones_switching_on" allows. Answered with the CommissioningRecord of the test, or
+/// acked to a caller who may stop it but is not given the test. A test that has ended is refused
+/// as FAILED_PRECONDITION "TEST_ENDED".
 class ConcludeCommissioningTest extends $pb.GeneratedMessage {
   factory ConcludeCommissioningTest({
     $core.String? testId,

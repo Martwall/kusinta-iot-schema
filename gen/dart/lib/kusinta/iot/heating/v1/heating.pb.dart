@@ -2473,8 +2473,8 @@ class HeatBlockRelease extends $pb.GeneratedMessage {
 /// A plant's blocks as they stand now: what is blocked, by which rule and why, and the hold a
 /// release set. Given as WHO SEES THEM says, in reply to webrtc.v1.ListHeatBlockStatus and
 /// webrtc.v1.ReleaseHeatBlock, and pushed (webrtc.v1 GatewayMessage.heat_block_status) to the
-/// sessions given it whenever a block starts or ends, or a hold begins, changes or ends. Apply as
-/// an upsert keyed on plant_id.
+/// sessions given it whenever a block starts or ends, output_holds changes, or a hold begins,
+/// changes or ends. Apply as an upsert keyed on plant_id.
 class HeatBlockStatus extends $pb.GeneratedMessage {
   factory HeatBlockStatus({
     $core.String? plantId,
@@ -2484,6 +2484,7 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
     HeatBlockRelease? hold,
     $core.Iterable<PriceRuleChange>? priceRules,
     $core.Iterable<HeatBlockRelease>? ruleHolds,
+    $core.Iterable<RunningOutputHold>? outputHolds,
   }) {
     final result = create();
     if (plantId != null) result.plantId = plantId;
@@ -2493,6 +2494,7 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
     if (hold != null) result.hold = hold;
     if (priceRules != null) result.priceRules.addAll(priceRules);
     if (ruleHolds != null) result.ruleHolds.addAll(ruleHolds);
+    if (outputHolds != null) result.outputHolds.addAll(outputHolds);
     return result;
   }
 
@@ -2524,6 +2526,9 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
     ..pc<HeatBlockRelease>(
         7, _omitFieldNames ? '' : 'ruleHolds', $pb.PbFieldType.PM,
         subBuilder: HeatBlockRelease.create)
+    ..pc<RunningOutputHold>(
+        8, _omitFieldNames ? '' : 'outputHolds', $pb.PbFieldType.PM,
+        subBuilder: RunningOutputHold.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2603,6 +2608,146 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
   /// rule, beside hold. Empty: none.
   @$pb.TagNumber(7)
   $pb.PbList<HeatBlockRelease> get ruleHolds => $_getList(6);
+
+  /// The output holds on the plant's inputs (commissioning.v1 OUTPUT HOLDS), each from its start
+  /// until its output is seen back at rest or is no longer bound to the input, so that everyone
+  /// given this status sees that one runs, can stop it, and sees that it let go. Empty: none. Not a
+  /// hold as above, which keeps blocks from starting: this one keeps an input held.
+  @$pb.TagNumber(8)
+  $pb.PbList<RunningOutputHold> get outputHolds => $_getList(7);
+}
+
+/// An output hold not yet over, as whoever is given the plant's blocks is told it: what is held and
+/// until when, never who started it or what was recorded.
+class RunningOutputHold extends $pb.GeneratedMessage {
+  factory RunningOutputHold({
+    $core.String? testId,
+    $core.String? field_2,
+    $3.Timestamp? startedAt,
+    $3.Timestamp? endsAt,
+    $3.Timestamp? endedAt,
+    $core.bool? notSeenAtRest,
+  }) {
+    final result = create();
+    if (testId != null) result.testId = testId;
+    if (field_2 != null) result.field_2 = field_2;
+    if (startedAt != null) result.startedAt = startedAt;
+    if (endsAt != null) result.endsAt = endsAt;
+    if (endedAt != null) result.endedAt = endedAt;
+    if (notSeenAtRest != null) result.notSeenAtRest = notSeenAtRest;
+    return result;
+  }
+
+  RunningOutputHold._();
+
+  factory RunningOutputHold.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory RunningOutputHold.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RunningOutputHold',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'kusinta.iot.heating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'testId')
+    ..aOS(2, _omitFieldNames ? '' : 'field')
+    ..aOM<$3.Timestamp>(3, _omitFieldNames ? '' : 'startedAt',
+        subBuilder: $3.Timestamp.create)
+    ..aOM<$3.Timestamp>(4, _omitFieldNames ? '' : 'endsAt',
+        subBuilder: $3.Timestamp.create)
+    ..aOM<$3.Timestamp>(5, _omitFieldNames ? '' : 'endedAt',
+        subBuilder: $3.Timestamp.create)
+    ..aOB(6, _omitFieldNames ? '' : 'notSeenAtRest')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RunningOutputHold clone() => RunningOutputHold()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RunningOutputHold copyWith(void Function(RunningOutputHold) updates) =>
+      super.copyWith((message) => updates(message as RunningOutputHold))
+          as RunningOutputHold;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static RunningOutputHold create() => RunningOutputHold._();
+  @$core.override
+  RunningOutputHold createEmptyInstance() => create();
+  static $pb.PbList<RunningOutputHold> createRepeated() =>
+      $pb.PbList<RunningOutputHold>();
+  @$core.pragma('dart2js:noInline')
+  static RunningOutputHold getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RunningOutputHold>(create);
+  static RunningOutputHold? _defaultInstance;
+
+  /// What webrtc.v1.ConcludeCommissioningTest stops it by.
+  @$pb.TagNumber(1)
+  $core.String get testId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set testId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTestId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTestId() => $_clearField(1);
+
+  /// The input held: "add_on_heater_block" or "hot_water_block".
+  @$pb.TagNumber(2)
+  $core.String get field_2 => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set field_2($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasField_2() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearField_2() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $3.Timestamp get startedAt => $_getN(2);
+  @$pb.TagNumber(3)
+  set startedAt($3.Timestamp value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasStartedAt() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearStartedAt() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $3.Timestamp ensureStartedAt() => $_ensure(2);
+
+  /// The latest it ends.
+  @$pb.TagNumber(4)
+  $3.Timestamp get endsAt => $_getN(3);
+  @$pb.TagNumber(4)
+  set endsAt($3.Timestamp value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasEndsAt() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearEndsAt() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $3.Timestamp ensureEndsAt() => $_ensure(3);
+
+  /// When it ended, its output not yet seen back at rest. Unset while it runs.
+  @$pb.TagNumber(5)
+  $3.Timestamp get endedAt => $_getN(4);
+  @$pb.TagNumber(5)
+  set endedAt($3.Timestamp value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasEndedAt() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearEndedAt() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $3.Timestamp ensureEndedAt() => $_ensure(4);
+
+  /// As commissioning.v1.OutputHold.not_seen_at_rest: the relay is to be checked on site.
+  @$pb.TagNumber(6)
+  $core.bool get notSeenAtRest => $_getBF(5);
+  @$pb.TagNumber(6)
+  set notSeenAtRest($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasNotSeenAtRest() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearNotSeenAtRest() => $_clearField(6);
 }
 
 /// The answer to webrtc.v1.ListHeatBlockStatus.
