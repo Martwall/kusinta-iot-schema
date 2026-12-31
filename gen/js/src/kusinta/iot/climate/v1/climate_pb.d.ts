@@ -1133,6 +1133,20 @@ export declare type RoomHistorySample = Message<"kusinta.iot.climate.v1.RoomHist
   floorHeatingSeconds?: number | undefined;
 
   /**
+   * The seconds within the bucket during which it was known whether any floor zone heating the room
+   * was heating: what floor_heating_seconds is a part of. Less than the whole bucket where a zone's
+   * output was not heard for part of it, or the gateway was not running. Of a room heated by several
+   * zones, those in which at least one was known. Set only beside floor_heating_seconds; unset beside
+   * it where the gateway does not say, and a client then takes the whole bucket as known. A client
+   * that shows a share divides by this and not by the bucket's length: a floor on throughout and
+   * known for a quarter of the hour was on all of what is known. An hour: the sum of its quarter
+   * hours', as floor_heating_seconds.
+   *
+   * @generated from field: optional uint32 floor_heating_known_seconds = 12;
+   */
+  floorHeatingKnownSeconds?: number | undefined;
+
+  /**
    * The mean over the bucket of the room's valves' own temperature probes, among the valves
    * that report one, in centidegrees, each as the valve reports it, uncorrected. Set only for
    * a bucket in which the room has no measured reading: never beside measured_centidegrees.

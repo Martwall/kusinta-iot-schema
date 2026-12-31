@@ -6602,10 +6602,10 @@ class HeatCurveSuggestion extends $pb.GeneratedMessage {
   @$pb.TagNumber(11)
   HeatCurveHandOver ensureHandOver() => $_ensure(10);
 
-  /// Set on a suggestion that sets back an apply lowering the supply within the last 14 days, a
-  /// zone having been starved since (STEP DOWN): the curve before that apply, a SHIFT where the
-  /// apply set the shift alone and a CURVE otherwise. Made at once, outside the grouping
-  /// (UPDATES), and told as such.
+  /// Set on a suggestion that sets back an apply that lowered the supply, a zone having been starved
+  /// within 14 days after it (STEP DOWN, which also says how long the suggestion stands): the curve
+  /// before that apply, a SHIFT where the apply set the shift alone and a CURVE otherwise. Made at
+  /// once, outside the grouping (UPDATES), and told as such.
   @$pb.TagNumber(12)
   $core.bool get stepBack => $_getBF(11);
   @$pb.TagNumber(12)

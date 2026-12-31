@@ -148,6 +148,22 @@ option optimize_for = SPEED;
 //       household answers (HOUSE FACTS AND HOUSEHOLD DATA). HEAT_SOURCE; FOR_FEATURE PLANT;
 //       INSPECTED (read at the heat source), STATED (a household admin, from the heat source's
 //       menu).
+//   "hot_water.heated_by_heat_source"  bool; a plant steered through its heat pump's inputs
+//       (heating.v1.HeatPumpControl). Whether the heat source heats the hot water that is drawn,
+//       and not a water heater of its own or an exchanger beside it. A tank the heat source
+//       reports (device.v1.HeatSourceReadings: a hot-water temperature, or its periodic
+//       increase), or hot_water_block bound, is believed over this answer. True: the plant has a
+//       hot-water tank wherever this schema asks for one, whether or not its heat source reports
+//       it. False, and none reported or bound: it has none, the keys of a plant with a hot-water
+//       tank are not asked of it, and an output hold of the add-on heater is guarded neither by a
+//       tank nor by the periodic increase (OUTPUT HOLDS). So a client that asks it says what a
+//       wrong "no" costs: nothing then looks after the hot water during such a hold, which may
+//       also fall on the heat source's periodic increase. Unknown, "Don't know" included, is
+//       never taken as false: no output hold of the add-on heater starts
+//       (webrtc.v1.RunCommissioningTest, "HOLD_NEEDS_ANSWER"); a price rule takes such a plant as
+//       heating.v1 PRICE_RULE_ADD_ON_HEATER_BLOCK says. Answered as "hot_water.periodic_increase"
+//       is, by a person alone. HEAT_SOURCE; OPTIONAL; STATED (a household admin, or outside homes
+//       the owner organisation), INSPECTED.
 //   "hot_water.block_floor_centidegrees"  uint, 3500 to 5500; a plant with a hot-water tank
 //       that binds hot_water_block or add_on_heater_block, or whose hot-water rule (heating.v1
 //       PRICE_RULE_HOT_WATER) is SHADOW or LIVE. The tank's top temperature, in centidegrees,

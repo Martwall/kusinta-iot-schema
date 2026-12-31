@@ -368,7 +368,9 @@ class NoticeKind extends $pb.ProtobufEnum {
 
   /// Rooms a home's own plant heats have been short of heat for long, and no curve can be suggested
   /// that would mend it (heating.v1 HEAT CURVE, ROOMS SHORT OF HEAT). To the home's household admins,
-  /// and never to anyone else.
+  /// and never to anyone else. It tells of cold rooms and suggests nothing, so a recipient's choice
+  /// not to be sent heating suggestions does not apply to it. It is not among the kinds NEVER HELD
+  /// BACK: one sent soon after another may be held back.
   static const NoticeKind NOTICE_KIND_ROOMS_SHORT_IN_HOME =
       NoticeKind._(11, _omitEnumNames ? '' : 'NOTICE_KIND_ROOMS_SHORT_IN_HOME');
 
@@ -377,7 +379,7 @@ class NoticeKind extends $pb.ProtobufEnum {
   /// outside homes that is short is told in the view alone. To the owning organisation's
   /// administrators (owner_organisation), and the property owner and the gateway's administrators who
   /// reach the plant's space, each named by user id. What is pushed says neither how many homes, nor
-  /// which, nor why.
+  /// which, nor why. A recipient's choice not to be sent heating suggestions applies to it.
   static const NoticeKind NOTICE_KIND_ROOMS_SHORT_IN_BUILDING = NoticeKind._(
       12, _omitEnumNames ? '' : 'NOTICE_KIND_ROOMS_SHORT_IN_BUILDING');
 

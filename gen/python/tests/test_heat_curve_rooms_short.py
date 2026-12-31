@@ -80,6 +80,7 @@ def test_the_reasons_are_these_with_these_numbers():
         "SLOPE_TOO_FLAT": 15,
         "ROOM_NOT_HEARD": 16,
         "CAUSE_NOT_GIVEN": 17,
+        "SET_BACK_TOO_OFTEN": 18,
     }
 
 

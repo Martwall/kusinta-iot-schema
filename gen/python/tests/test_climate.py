@@ -242,7 +242,8 @@ def test_a_history_bucket_without_readings_leaves_them_absent_not_zero():
         decoded.HasField("valve_open_permille"),
         decoded.HasField("valve_open_seconds"),
         decoded.HasField("floor_heating_seconds"),
-    ] == [False, False, False, False, False, False]
+        decoded.HasField("floor_heating_known_seconds"),
+    ] == [False, False, False, False, False, False, False]
 
 
 def test_a_history_bucket_carries_its_readings():
@@ -254,6 +255,7 @@ def test_a_history_bucket_carries_its_readings():
         valve_open_permille=420,
         valve_open_seconds=540,
         floor_heating_seconds=600,
+        floor_heating_known_seconds=700,
     )
 
     decoded = _round_trip(sample)
@@ -264,7 +266,8 @@ def test_a_history_bucket_carries_its_readings():
         decoded.valve_open_permille,
         decoded.valve_open_seconds,
         decoded.floor_heating_seconds,
-    ) == (2087, 2100, 1700, 420, 540, 600)
+        decoded.floor_heating_known_seconds,
+    ) == (2087, 2100, 1700, 420, 540, 600, 700)
 
 
 def test_a_history_answers_with_how_far_back_it_is_kept_and_its_samples():

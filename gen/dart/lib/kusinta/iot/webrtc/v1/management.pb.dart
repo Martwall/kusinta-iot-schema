@@ -8295,8 +8295,9 @@ class SetHomeTemplate extends $pb.GeneratedMessage {
 ///   never hides one that is, which would otherwise come and go with it.
 ///   "HOLD_NEEDS_ANSWER" a fact it is bounded by is not answered with a value, whatever its
 ///                       "Unknown" says: metadata "key" names the first of
-///                       "plant.own_price_function", "plant.max_block_minutes" and, for
-///                       hot_water_block or a plant with a tank,
+///                       "hot_water.heated_by_heat_source", where the heat source reports no tank
+///                       and none is known by hot_water_block, "plant.own_price_function",
+///                       "plant.max_block_minutes" and, for hot_water_block or a plant with a tank,
 ///                       "hot_water.block_floor_centidegrees" and what is not known of the periodic
 ///                       increase: "hot_water.periodic_increase", its "_interval_days" and
 ///                       "_start_minute".
@@ -8340,11 +8341,10 @@ class SetHomeTemplate extends $pb.GeneratedMessage {
 ///                       reports neither what it produces nor "hot_water_charging_centidegrees", so
 ///                       it cannot be told; this is told to every caller, and judged after the
 ///                       periodic increase's schedule. "hot_water_usual_stop": how hot a usual
-///                       charge leaves the tank is neither reported nor learnt yet.
-///                       "hot_water_top_centidegrees" is "never" also where it is not known whether
-///                       the heat source heats hot water at all, and is then judged before
-///                       "HOLD_NEEDS_ANSWER", so that nothing is asked of a tank that may not be
-///                       there. A client that does not know a name says that a reading is missing.
+///                       charge leaves the tank is neither reported nor learnt yet. A plant
+///                       answered to heat its hot water, with no tank reported, misses
+///                       "hot_water_top_centidegrees" as "never". A client that does not know a
+///                       name says that a reading is missing.
 ///   "HOLD_PERIODIC_INCREASE" the heat source's periodic increase falls, by its schedule, within the
 ///                       hold or the two hours after it, or its hours are kept clear as the day it
 ///                       runs on is not known. Judged last of all, with the tank: an increase that

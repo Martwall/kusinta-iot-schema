@@ -2080,6 +2080,7 @@ class RoomHistorySample extends $pb.GeneratedMessage {
     ClimateExplanationKind? dominantFloorZoneReason,
     ClimateExplanationKind? dominantRoomReason,
     $core.Iterable<ReasonTally>? reasons,
+    $core.int? floorHeatingKnownSeconds,
   }) {
     final result = create();
     if (at != null) result.at = at;
@@ -2100,6 +2101,8 @@ class RoomHistorySample extends $pb.GeneratedMessage {
     if (dominantRoomReason != null)
       result.dominantRoomReason = dominantRoomReason;
     if (reasons != null) result.reasons.addAll(reasons);
+    if (floorHeatingKnownSeconds != null)
+      result.floorHeatingKnownSeconds = floorHeatingKnownSeconds;
     return result;
   }
 
@@ -2147,6 +2150,8 @@ class RoomHistorySample extends $pb.GeneratedMessage {
         enumValues: ClimateExplanationKind.values)
     ..pc<ReasonTally>(11, _omitFieldNames ? '' : 'reasons', $pb.PbFieldType.PM,
         subBuilder: ReasonTally.create)
+    ..a<$core.int>(12, _omitFieldNames ? '' : 'floorHeatingKnownSeconds',
+        $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2312,6 +2317,24 @@ class RoomHistorySample extends $pb.GeneratedMessage {
   /// in no particular order. Empty in a quarter hour, and in an hour where none held.
   @$pb.TagNumber(11)
   $pb.PbList<ReasonTally> get reasons => $_getList(10);
+
+  /// The seconds within the bucket during which it was known whether any floor zone heating the room
+  /// was heating: what floor_heating_seconds is a part of. Less than the whole bucket where a zone's
+  /// output was not heard for part of it, or the gateway was not running. Of a room heated by several
+  /// zones, those in which at least one was known. Set only beside floor_heating_seconds; unset beside
+  /// it where the gateway does not say, and a client then takes the whole bucket as known. A client
+  /// that shows a share divides by this and not by the bucket's length: a floor on throughout and
+  /// known for a quarter of the hour was on all of what is known. An hour: the sum of its quarter
+  /// hours', as floor_heating_seconds.
+  @$pb.TagNumber(12)
+  $core.int get floorHeatingKnownSeconds => $_getIZ(11);
+  @$pb.TagNumber(12)
+  set floorHeatingKnownSeconds($core.int value) =>
+      $_setUnsignedInt32(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasFloorHeatingKnownSeconds() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearFloorHeatingKnownSeconds() => $_clearField(12);
 }
 
 /// How often, and for how long, one exception kind held one room's heating over a bucket

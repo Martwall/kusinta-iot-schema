@@ -2967,10 +2967,10 @@ export declare type HeatCurveSuggestion = Message<"kusinta.iot.heating.v1.HeatCu
   handOver?: HeatCurveHandOver | undefined;
 
   /**
-   * Set on a suggestion that sets back an apply lowering the supply within the last 14 days, a
-   * zone having been starved since (STEP DOWN): the curve before that apply, a SHIFT where the
-   * apply set the shift alone and a CURVE otherwise. Made at once, outside the grouping
-   * (UPDATES), and told as such.
+   * Set on a suggestion that sets back an apply that lowered the supply, a zone having been starved
+   * within 14 days after it (STEP DOWN, which also says how long the suggestion stands): the curve
+   * before that apply, a SHIFT where the apply set the shift alone and a CURVE otherwise. Made at
+   * once, outside the grouping (UPDATES), and told as such.
    *
    * @generated from field: bool step_back = 12;
    */
@@ -4239,7 +4239,8 @@ export enum PriceRule {
    * (commissioning.v1), and ended early where a room it heats falls below its comfort band or,
    * where the plant reports it, its hot water runs low. A blocking rule. On a plant with a
    * hot-water tank — one that binds hot_water_block, or whose heat source reports its tank
-   * (device.v1.HeatSourceReadings: a hot-water temperature, or its periodic increase) — it keeps
+   * (device.v1.HeatSourceReadings: a hot-water temperature, or its periodic increase), or that is
+   * answered to heat the hot water (commissioning.v1 "hot_water.heated_by_heat_source") — it keeps
    * clear of the heat source's periodic increase as PRICE_RULE_HOT_WATER does, since the add-on
    * heater may be what lifts the tank to the step's temperature: no block starts in a quarter
    * hour of a scheduled step, and one that would run into it is planned to end at its start
@@ -4830,8 +4831,8 @@ export declare const HeatCurvePointConfidenceSchema: GenEnum<HeatCurvePointConfi
  * holds it, never while rooms are short: LOWER_CURVE_WAS_TOO_LOW, WAITING_FOR_SEASON_END or
  * UPDATE_HELD (UPDATES); else RAISE_NOT_FIRM_YET; else CAUSE_NOT_GIVEN; else ROOM_NOT_HEARD, as a
  * silent device is sooner mended than a sensor is fitted; else ROOM_WITHOUT_SENSOR; else
- * NOTHING_FIRM_YET, TOO_LITTLE_SEEN, SHIFT_UNKNOWN, CURVE_UNKNOWN, CURVE_CLOSE or OWN_CURVE_CLOSE,
- * OFFSET_AT_LIMIT.
+ * SET_BACK_TOO_OFTEN; else NOTHING_FIRM_YET, TOO_LITTLE_SEEN, SHIFT_UNKNOWN, CURVE_UNKNOWN,
+ * CURVE_CLOSE or OWN_CURVE_CLOSE, OFFSET_AT_LIMIT.
  *
  * WHAT A CALLER IS NOT GIVEN. For a plant outside homes, ROOMS_SHORT, LOWER_CURVE_WAS_TOO_LOW,
  * ROOM_NOT_HEARD and ROOM_WITHOUT_SENSOR are judged on what may be told first: rooms outside homes,
@@ -5017,6 +5018,19 @@ export enum HeatCurveNoSuggestionReason {
    * @generated from enum value: HEAT_CURVE_NO_SUGGESTION_REASON_CAUSE_NOT_GIVEN = 17;
    */
   CAUSE_NOT_GIVEN = 17,
+
+  /**
+   * The rooms are set back so often, by times away, a night or a schedule, that they do not get
+   * warm again in between, so they are never seen as they are lived in, and the curve cannot be
+   * judged. Given to the residents of the home whose own plant it is, and of setbacks during their
+   * current residency alone; never for a plant outside homes. It tells of the household's days, so
+   * anyone else is given the reason after it that holds, judged as if this one did not exist. No
+   * reason is given in its place, TOO_LITTLE_SEEN neither, so that nothing they are given begins or
+   * ends with it.
+   *
+   * @generated from enum value: HEAT_CURVE_NO_SUGGESTION_REASON_SET_BACK_TOO_OFTEN = 18;
+   */
+  SET_BACK_TOO_OFTEN = 18,
 }
 
 /**
