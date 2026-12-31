@@ -2200,9 +2200,9 @@ export enum OutputHoldEnd {
   COMPRESSOR = 6,
 
   /**
-   * The heat source's periodic increase came near, by its schedule. Also a tank heated as by one
-   * that no schedule named: that may be a person's doing, and is UNSTATED to an installer in a
-   * home, and to anyone for a plant outside homes that fewer than three homes share.
+   * The heat source's periodic increase came near, by its schedule. Also a tank heated as by one,
+   * or hotter than a usual charge leaves it: that tells of the household, and is UNSTATED to an
+   * installer in a home, and to anyone for a plant outside homes that fewer than three homes share.
    *
    * @generated from enum value: OUTPUT_HOLD_END_PERIODIC_INCREASE = 7;
    */
@@ -2212,7 +2212,10 @@ export enum OutputHoldEnd {
    * A reading or an answer that guards the hold was no longer there: the heat source silent, the
    * tank or every room not heard, the state of a compressor it has not heard, or the periodic
    * increase's schedule no longer known, or, while the day it runs on is not known, whether the
-   * tank is being charged or how hot a usual charge leaves it.
+   * tank is being charged or how hot a usual charge leaves it. Where what is missing is any room
+   * heard with a target, whether the tank is being charged, or how hot a usual charge leaves it, it
+   * is UNSTATED to an installer in a home, and to anyone for a plant outside homes that fewer than
+   * three homes share.
    *
    * @generated from enum value: OUTPUT_HOLD_END_READING_MISSING = 8;
    */

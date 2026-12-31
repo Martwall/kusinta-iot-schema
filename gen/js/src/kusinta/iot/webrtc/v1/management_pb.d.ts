@@ -3670,7 +3670,9 @@ export declare const SetHomeTemplateSchema: GenMessage<SetHomeTemplate>;
  *
  *   FAILED_PRECONDITION, for OUTPUT_HOLD alone (commissioning.v1 OUTPUT HOLDS). Judged after the
  *   reasons above, in this order, the first that holds: how the plant is set up, what ran on it,
- *   the heat source, and last what is read of the homes at that moment.
+ *   the heat source, and last what is read of the homes at that moment. A caller is told the first
+ *   of them that they may be told, and "HOLD_NOT_NOW" only where there is none: a cause not told
+ *   never hides one that is, which would otherwise come and go with it.
  *   "HOLD_NEEDS_ANSWER" a fact it is bounded by is not answered with a value, whatever its
  *                       "Unknown" says: metadata "key" names the first of
  *                       "plant.own_price_function", "plant.max_block_minutes" and, for
@@ -3706,24 +3708,26 @@ export declare const SetHomeTemplateSchema: GenMessage<SetHomeTemplate>;
  *                       first of "alarm_active", "compressor_state", "hot_water_top_centidegrees"
  *                       (device.v1.HeatSourceReadings), "room_temperature", "producing" and
  *                       "hot_water_usual_stop", and "state" is "never" where the plant has not
- *                       reported it, "not_heard" where it has. "producing"
- *                       (device.v1.HeatSourceReadings): whether the tank is being charged is not
- *                       known yet. Judged after the increase's schedule, while the day the increase
- *                       runs on is not known. It takes two hours without a charge after the gateway
- *                       starts or the reading was away, also where the heat source says what it
- *                       produces; so "not_heard" does not mean here that the heat source is silent
- *                       now, and a client words both states as not known yet. Where it does not say
- *                       so, it cannot be told of a tank that reports its top alone.
- *                       "hot_water_usual_stop": how hot a usual charge leaves the tank is neither
- *                       reported nor learnt yet; judged last, with the tank, and so "HOLD_NOT_NOW"
- *                       to whoever is not told what is read of the homes.
+ *                       reported it, "not_heard" where it has. Judged last, with the tank, and so
+ *                       "HOLD_NOT_NOW" to whoever is not told what is read of the homes:
+ *                       "room_temperature" "not_heard" (no room is heard with a target in force),
+ *                       "producing" "not_heard" and "hot_water_usual_stop". "producing"
+ *                       (device.v1.HeatSourceReadings) is about whether the tank is being charged,
+ *                       while the day the increase runs on is not known. "not_heard": not known
+ *                       yet. It takes two hours without a charge after the gateway starts or the
+ *                       reading was away, also where the heat source says what it produces, so it
+ *                       does not mean that the heat source is silent now. "never": the heat source
+ *                       reports neither what it produces nor "hot_water_charging_centidegrees", so
+ *                       it cannot be told; this is told to every caller. "hot_water_usual_stop":
+ *                       how hot a usual charge leaves the tank is neither reported nor learnt yet.
  *                       "hot_water_top_centidegrees" is "never" also where it is not known whether
  *                       the heat source heats hot water at all, and is then judged before
  *                       "HOLD_NEEDS_ANSWER", so that nothing is asked of a tank that may not be
  *                       there. A client that does not know a name says that a reading is missing.
  *   "HOLD_PERIODIC_INCREASE" the heat source's periodic increase falls, by its schedule, within the
- *                       hold or the two hours after it, or one that was due is not yet seen done.
- *                       Judged last of all, with the tank: a tank hotter than a usual charge leaves
+ *                       hold or the two hours after it, or its hours are kept clear as the day it
+ *                       runs on is not known. Judged last of all, with the tank: an increase that
+ *                       was due and is not yet seen done; a tank hotter than a usual charge leaves
  *                       it, whatever the schedule says; and while the day the increase runs on is
  *                       not known, a charge that may be it, and for hot_water_block any charge of
  *                       the tank, whenever it began. A charge that has rested for less than two
@@ -3737,10 +3741,11 @@ export declare const SetHomeTemplateSchema: GenMessage<SetHomeTemplate>;
  *   "HOLD_NOT_NOW"      a cause not told to this caller. To an installer in a home, and to anyone
  *                       for a plant outside homes that fewer than three homes share:
  *                       HOLD_COMPRESSOR, HOLD_ROOM_COLD, HOLD_TANK_LOW, HOLD_READING_MISSING for
- *                       "hot_water_usual_stop", and HOLD_PERIODIC_INCREASE where no schedule named
- *                       it. To an installer in a home also HOLD_RESTING, save for the rest of a
- *                       hold they are given; and HOLD_DAY_FULL, save where holds they are given
- *                       fill the day alone.
+ *                       "producing" and "room_temperature" where they are "not_heard" and for
+ *                       "hot_water_usual_stop", and HOLD_PERIODIC_INCREASE save where it is near by
+ *                       its schedule. To an installer in a home also HOLD_RESTING, save for the
+ *                       rest of a hold they are given; and HOLD_DAY_FULL, save where holds they are
+ *                       given fill the day alone.
  *
  * A client words a "HOLD_" reason it does not know as "can't start now". A gateway that predates
  * OUTPUT_HOLD refuses the kind as INVALID_REQUEST "TEST_SUBJECT" on either input.
