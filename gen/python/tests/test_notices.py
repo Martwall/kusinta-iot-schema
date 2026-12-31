@@ -51,11 +51,24 @@ def test_the_output_hold_notices_keep_their_numbers():
     ) == (8, 9, 10)
 
 
-def test_the_rooms_short_notices_keep_their_numbers():
-    assert (
-        reporting_pb2.NOTICE_KIND_ROOMS_SHORT_IN_HOME,
-        reporting_pb2.NOTICE_KIND_ROOMS_SHORT_IN_BUILDING,
-    ) == (11, 12)
+def test_the_kinds_are_these_with_these_numbers():
+    kinds = reporting_pb2.NoticeKind.DESCRIPTOR
+
+    assert {kind.name.removeprefix("NOTICE_KIND_"): kind.number for kind in kinds.values} == {
+        "UNSPECIFIED": 0,
+        "HEAT_CURVE_SUGGESTION": 1,
+        "HEAT_CURVE_REMINDER": 2,
+        "ROOM_TARGET_SUGGESTION": 3,
+        "HEAT_CURVE_HANDED_OVER": 4,
+        "PRICE_RULE_READY": 5,
+        "PRICE_RULE_COMFORT_COST": 6,
+        "PRICE_RULE_READY_ONCE_OWN_PRICE_FUNCTION_OFF": 7,
+        "OUTPUT_HOLD_STARTED": 8,
+        "OUTPUT_HOLD_ENDED_EARLY": 9,
+        "OUTPUT_HOLD_NOT_SEEN_AT_REST": 10,
+        "ROOMS_SHORT_IN_HOME": 11,
+        "ROOMS_SHORT_IN_BUILDING": 12,
+    }
 
 
 def test_a_notice_names_its_recipients_by_user_id():

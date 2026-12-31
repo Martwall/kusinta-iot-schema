@@ -660,12 +660,23 @@ class HeatCurvePointConfidence extends $pb.ProtobufEnum {
 }
 
 /// Why nothing is suggested for a plant (SUGGESTION): one reason, what stopped a suggestion.
-/// Where several hold, the first of these: COLD_END_UNKNOWN where the cold end alone stopped a
-/// curve; else ROOMS_SHORT; else SLOPE_TOO_FLAT; else, where a lower curve is found, what holds
-/// it, never while rooms are short: LOWER_CURVE_WAS_TOO_LOW, WAITING_FOR_SEASON_END or UPDATE_HELD
-/// (UPDATES); else RAISE_NOT_FIRM_YET; else ROOM_NOT_HEARD, as a device that has gone silent is
-/// sooner mended than a sensor is fitted; else ROOM_WITHOUT_SENSOR; else NOTHING_FIRM_YET,
-/// TOO_LITTLE_SEEN, SHIFT_UNKNOWN, CURVE_UNKNOWN, CURVE_CLOSE or OWN_CURVE_CLOSE, OFFSET_AT_LIMIT.
+/// Where several hold, the first of these: ROOMS_SHORT; else CAUSE_NOT_GIVEN; else COLD_END_UNKNOWN
+/// where the cold end alone stopped a curve; else SLOPE_TOO_FLAT; else, where a lower curve is
+/// found, what holds it, never while rooms are short: LOWER_CURVE_WAS_TOO_LOW,
+/// WAITING_FOR_SEASON_END or UPDATE_HELD (UPDATES); else RAISE_NOT_FIRM_YET; else ROOM_NOT_HEARD, as
+/// a silent device is sooner mended than a sensor is fitted; else ROOM_WITHOUT_SENSOR; else
+/// NOTHING_FIRM_YET, TOO_LITTLE_SEEN, SHIFT_UNKNOWN, CURVE_UNKNOWN, CURVE_CLOSE or OWN_CURVE_CLOSE,
+/// OFFSET_AT_LIMIT.
+///
+/// WHAT A CALLER IS NOT GIVEN. For a plant outside homes, ROOMS_SHORT, LOWER_CURVE_WAS_TOO_LOW,
+/// ROOM_NOT_HEARD and ROOM_WITHOUT_SENSOR are judged on what may be told first: rooms outside homes,
+/// and, for ROOMS_SHORT and LOWER_CURVE_WAS_TOO_LOW, rooms of two homes or more. To a resident of a
+/// home, and to an installer under a grant, LOWER_CURVE_WAS_TOO_LOW is judged on what happened in
+/// their residency or their grant. Where one of the four may be told, it is given in its own place,
+/// and CAUSE_NOT_GIVEN is not. Where none may, and one of them holds all the same, the reason is
+/// CAUSE_NOT_GIVEN, always in the same place in the order, whichever it stands for: neither it nor
+/// where it comes says which.
+///
 /// A closed list that grows only by a release of this schema: a client that does not know a value
 /// says that nothing is suggested, without a reason.
 class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
@@ -677,8 +688,7 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
           _omitEnumNames ? '' : 'HEAT_CURVE_NO_SUGGESTION_REASON_UNSPECIFIED');
 
   /// Too little seen to judge the curve: no band seen yet, or, for a step of the shift, none at
-  /// or below 0 °C; or what some room needs is not known, for a cause not given here. A client
-  /// does not say that cold days alone are missing.
+  /// or below 0 °C. Never in place of a cause this caller is not given (CAUSE_NOT_GIVEN).
   static const HeatCurveNoSuggestionReason
       HEAT_CURVE_NO_SUGGESTION_REASON_TOO_LITTLE_SEEN =
       HeatCurveNoSuggestionReason._(
@@ -699,7 +709,8 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
               : 'HEAT_CURVE_NO_SUGGESTION_REASON_COLD_END_UNKNOWN');
 
   /// Rooms are short of heat in some band, and no raise is suggested: HeatCurveView.
-  /// rooms_short_cause says why, where it is known and given (ROOMS SHORT OF HEAT).
+  /// rooms_short_cause says why, where it is known and given (ROOMS SHORT OF HEAT). For a plant
+  /// outside homes, never while rooms of one home alone are short.
   static const HeatCurveNoSuggestionReason
       HEAT_CURVE_NO_SUGGESTION_REASON_ROOMS_SHORT =
       HeatCurveNoSuggestionReason._(3,
@@ -795,7 +806,11 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
 
   /// A lower curve is found, but rooms got too cold on the last one applied, and a higher one was
   /// set again: none is suggested until the rooms have been seen, in like weather, to need less
-  /// than they did. Never while rooms are short of heat.
+  /// than they did. Never while rooms are short of heat. For a plant outside homes, only where the
+  /// rooms that got too cold lie in two homes or more, or one lies outside homes; for a home's plant,
+  /// never by what was before its household's start or its last Clear history. Not given to a
+  /// resident where all of it was before their current residency, nor to an installer where it was
+  /// before their grant. CAUSE_NOT_GIVEN where it holds and is not given.
   static const HeatCurveNoSuggestionReason
       HEAT_CURVE_NO_SUGGESTION_REASON_LOWER_CURVE_WAS_TOO_LOW =
       HeatCurveNoSuggestionReason._(
@@ -804,12 +819,13 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
               ? ''
               : 'HEAT_CURVE_NO_SUGGESTION_REASON_LOWER_CURVE_WAS_TOO_LOW');
 
-  /// A room the plant heats has no sensor, so nothing says whether it would stay warm on a lower
-  /// curve. Only a room with no sensor filed: one whose sensor is no longer heard is
-  /// ROOM_NOT_HEARD. HeatCurveView.rooms_without_sensor names the rooms. For a plant outside homes,
-  /// given only for a room outside homes: where such rooms all lie in homes, it is TOO_LITTLE_SEEN
-  /// and no room is named. It ends when a sensor is filed and heard in the room, or the plant heats
-  /// the room no more.
+  /// A room the plant heats has no sensor, and nothing else read of it says what it needs, so
+  /// nothing says whether it would stay warm on a lower curve. Given only where such a room holds a
+  /// lower curve back: a room judged by its valves does not. Only a room with no sensor filed: one
+  /// whose sensor is not heard is ROOM_NOT_HEARD. HeatCurveView.rooms_without_sensor names the
+  /// rooms. For a plant outside homes, given only for a room outside homes: where such rooms all lie
+  /// in homes, it is CAUSE_NOT_GIVEN and no room is named. It ends when a sensor is filed and heard
+  /// in the room, or the plant heats the room no more.
   static const HeatCurveNoSuggestionReason
       HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_WITHOUT_SENSOR =
       HeatCurveNoSuggestionReason._(
@@ -829,11 +845,11 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
               ? ''
               : 'HEAT_CURVE_NO_SUGGESTION_REASON_SLOPE_TOO_FLAT');
 
-  /// A sensor, a valve or a floor zone's relay filed for a room the plant heats is no longer heard,
-  /// so nothing says what the room needs now, and what it was last seen to need holds a lower curve
-  /// back. HeatCurveView.rooms_not_heard names the rooms. For a plant outside homes, given only for
-  /// a room outside homes, as ROOM_WITHOUT_SENSOR is. It ends when the device is heard again, is
-  /// replaced by one that is, or is filed there no more: never by the silence going on.
+  /// A sensor, a valve or a floor zone's relay filed for a room the plant heats is not heard: no
+  /// longer, or not once since it was filed. Nothing says what the room needs now, and that holds a
+  /// lower curve back. HeatCurveView.rooms_not_heard names the rooms. For a plant outside homes,
+  /// given only for a room outside homes, as ROOM_WITHOUT_SENSOR is. It ends when the device is
+  /// heard, is replaced by one that is, or is filed there no more: never by the silence going on.
   static const HeatCurveNoSuggestionReason
       HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_NOT_HEARD =
       HeatCurveNoSuggestionReason._(
@@ -841,6 +857,17 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
           _omitEnumNames
               ? ''
               : 'HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_NOT_HEARD');
+
+  /// There is a cause, and this caller is not given it, as it is of homes, or of a time, that are
+  /// not theirs to know of (WHAT A CALLER IS NOT GIVEN). A client says that and no more: not that
+  /// too little is seen, that the curve suits, or what the cause may be.
+  static const HeatCurveNoSuggestionReason
+      HEAT_CURVE_NO_SUGGESTION_REASON_CAUSE_NOT_GIVEN =
+      HeatCurveNoSuggestionReason._(
+          17,
+          _omitEnumNames
+              ? ''
+              : 'HEAT_CURVE_NO_SUGGESTION_REASON_CAUSE_NOT_GIVEN');
 
   static const $core.List<HeatCurveNoSuggestionReason> values =
       <HeatCurveNoSuggestionReason>[
@@ -861,18 +888,22 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
     HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_WITHOUT_SENSOR,
     HEAT_CURVE_NO_SUGGESTION_REASON_SLOPE_TOO_FLAT,
     HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_NOT_HEARD,
+    HEAT_CURVE_NO_SUGGESTION_REASON_CAUSE_NOT_GIVEN,
   ];
 
   static final $core.List<HeatCurveNoSuggestionReason?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 16);
+      $pb.ProtobufEnum.$_initByValueList(values, 17);
   static HeatCurveNoSuggestionReason? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
   const HeatCurveNoSuggestionReason._(super.value, super.name);
 }
 
-/// Why no raise is suggested though rooms are short of heat (ROOMS SHORT OF HEAT). A closed list
-/// that grows only by a release of this schema.
+/// Why no raise is suggested though rooms are short of heat (ROOMS SHORT OF HEAT). Where several
+/// hold, the first of these that is known and given: HEAT_SOURCE_BELOW_CURVE,
+/// MIXING_VALVE_BELOW_SUPPLY, RAISE_DID_NOT_HELP, EMITTERS_AT_HIGHEST, RAISE_NOT_POSSIBLE,
+/// CURVE_NOT_READ. The first three say that a higher curve would not help; the others, that it
+/// cannot be suggested. A closed list that grows only by a release of this schema.
 class HeatCurveRoomsShortCause extends $pb.ProtobufEnum {
   /// Not known, not given, or a cause this client's schema does not know: a client says that rooms
   /// are short of heat, without why.
@@ -890,7 +921,8 @@ class HeatCurveRoomsShortCause extends $pb.ProtobufEnum {
               ? ''
               : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_BELOW_CURVE');
 
-  /// The curve was raised, and the rooms that were short got no warmer.
+  /// The curve was raised, and the rooms that were short got no warmer. Not given where every such
+  /// raise was made before what this caller may know of, as LOWER_CURVE_WAS_TOO_LOW says.
   static const HeatCurveRoomsShortCause
       HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_DID_NOT_HELP =
       HeatCurveRoomsShortCause._(
@@ -909,8 +941,7 @@ class HeatCurveRoomsShortCause extends $pb.ProtobufEnum {
               ? ''
               : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_MIXING_VALVE_BELOW_SUPPLY');
 
-  /// The curve or its shift is already as high as it may be set, by the heat source's own range or
-  /// by the highest supply the plant's emitters take.
+  /// The curve or its shift is already as high as the heat source's own range lets it be set.
   static const HeatCurveRoomsShortCause
       HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_NOT_POSSIBLE =
       HeatCurveRoomsShortCause._(
@@ -919,6 +950,22 @@ class HeatCurveRoomsShortCause extends $pb.ProtobufEnum {
               ? ''
               : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_NOT_POSSIBLE');
 
+  /// The curve already gives the highest supply the plant's emitters take. A client never advises a
+  /// higher curve then: it may harm a floor.
+  static const HeatCurveRoomsShortCause
+      HEAT_CURVE_ROOMS_SHORT_CAUSE_EMITTERS_AT_HIGHEST =
+      HeatCurveRoomsShortCause._(
+          5,
+          _omitEnumNames
+              ? ''
+              : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_EMITTERS_AT_HIGHEST');
+
+  /// The curve in force, or its shift, is not read, so there is nothing to raise it from.
+  static const HeatCurveRoomsShortCause
+      HEAT_CURVE_ROOMS_SHORT_CAUSE_CURVE_NOT_READ = HeatCurveRoomsShortCause._(
+          6,
+          _omitEnumNames ? '' : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_CURVE_NOT_READ');
+
   static const $core.List<HeatCurveRoomsShortCause> values =
       <HeatCurveRoomsShortCause>[
     HEAT_CURVE_ROOMS_SHORT_CAUSE_UNSPECIFIED,
@@ -926,10 +973,12 @@ class HeatCurveRoomsShortCause extends $pb.ProtobufEnum {
     HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_DID_NOT_HELP,
     HEAT_CURVE_ROOMS_SHORT_CAUSE_MIXING_VALVE_BELOW_SUPPLY,
     HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_NOT_POSSIBLE,
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_EMITTERS_AT_HIGHEST,
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_CURVE_NOT_READ,
   ];
 
   static final $core.List<HeatCurveRoomsShortCause?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 4);
+      $pb.ProtobufEnum.$_initByValueList(values, 6);
   static HeatCurveRoomsShortCause? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

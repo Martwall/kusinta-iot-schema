@@ -3718,8 +3718,9 @@ export declare const SetHomeTemplateSchema: GenMessage<SetHomeTemplate>;
  *                       reading was away, also where the heat source says what it produces, so it
  *                       does not mean that the heat source is silent now. "never": the heat source
  *                       reports neither what it produces nor "hot_water_charging_centidegrees", so
- *                       it cannot be told; this is told to every caller. "hot_water_usual_stop":
- *                       how hot a usual charge leaves the tank is neither reported nor learnt yet.
+ *                       it cannot be told; this is told to every caller, and judged after the
+ *                       periodic increase's schedule. "hot_water_usual_stop": how hot a usual
+ *                       charge leaves the tank is neither reported nor learnt yet.
  *                       "hot_water_top_centidegrees" is "never" also where it is not known whether
  *                       the heat source heats hot water at all, and is then judged before
  *                       "HOLD_NEEDS_ANSWER", so that nothing is asked of a tank that may not be

@@ -373,7 +373,8 @@ class NoticeKind extends $pb.ProtobufEnum {
       NoticeKind._(11, _omitEnumNames ? '' : 'NOTICE_KIND_ROOMS_SHORT_IN_HOME');
 
   /// As NOTICE_KIND_ROOMS_SHORT_IN_HOME, of a plant outside homes, and only while rooms of two homes
-  /// or more are short, also where no more than two share the plant. To the owning organisation's
+  /// or more are short, also where no more than two share the plant. Of homes on purpose: a room
+  /// outside homes that is short is told in the view alone. To the owning organisation's
   /// administrators (owner_organisation), and the property owner and the gateway's administrators who
   /// reach the plant's space, each named by user id. What is pushed says neither how many homes, nor
   /// which, nor why.

@@ -718,10 +718,12 @@ export declare type OutputHold = Message<"kusinta.iot.commissioning.v1.OutputHol
 
   /**
    * Until when the output is known to have been held: when it last reported that it is, or when it
-   * reported that it let go, where that report came at once. Never after the test's finished_at.
-   * Unset while it runs, and where the output never reported that it is held. What lies between
-   * this and finished_at is not proven: a renewal that was lost, with the report of it, would
-   * not show.
+   * reported rest, where the output sent that as it let go, or where the last lease it confirmed
+   * reached that far. A report of rest that comes at once after rest is written proves nothing of
+   * the time before it: the output may have let go long since, unheard. Never after the test's
+   * finished_at. Unset while it runs, and where the output never reported that it is held. What lies
+   * between this and finished_at is not proven: a renewal that was lost, with the report of it,
+   * would not show.
    *
    * @generated from field: google.protobuf.Timestamp known_held_until = 8;
    */
@@ -833,9 +835,9 @@ export declare type CommissioningTest = Message<"kusinta.iot.commissioning.v1.Co
    * lasts. A heat source's readings with their times, which in a home are the household's
    * (never given to service): told only to whoever is shown the test's provenance.by — outside
    * homes, the home's residents, and whoever ran the test — and erased with the home's wipe
-   * and with a wipe of people, while the verdict stays. An installer who ran one in a home is given
-   * neither the tank's temperatures nor its hot-water modes and their limits: they show when hot
-   * water is used.
+   * and with a wipe of people, while the verdict stays. An installer who ran one in a home,
+   * whatever its kind, is given only the readings OUTPUT HOLDS names for an installer: the others
+   * show when hot water is used or when somebody acted.
    *
    * For OUTPUT_HOLD, a reading of each kind as the hold starts, with the time it was reported, and
    * then every change until OutputHold.recorded_until. To an installer who ran one in a home, only

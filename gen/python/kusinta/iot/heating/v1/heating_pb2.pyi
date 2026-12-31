@@ -135,6 +135,7 @@ class HeatCurveNoSuggestionReason(int, metaclass=_enum_type_wrapper.EnumTypeWrap
     HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_WITHOUT_SENSOR: _ClassVar[HeatCurveNoSuggestionReason]
     HEAT_CURVE_NO_SUGGESTION_REASON_SLOPE_TOO_FLAT: _ClassVar[HeatCurveNoSuggestionReason]
     HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_NOT_HEARD: _ClassVar[HeatCurveNoSuggestionReason]
+    HEAT_CURVE_NO_SUGGESTION_REASON_CAUSE_NOT_GIVEN: _ClassVar[HeatCurveNoSuggestionReason]
 
 class HeatCurveRoomsShortCause(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -143,6 +144,8 @@ class HeatCurveRoomsShortCause(int, metaclass=_enum_type_wrapper.EnumTypeWrapper
     HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_DID_NOT_HELP: _ClassVar[HeatCurveRoomsShortCause]
     HEAT_CURVE_ROOMS_SHORT_CAUSE_MIXING_VALVE_BELOW_SUPPLY: _ClassVar[HeatCurveRoomsShortCause]
     HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_NOT_POSSIBLE: _ClassVar[HeatCurveRoomsShortCause]
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_EMITTERS_AT_HIGHEST: _ClassVar[HeatCurveRoomsShortCause]
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_CURVE_NOT_READ: _ClassVar[HeatCurveRoomsShortCause]
 
 class HeatCurveSuggestionKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -300,11 +303,14 @@ HEAT_CURVE_NO_SUGGESTION_REASON_LOWER_CURVE_WAS_TOO_LOW: HeatCurveNoSuggestionRe
 HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_WITHOUT_SENSOR: HeatCurveNoSuggestionReason
 HEAT_CURVE_NO_SUGGESTION_REASON_SLOPE_TOO_FLAT: HeatCurveNoSuggestionReason
 HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_NOT_HEARD: HeatCurveNoSuggestionReason
+HEAT_CURVE_NO_SUGGESTION_REASON_CAUSE_NOT_GIVEN: HeatCurveNoSuggestionReason
 HEAT_CURVE_ROOMS_SHORT_CAUSE_UNSPECIFIED: HeatCurveRoomsShortCause
 HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_BELOW_CURVE: HeatCurveRoomsShortCause
 HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_DID_NOT_HELP: HeatCurveRoomsShortCause
 HEAT_CURVE_ROOMS_SHORT_CAUSE_MIXING_VALVE_BELOW_SUPPLY: HeatCurveRoomsShortCause
 HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_NOT_POSSIBLE: HeatCurveRoomsShortCause
+HEAT_CURVE_ROOMS_SHORT_CAUSE_EMITTERS_AT_HIGHEST: HeatCurveRoomsShortCause
+HEAT_CURVE_ROOMS_SHORT_CAUSE_CURVE_NOT_READ: HeatCurveRoomsShortCause
 HEAT_CURVE_SUGGESTION_KIND_UNSPECIFIED: HeatCurveSuggestionKind
 HEAT_CURVE_SUGGESTION_KIND_CURVE: HeatCurveSuggestionKind
 HEAT_CURVE_SUGGESTION_KIND_SHIFT: HeatCurveSuggestionKind

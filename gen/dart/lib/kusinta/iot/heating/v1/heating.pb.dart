@@ -5089,8 +5089,7 @@ class HeatCurveView extends $pb.GeneratedMessage {
   HeatCurveHotWaterAddOn ensureHotWaterAddOn() => $_ensure(23);
 
   /// With no_suggestion_reason ROOMS_SHORT: why no raise is suggested (ROOMS SHORT OF HEAT).
-  /// Unspecified otherwise, where it is not known, where ROOMS SHORT OF HEAT leaves it out, and where
-  /// figures are withheld.
+  /// Unspecified otherwise, where it is not known or not given, and where figures are withheld.
   @$pb.TagNumber(25)
   HeatCurveRoomsShortCause get roomsShortCause => $_getN(24);
   @$pb.TagNumber(25)
@@ -5101,10 +5100,13 @@ class HeatCurveView extends $pb.GeneratedMessage {
   void clearRoomsShortCause() => $_clearField(25);
 
   /// With no_suggestion_reason ROOMS_SHORT: the building's local date since which rooms have been
-  /// short of heat, as an ISO 8601 calendar date (YYYY-MM-DD). For a home's plant, never a date from
-  /// before its household's start or its last Clear history, nor, to a resident, from before their
-  /// current residency: the later of them is given instead. Empty wherever rooms_short_cause is left
-  /// out, and where it is not known.
+  /// short of heat, as an ISO 8601 calendar date (YYYY-MM-DD); for a plant outside homes, since which
+  /// rooms of two homes or more, or a room outside homes, have been. The time is broken by a day as
+  /// cold as those they were short on, on which it was judged and was not so; never by a day that
+  /// cannot be judged, nor by milder weather. Never, to an installer under a grant, a date from before
+  /// it began; and for a home's plant never one from before its household's start or its last Clear
+  /// history, nor, to a resident, from before their current residency: the latest of them is given
+  /// instead. Empty where it is not known.
   @$pb.TagNumber(26)
   $core.String get roomsShortSinceDate => $_getSZ(25);
   @$pb.TagNumber(26)
@@ -5116,7 +5118,7 @@ class HeatCurveView extends $pb.GeneratedMessage {
 
   /// With no_suggestion_reason ROOM_WITHOUT_SENSOR or ROOM_NOT_HEARD, both lists, so that a client can
   /// name what the other would: the rooms with no sensor filed, and those with a sensor, a valve or a
-  /// floor zone's relay no longer heard, that hold a lower curve back. A room in both is given in
+  /// floor zone's relay not heard, that hold a lower curve back. A room in both is given in
   /// rooms_not_heard alone. For a home's plant, its rooms; for one outside homes, rooms outside homes
   /// alone. Empty otherwise, and where figures are withheld.
   @$pb.TagNumber(27)
