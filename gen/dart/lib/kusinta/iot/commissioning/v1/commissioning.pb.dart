@@ -1550,6 +1550,7 @@ class OutputHold extends $pb.GeneratedMessage {
     $core.bool? notSeenAtRest,
     $0.Timestamp? restsUntil,
     $0.Timestamp? recordedUntil,
+    $0.Timestamp? knownHeldUntil,
   }) {
     final result = create();
     if (minutes != null) result.minutes = minutes;
@@ -1559,6 +1560,7 @@ class OutputHold extends $pb.GeneratedMessage {
     if (notSeenAtRest != null) result.notSeenAtRest = notSeenAtRest;
     if (restsUntil != null) result.restsUntil = restsUntil;
     if (recordedUntil != null) result.recordedUntil = recordedUntil;
+    if (knownHeldUntil != null) result.knownHeldUntil = knownHeldUntil;
     return result;
   }
 
@@ -1589,6 +1591,8 @@ class OutputHold extends $pb.GeneratedMessage {
     ..aOM<$0.Timestamp>(6, _omitFieldNames ? '' : 'restsUntil',
         subBuilder: $0.Timestamp.create)
     ..aOM<$0.Timestamp>(7, _omitFieldNames ? '' : 'recordedUntil',
+        subBuilder: $0.Timestamp.create)
+    ..aOM<$0.Timestamp>(8, _omitFieldNames ? '' : 'knownHeldUntil',
         subBuilder: $0.Timestamp.create)
     ..hasRequiredFields = false;
 
@@ -1656,8 +1660,10 @@ class OutputHold extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   $0.Timestamp ensureSeenAtRestAt() => $_ensure(3);
 
-  /// No such report came within 5 minutes of the end: the lapse value was written again, and the
-  /// relay is to be checked on site. Goes back to false once the output is seen at rest.
+  /// No such report came in time, and the lapse value was written again: the relay is to be checked
+  /// on site. In time is within 5 minutes of the end; for an output that never reported that it
+  /// left rest, within the time of a regular report after its last lease ran out. Goes back to
+  /// false once the output is seen at rest.
   @$pb.TagNumber(5)
   $core.bool get notSeenAtRest => $_getBF(4);
   @$pb.TagNumber(5)
@@ -1668,10 +1674,11 @@ class OutputHold extends $pb.GeneratedMessage {
   void clearNotSeenAtRest() => $_clearField(5);
 
   /// Until when the input rests after this hold: no output hold and no price rule's block starts on
-  /// it before. Counted from seen_at_rest_at, or from when the output was no longer bound, and unset
-  /// until then: nothing starts on the input meanwhile. This hold's own rest alone: never a release
-  /// by hand, which is told to those given the plant's blocks. A hold on hot_water_block may wait
-  /// longer, until the tank is warm again.
+  /// it before. Counted from seen_at_rest_at, or from when the output was no longer bound; for one
+  /// that never reported that it left rest, from when its last lease ran out. Unset until then:
+  /// nothing starts on the input meanwhile. This hold's own rest alone: never a release by hand,
+  /// which is told to those given the plant's blocks. A hold on hot_water_block may wait longer,
+  /// until the tank is warm again.
   @$pb.TagNumber(6)
   $0.Timestamp get restsUntil => $_getN(5);
   @$pb.TagNumber(6)
@@ -1695,6 +1702,24 @@ class OutputHold extends $pb.GeneratedMessage {
   void clearRecordedUntil() => $_clearField(7);
   @$pb.TagNumber(7)
   $0.Timestamp ensureRecordedUntil() => $_ensure(6);
+
+  /// Until when the output is known to have been held: when it last reported that it is, or when it
+  /// reported rest, where the output sent that as it let go, or where the last lease it confirmed
+  /// reached that far. A report of rest that comes at once after rest is written proves nothing of
+  /// the time before it: the output may have let go long since, unheard. Never after the test's
+  /// finished_at. Unset while it runs, and where the output never reported that it is held. What lies
+  /// between this and finished_at is not proven: a renewal that was lost, with the report of it,
+  /// would not show.
+  @$pb.TagNumber(8)
+  $0.Timestamp get knownHeldUntil => $_getN(7);
+  @$pb.TagNumber(8)
+  set knownHeldUntil($0.Timestamp value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasKnownHeldUntil() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearKnownHeldUntil() => $_clearField(8);
+  @$pb.TagNumber(8)
+  $0.Timestamp ensureKnownHeldUntil() => $_ensure(7);
 }
 
 class CommissioningTest extends $pb.GeneratedMessage {
@@ -1954,7 +1979,9 @@ class CommissioningTest extends $pb.GeneratedMessage {
   /// lasts. A heat source's readings with their times, which in a home are the household's
   /// (never given to service): told only to whoever is shown the test's provenance.by — outside
   /// homes, the home's residents, and whoever ran the test — and erased with the home's wipe
-  /// and with a wipe of people, while the verdict stays.
+  /// and with a wipe of people, while the verdict stays. An installer who ran one in a home,
+  /// whatever its kind, is given only the readings OUTPUT HOLDS names for an installer: the others
+  /// show when hot water is used or when somebody acted.
   ///
   /// For OUTPUT_HOLD, a reading of each kind as the hold starts, with the time it was reported, and
   /// then every change until OutputHold.recorded_until. To an installer who ran one in a home, only

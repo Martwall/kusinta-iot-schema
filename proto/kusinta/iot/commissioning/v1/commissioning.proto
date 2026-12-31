@@ -619,7 +619,7 @@ option optimize_for = SPEED;
 // gateway allows, which a refusal states (webrtc.v1.RunCommissioningTest, "HOLD_MINUTES"); and
 // never longer than "plant.max_block_minutes", which is not raised for it. After it the input
 // rests for as long as the hold lasted and at least 60 minutes, counted from when its output was
-// seen at rest.
+// seen at rest (OutputHold.rests_until says what counts where it is not).
 //
 // On hot_water_block it is a block that stops the compressor: everything under BLOCKS ON A
 // COMPRESSOR applies to it, it counts towards "plant.max_blocks_per_day" with the plant's other
@@ -631,9 +631,10 @@ option optimize_for = SPEED;
 // WHAT ENDS IT, besides its chosen end (OutputHoldEnd): an alarm of the heat source; the tank near
 // the floor ("hot_water.block_floor_centidegrees"); for the add-on heater, a room the plant heats
 // 1 °C under the target in force; on a heat source that has a compressor, its state blocked or not
-// known, or stopped where the hold needs it; the heat source's periodic increase coming near; a
-// write not taken, or the output at rest unasked; its grant's end; a person. A gateway that
-// restarts does not take it up again. The margins and times are the gateway's, and may change.
+// known, or stopped where the hold needs it; the heat source's periodic increase coming near, or a
+// tank hotter than a usual charge leaves it; a write not taken, or the output at rest unasked; its
+// grant's end; a person. A gateway that restarts does not take it up again. The margins and times
+// are the gateway's, and may change.
 //
 // ITS END IS SEEN, NOT ASSUMED. Whatever ends it, the gateway writes the output its lapse value at
 // once and the test is ABORTED; OutputHold.seen_at_rest_at is set when the output itself reports
@@ -653,9 +654,10 @@ option optimize_for = SPEED;
 // they need. They still learn that a hold ended early, and when. Of a hold in a home:
 //   * its residents are told everything, of the holds started in their current residency;
 //   * an installer is told the cause only where it says nothing of the household: COMPLETED,
-//     ALARM, PERIODIC_INCREASE, READING_MISSING, OUTPUT, GRANT_ENDED, GATEWAY_RESTARTED, and
-//     STOPPED where they stopped it themselves. An end by the tank, a room, the compressor or
-//     anyone else is OUTPUT_HOLD_END_UNSTATED;
+//     ALARM, PERIODIC_INCREASE, READING_MISSING (both save as their own comments say), OUTPUT,
+//     GRANT_ENDED, GATEWAY_RESTARTED, and STOPPED where they stopped it themselves. An end by the
+//     tank, a room, the compressor or anyone else, or by any of them not being known, is
+//     OUTPUT_HOLD_END_UNSTATED;
 //   * an installer asking for one that may not start is told so alike: what is read of the home at
 //     that moment is judged last, and is "HOLD_NOT_NOW" (webrtc.v1.RunCommissioningTest), so that
 //     asking again and again shows nothing of the tank or the rooms;
@@ -1325,14 +1327,18 @@ enum OutputHoldEnd {
   // set to run on its add-on heat alone.
   OUTPUT_HOLD_END_COMPRESSOR = 6;
 
-  // The heat source's periodic increase came near, by its schedule. Also a tank heated as by one
-  // that no schedule named: that may be a person's doing, and is UNSTATED to an installer in a
-  // home, and to anyone for a plant outside homes that fewer than three homes share.
+  // The heat source's periodic increase came near, by its schedule. Also a tank heated as by one,
+  // or hotter than a usual charge leaves it: that tells of the household, and is UNSTATED to an
+  // installer in a home, and to anyone for a plant outside homes that fewer than three homes share.
   OUTPUT_HOLD_END_PERIODIC_INCREASE = 7;
 
   // A reading or an answer that guards the hold was no longer there: the heat source silent, the
   // tank or every room not heard, the state of a compressor it has not heard, or the periodic
-  // increase's schedule no longer known.
+  // increase's schedule no longer known, or, while the day it runs on is not known, whether the
+  // tank is being charged or how hot a usual charge leaves it. Where what is missing is any room
+  // heard with a target, whether the tank is being charged, or how hot a usual charge leaves it, it
+  // is UNSTATED to an installer in a home, and to anyone for a plant outside homes that fewer than
+  // three homes share.
   OUTPUT_HOLD_END_READING_MISSING = 8;
 
   // The output could no longer be held: a write refused or not taken, its binding or its pass
@@ -1367,20 +1373,32 @@ message OutputHold {
   // until that report comes; it never comes from an output no longer bound to the input.
   google.protobuf.Timestamp seen_at_rest_at = 4;
 
-  // No such report came within 5 minutes of the end: the lapse value was written again, and the
-  // relay is to be checked on site. Goes back to false once the output is seen at rest.
+  // No such report came in time, and the lapse value was written again: the relay is to be checked
+  // on site. In time is within 5 minutes of the end; for an output that never reported that it
+  // left rest, within the time of a regular report after its last lease ran out. Goes back to
+  // false once the output is seen at rest.
   bool not_seen_at_rest = 5;
 
   // Until when the input rests after this hold: no output hold and no price rule's block starts on
-  // it before. Counted from seen_at_rest_at, or from when the output was no longer bound, and unset
-  // until then: nothing starts on the input meanwhile. This hold's own rest alone: never a release
-  // by hand, which is told to those given the plant's blocks. A hold on hot_water_block may wait
-  // longer, until the tank is warm again.
+  // it before. Counted from seen_at_rest_at, or from when the output was no longer bound; for one
+  // that never reported that it left rest, from when its last lease ran out. Unset until then:
+  // nothing starts on the input meanwhile. This hold's own rest alone: never a release by hand,
+  // which is told to those given the plant's blocks. A hold on hot_water_block may wait longer,
+  // until the tank is warm again.
   google.protobuf.Timestamp rests_until = 6;
 
   // Until when the heat source's readings are recorded as the test's evidence: 90 minutes after
   // the hold ended. Set once it has ended.
   google.protobuf.Timestamp recorded_until = 7;
+
+  // Until when the output is known to have been held: when it last reported that it is, or when it
+  // reported rest, where the output sent that as it let go, or where the last lease it confirmed
+  // reached that far. A report of rest that comes at once after rest is written proves nothing of
+  // the time before it: the output may have let go long since, unheard. Never after the test's
+  // finished_at. Unset while it runs, and where the output never reported that it is held. What lies
+  // between this and finished_at is not proven: a renewal that was lost, with the report of it,
+  // would not show.
+  google.protobuf.Timestamp known_held_until = 8;
 }
 
 message CommissioningTest {
@@ -1430,7 +1448,9 @@ message CommissioningTest {
   // lasts. A heat source's readings with their times, which in a home are the household's
   // (never given to service): told only to whoever is shown the test's provenance.by — outside
   // homes, the home's residents, and whoever ran the test — and erased with the home's wipe
-  // and with a wipe of people, while the verdict stays.
+  // and with a wipe of people, while the verdict stays. An installer who ran one in a home,
+  // whatever its kind, is given only the readings OUTPUT HOLDS names for an installer: the others
+  // show when hot water is used or when somebody acted.
   //
   // For OUTPUT_HOLD, a reading of each kind as the hold starts, with the time it was reported, and
   // then every change until OutputHold.recorded_until. To an installer who ran one in a home, only

@@ -1531,6 +1531,27 @@ export enum NoticeKind {
    * @generated from enum value: NOTICE_KIND_OUTPUT_HOLD_NOT_SEEN_AT_REST = 10;
    */
   OUTPUT_HOLD_NOT_SEEN_AT_REST = 10,
+
+  /**
+   * Rooms a home's own plant heats have been short of heat for long, and no curve can be suggested
+   * that would mend it (heating.v1 HEAT CURVE, ROOMS SHORT OF HEAT). To the home's household admins,
+   * and never to anyone else.
+   *
+   * @generated from enum value: NOTICE_KIND_ROOMS_SHORT_IN_HOME = 11;
+   */
+  ROOMS_SHORT_IN_HOME = 11,
+
+  /**
+   * As NOTICE_KIND_ROOMS_SHORT_IN_HOME, of a plant outside homes, and only while rooms of two homes
+   * or more are short, also where no more than two share the plant. Of homes on purpose: a room
+   * outside homes that is short is told in the view alone. To the owning organisation's
+   * administrators (owner_organisation), and the property owner and the gateway's administrators who
+   * reach the plant's space, each named by user id. What is pushed says neither how many homes, nor
+   * which, nor why.
+   *
+   * @generated from enum value: NOTICE_KIND_ROOMS_SHORT_IN_BUILDING = 12;
+   */
+  ROOMS_SHORT_IN_BUILDING = 12,
 }
 
 /**

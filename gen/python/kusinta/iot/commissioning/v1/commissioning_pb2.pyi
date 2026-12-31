@@ -472,7 +472,7 @@ class ReadinessGate(_message.Message):
     def __init__(self, kind: _Optional[_Union[ReadinessGateKind, str]] = ..., met: _Optional[bool] = ..., have: _Optional[int] = ..., need: _Optional[int] = ...) -> None: ...
 
 class OutputHold(_message.Message):
-    __slots__ = ("minutes", "end", "end_room_id", "seen_at_rest_at", "not_seen_at_rest", "rests_until", "recorded_until")
+    __slots__ = ("minutes", "end", "end_room_id", "seen_at_rest_at", "not_seen_at_rest", "rests_until", "recorded_until", "known_held_until")
     MINUTES_FIELD_NUMBER: _ClassVar[int]
     END_FIELD_NUMBER: _ClassVar[int]
     END_ROOM_ID_FIELD_NUMBER: _ClassVar[int]
@@ -480,6 +480,7 @@ class OutputHold(_message.Message):
     NOT_SEEN_AT_REST_FIELD_NUMBER: _ClassVar[int]
     RESTS_UNTIL_FIELD_NUMBER: _ClassVar[int]
     RECORDED_UNTIL_FIELD_NUMBER: _ClassVar[int]
+    KNOWN_HELD_UNTIL_FIELD_NUMBER: _ClassVar[int]
     minutes: int
     end: OutputHoldEnd
     end_room_id: _identity_pb2.SpaceId
@@ -487,7 +488,8 @@ class OutputHold(_message.Message):
     not_seen_at_rest: bool
     rests_until: _timestamp_pb2.Timestamp
     recorded_until: _timestamp_pb2.Timestamp
-    def __init__(self, minutes: _Optional[int] = ..., end: _Optional[_Union[OutputHoldEnd, str]] = ..., end_room_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., seen_at_rest_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., not_seen_at_rest: _Optional[bool] = ..., rests_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., recorded_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    known_held_until: _timestamp_pb2.Timestamp
+    def __init__(self, minutes: _Optional[int] = ..., end: _Optional[_Union[OutputHoldEnd, str]] = ..., end_room_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., seen_at_rest_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., not_seen_at_rest: _Optional[bool] = ..., rests_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., recorded_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., known_held_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class CommissioningTest(_message.Message):
     __slots__ = ("test_id", "kind", "binding", "device_id", "state", "failure", "started_at", "ends_at", "finished_at", "provenance", "superseded", "conclude_by", "evidence", "output", "output_hold")

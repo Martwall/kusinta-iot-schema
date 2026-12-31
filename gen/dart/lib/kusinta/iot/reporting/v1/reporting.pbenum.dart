@@ -366,6 +366,21 @@ class NoticeKind extends $pb.ProtobufEnum {
       NoticeKind._(
           10, _omitEnumNames ? '' : 'NOTICE_KIND_OUTPUT_HOLD_NOT_SEEN_AT_REST');
 
+  /// Rooms a home's own plant heats have been short of heat for long, and no curve can be suggested
+  /// that would mend it (heating.v1 HEAT CURVE, ROOMS SHORT OF HEAT). To the home's household admins,
+  /// and never to anyone else.
+  static const NoticeKind NOTICE_KIND_ROOMS_SHORT_IN_HOME =
+      NoticeKind._(11, _omitEnumNames ? '' : 'NOTICE_KIND_ROOMS_SHORT_IN_HOME');
+
+  /// As NOTICE_KIND_ROOMS_SHORT_IN_HOME, of a plant outside homes, and only while rooms of two homes
+  /// or more are short, also where no more than two share the plant. Of homes on purpose: a room
+  /// outside homes that is short is told in the view alone. To the owning organisation's
+  /// administrators (owner_organisation), and the property owner and the gateway's administrators who
+  /// reach the plant's space, each named by user id. What is pushed says neither how many homes, nor
+  /// which, nor why.
+  static const NoticeKind NOTICE_KIND_ROOMS_SHORT_IN_BUILDING = NoticeKind._(
+      12, _omitEnumNames ? '' : 'NOTICE_KIND_ROOMS_SHORT_IN_BUILDING');
+
   static const $core.List<NoticeKind> values = <NoticeKind>[
     NOTICE_KIND_UNSPECIFIED,
     NOTICE_KIND_HEAT_CURVE_SUGGESTION,
@@ -378,10 +393,12 @@ class NoticeKind extends $pb.ProtobufEnum {
     NOTICE_KIND_OUTPUT_HOLD_STARTED,
     NOTICE_KIND_OUTPUT_HOLD_ENDED_EARLY,
     NOTICE_KIND_OUTPUT_HOLD_NOT_SEEN_AT_REST,
+    NOTICE_KIND_ROOMS_SHORT_IN_HOME,
+    NOTICE_KIND_ROOMS_SHORT_IN_BUILDING,
   ];
 
   static final $core.List<NoticeKind?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 10);
+      $pb.ProtobufEnum.$_initByValueList(values, 12);
   static NoticeKind? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

@@ -278,6 +278,11 @@ const HeatCurveNoSuggestionReason$json = {
     {'1': 'HEAT_CURVE_NO_SUGGESTION_REASON_WAITING_FOR_SEASON_END', '2': 10},
     {'1': 'HEAT_CURVE_NO_SUGGESTION_REASON_UPDATE_HELD', '2': 11},
     {'1': 'HEAT_CURVE_NO_SUGGESTION_REASON_RAISE_NOT_FIRM_YET', '2': 12},
+    {'1': 'HEAT_CURVE_NO_SUGGESTION_REASON_LOWER_CURVE_WAS_TOO_LOW', '2': 13},
+    {'1': 'HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_WITHOUT_SENSOR', '2': 14},
+    {'1': 'HEAT_CURVE_NO_SUGGESTION_REASON_SLOPE_TOO_FLAT', '2': 15},
+    {'1': 'HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_NOT_HEARD', '2': 16},
+    {'1': 'HEAT_CURVE_NO_SUGGESTION_REASON_CAUSE_NOT_GIVEN', '2': 17},
   ],
 };
 
@@ -295,7 +300,37 @@ final $typed_data.Uint8List heatCurveNoSuggestionReasonDescriptor = $convert.bas
     '9DVVJWRV9OT19TVUdHRVNUSU9OX1JFQVNPTl9OT1RISU5HX0ZJUk1fWUVUEAkSOgo2SEVBVF9D'
     'VVJWRV9OT19TVUdHRVNUSU9OX1JFQVNPTl9XQUlUSU5HX0ZPUl9TRUFTT05fRU5EEAoSLworSE'
     'VBVF9DVVJWRV9OT19TVUdHRVNUSU9OX1JFQVNPTl9VUERBVEVfSEVMRBALEjYKMkhFQVRfQ1VS'
-    'VkVfTk9fU1VHR0VTVElPTl9SRUFTT05fUkFJU0VfTk9UX0ZJUk1fWUVUEAw=');
+    'VkVfTk9fU1VHR0VTVElPTl9SRUFTT05fUkFJU0VfTk9UX0ZJUk1fWUVUEAwSOwo3SEVBVF9DVV'
+    'JWRV9OT19TVUdHRVNUSU9OX1JFQVNPTl9MT1dFUl9DVVJWRV9XQVNfVE9PX0xPVxANEjcKM0hF'
+    'QVRfQ1VSVkVfTk9fU1VHR0VTVElPTl9SRUFTT05fUk9PTV9XSVRIT1VUX1NFTlNPUhAOEjIKLk'
+    'hFQVRfQ1VSVkVfTk9fU1VHR0VTVElPTl9SRUFTT05fU0xPUEVfVE9PX0ZMQVQQDxIyCi5IRUFU'
+    'X0NVUlZFX05PX1NVR0dFU1RJT05fUkVBU09OX1JPT01fTk9UX0hFQVJEEBASMwovSEVBVF9DVV'
+    'JWRV9OT19TVUdHRVNUSU9OX1JFQVNPTl9DQVVTRV9OT1RfR0lWRU4QEQ==');
+
+@$core.Deprecated('Use heatCurveRoomsShortCauseDescriptor instead')
+const HeatCurveRoomsShortCause$json = {
+  '1': 'HeatCurveRoomsShortCause',
+  '2': [
+    {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_UNSPECIFIED', '2': 0},
+    {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_BELOW_CURVE', '2': 1},
+    {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_DID_NOT_HELP', '2': 2},
+    {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_MIXING_VALVE_BELOW_SUPPLY', '2': 3},
+    {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_NOT_POSSIBLE', '2': 4},
+    {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_EMITTERS_AT_HIGHEST', '2': 5},
+    {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_CURVE_NOT_READ', '2': 6},
+  ],
+};
+
+/// Descriptor for `HeatCurveRoomsShortCause`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List heatCurveRoomsShortCauseDescriptor = $convert.base64Decode(
+    'ChhIZWF0Q3VydmVSb29tc1Nob3J0Q2F1c2USLAooSEVBVF9DVVJWRV9ST09NU19TSE9SVF9DQV'
+    'VTRV9VTlNQRUNJRklFRBAAEjgKNEhFQVRfQ1VSVkVfUk9PTVNfU0hPUlRfQ0FVU0VfSEVBVF9T'
+    'T1VSQ0VfQkVMT1dfQ1VSVkUQARIzCi9IRUFUX0NVUlZFX1JPT01TX1NIT1JUX0NBVVNFX1JBSV'
+    'NFX0RJRF9OT1RfSEVMUBACEjoKNkhFQVRfQ1VSVkVfUk9PTVNfU0hPUlRfQ0FVU0VfTUlYSU5H'
+    'X1ZBTFZFX0JFTE9XX1NVUFBMWRADEjMKL0hFQVRfQ1VSVkVfUk9PTVNfU0hPUlRfQ0FVU0VfUk'
+    'FJU0VfTk9UX1BPU1NJQkxFEAQSNAowSEVBVF9DVVJWRV9ST09NU19TSE9SVF9DQVVTRV9FTUlU'
+    'VEVSU19BVF9ISUdIRVNUEAUSLworSEVBVF9DVVJWRV9ST09NU19TSE9SVF9DQVVTRV9DVVJWRV'
+    '9OT1RfUkVBRBAG');
 
 @$core.Deprecated('Use heatCurveSuggestionKindDescriptor instead')
 const HeatCurveSuggestionKind$json = {
@@ -2406,6 +2441,37 @@ const HeatCurveView$json = {
       '6': '.kusinta.iot.heating.v1.HeatCurveHotWaterAddOn',
       '10': 'hotWaterAddOn'
     },
+    {
+      '1': 'rooms_short_cause',
+      '3': 25,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.heating.v1.HeatCurveRoomsShortCause',
+      '10': 'roomsShortCause'
+    },
+    {
+      '1': 'rooms_short_since_date',
+      '3': 26,
+      '4': 1,
+      '5': 9,
+      '10': 'roomsShortSinceDate'
+    },
+    {
+      '1': 'rooms_without_sensor',
+      '3': 27,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'roomsWithoutSensor'
+    },
+    {
+      '1': 'rooms_not_heard',
+      '3': 28,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'roomsNotHeard'
+    },
   ],
 };
 
@@ -2441,7 +2507,13 @@ final $typed_data.Uint8List heatCurveViewDescriptor = $convert.base64Decode(
     'RvYnVmLlRpbWVzdGFtcFIObmV4dFByb3Bvc2FsQXQSWAoPb3V0ZG9vcl9yZWFkaW5nGBcgASgL'
     'Mi8ua3VzaW50YS5pb3QuaGVhdGluZy52MS5IZWF0Q3VydmVPdXRkb29yUmVhZGluZ1IOb3V0ZG'
     '9vclJlYWRpbmcSVwoQaG90X3dhdGVyX2FkZF9vbhgYIAEoCzIuLmt1c2ludGEuaW90LmhlYXRp'
-    'bmcudjEuSGVhdEN1cnZlSG90V2F0ZXJBZGRPblINaG90V2F0ZXJBZGRPbg==');
+    'bmcudjEuSGVhdEN1cnZlSG90V2F0ZXJBZGRPblINaG90V2F0ZXJBZGRPbhJcChFyb29tc19zaG'
+    '9ydF9jYXVzZRgZIAEoDjIwLmt1c2ludGEuaW90LmhlYXRpbmcudjEuSGVhdEN1cnZlUm9vbXNT'
+    'aG9ydENhdXNlUg9yb29tc1Nob3J0Q2F1c2USMwoWcm9vbXNfc2hvcnRfc2luY2VfZGF0ZRgaIA'
+    'EoCVITcm9vbXNTaG9ydFNpbmNlRGF0ZRJSChRyb29tc193aXRob3V0X3NlbnNvchgbIAMoCzIg'
+    'Lmt1c2ludGEuaW90LmlkZW50aXR5LnYxLlNwYWNlSWRSEnJvb21zV2l0aG91dFNlbnNvchJICg'
+    '9yb29tc19ub3RfaGVhcmQYHCADKAsyIC5rdXNpbnRhLmlvdC5pZGVudGl0eS52MS5TcGFjZUlk'
+    'Ug1yb29tc05vdEhlYXJk');
 
 @$core.Deprecated('Use compressorWearDescriptor instead')
 const CompressorWear$json = {
@@ -3031,6 +3103,13 @@ const HeatCurveSuggestion$json = {
     },
     {'1': 'step_back', '3': 12, '4': 1, '5': 8, '10': 'stepBack'},
     {'1': 'season_end', '3': 13, '4': 1, '5': 8, '10': 'seasonEnd'},
+    {
+      '1': 'short_rooms_outdoor_centidegrees',
+      '3': 14,
+      '4': 3,
+      '5': 17,
+      '10': 'shortRoomsOutdoorCentidegrees'
+    },
   ],
   '8': [
     {'1': '_saving_kwh_per_year'},
@@ -3053,8 +3132,10 @@ final $typed_data.Uint8List heatCurveSuggestionDescriptor = $convert.base64Decod
     '5wcm90b2J1Zi5UaW1lc3RhbXBSC3N1Z2dlc3RlZEF0EhoKCGRlY2xpbmVkGAogASgIUghkZWNs'
     'aW5lZBJGCgloYW5kX292ZXIYCyABKAsyKS5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkhlYXRDdX'
     'J2ZUhhbmRPdmVyUghoYW5kT3ZlchIbCglzdGVwX2JhY2sYDCABKAhSCHN0ZXBCYWNrEh0KCnNl'
-    'YXNvbl9lbmQYDSABKAhSCXNlYXNvbkVuZEIWChRfc2F2aW5nX2t3aF9wZXJfeWVhckIcChpfc2'
-    'F2aW5nX21pY3JvX2V1cl9wZXJfeWVhckISChBfc2F2aW5nX3Blcm1pbGxl');
+    'YXNvbl9lbmQYDSABKAhSCXNlYXNvbkVuZBJHCiBzaG9ydF9yb29tc19vdXRkb29yX2NlbnRpZG'
+    'VncmVlcxgOIAMoEVIdc2hvcnRSb29tc091dGRvb3JDZW50aWRlZ3JlZXNCFgoUX3NhdmluZ19r'
+    'd2hfcGVyX3llYXJCHAoaX3NhdmluZ19taWNyb19ldXJfcGVyX3llYXJCEgoQX3NhdmluZ19wZX'
+    'JtaWxsZQ==');
 
 @$core.Deprecated('Use heatCurveHandOverDescriptor instead')
 const HeatCurveHandOver$json = {
