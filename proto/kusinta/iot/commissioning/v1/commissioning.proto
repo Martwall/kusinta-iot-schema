@@ -512,7 +512,8 @@ option optimize_for = SPEED;
 // household changes. A fact the household answered (provenance.party HOUSEHOLD) is
 // HOUSEHOLD data: wiped at a household handover, with the photos it cites. An installer
 // confirming a household's answer makes it a house fact. At a handover the house facts and
-// the tests stay, with provenance.by cleared and provenance.party kept.
+// the tests stay, with provenance.by cleared and provenance.party kept, save output holds, which
+// go with the home's climate history (OUTPUT HOLDS).
 //
 // A household's answer to a key a house fact already answers stands over that fact: the
 // household's is the one in force, the one given and read, while it stands, and the house fact
@@ -609,10 +610,9 @@ option optimize_for = SPEED;
 // the readings that guard it, and one under way ends when they are no longer heard. A fact's
 // value for "Unknown" is not used either: what bounds a hold is answered, or none starts.
 //
-// ON A SHORT LEASE. Each lease of a hold is at most 15 minutes, or the shortest the output's
-// producer takes where that is longer, and is renewed only after everything that guards the hold
-// was judged again. So with the gateway gone the input is back at rest within one lease, however
-// long the hold was to be.
+// ON A SHORT LEASE. Each lease of a hold is at most 15 minutes, and is renewed only after everything
+// that guards the hold was judged again. So with the gateway gone the input is back at rest within
+// one lease, however long the hold was to be.
 //
 // HOW LONG. In whole quarter hours: at least 15 minutes, and on hot_water_block, on a heat source
 // with a compressor, at least "plant.min_block_minutes" rounded up to them; at most what the
@@ -639,8 +639,8 @@ option optimize_for = SPEED;
 // once and the test is ABORTED; OutputHold.seen_at_rest_at is set when the output itself reports
 // that it is at rest. A client says that the hold is over only then, or once the output is no
 // longer bound to the input, and until then that the output is on its way back. The test is pushed
-// (webrtc.v1 GatewayMessage.commissioning_test) as it ends, whenever seen_at_rest_at or
-// not_seen_at_rest changes after that, and once more at OutputHold.recorded_until.
+// (webrtc.v1 GatewayMessage.commissioning_test) as it ends, whenever seen_at_rest_at,
+// not_seen_at_rest or rests_until changes after that, and once more at OutputHold.recorded_until.
 //
 // WHO. Started by whoever may run a test of the output (webrtc.v1.RunCommissioningTest). Stopped by
 // them, and in a home by any resident of it, who may be the one without hot water; for a plant
@@ -667,12 +667,16 @@ option optimize_for = SPEED;
 // Of a hold on a plant outside homes that fewer than three homes share, the same causes are not
 // told, to anyone: an end by a room alone would say that it was one of them.
 //
-// A hold in a home, its evidence with it, is part of the home's climate history: erased whole by
-// its household's Clear history and by its wipe (webrtc.v1 household.proto, CLIMATE HISTORY), and
-// kept 25 months at most, as the plant's blocks are. One under way at either is stopped first. The
-// gateway keeps only what it needs to see the output back at rest, to keep its rest and to count
-// the day's blocks, with no cause, reading or person. A grant's end erases nothing: the installer
-// is given the hold no longer, and the residents still are.
+// KEPT 7 DAYS from its start, its evidence with it, and erased then. A hold in a home is part of the
+// home's climate history besides: erased whole, before that, by its household's Clear history and
+// by its wipe (webrtc.v1 household.proto, CLIMATE HISTORY). One under way at either is stopped
+// first, as STOPPED (UNSTATED to an installer), and its end is pushed to whoever is given the test
+// before it is erased. HeatBlockStatus.output_holds, and the notice that its output was not seen at
+// rest, go on until it is seen there. What the gateway keeps of an erased hold has no cause,
+// reading or person: what it needs to see the output back at rest, to keep its rest and to count
+// the day's blocks; and, with the plant's quarter hours and for as long as those, which of them it
+// and its rest took, so that nothing is learnt from them. A grant's end erases nothing: the
+// installer is given the hold no longer, and the residents still are.
 //
 // GRANTS. A commissioning grant (CommissioningGrant) lets one named installer commission one
 // space for a bounded time. The installer asks for it (webrtc.v1.RequestCommissioningGrant) and
@@ -1304,8 +1308,8 @@ enum OutputHoldEnd {
   OUTPUT_HOLD_END_COMPLETED = 1;
 
   // Stopped by a person: webrtc.v1.ConcludeCommissioningTest, a release of the plant's blocks
-  // (webrtc.v1.ReleaseHeatBlock). Never says who; to an installer, of a hold in a home, only where
-  // they stopped it themselves.
+  // (webrtc.v1.ReleaseHeatBlock), or a Clear history or wipe of the home. Never says who; to an
+  // installer, of a hold in a home, only where they stopped it themselves.
   OUTPUT_HOLD_END_STOPPED = 2;
 
   // The heat source reported an alarm.
@@ -1323,7 +1327,7 @@ enum OutputHoldEnd {
 
   // The heat source's periodic increase came near, by its schedule. Also a tank heated as by one
   // that no schedule named: that may be a person's doing, and is UNSTATED to an installer in a
-  // home.
+  // home, and to anyone for a plant outside homes that fewer than three homes share.
   OUTPUT_HOLD_END_PERIODIC_INCREASE = 7;
 
   // A reading or an answer that guards the hold was no longer there: the heat source silent, the
@@ -1469,9 +1473,8 @@ message CommissioningProfile {
   kusinta.iot.identity.v1.SpaceId space_id = 1;
   repeated CommissioningFact facts = 2;
 
-  // The latest test of each kind on each binding; and every OUTPUT_HOLD started in the last 7 days,
-  // so that a repeat, or one by somebody else, does not hide the one before. Older ones are left
-  // out for their size: each may carry some hundred readings.
+  // The latest test of each kind on each binding; and every OUTPUT_HOLD kept (7 days, OUTPUT
+  // HOLDS), so that a repeat, or one by somebody else, does not hide the one before.
   repeated CommissioningTest tests = 3;
 
   // For a home, one per feature.

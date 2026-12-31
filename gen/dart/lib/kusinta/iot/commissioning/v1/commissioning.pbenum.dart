@@ -564,8 +564,8 @@ class OutputHoldEnd extends $pb.ProtobufEnum {
       OutputHoldEnd._(1, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_COMPLETED');
 
   /// Stopped by a person: webrtc.v1.ConcludeCommissioningTest, a release of the plant's blocks
-  /// (webrtc.v1.ReleaseHeatBlock). Never says who; to an installer, of a hold in a home, only where
-  /// they stopped it themselves.
+  /// (webrtc.v1.ReleaseHeatBlock), or a Clear history or wipe of the home. Never says who; to an
+  /// installer, of a hold in a home, only where they stopped it themselves.
   static const OutputHoldEnd OUTPUT_HOLD_END_STOPPED =
       OutputHoldEnd._(2, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_STOPPED');
 
@@ -588,7 +588,7 @@ class OutputHoldEnd extends $pb.ProtobufEnum {
 
   /// The heat source's periodic increase came near, by its schedule. Also a tank heated as by one
   /// that no schedule named: that may be a person's doing, and is UNSTATED to an installer in a
-  /// home.
+  /// home, and to anyone for a plant outside homes that fewer than three homes share.
   static const OutputHoldEnd OUTPUT_HOLD_END_PERIODIC_INCREASE =
       OutputHoldEnd._(
           7, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_PERIODIC_INCREASE');

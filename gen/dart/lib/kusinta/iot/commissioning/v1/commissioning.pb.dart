@@ -2191,9 +2191,8 @@ class CommissioningProfile extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   $pb.PbList<CommissioningFact> get facts => $_getList(1);
 
-  /// The latest test of each kind on each binding; and every OUTPUT_HOLD started in the last 7 days,
-  /// so that a repeat, or one by somebody else, does not hide the one before. Older ones are left
-  /// out for their size: each may carry some hundred readings.
+  /// The latest test of each kind on each binding; and every OUTPUT_HOLD kept (7 days, OUTPUT
+  /// HOLDS), so that a repeat, or one by somebody else, does not hide the one before.
   @$pb.TagNumber(3)
   $pb.PbList<CommissioningTest> get tests => $_getList(2);
 

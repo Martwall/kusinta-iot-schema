@@ -329,7 +329,8 @@ option optimize_for = SPEED;
 //     without names;
 //   * the household's commissioning data: its answers and the photos it shared
 //     (commissioning.v1, HOUSE FACTS AND HOUSEHOLD DATA). House facts and tests stay, as that
-//     section says, and so do the home's heating records, which describe the house;
+//     section says, save output holds, which go with the climate history; and so do the home's
+//     heating records, which describe the house;
 //   * its linked accounts' grants. In the same step each is queued for revocation, in the
 //     durable queue accountlink.v1.RevokeToken describes, which outlives the wipe;
 //   * what was set on its devices for the household — locks, comfort-load windows, and the

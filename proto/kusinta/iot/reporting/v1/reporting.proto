@@ -772,7 +772,7 @@ message ReportInviteRoutesResponse {
 // organisation (owner_organisation). The api-server sends to a named user only while they are
 // a member of the gateway as last reported, or an administrator of its owning organisation,
 // and drops anyone else unsaid. It applies each recipient's own choice not to be sent notices
-// of a kind, save the kinds NEVER HELD BACK names, which it keeps; the gateway never learns it.
+// of a kind, which it keeps, save for the kinds NEVER HELD BACK names; the gateway never learns it.
 //
 // WHAT. A notice names its kind and nothing else: no plant, home, room, space, device or
 // figure, here or in what is pushed. The push says, in the recipient's language, only that

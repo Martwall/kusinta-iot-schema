@@ -2211,11 +2211,19 @@ message SetHomeTemplate {
 //                       cap rounded down to whole quarter hours.
 //   "HOLD_OWN_PRICE_FUNCTION" the heat source's own price function is answered on.
 //   "HOLD_ONLY_HEAT"    the add-on heater is the plant's only heat, by the kind of its heat source.
+//   "HOLD_NOTICE"       an installer asks for one in a home, and the gateway has no connection to
+//                       send the notice that it started (reporting.v1
+//                       NOTICE_KIND_OUTPUT_HOLD_STARTED), without which none starts. It speaks of
+//                       the connection alone, never of whom the notice is for. The connection is
+//                       judged here; where only the sending fails, after all else was judged, this
+//                       is the answer until the gateway has had its connection again, and nothing
+//                       below is judged meanwhile. So asking again and again, told to nobody,
+//                       shows nothing of the home.
 //   "HOLD_RESTING"      the input rests after its last hold or LIVE block, or the output of one is
 //                       not yet seen at rest; or its blocks are held off by a release; or a LIVE
 //                       block is under way that together with the hold would pass
-//                       "plant.max_block_minutes". For hot_water_block, sg_ready_block counts as
-//                       the same input.
+//                       "plant.max_block_minutes"; or, for hot_water_block, sg_ready_block is held
+//                       or rests.
 //   "HOLD_DAY_FULL"     as many holds and LIVE blocks as a day allows have run, counted as
 //                       commissioning.v1 OUTPUT HOLDS says.
 //   "HOLD_ALARM"        the heat source has an alarm, or had one in the last two hours.
@@ -2249,8 +2257,9 @@ message RunCommissioningTest {
   // binding.field for OUTPUT_LEASE and OUTPUT_HOLD only.
   kusinta.iot.commissioning.v1.BindingRef binding = 4;
 
-  // For OUTPUT_HOLD, how long to hold: at least 15, in whole quarter hours, and at most what the
-  // gateway allows ("HOLD_MINUTES"). 0 for every other kind.
+  // For OUTPUT_HOLD, how long to hold: in whole quarter hours, at least 15, or the more that
+  // hot_water_block may need, and at most what the gateway allows ("HOLD_MINUTES"). 0 for every
+  // other kind.
   uint32 hold_minutes = 5;
 
   reserved 2 to 3;

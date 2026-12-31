@@ -912,9 +912,8 @@ export declare type CommissioningProfile = Message<"kusinta.iot.commissioning.v1
   facts: CommissioningFact[];
 
   /**
-   * The latest test of each kind on each binding; and every OUTPUT_HOLD started in the last 7 days,
-   * so that a repeat, or one by somebody else, does not hide the one before. Older ones are left
-   * out for their size: each may carry some hundred readings.
+   * The latest test of each kind on each binding; and every OUTPUT_HOLD kept (7 days, OUTPUT
+   * HOLDS), so that a repeat, or one by somebody else, does not hide the one before.
    *
    * @generated from field: repeated kusinta.iot.commissioning.v1.CommissioningTest tests = 3;
    */
@@ -2148,8 +2147,8 @@ export enum OutputHoldEnd {
 
   /**
    * Stopped by a person: webrtc.v1.ConcludeCommissioningTest, a release of the plant's blocks
-   * (webrtc.v1.ReleaseHeatBlock). Never says who; to an installer, of a hold in a home, only where
-   * they stopped it themselves.
+   * (webrtc.v1.ReleaseHeatBlock), or a Clear history or wipe of the home. Never says who; to an
+   * installer, of a hold in a home, only where they stopped it themselves.
    *
    * @generated from enum value: OUTPUT_HOLD_END_STOPPED = 2;
    */
@@ -2187,7 +2186,7 @@ export enum OutputHoldEnd {
   /**
    * The heat source's periodic increase came near, by its schedule. Also a tank heated as by one
    * that no schedule named: that may be a person's doing, and is UNSTATED to an installer in a
-   * home.
+   * home, and to anyone for a plant outside homes that fewer than three homes share.
    *
    * @generated from enum value: OUTPUT_HOLD_END_PERIODIC_INCREASE = 7;
    */
