@@ -62,6 +62,8 @@ class NoticeKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     NOTICE_KIND_OUTPUT_HOLD_STARTED: _ClassVar[NoticeKind]
     NOTICE_KIND_OUTPUT_HOLD_ENDED_EARLY: _ClassVar[NoticeKind]
     NOTICE_KIND_OUTPUT_HOLD_NOT_SEEN_AT_REST: _ClassVar[NoticeKind]
+    NOTICE_KIND_ROOMS_SHORT_IN_HOME: _ClassVar[NoticeKind]
+    NOTICE_KIND_ROOMS_SHORT_IN_BUILDING: _ClassVar[NoticeKind]
 PROBLEM_KIND_UNSPECIFIED: ProblemKind
 PROBLEM_KIND_DEVICE_OFFLINE: ProblemKind
 PROBLEM_KIND_BATTERY_LOW: ProblemKind
@@ -99,6 +101,8 @@ NOTICE_KIND_PRICE_RULE_READY_ONCE_OWN_PRICE_FUNCTION_OFF: NoticeKind
 NOTICE_KIND_OUTPUT_HOLD_STARTED: NoticeKind
 NOTICE_KIND_OUTPUT_HOLD_ENDED_EARLY: NoticeKind
 NOTICE_KIND_OUTPUT_HOLD_NOT_SEEN_AT_REST: NoticeKind
+NOTICE_KIND_ROOMS_SHORT_IN_HOME: NoticeKind
+NOTICE_KIND_ROOMS_SHORT_IN_BUILDING: NoticeKind
 
 class SnapshotPart(_message.Message):
     __slots__ = ("snapshot_id", "part", "last")

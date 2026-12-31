@@ -51,6 +51,13 @@ def test_the_output_hold_notices_keep_their_numbers():
     ) == (8, 9, 10)
 
 
+def test_the_rooms_short_notices_keep_their_numbers():
+    assert (
+        reporting_pb2.NOTICE_KIND_ROOMS_SHORT_IN_HOME,
+        reporting_pb2.NOTICE_KIND_ROOMS_SHORT_IN_BUILDING,
+    ) == (11, 12)
+
+
 def test_a_notice_names_its_recipients_by_user_id():
     notice = reporting_pb2.Notice(
         notice_id="n-1",

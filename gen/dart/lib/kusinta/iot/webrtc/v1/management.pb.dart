@@ -8315,17 +8315,31 @@ class SetHomeTemplate extends $pb.GeneratedMessage {
 ///                       block is under way that together with the hold would pass
 ///                       "plant.max_block_minutes"; or, for hot_water_block, sg_ready_block is held
 ///                       or rests.
+///                       Where the output of an earlier hold is not yet seen at rest, metadata
+///                       "field" names its input and "state" is "not_seen_at_rest": the relay is to
+///                       be checked on site. To an installer in a home, only where the hold is one
+///                       they are given.
 ///   "HOLD_DAY_FULL"     as many holds and LIVE blocks as a day allows have run, counted as
 ///                       commissioning.v1 OUTPUT HOLDS says.
 ///   "HOLD_ALARM"        the heat source has an alarm, or had one in the last two hours.
 ///   "HOLD_READING_MISSING" a reading that guards it is not there: metadata "reading" names the first
-///                       of "alarm_active", "compressor_state", "hot_water_top_centidegrees"
-///                       (device.v1.HeatSourceReadings) and "room_temperature", and "state" is
-///                       "never" where the plant has not reported it, "not_heard" where it has.
+///                       of "alarm_active", "compressor_state", "hot_water_top_centidegrees",
+///                       "producing" (device.v1.HeatSourceReadings), "room_temperature" and
+///                       "hot_water_usual_stop", and "state" is "never" where the plant has not
+///                       reported it, "not_heard" where it has. "producing": whether hot water is
+///                       being made is neither reported nor yet to be told from the tank's
+///                       temperature. It takes two hours without a charge after the gateway starts
+///                       or the reading was away, and cannot be told of a tank that reports its top
+///                       alone. "hot_water_usual_stop": how hot a usual charge leaves the tank is
+///                       neither reported nor learnt yet; judged last, with the tank, and so
+///                       "HOLD_NOT_NOW" to whoever is not told what is read of the homes.
+///                       "hot_water_top_centidegrees" is "never" also where it is not known whether
+///                       the heat source heats hot water at all. A client that does not know a name
+///                       says that a reading is missing.
 ///   "HOLD_PERIODIC_INCREASE" the heat source's periodic increase falls, by its schedule, within the
 ///                       hold or the two hours after it, or one that was due is not yet seen done.
-///                       Judged last of all, with the tank: for the add-on heater, a tank heated as
-///                       by one that no schedule named.
+///                       Judged last of all, with the tank: a tank hotter than a usual charge
+///                       leaves it.
 ///   "HOLD_COMPRESSOR"   the compressor is blocked, or, for the add-on heater, stopped, or the heat
 ///                       source is set to run on its add-on heat alone; or, for the hot water, the
 ///                       compressor started less than 6 minutes ago.

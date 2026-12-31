@@ -270,7 +270,8 @@ FIELDS = {
         "curve_settings curve_settings_changed_at figures_withheld optimised suggestion "
         "last_applied automatic_savings room_target_suggestions history no_suggestion_reason "
         "compressor_wear preview update_mode season next_proposal_at outdoor_reading "
-        "hot_water_add_on"
+        "hot_water_add_on rooms_short_cause rooms_short_since_date rooms_without_sensor "
+        "rooms_not_heard"
     ),
     heating_pb2.HeatCurveLimit: (
         "reason opening_permille has_headroom room_id floor_zone_id home_withheld zone_kind "
@@ -328,7 +329,8 @@ FIELDS = {
     commissioning_pb2.ModelFit: "room_id floor_zone_id band gap",
     commissioning_pb2.Need: "fact_key test space_id answerer binding fact_topic",
     commissioning_pb2.OutputHold: (
-        "minutes end end_room_id seen_at_rest_at not_seen_at_rest rests_until recorded_until"
+        "minutes end end_room_id seen_at_rest_at not_seen_at_rest rests_until recorded_until "
+        "known_held_until"
     ),
     commissioning_pb2.PriceRuleReadiness: (
         "plant_id rule ready gates rooms_left_out days_without_prices window_days ready_since "
@@ -470,7 +472,7 @@ FIELDS = {
     heating_pb2.HeatCurveSuggestion: (
         "suggestion_id kind settings writable newly_confirmed_outdoor_centidegrees "
         "saving_kwh_per_year saving_micro_eur_per_year saving_permille suggested_at declined "
-        "hand_over step_back season_end"
+        "hand_over step_back season_end short_rooms_outdoor_centidegrees"
     ),
     heating_pb2.HeatPumpControl: (
         "sg_ready_block sg_ready_boost add_on_heater_block hot_water_block curve_adjustment"

@@ -687,8 +687,10 @@ export declare type OutputHold = Message<"kusinta.iot.commissioning.v1.OutputHol
   seenAtRestAt?: Timestamp | undefined;
 
   /**
-   * No such report came within 5 minutes of the end: the lapse value was written again, and the
-   * relay is to be checked on site. Goes back to false once the output is seen at rest.
+   * No such report came in time, and the lapse value was written again: the relay is to be checked
+   * on site. In time is within 5 minutes of the end; for an output that never reported that it
+   * left rest, within the time of a regular report after its last lease ran out. Goes back to
+   * false once the output is seen at rest.
    *
    * @generated from field: bool not_seen_at_rest = 5;
    */
@@ -696,10 +698,11 @@ export declare type OutputHold = Message<"kusinta.iot.commissioning.v1.OutputHol
 
   /**
    * Until when the input rests after this hold: no output hold and no price rule's block starts on
-   * it before. Counted from seen_at_rest_at, or from when the output was no longer bound, and unset
-   * until then: nothing starts on the input meanwhile. This hold's own rest alone: never a release
-   * by hand, which is told to those given the plant's blocks. A hold on hot_water_block may wait
-   * longer, until the tank is warm again.
+   * it before. Counted from seen_at_rest_at, or from when the output was no longer bound; for one
+   * that never reported that it left rest, from when its last lease ran out. Unset until then:
+   * nothing starts on the input meanwhile. This hold's own rest alone: never a release by hand,
+   * which is told to those given the plant's blocks. A hold on hot_water_block may wait longer,
+   * until the tank is warm again.
    *
    * @generated from field: google.protobuf.Timestamp rests_until = 6;
    */
@@ -712,6 +715,17 @@ export declare type OutputHold = Message<"kusinta.iot.commissioning.v1.OutputHol
    * @generated from field: google.protobuf.Timestamp recorded_until = 7;
    */
   recordedUntil?: Timestamp | undefined;
+
+  /**
+   * Until when the output is known to have been held: when it last reported that it is, or when it
+   * reported that it let go, where that report came at once. Never after the test's finished_at.
+   * Unset while it runs, and where the output never reported that it is held. What lies between
+   * this and finished_at is not proven: a renewal that was lost, with the report of it, would
+   * not show.
+   *
+   * @generated from field: google.protobuf.Timestamp known_held_until = 8;
+   */
+  knownHeldUntil?: Timestamp | undefined;
 };
 
 /**
@@ -819,7 +833,9 @@ export declare type CommissioningTest = Message<"kusinta.iot.commissioning.v1.Co
    * lasts. A heat source's readings with their times, which in a home are the household's
    * (never given to service): told only to whoever is shown the test's provenance.by — outside
    * homes, the home's residents, and whoever ran the test — and erased with the home's wipe
-   * and with a wipe of people, while the verdict stays.
+   * and with a wipe of people, while the verdict stays. An installer who ran one in a home is given
+   * neither the tank's temperatures nor its hot-water modes and their limits: they show when hot
+   * water is used.
    *
    * For OUTPUT_HOLD, a reading of each kind as the hold starts, with the time it was reported, and
    * then every change until OutputHold.recorded_until. To an installer who ran one in a home, only

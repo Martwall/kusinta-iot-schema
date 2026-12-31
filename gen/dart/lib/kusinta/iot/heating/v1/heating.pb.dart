@@ -4651,6 +4651,10 @@ class HeatCurveView extends $pb.GeneratedMessage {
     $3.Timestamp? nextProposalAt,
     HeatCurveOutdoorReading? outdoorReading,
     HeatCurveHotWaterAddOn? hotWaterAddOn,
+    HeatCurveRoomsShortCause? roomsShortCause,
+    $core.String? roomsShortSinceDate,
+    $core.Iterable<$0.SpaceId>? roomsWithoutSensor,
+    $core.Iterable<$0.SpaceId>? roomsNotHeard,
   }) {
     final result = create();
     if (plantId != null) result.plantId = plantId;
@@ -4680,6 +4684,12 @@ class HeatCurveView extends $pb.GeneratedMessage {
     if (nextProposalAt != null) result.nextProposalAt = nextProposalAt;
     if (outdoorReading != null) result.outdoorReading = outdoorReading;
     if (hotWaterAddOn != null) result.hotWaterAddOn = hotWaterAddOn;
+    if (roomsShortCause != null) result.roomsShortCause = roomsShortCause;
+    if (roomsShortSinceDate != null)
+      result.roomsShortSinceDate = roomsShortSinceDate;
+    if (roomsWithoutSensor != null)
+      result.roomsWithoutSensor.addAll(roomsWithoutSensor);
+    if (roomsNotHeard != null) result.roomsNotHeard.addAll(roomsNotHeard);
     return result;
   }
 
@@ -4755,6 +4765,19 @@ class HeatCurveView extends $pb.GeneratedMessage {
         subBuilder: HeatCurveOutdoorReading.create)
     ..aOM<HeatCurveHotWaterAddOn>(24, _omitFieldNames ? '' : 'hotWaterAddOn',
         subBuilder: HeatCurveHotWaterAddOn.create)
+    ..e<HeatCurveRoomsShortCause>(
+        25, _omitFieldNames ? '' : 'roomsShortCause', $pb.PbFieldType.OE,
+        defaultOrMaker:
+            HeatCurveRoomsShortCause.HEAT_CURVE_ROOMS_SHORT_CAUSE_UNSPECIFIED,
+        valueOf: HeatCurveRoomsShortCause.valueOf,
+        enumValues: HeatCurveRoomsShortCause.values)
+    ..aOS(26, _omitFieldNames ? '' : 'roomsShortSinceDate')
+    ..pc<$0.SpaceId>(
+        27, _omitFieldNames ? '' : 'roomsWithoutSensor', $pb.PbFieldType.PM,
+        subBuilder: $0.SpaceId.create)
+    ..pc<$0.SpaceId>(
+        28, _omitFieldNames ? '' : 'roomsNotHeard', $pb.PbFieldType.PM,
+        subBuilder: $0.SpaceId.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5064,6 +5087,43 @@ class HeatCurveView extends $pb.GeneratedMessage {
   void clearHotWaterAddOn() => $_clearField(24);
   @$pb.TagNumber(24)
   HeatCurveHotWaterAddOn ensureHotWaterAddOn() => $_ensure(23);
+
+  /// With no_suggestion_reason ROOMS_SHORT: why no raise is suggested (ROOMS SHORT OF HEAT).
+  /// Unspecified otherwise, where it is not known, where ROOMS SHORT OF HEAT leaves it out, and where
+  /// figures are withheld.
+  @$pb.TagNumber(25)
+  HeatCurveRoomsShortCause get roomsShortCause => $_getN(24);
+  @$pb.TagNumber(25)
+  set roomsShortCause(HeatCurveRoomsShortCause value) => $_setField(25, value);
+  @$pb.TagNumber(25)
+  $core.bool hasRoomsShortCause() => $_has(24);
+  @$pb.TagNumber(25)
+  void clearRoomsShortCause() => $_clearField(25);
+
+  /// With no_suggestion_reason ROOMS_SHORT: the building's local date since which rooms have been
+  /// short of heat, as an ISO 8601 calendar date (YYYY-MM-DD). For a home's plant, never a date from
+  /// before its household's start or its last Clear history, nor, to a resident, from before their
+  /// current residency: the later of them is given instead. Empty wherever rooms_short_cause is left
+  /// out, and where it is not known.
+  @$pb.TagNumber(26)
+  $core.String get roomsShortSinceDate => $_getSZ(25);
+  @$pb.TagNumber(26)
+  set roomsShortSinceDate($core.String value) => $_setString(25, value);
+  @$pb.TagNumber(26)
+  $core.bool hasRoomsShortSinceDate() => $_has(25);
+  @$pb.TagNumber(26)
+  void clearRoomsShortSinceDate() => $_clearField(26);
+
+  /// With no_suggestion_reason ROOM_WITHOUT_SENSOR or ROOM_NOT_HEARD, both lists, so that a client can
+  /// name what the other would: the rooms with no sensor filed, and those with a sensor, a valve or a
+  /// floor zone's relay no longer heard, that hold a lower curve back. A room in both is given in
+  /// rooms_not_heard alone. For a home's plant, its rooms; for one outside homes, rooms outside homes
+  /// alone. Empty otherwise, and where figures are withheld.
+  @$pb.TagNumber(27)
+  $pb.PbList<$0.SpaceId> get roomsWithoutSensor => $_getList(26);
+
+  @$pb.TagNumber(28)
+  $pb.PbList<$0.SpaceId> get roomsNotHeard => $_getList(27);
 }
 
 /// How hard a heat source's compressor works (COMPRESSOR WEAR).
@@ -6318,6 +6378,7 @@ class HeatCurveSuggestion extends $pb.GeneratedMessage {
     HeatCurveHandOver? handOver,
     $core.bool? stepBack,
     $core.bool? seasonEnd,
+    $core.Iterable<$core.int>? shortRoomsOutdoorCentidegrees,
   }) {
     final result = create();
     if (suggestionId != null) result.suggestionId = suggestionId;
@@ -6336,6 +6397,9 @@ class HeatCurveSuggestion extends $pb.GeneratedMessage {
     if (handOver != null) result.handOver = handOver;
     if (stepBack != null) result.stepBack = stepBack;
     if (seasonEnd != null) result.seasonEnd = seasonEnd;
+    if (shortRoomsOutdoorCentidegrees != null)
+      result.shortRoomsOutdoorCentidegrees
+          .addAll(shortRoomsOutdoorCentidegrees);
     return result;
   }
 
@@ -6381,6 +6445,8 @@ class HeatCurveSuggestion extends $pb.GeneratedMessage {
         subBuilder: HeatCurveHandOver.create)
     ..aOB(12, _omitFieldNames ? '' : 'stepBack')
     ..aOB(13, _omitFieldNames ? '' : 'seasonEnd')
+    ..p<$core.int>(14, _omitFieldNames ? '' : 'shortRoomsOutdoorCentidegrees',
+        $pb.PbFieldType.KS3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6556,6 +6622,14 @@ class HeatCurveSuggestion extends $pb.GeneratedMessage {
   $core.bool hasSeasonEnd() => $_has(12);
   @$pb.TagNumber(13)
   void clearSeasonEnd() => $_clearField(13);
+
+  /// The outdoor temperatures of the points raised because rooms were short of heat there (ROOMS
+  /// SHORT OF HEAT), coldest first, in centidegrees. A colder point raised along with them is not
+  /// among them. Empty for every other suggestion, a step back, a step of the shift and a raise for
+  /// what a firm band needs among them, and where ROOMS SHORT OF HEAT leaves it out: a client then
+  /// says nothing of cold rooms.
+  @$pb.TagNumber(14)
+  $pb.PbList<$core.int> get shortRoomsOutdoorCentidegrees => $_getList(13);
 }
 
 /// A suggestion handed to a technician (HAND-OVER).

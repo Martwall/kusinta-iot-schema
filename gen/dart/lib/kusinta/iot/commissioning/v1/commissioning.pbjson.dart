@@ -992,6 +992,14 @@ const OutputHold$json = {
       '6': '.google.protobuf.Timestamp',
       '10': 'recordedUntil'
     },
+    {
+      '1': 'known_held_until',
+      '3': 8,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'knownHeldUntil'
+    },
   ],
 };
 
@@ -1004,7 +1012,8 @@ final $typed_data.Uint8List outputHoldDescriptor = $convert.base64Decode(
     'c2VlbkF0UmVzdEF0EicKEG5vdF9zZWVuX2F0X3Jlc3QYBSABKAhSDW5vdFNlZW5BdFJlc3QSOw'
     'oLcmVzdHNfdW50aWwYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUgpyZXN0c1Vu'
     'dGlsEkEKDnJlY29yZGVkX3VudGlsGAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcF'
-    'INcmVjb3JkZWRVbnRpbA==');
+    'INcmVjb3JkZWRVbnRpbBJEChBrbm93bl9oZWxkX3VudGlsGAggASgLMhouZ29vZ2xlLnByb3Rv'
+    'YnVmLlRpbWVzdGFtcFIOa25vd25IZWxkVW50aWw=');
 
 @$core.Deprecated('Use commissioningTestDescriptor instead')
 const CommissioningTest$json = {
