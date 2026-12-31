@@ -357,3 +357,27 @@ def test_a_home_setup_names_no_room_of_a_fit_question():
 
 def test_a_home_setup_names_no_key_of_a_fit_question():
     assert "fact_key" not in c.HomeSetup.DESCRIPTOR.fields_by_name
+
+
+def test_the_output_hold_is_the_fourth_kind_of_test():
+    assert c.TEST_KIND_OUTPUT_HOLD == 4
+
+
+def test_the_ends_of_an_output_hold_keep_their_numbers_and_none_is_an_away():
+    # Named one by one: a new end is told to an installer in a home only where it says nothing
+    # of the household (OUTPUT HOLDS), so adding one changes this test and that text.
+    assert dict(c.OutputHoldEnd.items()) == {
+        "OUTPUT_HOLD_END_UNSPECIFIED": 0,
+        "OUTPUT_HOLD_END_COMPLETED": 1,
+        "OUTPUT_HOLD_END_STOPPED": 2,
+        "OUTPUT_HOLD_END_ALARM": 3,
+        "OUTPUT_HOLD_END_TANK_LOW": 4,
+        "OUTPUT_HOLD_END_ROOM_COLD": 5,
+        "OUTPUT_HOLD_END_COMPRESSOR": 6,
+        "OUTPUT_HOLD_END_PERIODIC_INCREASE": 7,
+        "OUTPUT_HOLD_END_READING_MISSING": 8,
+        "OUTPUT_HOLD_END_OUTPUT": 9,
+        "OUTPUT_HOLD_END_GRANT_ENDED": 10,
+        "OUTPUT_HOLD_END_GATEWAY_RESTARTED": 11,
+        "OUTPUT_HOLD_END_UNSTATED": 12,
+    }

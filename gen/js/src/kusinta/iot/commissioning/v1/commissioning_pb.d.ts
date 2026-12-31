@@ -680,7 +680,7 @@ export declare type OutputHold = Message<"kusinta.iot.commissioning.v1.OutputHol
 
   /**
    * When the output reported that it is at rest, after the hold ended. Unset while it runs, and
-   * until that report comes.
+   * until that report comes; it never comes from an output no longer bound to the input.
    *
    * @generated from field: google.protobuf.Timestamp seen_at_rest_at = 4;
    */
@@ -695,8 +695,11 @@ export declare type OutputHold = Message<"kusinta.iot.commissioning.v1.OutputHol
   notSeenAtRest: boolean;
 
   /**
-   * Until when no output hold and no price rule's block starts on this input. Set once it has
-   * ended. A hold on hot_water_block may wait longer, until the tank is warm again.
+   * Until when the input rests after this hold: no output hold and no price rule's block starts on
+   * it before. Counted from seen_at_rest_at, or from when the output was no longer bound, and unset
+   * until then: nothing starts on the input meanwhile. This hold's own rest alone: never a release
+   * by hand, which is told to those given the plant's blocks. A hold on hot_water_block may wait
+   * longer, until the tank is warm again.
    *
    * @generated from field: google.protobuf.Timestamp rests_until = 6;
    */
@@ -820,9 +823,8 @@ export declare type CommissioningTest = Message<"kusinta.iot.commissioning.v1.Co
    *
    * For OUTPUT_HOLD, a reading of each kind as the hold starts, with the time it was reported, and
    * then every change until OutputHold.recorded_until. To an installer who ran one in a home, only
-   * the readings OUTPUT HOLDS names, and none from after it ended. On a home's own plant these
-   * readings are part of the home's climate history, and are erased with it too (webrtc.v1
-   * household.proto, CLIMATE HISTORY).
+   * the readings OUTPUT HOLDS names, and none from after it ended; and in a home it goes with the
+   * whole hold, at a Clear history too.
    *
    * @generated from field: repeated kusinta.iot.commissioning.v1.TestEvidence evidence = 15;
    */
@@ -910,7 +912,9 @@ export declare type CommissioningProfile = Message<"kusinta.iot.commissioning.v1
   facts: CommissioningFact[];
 
   /**
-   * The latest test of each kind on each binding.
+   * The latest test of each kind on each binding; and every OUTPUT_HOLD started in the last 7 days,
+   * so that a repeat, or one by somebody else, does not hide the one before. Older ones are left
+   * out for their size: each may carry some hundred readings.
    *
    * @generated from field: repeated kusinta.iot.commissioning.v1.CommissioningTest tests = 3;
    */
@@ -2143,7 +2147,7 @@ export enum OutputHoldEnd {
   COMPLETED = 1,
 
   /**
-   * Stopped by a person: webrtc.v1.ConcludeCommissioningTest, or a release of the plant's blocks
+   * Stopped by a person: webrtc.v1.ConcludeCommissioningTest, a release of the plant's blocks
    * (webrtc.v1.ReleaseHeatBlock). Never says who; to an installer, of a hold in a home, only where
    * they stopped it themselves.
    *
@@ -2173,14 +2177,17 @@ export enum OutputHoldEnd {
   ROOM_COLD = 5,
 
   /**
-   * The compressor was blocked, or stopped where the hold needs it running.
+   * The compressor was blocked, or stopped where the hold needs it running, or the heat source was
+   * set to run on its add-on heat alone.
    *
    * @generated from enum value: OUTPUT_HOLD_END_COMPRESSOR = 6;
    */
   COMPRESSOR = 6,
 
   /**
-   * The heat source's periodic increase came near, or the tank was heated as by one.
+   * The heat source's periodic increase came near, by its schedule. Also a tank heated as by one
+   * that no schedule named: that may be a person's doing, and is UNSTATED to an installer in a
+   * home.
    *
    * @generated from enum value: OUTPUT_HOLD_END_PERIODIC_INCREASE = 7;
    */
@@ -2188,8 +2195,8 @@ export enum OutputHoldEnd {
 
   /**
    * A reading or an answer that guards the hold was no longer there: the heat source silent, the
-   * tank, every room or the compressor's state not heard, or the periodic increase's schedule no
-   * longer known.
+   * tank or every room not heard, the state of a compressor it has not heard, or the periodic
+   * increase's schedule no longer known.
    *
    * @generated from enum value: OUTPUT_HOLD_END_READING_MISSING = 8;
    */
@@ -2197,7 +2204,8 @@ export enum OutputHoldEnd {
 
   /**
    * The output could no longer be held: a write refused or not taken, its binding or its pass
-   * changed, or the output at rest unasked.
+   * changed, the heat source's own price function no longer answered off, or the output at rest
+   * unasked.
    *
    * @generated from enum value: OUTPUT_HOLD_END_OUTPUT = 9;
    */
@@ -2218,9 +2226,9 @@ export enum OutputHoldEnd {
   GATEWAY_RESTARTED = 11,
 
   /**
-   * Ended early for a cause not told to the recipient: to an installer, of a hold in a home, those
-   * OUTPUT HOLDS names; and, for a plant outside homes that fewer than three homes share, an end
-   * a room in a home caused.
+   * Ended early for a cause not told to the recipient: the tank, a room, the compressor or somebody
+   * else, as OUTPUT HOLDS names them. To an installer, of a hold in a home; and to anyone, of one
+   * on a plant outside homes that fewer than three homes share.
    *
    * @generated from enum value: OUTPUT_HOLD_END_UNSTATED = 12;
    */

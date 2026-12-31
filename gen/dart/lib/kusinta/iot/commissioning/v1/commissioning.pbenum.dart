@@ -563,7 +563,7 @@ class OutputHoldEnd extends $pb.ProtobufEnum {
   static const OutputHoldEnd OUTPUT_HOLD_END_COMPLETED =
       OutputHoldEnd._(1, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_COMPLETED');
 
-  /// Stopped by a person: webrtc.v1.ConcludeCommissioningTest, or a release of the plant's blocks
+  /// Stopped by a person: webrtc.v1.ConcludeCommissioningTest, a release of the plant's blocks
   /// (webrtc.v1.ReleaseHeatBlock). Never says who; to an installer, of a hold in a home, only where
   /// they stopped it themselves.
   static const OutputHoldEnd OUTPUT_HOLD_END_STOPPED =
@@ -581,23 +581,27 @@ class OutputHoldEnd extends $pb.ProtobufEnum {
   static const OutputHoldEnd OUTPUT_HOLD_END_ROOM_COLD =
       OutputHoldEnd._(5, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_ROOM_COLD');
 
-  /// The compressor was blocked, or stopped where the hold needs it running.
+  /// The compressor was blocked, or stopped where the hold needs it running, or the heat source was
+  /// set to run on its add-on heat alone.
   static const OutputHoldEnd OUTPUT_HOLD_END_COMPRESSOR =
       OutputHoldEnd._(6, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_COMPRESSOR');
 
-  /// The heat source's periodic increase came near, or the tank was heated as by one.
+  /// The heat source's periodic increase came near, by its schedule. Also a tank heated as by one
+  /// that no schedule named: that may be a person's doing, and is UNSTATED to an installer in a
+  /// home.
   static const OutputHoldEnd OUTPUT_HOLD_END_PERIODIC_INCREASE =
       OutputHoldEnd._(
           7, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_PERIODIC_INCREASE');
 
   /// A reading or an answer that guards the hold was no longer there: the heat source silent, the
-  /// tank, every room or the compressor's state not heard, or the periodic increase's schedule no
-  /// longer known.
+  /// tank or every room not heard, the state of a compressor it has not heard, or the periodic
+  /// increase's schedule no longer known.
   static const OutputHoldEnd OUTPUT_HOLD_END_READING_MISSING = OutputHoldEnd._(
       8, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_READING_MISSING');
 
   /// The output could no longer be held: a write refused or not taken, its binding or its pass
-  /// changed, or the output at rest unasked.
+  /// changed, the heat source's own price function no longer answered off, or the output at rest
+  /// unasked.
   static const OutputHoldEnd OUTPUT_HOLD_END_OUTPUT =
       OutputHoldEnd._(9, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_OUTPUT');
 
@@ -610,9 +614,9 @@ class OutputHoldEnd extends $pb.ProtobufEnum {
       OutputHoldEnd._(
           11, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_GATEWAY_RESTARTED');
 
-  /// Ended early for a cause not told to the recipient: to an installer, of a hold in a home, those
-  /// OUTPUT HOLDS names; and, for a plant outside homes that fewer than three homes share, an end
-  /// a room in a home caused.
+  /// Ended early for a cause not told to the recipient: the tank, a room, the compressor or somebody
+  /// else, as OUTPUT HOLDS names them. To an installer, of a hold in a home; and to anyone, of one
+  /// on a plant outside homes that fewer than three homes share.
   static const OutputHoldEnd OUTPUT_HOLD_END_UNSTATED =
       OutputHoldEnd._(12, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_UNSTATED');
 

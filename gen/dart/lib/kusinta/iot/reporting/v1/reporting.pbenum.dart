@@ -352,8 +352,9 @@ class NoticeKind extends $pb.ProtobufEnum {
   static const NoticeKind NOTICE_KIND_OUTPUT_HOLD_STARTED =
       NoticeKind._(8, _omitEnumNames ? '' : 'NOTICE_KIND_OUTPUT_HOLD_STARTED');
 
-  /// An output hold on a home's own plant, whoever started it, ended before its time by anything
-  /// but a person. To the home's residents, and never to anyone else. NEVER HELD BACK.
+  /// An output hold on a home's own plant, whoever started it, ended before its time: every
+  /// commissioning.v1.OutputHoldEnd but COMPLETED and STOPPED, a grant's end among them. To the
+  /// home's residents, and never to anyone else. NEVER HELD BACK.
   static const NoticeKind NOTICE_KIND_OUTPUT_HOLD_ENDED_EARLY = NoticeKind._(
       9, _omitEnumNames ? '' : 'NOTICE_KIND_OUTPUT_HOLD_ENDED_EARLY');
 

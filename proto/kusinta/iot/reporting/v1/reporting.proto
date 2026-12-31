@@ -772,7 +772,7 @@ message ReportInviteRoutesResponse {
 // organisation (owner_organisation). The api-server sends to a named user only while they are
 // a member of the gateway as last reported, or an administrator of its owning organisation,
 // and drops anyone else unsaid. It applies each recipient's own choice not to be sent notices
-// of a kind, which it keeps; the gateway never learns it.
+// of a kind, save the kinds NEVER HELD BACK names, which it keeps; the gateway never learns it.
 //
 // WHAT. A notice names its kind and nothing else: no plant, home, room, space, device or
 // figure, here or in what is pushed. The push says, in the recipient's language, only that
@@ -785,11 +785,15 @@ message ReportInviteRoutesResponse {
 // server sends a notice it has already taken from the gateway, by its id, never again, for at
 // least seven days. A gateway sends a notice only on its own occasions: when what it is about
 // first arises or changes materially, and as an occasional reminder. The api-server may also
-// hold back notices of a kind it has sent a recipient recently; the gateway is not told.
+// hold back notices of a kind it has sent a recipient recently, save the kinds NEVER HELD BACK
+// names; the gateway is not told.
 //
 // NEVER HELD BACK. The kinds that say so tell people of something being done to their heating, or
-// of something to check on site. The api-server applies no recipient's choice to them, and holds
-// none back for having sent another recently.
+// of something to check on site: OUTPUT_HOLD_STARTED, OUTPUT_HOLD_ENDED_EARLY and
+// OUTPUT_HOLD_NOT_SEEN_AT_REST. The api-server applies no recipient's choice to them, and holds
+// none back for having sent another recently. Rollout: the api-server takes these kinds before any
+// gateway starts output holds, since one it does not know is not sent, and the household would not
+// be told.
 //
 // The api-server keeps no record of whom a notice was sent to, and logs counts only.
 
@@ -839,8 +843,9 @@ enum NoticeKind {
   // NEVER HELD BACK.
   NOTICE_KIND_OUTPUT_HOLD_STARTED = 8;
 
-  // An output hold on a home's own plant, whoever started it, ended before its time by anything
-  // but a person. To the home's residents, and never to anyone else. NEVER HELD BACK.
+  // An output hold on a home's own plant, whoever started it, ended before its time: every
+  // commissioning.v1.OutputHoldEnd but COMPLETED and STOPPED, a grant's end among them. To the
+  // home's residents, and never to anyone else. NEVER HELD BACK.
   NOTICE_KIND_OUTPUT_HOLD_ENDED_EARLY = 9;
 
   // The output of an output hold was not seen back at rest

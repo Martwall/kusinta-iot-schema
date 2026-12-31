@@ -1514,8 +1514,9 @@ export enum NoticeKind {
   OUTPUT_HOLD_STARTED = 8,
 
   /**
-   * An output hold on a home's own plant, whoever started it, ended before its time by anything
-   * but a person. To the home's residents, and never to anyone else. NEVER HELD BACK.
+   * An output hold on a home's own plant, whoever started it, ended before its time: every
+   * commissioning.v1.OutputHoldEnd but COMPLETED and STOPPED, a grant's end among them. To the
+   * home's residents, and never to anyone else. NEVER HELD BACK.
    *
    * @generated from enum value: NOTICE_KIND_OUTPUT_HOLD_ENDED_EARLY = 9;
    */

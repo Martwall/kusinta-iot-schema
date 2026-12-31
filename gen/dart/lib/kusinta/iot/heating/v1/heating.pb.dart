@@ -2473,9 +2473,8 @@ class HeatBlockRelease extends $pb.GeneratedMessage {
 /// A plant's blocks as they stand now: what is blocked, by which rule and why, and the hold a
 /// release set. Given as WHO SEES THEM says, in reply to webrtc.v1.ListHeatBlockStatus and
 /// webrtc.v1.ReleaseHeatBlock, and pushed (webrtc.v1 GatewayMessage.heat_block_status) to the
-/// sessions given it whenever a block starts or ends, output_holds changes, or a hold begins, changes
-/// or ends. Apply as
-/// an upsert keyed on plant_id.
+/// sessions given it whenever a block starts or ends, output_holds changes, or a hold begins,
+/// changes or ends. Apply as an upsert keyed on plant_id.
 class HeatBlockStatus extends $pb.GeneratedMessage {
   factory HeatBlockStatus({
     $core.String? plantId,
@@ -2611,9 +2610,9 @@ class HeatBlockStatus extends $pb.GeneratedMessage {
   $pb.PbList<HeatBlockRelease> get ruleHolds => $_getList(6);
 
   /// The output holds on the plant's inputs (commissioning.v1 OUTPUT HOLDS), each from its start
-  /// until its output is seen back at rest, so that everyone given this status sees that one runs,
-  /// can stop it, and sees that it let go. Empty: none. Not a hold as above, which keeps blocks from
-  /// starting: this one keeps an input held.
+  /// until its output is seen back at rest or is no longer bound to the input, so that everyone
+  /// given this status sees that one runs, can stop it, and sees that it let go. Empty: none. Not a
+  /// hold as above, which keeps blocks from starting: this one keeps an input held.
   @$pb.TagNumber(8)
   $pb.PbList<RunningOutputHold> get outputHolds => $_getList(7);
 }

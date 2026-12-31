@@ -1644,7 +1644,7 @@ class OutputHold extends $pb.GeneratedMessage {
   $1.SpaceId ensureEndRoomId() => $_ensure(2);
 
   /// When the output reported that it is at rest, after the hold ended. Unset while it runs, and
-  /// until that report comes.
+  /// until that report comes; it never comes from an output no longer bound to the input.
   @$pb.TagNumber(4)
   $0.Timestamp get seenAtRestAt => $_getN(3);
   @$pb.TagNumber(4)
@@ -1667,8 +1667,11 @@ class OutputHold extends $pb.GeneratedMessage {
   @$pb.TagNumber(5)
   void clearNotSeenAtRest() => $_clearField(5);
 
-  /// Until when no output hold and no price rule's block starts on this input. Set once it has
-  /// ended. A hold on hot_water_block may wait longer, until the tank is warm again.
+  /// Until when the input rests after this hold: no output hold and no price rule's block starts on
+  /// it before. Counted from seen_at_rest_at, or from when the output was no longer bound, and unset
+  /// until then: nothing starts on the input meanwhile. This hold's own rest alone: never a release
+  /// by hand, which is told to those given the plant's blocks. A hold on hot_water_block may wait
+  /// longer, until the tank is warm again.
   @$pb.TagNumber(6)
   $0.Timestamp get restsUntil => $_getN(5);
   @$pb.TagNumber(6)
@@ -1955,9 +1958,8 @@ class CommissioningTest extends $pb.GeneratedMessage {
   ///
   /// For OUTPUT_HOLD, a reading of each kind as the hold starts, with the time it was reported, and
   /// then every change until OutputHold.recorded_until. To an installer who ran one in a home, only
-  /// the readings OUTPUT HOLDS names, and none from after it ended. On a home's own plant these
-  /// readings are part of the home's climate history, and are erased with it too (webrtc.v1
-  /// household.proto, CLIMATE HISTORY).
+  /// the readings OUTPUT HOLDS names, and none from after it ended; and in a home it goes with the
+  /// whole hold, at a Clear history too.
   @$pb.TagNumber(15)
   $pb.PbList<TestEvidence> get evidence => $_getList(12);
 
@@ -2189,7 +2191,9 @@ class CommissioningProfile extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   $pb.PbList<CommissioningFact> get facts => $_getList(1);
 
-  /// The latest test of each kind on each binding.
+  /// The latest test of each kind on each binding; and every OUTPUT_HOLD started in the last 7 days,
+  /// so that a repeat, or one by somebody else, does not hide the one before. Older ones are left
+  /// out for their size: each may carry some hundred readings.
   @$pb.TagNumber(3)
   $pb.PbList<CommissioningTest> get tests => $_getList(2);
 

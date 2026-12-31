@@ -600,35 +600,47 @@ option optimize_for = SPEED;
 // It runs on "add_on_heater_block" or "hot_water_block" (heating.v1.HeatPumpControl), and drives
 // the output only as a price rule may (heating.v1.PRICE_RULE_MODE_LIVE): under a current pass, on
 // a stated lease, with the heat source's own price function answered off. Other outputs of the
-// same device go on as they were. A price rule's block on the same input ends as it starts
-// (heating.v1.HEAT_BLOCK_END_INTERRUPTED), and no rule holds that input until the hold's rest is
-// over (OutputHold.rests_until). At most one output hold runs on a plant at a time.
+// same device go on as they were. A LIVE block of a price rule on the same input ends as it starts
+// (heating.v1.HEAT_BLOCK_END_INTERRUPTED), the two together within "plant.max_block_minutes", and
+// no rule holds that input until the hold's rest is over (OutputHold.rests_until). At most one
+// output hold runs on a plant at a time.
 //
 // A reading that is missing or not heard is never taken as safe: a hold does not start without
-// the readings that guard it, and one under way ends when they are no longer heard.
+// the readings that guard it, and one under way ends when they are no longer heard. A fact's
+// value for "Unknown" is not used either: what bounds a hold is answered, or none starts.
 //
-// HOW LONG. At least 15 minutes, in whole quarter hours, and at most what the gateway allows, which
-// a refusal states (webrtc.v1.RunCommissioningTest, "HOLD_MINUTES"); and never longer than
-// "plant.max_block_minutes", which is not raised for it. After it the input rests for as long as
-// the hold lasted and at least 60 minutes. On hot_water_block it is a block that stops the
-// compressor: everything under BLOCKS ON A COMPRESSOR applies to it, and it counts towards
-// "plant.max_blocks_per_day" with the plant's other such blocks. On add_on_heater_block none starts
-// once that many output holds and price rules' blocks of the input have run in the day; price
-// rules' blocks are not held to it there.
+// ON A SHORT LEASE. Each lease of a hold is at most 15 minutes, or the shortest the output's
+// producer takes where that is longer, and is renewed only after everything that guards the hold
+// was judged again. So with the gateway gone the input is back at rest within one lease, however
+// long the hold was to be.
+//
+// HOW LONG. In whole quarter hours: at least 15 minutes, and on hot_water_block, on a heat source
+// with a compressor, at least "plant.min_block_minutes" rounded up to them; at most what the
+// gateway allows, which a refusal states (webrtc.v1.RunCommissioningTest, "HOLD_MINUTES"); and
+// never longer than "plant.max_block_minutes", which is not raised for it. After it the input
+// rests for as long as the hold lasted and at least 60 minutes, counted from when its output was
+// seen at rest.
+//
+// On hot_water_block it is a block that stops the compressor: everything under BLOCKS ON A
+// COMPRESSOR applies to it, it counts towards "plant.max_blocks_per_day" with the plant's other
+// LIVE blocks of that kind, and none starts while sg_ready_block is held or rests. On
+// add_on_heater_block none starts once that many output holds and LIVE blocks of the input have run
+// in the day; price rules' blocks are not held to it there. A SHADOW block holds nothing and is
+// never counted.
 //
 // WHAT ENDS IT, besides its chosen end (OutputHoldEnd): an alarm of the heat source; the tank near
 // the floor ("hot_water.block_floor_centidegrees"); for the add-on heater, a room the plant heats
-// 1 °C under the target in force; the compressor blocked or not known, or stopped where the hold
-// needs it; the heat source's periodic increase coming near; a write not taken, or the output at
-// rest unasked; its grant's end; a person. A gateway that restarts does not take it up again. The
-// margins and times are the gateway's, and may change.
+// 1 °C under the target in force; on a heat source that has a compressor, its state blocked or not
+// known, or stopped where the hold needs it; the heat source's periodic increase coming near; a
+// write not taken, or the output at rest unasked; its grant's end; a person. A gateway that
+// restarts does not take it up again. The margins and times are the gateway's, and may change.
 //
 // ITS END IS SEEN, NOT ASSUMED. Whatever ends it, the gateway writes the output its lapse value at
 // once and the test is ABORTED; OutputHold.seen_at_rest_at is set when the output itself reports
-// that it is at rest. A client says that the hold is over only then, and until then that the
-// output is on its way back. The test is pushed (webrtc.v1 GatewayMessage.commissioning_test) as
-// it ends, whenever seen_at_rest_at or not_seen_at_rest changes after that, and once more at
-// OutputHold.recorded_until.
+// that it is at rest. A client says that the hold is over only then, or once the output is no
+// longer bound to the input, and until then that the output is on its way back. The test is pushed
+// (webrtc.v1 GatewayMessage.commissioning_test) as it ends, whenever seen_at_rest_at or
+// not_seen_at_rest changes after that, and once more at OutputHold.recorded_until.
 //
 // WHO. Started by whoever may run a test of the output (webrtc.v1.RunCommissioningTest). Stopped by
 // them, and in a home by any resident of it, who may be the one without hot water; for a plant
@@ -637,19 +649,30 @@ option optimize_for = SPEED;
 // test. Nothing about a hold in a home, not even that one runs, is given to the property owner,
 // the gateway's administrators or service.
 //
-// NOBODY OUTSIDE A HOME LEARNS FROM A HOLD WHETHER ANYONE IS IN IT. A hold is neither refused nor
-// ended for an away. Of a hold in a home, an installer is told:
-//   * that a room ended it or kept it from starting, never which room, target or temperature;
-//   * no cause where it ended for the tank's temperature, low or high, or was stopped by anyone
-//     but themselves (OUTPUT_HOLD_END_UNSTATED);
-//   * no cause where the tank, a release of the plant's blocks, or blocks and holds they are not
-//     given keep one from starting ("HOLD_NOT_NOW");
-//   * as evidence, of one they started, only add_on_heat_watts, add_on_heat_state,
-//     compressor_state, alarm_active, alarm_code, compressor_module_alarm_code and
-//     outdoor_centidegrees, and only from its start to its end. The rest, and the charge that
+// A HOLD IS NEVER REFUSED OR ENDED FOR AN AWAY, and an installer is told as little of a home as
+// they need. They still learn that a hold ended early, and when. Of a hold in a home:
+//   * its residents are told everything, of the holds started in their current residency;
+//   * an installer is told the cause only where it says nothing of the household: COMPLETED,
+//     ALARM, PERIODIC_INCREASE, READING_MISSING, OUTPUT, GRANT_ENDED, GATEWAY_RESTARTED, and
+//     STOPPED where they stopped it themselves. An end by the tank, a room, the compressor or
+//     anyone else is OUTPUT_HOLD_END_UNSTATED;
+//   * an installer asking for one that may not start is told so alike: what is read of the home at
+//     that moment is judged last, and is "HOLD_NOT_NOW" (webrtc.v1.RunCommissioningTest), so that
+//     asking again and again shows nothing of the tank or the rooms;
+//   * an installer is given as evidence, of one they started, only add_on_heat_watts,
+//     add_on_heat_state, compressor_state, alarm_active, alarm_code, compressor_module_alarm_code
+//     and outdoor_centidegrees, and only from its start to its end. The rest, and the charge that
 //     follows a hold, show when hot water is used or when somebody acted. A reading reported
 //     before the start is given with the start as its time.
-// The home's residents are given all of it.
+// Of a hold on a plant outside homes that fewer than three homes share, the same causes are not
+// told, to anyone: an end by a room alone would say that it was one of them.
+//
+// A hold in a home, its evidence with it, is part of the home's climate history: erased whole by
+// its household's Clear history and by its wipe (webrtc.v1 household.proto, CLIMATE HISTORY), and
+// kept 25 months at most, as the plant's blocks are. One under way at either is stopped first. The
+// gateway keeps only what it needs to see the output back at rest, to keep its rest and to count
+// the day's blocks, with no cause, reading or person. A grant's end erases nothing: the installer
+// is given the hold no longer, and the residents still are.
 //
 // GRANTS. A commissioning grant (CommissioningGrant) lets one named installer commission one
 // space for a bounded time. The installer asks for it (webrtc.v1.RequestCommissioningGrant) and
@@ -1280,7 +1303,7 @@ enum OutputHoldEnd {
   // It ran for the time chosen.
   OUTPUT_HOLD_END_COMPLETED = 1;
 
-  // Stopped by a person: webrtc.v1.ConcludeCommissioningTest, or a release of the plant's blocks
+  // Stopped by a person: webrtc.v1.ConcludeCommissioningTest, a release of the plant's blocks
   // (webrtc.v1.ReleaseHeatBlock). Never says who; to an installer, of a hold in a home, only where
   // they stopped it themselves.
   OUTPUT_HOLD_END_STOPPED = 2;
@@ -1294,19 +1317,23 @@ enum OutputHoldEnd {
   // A room the plant heats came too far under its target (OutputHold.end_room_id).
   OUTPUT_HOLD_END_ROOM_COLD = 5;
 
-  // The compressor was blocked, or stopped where the hold needs it running.
+  // The compressor was blocked, or stopped where the hold needs it running, or the heat source was
+  // set to run on its add-on heat alone.
   OUTPUT_HOLD_END_COMPRESSOR = 6;
 
-  // The heat source's periodic increase came near, or the tank was heated as by one.
+  // The heat source's periodic increase came near, by its schedule. Also a tank heated as by one
+  // that no schedule named: that may be a person's doing, and is UNSTATED to an installer in a
+  // home.
   OUTPUT_HOLD_END_PERIODIC_INCREASE = 7;
 
   // A reading or an answer that guards the hold was no longer there: the heat source silent, the
-  // tank, every room or the compressor's state not heard, or the periodic increase's schedule no
-  // longer known.
+  // tank or every room not heard, the state of a compressor it has not heard, or the periodic
+  // increase's schedule no longer known.
   OUTPUT_HOLD_END_READING_MISSING = 8;
 
   // The output could no longer be held: a write refused or not taken, its binding or its pass
-  // changed, or the output at rest unasked.
+  // changed, the heat source's own price function no longer answered off, or the output at rest
+  // unasked.
   OUTPUT_HOLD_END_OUTPUT = 9;
 
   // The commissioning grant it ran under ended.
@@ -1315,9 +1342,9 @@ enum OutputHoldEnd {
   // The gateway restarted.
   OUTPUT_HOLD_END_GATEWAY_RESTARTED = 11;
 
-  // Ended early for a cause not told to the recipient: to an installer, of a hold in a home, those
-  // OUTPUT HOLDS names; and, for a plant outside homes that fewer than three homes share, an end
-  // a room in a home caused.
+  // Ended early for a cause not told to the recipient: the tank, a room, the compressor or somebody
+  // else, as OUTPUT HOLDS names them. To an installer, of a hold in a home; and to anyone, of one
+  // on a plant outside homes that fewer than three homes share.
   OUTPUT_HOLD_END_UNSTATED = 12;
 }
 
@@ -1333,15 +1360,18 @@ message OutputHold {
   kusinta.iot.identity.v1.SpaceId end_room_id = 3;
 
   // When the output reported that it is at rest, after the hold ended. Unset while it runs, and
-  // until that report comes.
+  // until that report comes; it never comes from an output no longer bound to the input.
   google.protobuf.Timestamp seen_at_rest_at = 4;
 
   // No such report came within 5 minutes of the end: the lapse value was written again, and the
   // relay is to be checked on site. Goes back to false once the output is seen at rest.
   bool not_seen_at_rest = 5;
 
-  // Until when no output hold and no price rule's block starts on this input. Set once it has
-  // ended. A hold on hot_water_block may wait longer, until the tank is warm again.
+  // Until when the input rests after this hold: no output hold and no price rule's block starts on
+  // it before. Counted from seen_at_rest_at, or from when the output was no longer bound, and unset
+  // until then: nothing starts on the input meanwhile. This hold's own rest alone: never a release
+  // by hand, which is told to those given the plant's blocks. A hold on hot_water_block may wait
+  // longer, until the tank is warm again.
   google.protobuf.Timestamp rests_until = 6;
 
   // Until when the heat source's readings are recorded as the test's evidence: 90 minutes after
@@ -1400,9 +1430,8 @@ message CommissioningTest {
   //
   // For OUTPUT_HOLD, a reading of each kind as the hold starts, with the time it was reported, and
   // then every change until OutputHold.recorded_until. To an installer who ran one in a home, only
-  // the readings OUTPUT HOLDS names, and none from after it ended. On a home's own plant these
-  // readings are part of the home's climate history, and are erased with it too (webrtc.v1
-  // household.proto, CLIMATE HISTORY).
+  // the readings OUTPUT HOLDS names, and none from after it ended; and in a home it goes with the
+  // whole hold, at a Clear history too.
   repeated TestEvidence evidence = 15;
 
   // For OUTPUT_LEASE and OUTPUT_HOLD, the output it drove: the binding's output
@@ -1440,7 +1469,9 @@ message CommissioningProfile {
   kusinta.iot.identity.v1.SpaceId space_id = 1;
   repeated CommissioningFact facts = 2;
 
-  // The latest test of each kind on each binding.
+  // The latest test of each kind on each binding; and every OUTPUT_HOLD started in the last 7 days,
+  // so that a repeat, or one by somebody else, does not hide the one before. Older ones are left
+  // out for their size: each may carry some hundred readings.
   repeated CommissioningTest tests = 3;
 
   // For a home, one per feature.

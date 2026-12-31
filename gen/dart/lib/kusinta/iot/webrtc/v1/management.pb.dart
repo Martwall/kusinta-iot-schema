@@ -6347,11 +6347,12 @@ class SetPriceRuleMode extends $pb.GeneratedMessage {
 /// keeps released (commissioning.v1, BLOCKS ON A COMPRESSOR). SHADOW rules are not held: they
 /// drive nothing. It also stops an output hold under way on the plant (commissioning.v1 OUTPUT
 /// HOLDS), and none starts until hold_off_minutes from now; with one under way the release is taken
-/// whether or not a rule is LIVE. With rule set, both are of the inputs that rule holds alone.
+/// whether or not a rule is LIVE. With rule set, this goes only for an output hold on an input that
+/// rule holds.
 ///
-/// With hold_off_minutes 0: a hold running ends at once, and blocks may start again as the rules
-/// plan them; with none running, acked as it stands and recorded nothing. So a release made by
-/// mistake is undone.
+/// With hold_off_minutes 0: a hold a release set ends at once, never an output hold, and blocks may
+/// start again as the rules plan them; with none running, acked as it stands and recorded nothing.
+/// So a release made by mistake is undone.
 ///
 /// Who may:
 ///   * a plant in a home — the home's own heat source: any resident of the home, household
@@ -8283,32 +8284,52 @@ class SetHomeTemplate extends $pb.GeneratedMessage {
 ///   "READ_LATENCY"      OUTPUT_LEASE on an output whose producer does not state its reads
 ///                       REAL_TIME: a pass judged against a guessed latency is none.
 ///   "LEASE_BOUNDS"      OUTPUT_LEASE on an output whose lease bounds admit no lease of 60
-///                       seconds to 5 minutes, so the test could not end by its ends_at.
+///                       seconds to 5 minutes, so the test could not end by its ends_at; or
+///                       OUTPUT_HOLD on one that cannot be held on leases as short as
+///                       commissioning.v1 OUTPUT HOLDS asks, one that renews none among them.
 ///
-///   FAILED_PRECONDITION, for OUTPUT_HOLD alone (commissioning.v1 OUTPUT HOLDS), the first that
-///   holds of:
-///   "HOLD_NEEDS_ANSWER" a fact it is bounded by is not answered: metadata "key" names it.
-///   "HOLD_OVER_CAP"     hold_minutes above "plant.max_block_minutes": metadata "max_minutes".
+///   FAILED_PRECONDITION, for OUTPUT_HOLD alone (commissioning.v1 OUTPUT HOLDS). Judged after the
+///   reasons above, in this order, the first that holds: how the plant is set up, what ran on it,
+///   the heat source, and last what is read of the homes at that moment.
+///   "HOLD_NEEDS_ANSWER" a fact it is bounded by is not answered with a value, whatever its
+///                       "Unknown" says: metadata "key" names the first of
+///                       "plant.own_price_function", "plant.max_block_minutes" and, for
+///                       hot_water_block or a plant with a tank,
+///                       "hot_water.block_floor_centidegrees" and what is not known of the periodic
+///                       increase: "hot_water.periodic_increase", its "_interval_days" and
+///                       "_start_minute".
+///   "HOLD_OVER_CAP"     hold_minutes above "plant.max_block_minutes": metadata "max_minutes", that
+///                       cap rounded down to whole quarter hours.
 ///   "HOLD_OWN_PRICE_FUNCTION" the heat source's own price function is answered on.
-///   "HOLD_ONLY_HEAT"    the add-on heater is the plant's only heat.
-///   "HOLD_READING_MISSING" a reading that guards it is not there: metadata "reading" names it, by
-///                       its device.v1.HeatSourceReadings field or "room_temperature", and "state"
-///                       is "never" where the plant has not reported it, "not_heard" where it has.
-///   "HOLD_PERIODIC_INCREASE" the heat source's periodic increase falls within the hold or the two
-///                       hours after it, or one that was due is not yet seen done.
+///   "HOLD_ONLY_HEAT"    the add-on heater is the plant's only heat, by the kind of its heat source.
+///   "HOLD_RESTING"      the input rests after its last hold or LIVE block, or the output of one is
+///                       not yet seen at rest; or its blocks are held off by a release; or a LIVE
+///                       block is under way that together with the hold would pass
+///                       "plant.max_block_minutes". For hot_water_block, sg_ready_block counts as
+///                       the same input.
+///   "HOLD_DAY_FULL"     as many holds and LIVE blocks as a day allows have run, counted as
+///                       commissioning.v1 OUTPUT HOLDS says.
 ///   "HOLD_ALARM"        the heat source has an alarm, or had one in the last two hours.
-///   "HOLD_COMPRESSOR"   the compressor is blocked, or, for the add-on heater, stopped; or, for the
-///                       hot water, started less than 6 minutes ago.
-///   "HOLD_TANK_LOW"     the tank is not far enough above its floor.
+///   "HOLD_READING_MISSING" a reading that guards it is not there: metadata "reading" names the first
+///                       of "alarm_active", "compressor_state", "hot_water_top_centidegrees"
+///                       (device.v1.HeatSourceReadings) and "room_temperature", and "state" is
+///                       "never" where the plant has not reported it, "not_heard" where it has.
+///   "HOLD_PERIODIC_INCREASE" the heat source's periodic increase falls, by its schedule, within the
+///                       hold or the two hours after it, or one that was due is not yet seen done.
+///                       Judged last of all, with the tank: for the add-on heater, a tank heated as
+///                       by one that no schedule named.
+///   "HOLD_COMPRESSOR"   the compressor is blocked, or, for the add-on heater, stopped, or the heat
+///                       source is set to run on its add-on heat alone; or, for the hot water, the
+///                       compressor started less than 6 minutes ago.
 ///   "HOLD_ROOM_COLD"    for the add-on heater, a room the plant heats is already under its target:
 ///                       metadata "room_id" names it to a resident of the home alone.
-///   "HOLD_RESTING"      the input rests after its last hold or block, or its blocks are held off.
-///   "HOLD_DAY_FULL"     as many holds and blocks as a day allows have run on the input.
-///   "HOLD_NOT_NOW"      a cause not told to this caller: to an installer in a home, HOLD_TANK_LOW;
-///                       HOLD_RESTING, save while the OutputHold.rests_until of a hold they are
-///                       given is ahead; and HOLD_DAY_FULL, save where holds they are given fill
-///                       the day alone. And, for a plant outside homes that fewer than three homes
-///                       share, HOLD_ROOM_COLD.
+///   "HOLD_TANK_LOW"     the tank is not far enough above its floor.
+///   "HOLD_NOT_NOW"      a cause not told to this caller. To an installer in a home, and to anyone
+///                       for a plant outside homes that fewer than three homes share:
+///                       HOLD_COMPRESSOR, HOLD_ROOM_COLD, HOLD_TANK_LOW, and HOLD_PERIODIC_INCREASE
+///                       where no schedule named it. To an installer in a home also HOLD_RESTING,
+///                       save for the rest of a hold they are given; and HOLD_DAY_FULL, save where
+///                       holds they are given fill the day alone.
 ///
 /// A client words a "HOLD_" reason it does not know as "can't start now". A gateway that predates
 /// OUTPUT_HOLD refuses the kind as INVALID_REQUEST "TEST_SUBJECT" on either input.

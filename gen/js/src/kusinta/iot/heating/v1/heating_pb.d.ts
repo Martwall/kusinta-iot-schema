@@ -1107,9 +1107,8 @@ export declare const HeatBlockReleaseSchema: GenMessage<HeatBlockRelease>;
  * A plant's blocks as they stand now: what is blocked, by which rule and why, and the hold a
  * release set. Given as WHO SEES THEM says, in reply to webrtc.v1.ListHeatBlockStatus and
  * webrtc.v1.ReleaseHeatBlock, and pushed (webrtc.v1 GatewayMessage.heat_block_status) to the
- * sessions given it whenever a block starts or ends, output_holds changes, or a hold begins, changes
- * or ends. Apply as
- * an upsert keyed on plant_id.
+ * sessions given it whenever a block starts or ends, output_holds changes, or a hold begins,
+ * changes or ends. Apply as an upsert keyed on plant_id.
  *
  * @generated from message kusinta.iot.heating.v1.HeatBlockStatus
  */
@@ -1164,9 +1163,9 @@ export declare type HeatBlockStatus = Message<"kusinta.iot.heating.v1.HeatBlockS
 
   /**
    * The output holds on the plant's inputs (commissioning.v1 OUTPUT HOLDS), each from its start
-   * until its output is seen back at rest, so that everyone given this status sees that one runs,
-   * can stop it, and sees that it let go. Empty: none. Not a hold as above, which keeps blocks from
-   * starting: this one keeps an input held.
+   * until its output is seen back at rest or is no longer bound to the input, so that everyone
+   * given this status sees that one runs, can stop it, and sees that it let go. Empty: none. Not a
+   * hold as above, which keeps blocks from starting: this one keeps an input held.
    *
    * @generated from field: repeated kusinta.iot.heating.v1.RunningOutputHold output_holds = 8;
    */
@@ -4344,8 +4343,9 @@ export enum PriceRuleMode {
    * periodic increase known for HOT_WATER and for ADD_ON_HEATER_BLOCK on a plant with a
    * hot-water tank (PRICE_RULE_HOT_WATER, PRICE_RULE_ADD_ON_HEATER_BLOCK), the heat source's own
    * price function answered off for a rule steered by price ("plant.own_price_function" false,
-   * commissioning.v1; every rule but PRICE_RULE_FLOOR_TIME_SHARE), and no hold running
-   * (HeatBlockRelease). Meanwhile it drives nothing and stays LIVE, and the plant's feature
+   * commissioning.v1; every rule but PRICE_RULE_FLOOR_TIME_SHARE), no hold running
+   * (HeatBlockRelease), and no output hold on the input nor its rest after one (commissioning.v1
+   * OUTPUT HOLDS). Meanwhile it drives nothing and stays LIVE, and the plant's feature
    * status says why, or, for the heat source's own price function answered on, the rule's
    * readiness (commissioning.v1 PriceRuleReadiness.live_holds). A rule is put LIVE only while the input it steers is bound and holds a
    * current pass of its commissioning test, where it needs the periodic increase known, while it

@@ -43,6 +43,14 @@ def test_the_ready_notice_held_by_the_heat_sources_own_price_function_keeps_its_
     assert reporting_pb2.NOTICE_KIND_PRICE_RULE_READY_ONCE_OWN_PRICE_FUNCTION_OFF == 7
 
 
+def test_the_output_hold_notices_keep_their_numbers():
+    assert (
+        reporting_pb2.NOTICE_KIND_OUTPUT_HOLD_STARTED,
+        reporting_pb2.NOTICE_KIND_OUTPUT_HOLD_ENDED_EARLY,
+        reporting_pb2.NOTICE_KIND_OUTPUT_HOLD_NOT_SEEN_AT_REST,
+    ) == (8, 9, 10)
+
+
 def test_a_notice_names_its_recipients_by_user_id():
     notice = reporting_pb2.Notice(
         notice_id="n-1",
