@@ -651,22 +651,24 @@ export const HeatCurveNoSuggestionReasonSchema = /*@__PURE__*/
 
 /**
  * Why nothing is suggested for a plant (SUGGESTION): one reason, what stopped a suggestion.
- * Where several hold, the first of these: ROOMS_SHORT; else CAUSE_NOT_GIVEN; else COLD_END_UNKNOWN
- * where the cold end alone stopped a curve; else SLOPE_TOO_FLAT; else, where a lower curve is
- * found, what holds it, never while rooms are short: LOWER_CURVE_WAS_TOO_LOW,
- * WAITING_FOR_SEASON_END or UPDATE_HELD (UPDATES); else RAISE_NOT_FIRM_YET; else ROOM_NOT_HEARD, as
- * a silent device is sooner mended than a sensor is fitted; else ROOM_WITHOUT_SENSOR; else
+ * Where several hold, the first of these: ROOMS_SHORT; else COLD_END_UNKNOWN where the
+ * cold end alone stopped a curve; else SLOPE_TOO_FLAT; else, where a lower curve is found, what
+ * holds it, never while rooms are short: LOWER_CURVE_WAS_TOO_LOW, WAITING_FOR_SEASON_END or
+ * UPDATE_HELD (UPDATES); else RAISE_NOT_FIRM_YET; else CAUSE_NOT_GIVEN; else ROOM_NOT_HEARD, as a
+ * silent device is sooner mended than a sensor is fitted; else ROOM_WITHOUT_SENSOR; else
  * NOTHING_FIRM_YET, TOO_LITTLE_SEEN, SHIFT_UNKNOWN, CURVE_UNKNOWN, CURVE_CLOSE or OWN_CURVE_CLOSE,
  * OFFSET_AT_LIMIT.
  *
  * WHAT A CALLER IS NOT GIVEN. For a plant outside homes, ROOMS_SHORT, LOWER_CURVE_WAS_TOO_LOW,
  * ROOM_NOT_HEARD and ROOM_WITHOUT_SENSOR are judged on what may be told first: rooms outside homes,
- * and, for ROOMS_SHORT and LOWER_CURVE_WAS_TOO_LOW, rooms of two homes or more. To a resident of a
- * home, and to an installer under a grant, LOWER_CURVE_WAS_TOO_LOW is judged on what happened in
- * their residency or their grant. Where one of the four may be told, it is given in its own place,
- * and CAUSE_NOT_GIVEN is not. Where none may, and one of them holds all the same, the reason is
- * CAUSE_NOT_GIVEN, always in the same place in the order, whichever it stands for: neither it nor
- * where it comes says which.
+ * and, for ROOMS_SHORT and LOWER_CURVE_WAS_TOO_LOW, rooms of two homes or more. Where one of the
+ * four may be told, it is given in its own place, and CAUSE_NOT_GIVEN is not. Where none may, and
+ * one of them holds all the same, the reason is CAUSE_NOT_GIVEN, always in the same place in the
+ * order, whichever it stands for: neither it nor where it comes says which. A home's own plant has
+ * no CAUSE_NOT_GIVEN: it could stand for one thing alone there. Where LOWER_CURVE_WAS_TOO_LOW holds
+ * and may not be told, for a plant in a home or outside, the lower curve counts as not found, so
+ * that neither WAITING_FOR_SEASON_END nor UPDATE_HELD is given: ended by the cause, they would tell
+ * it.
  *
  * A closed list that grows only by a release of this schema: a client that does not know a value
  * says that nothing is suggested, without a reason.

@@ -5013,7 +5013,8 @@ class HeatCurveView extends $pb.GeneratedMessage {
 
   /// Today's estimate, appliable by hand (PREVIEW). Unset where no optimised curve is worked out,
   /// where the curve in force is already as it would set it, while rooms are short of heat in
-  /// some band, where the heat source has no own curve to set, and where figures are withheld.
+  /// some band, for a plant outside homes while a cause holds that PREVIEW names, where the heat
+  /// source has no own curve to set, and where figures are withheld.
   @$pb.TagNumber(19)
   HeatCurvePreview get preview => $_getN(18);
   @$pb.TagNumber(19)

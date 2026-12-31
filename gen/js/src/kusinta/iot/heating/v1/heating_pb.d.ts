@@ -2248,7 +2248,8 @@ export declare type HeatCurveView = Message<"kusinta.iot.heating.v1.HeatCurveVie
   /**
    * Today's estimate, appliable by hand (PREVIEW). Unset where no optimised curve is worked out,
    * where the curve in force is already as it would set it, while rooms are short of heat in
-   * some band, where the heat source has no own curve to set, and where figures are withheld.
+   * some band, for a plant outside homes while a cause holds that PREVIEW names, where the heat
+   * source has no own curve to set, and where figures are withheld.
    *
    * @generated from field: kusinta.iot.heating.v1.HeatCurvePreview preview = 19;
    */
@@ -4824,22 +4825,24 @@ export declare const HeatCurvePointConfidenceSchema: GenEnum<HeatCurvePointConfi
 
 /**
  * Why nothing is suggested for a plant (SUGGESTION): one reason, what stopped a suggestion.
- * Where several hold, the first of these: ROOMS_SHORT; else CAUSE_NOT_GIVEN; else COLD_END_UNKNOWN
- * where the cold end alone stopped a curve; else SLOPE_TOO_FLAT; else, where a lower curve is
- * found, what holds it, never while rooms are short: LOWER_CURVE_WAS_TOO_LOW,
- * WAITING_FOR_SEASON_END or UPDATE_HELD (UPDATES); else RAISE_NOT_FIRM_YET; else ROOM_NOT_HEARD, as
- * a silent device is sooner mended than a sensor is fitted; else ROOM_WITHOUT_SENSOR; else
+ * Where several hold, the first of these: ROOMS_SHORT; else COLD_END_UNKNOWN where the
+ * cold end alone stopped a curve; else SLOPE_TOO_FLAT; else, where a lower curve is found, what
+ * holds it, never while rooms are short: LOWER_CURVE_WAS_TOO_LOW, WAITING_FOR_SEASON_END or
+ * UPDATE_HELD (UPDATES); else RAISE_NOT_FIRM_YET; else CAUSE_NOT_GIVEN; else ROOM_NOT_HEARD, as a
+ * silent device is sooner mended than a sensor is fitted; else ROOM_WITHOUT_SENSOR; else
  * NOTHING_FIRM_YET, TOO_LITTLE_SEEN, SHIFT_UNKNOWN, CURVE_UNKNOWN, CURVE_CLOSE or OWN_CURVE_CLOSE,
  * OFFSET_AT_LIMIT.
  *
  * WHAT A CALLER IS NOT GIVEN. For a plant outside homes, ROOMS_SHORT, LOWER_CURVE_WAS_TOO_LOW,
  * ROOM_NOT_HEARD and ROOM_WITHOUT_SENSOR are judged on what may be told first: rooms outside homes,
- * and, for ROOMS_SHORT and LOWER_CURVE_WAS_TOO_LOW, rooms of two homes or more. To a resident of a
- * home, and to an installer under a grant, LOWER_CURVE_WAS_TOO_LOW is judged on what happened in
- * their residency or their grant. Where one of the four may be told, it is given in its own place,
- * and CAUSE_NOT_GIVEN is not. Where none may, and one of them holds all the same, the reason is
- * CAUSE_NOT_GIVEN, always in the same place in the order, whichever it stands for: neither it nor
- * where it comes says which.
+ * and, for ROOMS_SHORT and LOWER_CURVE_WAS_TOO_LOW, rooms of two homes or more. Where one of the
+ * four may be told, it is given in its own place, and CAUSE_NOT_GIVEN is not. Where none may, and
+ * one of them holds all the same, the reason is CAUSE_NOT_GIVEN, always in the same place in the
+ * order, whichever it stands for: neither it nor where it comes says which. A home's own plant has
+ * no CAUSE_NOT_GIVEN: it could stand for one thing alone there. Where LOWER_CURVE_WAS_TOO_LOW holds
+ * and may not be told, for a plant in a home or outside, the lower curve counts as not found, so
+ * that neither WAITING_FOR_SEASON_END nor UPDATE_HELD is given: ended by the cause, they would tell
+ * it.
  *
  * A closed list that grows only by a release of this schema: a client that does not know a value
  * says that nothing is suggested, without a reason.
@@ -4857,7 +4860,9 @@ export enum HeatCurveNoSuggestionReason {
 
   /**
    * Too little seen to judge the curve: no band seen yet, or, for a step of the shift, none at
-   * or below 0 °C. Never in place of a cause this caller is not given (CAUSE_NOT_GIVEN).
+   * or below 0 °C. For a home's own plant, also where LOWER_CURVE_WAS_TOO_LOW holds and may not be
+   * told to this caller: too little is seen then of what the rooms need. For a plant outside homes,
+   * never in place of a cause this caller is not given (CAUSE_NOT_GIVEN).
    *
    * @generated from enum value: HEAT_CURVE_NO_SUGGESTION_REASON_TOO_LITTLE_SEEN = 1;
    */
@@ -4964,7 +4969,8 @@ export enum HeatCurveNoSuggestionReason {
    * rooms that got too cold lie in two homes or more, or one lies outside homes; for a home's plant,
    * never by what was before its household's start or its last Clear history. Not given to a
    * resident where all of it was before their current residency, nor to an installer where it was
-   * before their grant. CAUSE_NOT_GIVEN where it holds and is not given.
+   * before their grant. Where it holds and is not given, the reason is TOO_LITTLE_SEEN for a home's
+   * plant, CAUSE_NOT_GIVEN for one outside homes.
    *
    * @generated from enum value: HEAT_CURVE_NO_SUGGESTION_REASON_LOWER_CURVE_WAS_TOO_LOW = 13;
    */
@@ -5004,9 +5010,9 @@ export enum HeatCurveNoSuggestionReason {
   ROOM_NOT_HEARD = 16,
 
   /**
-   * There is a cause, and this caller is not given it, as it is of homes, or of a time, that are
-   * not theirs to know of (WHAT A CALLER IS NOT GIVEN). A client says that and no more: not that
-   * too little is seen, that the curve suits, or what the cause may be.
+   * For a plant outside homes alone: there is a cause, and this caller is not given it, as it is of
+   * homes, or of a time, that are not theirs to know of (WHAT A CALLER IS NOT GIVEN). A client says
+   * that and no more: not that too little is seen, that the curve suits, or what the cause may be.
    *
    * @generated from enum value: HEAT_CURVE_NO_SUGGESTION_REASON_CAUSE_NOT_GIVEN = 17;
    */
