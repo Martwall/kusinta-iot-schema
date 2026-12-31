@@ -1206,7 +1206,8 @@ export declare type GatewayMessage = Message<"kusinta.iot.webrtc.v1.GatewayMessa
     case: "promotionRequests";
   } | {
     /**
-     * A commissioning test changed state: to every session whose user is given it
+     * A commissioning test changed state, or an output hold's record changed after its end
+     * (commissioning.v1 OUTPUT HOLDS): to every session whose user is given it
      * (commissioning.v1), save its start to the session that started it.
      *
      * @generated from field: kusinta.iot.commissioning.v1.CommissioningTest commissioning_test = 26;

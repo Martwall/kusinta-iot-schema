@@ -100,6 +100,7 @@ class TestKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     TEST_KIND_OUTPUT_LEASE: _ClassVar[TestKind]
     TEST_KIND_ZONE_EFFECT: _ClassVar[TestKind]
     TEST_KIND_PUMP_ALL_ZONES_OFF: _ClassVar[TestKind]
+    TEST_KIND_OUTPUT_HOLD: _ClassVar[TestKind]
 
 class TestState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -119,6 +120,22 @@ class TestFailure(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     TEST_FAILURE_DEVICE_UNREACHABLE: _ClassVar[TestFailure]
     TEST_FAILURE_NO_EFFECT: _ClassVar[TestFailure]
     TEST_FAILURE_OBSERVED: _ClassVar[TestFailure]
+
+class OutputHoldEnd(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    OUTPUT_HOLD_END_UNSPECIFIED: _ClassVar[OutputHoldEnd]
+    OUTPUT_HOLD_END_COMPLETED: _ClassVar[OutputHoldEnd]
+    OUTPUT_HOLD_END_STOPPED: _ClassVar[OutputHoldEnd]
+    OUTPUT_HOLD_END_ALARM: _ClassVar[OutputHoldEnd]
+    OUTPUT_HOLD_END_TANK_LOW: _ClassVar[OutputHoldEnd]
+    OUTPUT_HOLD_END_ROOM_COLD: _ClassVar[OutputHoldEnd]
+    OUTPUT_HOLD_END_COMPRESSOR: _ClassVar[OutputHoldEnd]
+    OUTPUT_HOLD_END_PERIODIC_INCREASE: _ClassVar[OutputHoldEnd]
+    OUTPUT_HOLD_END_READING_MISSING: _ClassVar[OutputHoldEnd]
+    OUTPUT_HOLD_END_OUTPUT: _ClassVar[OutputHoldEnd]
+    OUTPUT_HOLD_END_GRANT_ENDED: _ClassVar[OutputHoldEnd]
+    OUTPUT_HOLD_END_GATEWAY_RESTARTED: _ClassVar[OutputHoldEnd]
+    OUTPUT_HOLD_END_UNSTATED: _ClassVar[OutputHoldEnd]
 
 class ModelFitBand(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -216,6 +233,7 @@ TEST_KIND_UNSPECIFIED: TestKind
 TEST_KIND_OUTPUT_LEASE: TestKind
 TEST_KIND_ZONE_EFFECT: TestKind
 TEST_KIND_PUMP_ALL_ZONES_OFF: TestKind
+TEST_KIND_OUTPUT_HOLD: TestKind
 TEST_STATE_UNSPECIFIED: TestState
 TEST_STATE_RUNNING: TestState
 TEST_STATE_PASSED: TestState
@@ -229,6 +247,19 @@ TEST_FAILURE_DID_NOT_RETURN_TO_REST: TestFailure
 TEST_FAILURE_DEVICE_UNREACHABLE: TestFailure
 TEST_FAILURE_NO_EFFECT: TestFailure
 TEST_FAILURE_OBSERVED: TestFailure
+OUTPUT_HOLD_END_UNSPECIFIED: OutputHoldEnd
+OUTPUT_HOLD_END_COMPLETED: OutputHoldEnd
+OUTPUT_HOLD_END_STOPPED: OutputHoldEnd
+OUTPUT_HOLD_END_ALARM: OutputHoldEnd
+OUTPUT_HOLD_END_TANK_LOW: OutputHoldEnd
+OUTPUT_HOLD_END_ROOM_COLD: OutputHoldEnd
+OUTPUT_HOLD_END_COMPRESSOR: OutputHoldEnd
+OUTPUT_HOLD_END_PERIODIC_INCREASE: OutputHoldEnd
+OUTPUT_HOLD_END_READING_MISSING: OutputHoldEnd
+OUTPUT_HOLD_END_OUTPUT: OutputHoldEnd
+OUTPUT_HOLD_END_GRANT_ENDED: OutputHoldEnd
+OUTPUT_HOLD_END_GATEWAY_RESTARTED: OutputHoldEnd
+OUTPUT_HOLD_END_UNSTATED: OutputHoldEnd
 MODEL_FIT_BAND_UNSPECIFIED: ModelFitBand
 MODEL_FIT_BAND_NOT_ENOUGH_DATA: ModelFitBand
 MODEL_FIT_BAND_POOR: ModelFitBand
@@ -440,8 +471,26 @@ class ReadinessGate(_message.Message):
     need: int
     def __init__(self, kind: _Optional[_Union[ReadinessGateKind, str]] = ..., met: _Optional[bool] = ..., have: _Optional[int] = ..., need: _Optional[int] = ...) -> None: ...
 
+class OutputHold(_message.Message):
+    __slots__ = ("minutes", "end", "end_room_id", "seen_at_rest_at", "not_seen_at_rest", "rests_until", "recorded_until")
+    MINUTES_FIELD_NUMBER: _ClassVar[int]
+    END_FIELD_NUMBER: _ClassVar[int]
+    END_ROOM_ID_FIELD_NUMBER: _ClassVar[int]
+    SEEN_AT_REST_AT_FIELD_NUMBER: _ClassVar[int]
+    NOT_SEEN_AT_REST_FIELD_NUMBER: _ClassVar[int]
+    RESTS_UNTIL_FIELD_NUMBER: _ClassVar[int]
+    RECORDED_UNTIL_FIELD_NUMBER: _ClassVar[int]
+    minutes: int
+    end: OutputHoldEnd
+    end_room_id: _identity_pb2.SpaceId
+    seen_at_rest_at: _timestamp_pb2.Timestamp
+    not_seen_at_rest: bool
+    rests_until: _timestamp_pb2.Timestamp
+    recorded_until: _timestamp_pb2.Timestamp
+    def __init__(self, minutes: _Optional[int] = ..., end: _Optional[_Union[OutputHoldEnd, str]] = ..., end_room_id: _Optional[_Union[_identity_pb2.SpaceId, _Mapping]] = ..., seen_at_rest_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., not_seen_at_rest: _Optional[bool] = ..., rests_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., recorded_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
 class CommissioningTest(_message.Message):
-    __slots__ = ("test_id", "kind", "binding", "device_id", "state", "failure", "started_at", "ends_at", "finished_at", "provenance", "superseded", "conclude_by", "evidence", "output")
+    __slots__ = ("test_id", "kind", "binding", "device_id", "state", "failure", "started_at", "ends_at", "finished_at", "provenance", "superseded", "conclude_by", "evidence", "output", "output_hold")
     TEST_ID_FIELD_NUMBER: _ClassVar[int]
     KIND_FIELD_NUMBER: _ClassVar[int]
     BINDING_FIELD_NUMBER: _ClassVar[int]
@@ -456,6 +505,7 @@ class CommissioningTest(_message.Message):
     CONCLUDE_BY_FIELD_NUMBER: _ClassVar[int]
     EVIDENCE_FIELD_NUMBER: _ClassVar[int]
     OUTPUT_FIELD_NUMBER: _ClassVar[int]
+    OUTPUT_HOLD_FIELD_NUMBER: _ClassVar[int]
     test_id: str
     kind: TestKind
     binding: BindingRef
@@ -470,7 +520,8 @@ class CommissioningTest(_message.Message):
     conclude_by: _timestamp_pb2.Timestamp
     evidence: _containers.RepeatedCompositeFieldContainer[TestEvidence]
     output: _heating_pb2.DeviceAttribute
-    def __init__(self, test_id: _Optional[str] = ..., kind: _Optional[_Union[TestKind, str]] = ..., binding: _Optional[_Union[BindingRef, _Mapping]] = ..., device_id: _Optional[_Union[_identity_pb2.DeviceId, _Mapping]] = ..., state: _Optional[_Union[TestState, str]] = ..., failure: _Optional[_Union[TestFailure, str]] = ..., started_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., finished_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., provenance: _Optional[_Union[Provenance, _Mapping]] = ..., superseded: _Optional[bool] = ..., conclude_by: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., evidence: _Optional[_Iterable[_Union[TestEvidence, _Mapping]]] = ..., output: _Optional[_Union[_heating_pb2.DeviceAttribute, _Mapping]] = ...) -> None: ...
+    output_hold: OutputHold
+    def __init__(self, test_id: _Optional[str] = ..., kind: _Optional[_Union[TestKind, str]] = ..., binding: _Optional[_Union[BindingRef, _Mapping]] = ..., device_id: _Optional[_Union[_identity_pb2.DeviceId, _Mapping]] = ..., state: _Optional[_Union[TestState, str]] = ..., failure: _Optional[_Union[TestFailure, str]] = ..., started_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., finished_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., provenance: _Optional[_Union[Provenance, _Mapping]] = ..., superseded: _Optional[bool] = ..., conclude_by: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., evidence: _Optional[_Iterable[_Union[TestEvidence, _Mapping]]] = ..., output: _Optional[_Union[_heating_pb2.DeviceAttribute, _Mapping]] = ..., output_hold: _Optional[_Union[OutputHold, _Mapping]] = ...) -> None: ...
 
 class TestEvidence(_message.Message):
     __slots__ = ("reading", "value", "observed_at")

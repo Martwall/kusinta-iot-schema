@@ -295,7 +295,10 @@ option optimize_for = SPEED;
 //     (heating.v1.HeatSourceHoliday), which says when the home is empty;
 //   * the busy times of its own plants' hot water, learnt and set (heating.v1 HOT-WATER BUSY
 //     TIMES), which say when people are home and when they wash: a clear erases what is learnt
-//     and what is set, and they are learnt anew from the quarter hours kept after it.
+//     and what is set, and they are learnt anew from the quarter hours kept after it;
+//   * the heat source's readings recorded through an output hold on its own plants
+//     (commissioning.v1.CommissioningTest.evidence of an OUTPUT_HOLD), which show when hot water
+//     is used. The test itself stays, as the home's commissioning does.
 // Climate summaries over spaces that include the home are recomputed without it once it is
 // erased. A wipe erases it (WIPE), and so may the household on its own (ClearClimateHistory).
 // A household's clear is told two ways: live, by the push to the sessions up at the time

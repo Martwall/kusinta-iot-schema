@@ -346,6 +346,25 @@ class NoticeKind extends $pb.ProtobufEnum {
               ? ''
               : 'NOTICE_KIND_PRICE_RULE_READY_ONCE_OWN_PRICE_FUNCTION_OFF');
 
+  /// An installer started an output hold on a home's own plant (commissioning.v1 OUTPUT HOLDS). To
+  /// the home's residents, and never to anyone else. Not told of one a household admin started.
+  /// NEVER HELD BACK.
+  static const NoticeKind NOTICE_KIND_OUTPUT_HOLD_STARTED =
+      NoticeKind._(8, _omitEnumNames ? '' : 'NOTICE_KIND_OUTPUT_HOLD_STARTED');
+
+  /// An output hold on a home's own plant, whoever started it, ended before its time by anything
+  /// but a person. To the home's residents, and never to anyone else. NEVER HELD BACK.
+  static const NoticeKind NOTICE_KIND_OUTPUT_HOLD_ENDED_EARLY = NoticeKind._(
+      9, _omitEnumNames ? '' : 'NOTICE_KIND_OUTPUT_HOLD_ENDED_EARLY');
+
+  /// The output of an output hold was not seen back at rest
+  /// (commissioning.v1.OutputHold.not_seen_at_rest). To whoever started it, while they are given the
+  /// test, and to the residents of the home whose plant it is. NEVER HELD BACK. What is pushed says
+  /// nothing of the home, nor whether anyone is in it.
+  static const NoticeKind NOTICE_KIND_OUTPUT_HOLD_NOT_SEEN_AT_REST =
+      NoticeKind._(
+          10, _omitEnumNames ? '' : 'NOTICE_KIND_OUTPUT_HOLD_NOT_SEEN_AT_REST');
+
   static const $core.List<NoticeKind> values = <NoticeKind>[
     NOTICE_KIND_UNSPECIFIED,
     NOTICE_KIND_HEAT_CURVE_SUGGESTION,
@@ -355,10 +374,13 @@ class NoticeKind extends $pb.ProtobufEnum {
     NOTICE_KIND_PRICE_RULE_READY,
     NOTICE_KIND_PRICE_RULE_COMFORT_COST,
     NOTICE_KIND_PRICE_RULE_READY_ONCE_OWN_PRICE_FUNCTION_OFF,
+    NOTICE_KIND_OUTPUT_HOLD_STARTED,
+    NOTICE_KIND_OUTPUT_HOLD_ENDED_EARLY,
+    NOTICE_KIND_OUTPUT_HOLD_NOT_SEEN_AT_REST,
   ];
 
   static final $core.List<NoticeKind?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 7);
+      $pb.ProtobufEnum.$_initByValueList(values, 10);
   static NoticeKind? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

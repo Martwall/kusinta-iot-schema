@@ -1107,7 +1107,8 @@ export declare const HeatBlockReleaseSchema: GenMessage<HeatBlockRelease>;
  * A plant's blocks as they stand now: what is blocked, by which rule and why, and the hold a
  * release set. Given as WHO SEES THEM says, in reply to webrtc.v1.ListHeatBlockStatus and
  * webrtc.v1.ReleaseHeatBlock, and pushed (webrtc.v1 GatewayMessage.heat_block_status) to the
- * sessions given it whenever a block starts or ends, or a hold begins, changes or ends. Apply as
+ * sessions given it whenever a block starts or ends, output_holds changes, or a hold begins, changes
+ * or ends. Apply as
  * an upsert keyed on plant_id.
  *
  * @generated from message kusinta.iot.heating.v1.HeatBlockStatus
@@ -1160,6 +1161,16 @@ export declare type HeatBlockStatus = Message<"kusinta.iot.heating.v1.HeatBlockS
    * @generated from field: repeated kusinta.iot.heating.v1.HeatBlockRelease rule_holds = 7;
    */
   ruleHolds: HeatBlockRelease[];
+
+  /**
+   * The output holds on the plant's inputs (commissioning.v1 OUTPUT HOLDS), each from its start
+   * until its output is seen back at rest, so that everyone given this status sees that one runs,
+   * can stop it, and sees that it let go. Empty: none. Not a hold as above, which keeps blocks from
+   * starting: this one keeps an input held.
+   *
+   * @generated from field: repeated kusinta.iot.heating.v1.RunningOutputHold output_holds = 8;
+   */
+  outputHolds: RunningOutputHold[];
 };
 
 /**
@@ -1167,6 +1178,60 @@ export declare type HeatBlockStatus = Message<"kusinta.iot.heating.v1.HeatBlockS
  * Use `create(HeatBlockStatusSchema)` to create a new message.
  */
 export declare const HeatBlockStatusSchema: GenMessage<HeatBlockStatus>;
+
+/**
+ * An output hold not yet over, as whoever is given the plant's blocks is told it: what is held and
+ * until when, never who started it or what was recorded.
+ *
+ * @generated from message kusinta.iot.heating.v1.RunningOutputHold
+ */
+export declare type RunningOutputHold = Message<"kusinta.iot.heating.v1.RunningOutputHold"> & {
+  /**
+   * What webrtc.v1.ConcludeCommissioningTest stops it by.
+   *
+   * @generated from field: string test_id = 1;
+   */
+  testId: string;
+
+  /**
+   * The input held: "add_on_heater_block" or "hot_water_block".
+   *
+   * @generated from field: string field = 2;
+   */
+  field: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp started_at = 3;
+   */
+  startedAt?: Timestamp | undefined;
+
+  /**
+   * The latest it ends.
+   *
+   * @generated from field: google.protobuf.Timestamp ends_at = 4;
+   */
+  endsAt?: Timestamp | undefined;
+
+  /**
+   * When it ended, its output not yet seen back at rest. Unset while it runs.
+   *
+   * @generated from field: google.protobuf.Timestamp ended_at = 5;
+   */
+  endedAt?: Timestamp | undefined;
+
+  /**
+   * As commissioning.v1.OutputHold.not_seen_at_rest: the relay is to be checked on site.
+   *
+   * @generated from field: bool not_seen_at_rest = 6;
+   */
+  notSeenAtRest: boolean;
+};
+
+/**
+ * Describes the message kusinta.iot.heating.v1.RunningOutputHold.
+ * Use `create(RunningOutputHoldSchema)` to create a new message.
+ */
+export declare const RunningOutputHoldSchema: GenMessage<RunningOutputHold>;
 
 /**
  * The answer to webrtc.v1.ListHeatBlockStatus.

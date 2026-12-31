@@ -787,6 +787,10 @@ message ReportInviteRoutesResponse {
 // first arises or changes materially, and as an occasional reminder. The api-server may also
 // hold back notices of a kind it has sent a recipient recently; the gateway is not told.
 //
+// NEVER HELD BACK. The kinds that say so tell people of something being done to their heating, or
+// of something to check on site. The api-server applies no recipient's choice to them, and holds
+// none back for having sent another recently.
+//
 // The api-server keeps no record of whom a notice was sent to, and logs counts only.
 
 // What a notice is about. A closed list that grows only by a release of this schema; a kind the
@@ -829,6 +833,21 @@ enum NoticeKind {
   // answered off. One of the two is told for each stretch the rule is in SHADOW, as it stood when
   // told. To the home's household admins, and never to anyone else.
   NOTICE_KIND_PRICE_RULE_READY_ONCE_OWN_PRICE_FUNCTION_OFF = 7;
+
+  // An installer started an output hold on a home's own plant (commissioning.v1 OUTPUT HOLDS). To
+  // the home's residents, and never to anyone else. Not told of one a household admin started.
+  // NEVER HELD BACK.
+  NOTICE_KIND_OUTPUT_HOLD_STARTED = 8;
+
+  // An output hold on a home's own plant, whoever started it, ended before its time by anything
+  // but a person. To the home's residents, and never to anyone else. NEVER HELD BACK.
+  NOTICE_KIND_OUTPUT_HOLD_ENDED_EARLY = 9;
+
+  // The output of an output hold was not seen back at rest
+  // (commissioning.v1.OutputHold.not_seen_at_rest). To whoever started it, while they are given the
+  // test, and to the residents of the home whose plant it is. NEVER HELD BACK. What is pushed says
+  // nothing of the home, nor whether anyone is in it.
+  NOTICE_KIND_OUTPUT_HOLD_NOT_SEEN_AT_REST = 10;
 }
 
 // One notice to push (NOTICES).

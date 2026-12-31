@@ -195,6 +195,7 @@ const TestKind$json = {
     {'1': 'TEST_KIND_OUTPUT_LEASE', '2': 1},
     {'1': 'TEST_KIND_ZONE_EFFECT', '2': 2},
     {'1': 'TEST_KIND_PUMP_ALL_ZONES_OFF', '2': 3},
+    {'1': 'TEST_KIND_OUTPUT_HOLD', '2': 4},
   ],
 };
 
@@ -202,7 +203,7 @@ const TestKind$json = {
 final $typed_data.Uint8List testKindDescriptor = $convert.base64Decode(
     'CghUZXN0S2luZBIZChVURVNUX0tJTkRfVU5TUEVDSUZJRUQQABIaChZURVNUX0tJTkRfT1VUUF'
     'VUX0xFQVNFEAESGQoVVEVTVF9LSU5EX1pPTkVfRUZGRUNUEAISIAocVEVTVF9LSU5EX1BVTVBf'
-    'QUxMX1pPTkVTX09GRhAD');
+    'QUxMX1pPTkVTX09GRhADEhkKFVRFU1RfS0lORF9PVVRQVVRfSE9MRBAE');
 
 @$core.Deprecated('Use testStateDescriptor instead')
 const TestState$json = {
@@ -245,6 +246,37 @@ final $typed_data.Uint8List testFailureDescriptor = $convert.base64Decode(
     'JFX0RJRF9OT1RfUkVUVVJOX1RPX1JFU1QQBBIjCh9URVNUX0ZBSUxVUkVfREVWSUNFX1VOUkVB'
     'Q0hBQkxFEAUSGgoWVEVTVF9GQUlMVVJFX05PX0VGRkVDVBAGEhkKFVRFU1RfRkFJTFVSRV9PQl'
     'NFUlZFRBAH');
+
+@$core.Deprecated('Use outputHoldEndDescriptor instead')
+const OutputHoldEnd$json = {
+  '1': 'OutputHoldEnd',
+  '2': [
+    {'1': 'OUTPUT_HOLD_END_UNSPECIFIED', '2': 0},
+    {'1': 'OUTPUT_HOLD_END_COMPLETED', '2': 1},
+    {'1': 'OUTPUT_HOLD_END_STOPPED', '2': 2},
+    {'1': 'OUTPUT_HOLD_END_ALARM', '2': 3},
+    {'1': 'OUTPUT_HOLD_END_TANK_LOW', '2': 4},
+    {'1': 'OUTPUT_HOLD_END_ROOM_COLD', '2': 5},
+    {'1': 'OUTPUT_HOLD_END_COMPRESSOR', '2': 6},
+    {'1': 'OUTPUT_HOLD_END_PERIODIC_INCREASE', '2': 7},
+    {'1': 'OUTPUT_HOLD_END_READING_MISSING', '2': 8},
+    {'1': 'OUTPUT_HOLD_END_OUTPUT', '2': 9},
+    {'1': 'OUTPUT_HOLD_END_GRANT_ENDED', '2': 10},
+    {'1': 'OUTPUT_HOLD_END_GATEWAY_RESTARTED', '2': 11},
+    {'1': 'OUTPUT_HOLD_END_UNSTATED', '2': 12},
+  ],
+};
+
+/// Descriptor for `OutputHoldEnd`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List outputHoldEndDescriptor = $convert.base64Decode(
+    'Cg1PdXRwdXRIb2xkRW5kEh8KG09VVFBVVF9IT0xEX0VORF9VTlNQRUNJRklFRBAAEh0KGU9VVF'
+    'BVVF9IT0xEX0VORF9DT01QTEVURUQQARIbChdPVVRQVVRfSE9MRF9FTkRfU1RPUFBFRBACEhkK'
+    'FU9VVFBVVF9IT0xEX0VORF9BTEFSTRADEhwKGE9VVFBVVF9IT0xEX0VORF9UQU5LX0xPVxAEEh'
+    '0KGU9VVFBVVF9IT0xEX0VORF9ST09NX0NPTEQQBRIeChpPVVRQVVRfSE9MRF9FTkRfQ09NUFJF'
+    'U1NPUhAGEiUKIU9VVFBVVF9IT0xEX0VORF9QRVJJT0RJQ19JTkNSRUFTRRAHEiMKH09VVFBVVF'
+    '9IT0xEX0VORF9SRUFESU5HX01JU1NJTkcQCBIaChZPVVRQVVRfSE9MRF9FTkRfT1VUUFVUEAkS'
+    'HwobT1VUUFVUX0hPTERfRU5EX0dSQU5UX0VOREVEEAoSJQohT1VUUFVUX0hPTERfRU5EX0dBVE'
+    'VXQVlfUkVTVEFSVEVEEAsSHAoYT1VUUFVUX0hPTERfRU5EX1VOU1RBVEVEEAw=');
 
 @$core.Deprecated('Use modelFitBandDescriptor instead')
 const ModelFitBand$json = {
@@ -914,6 +946,66 @@ final $typed_data.Uint8List readinessGateDescriptor = $convert.base64Decode(
     '5nLnYxLlJlYWRpbmVzc0dhdGVLaW5kUgRraW5kEhAKA21ldBgCIAEoCFIDbWV0EhIKBGhhdmUY'
     'AyABKA1SBGhhdmUSEgoEbmVlZBgEIAEoDVIEbmVlZA==');
 
+@$core.Deprecated('Use outputHoldDescriptor instead')
+const OutputHold$json = {
+  '1': 'OutputHold',
+  '2': [
+    {'1': 'minutes', '3': 1, '4': 1, '5': 13, '10': 'minutes'},
+    {
+      '1': 'end',
+      '3': 2,
+      '4': 1,
+      '5': 14,
+      '6': '.kusinta.iot.commissioning.v1.OutputHoldEnd',
+      '10': 'end'
+    },
+    {
+      '1': 'end_room_id',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.identity.v1.SpaceId',
+      '10': 'endRoomId'
+    },
+    {
+      '1': 'seen_at_rest_at',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'seenAtRestAt'
+    },
+    {'1': 'not_seen_at_rest', '3': 5, '4': 1, '5': 8, '10': 'notSeenAtRest'},
+    {
+      '1': 'rests_until',
+      '3': 6,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'restsUntil'
+    },
+    {
+      '1': 'recorded_until',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'recordedUntil'
+    },
+  ],
+};
+
+/// Descriptor for `OutputHold`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List outputHoldDescriptor = $convert.base64Decode(
+    'CgpPdXRwdXRIb2xkEhgKB21pbnV0ZXMYASABKA1SB21pbnV0ZXMSPQoDZW5kGAIgASgOMisua3'
+    'VzaW50YS5pb3QuY29tbWlzc2lvbmluZy52MS5PdXRwdXRIb2xkRW5kUgNlbmQSQAoLZW5kX3Jv'
+    'b21faWQYAyABKAsyIC5rdXNpbnRhLmlvdC5pZGVudGl0eS52MS5TcGFjZUlkUgllbmRSb29tSW'
+    'QSQQoPc2Vlbl9hdF9yZXN0X2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcFIM'
+    'c2VlbkF0UmVzdEF0EicKEG5vdF9zZWVuX2F0X3Jlc3QYBSABKAhSDW5vdFNlZW5BdFJlc3QSOw'
+    'oLcmVzdHNfdW50aWwYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUgpyZXN0c1Vu'
+    'dGlsEkEKDnJlY29yZGVkX3VudGlsGAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcF'
+    'INcmVjb3JkZWRVbnRpbA==');
+
 @$core.Deprecated('Use commissioningTestDescriptor instead')
 const CommissioningTest$json = {
   '1': 'CommissioningTest',
@@ -1016,6 +1108,14 @@ const CommissioningTest$json = {
       '6': '.kusinta.iot.heating.v1.DeviceAttribute',
       '10': 'output'
     },
+    {
+      '1': 'output_hold',
+      '3': 17,
+      '4': 1,
+      '5': 11,
+      '6': '.kusinta.iot.commissioning.v1.OutputHold',
+      '10': 'outputHold'
+    },
   ],
   '9': [
     {'1': 3, '2': 5},
@@ -1040,7 +1140,9 @@ final $typed_data.Uint8List commissioningTestDescriptor = $convert.base64Decode(
     'KAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUgpjb25jbHVkZUJ5EkYKCGV2aWRlbmNlGA'
     '8gAygLMioua3VzaW50YS5pb3QuY29tbWlzc2lvbmluZy52MS5UZXN0RXZpZGVuY2VSCGV2aWRl'
     'bmNlEj8KBm91dHB1dBgQIAEoCzInLmt1c2ludGEuaW90LmhlYXRpbmcudjEuRGV2aWNlQXR0cm'
-    'lidXRlUgZvdXRwdXRKBAgDEAVSCXJlY29yZF9pZFIFZmllbGQ=');
+    'lidXRlUgZvdXRwdXQSSQoLb3V0cHV0X2hvbGQYESABKAsyKC5rdXNpbnRhLmlvdC5jb21taXNz'
+    'aW9uaW5nLnYxLk91dHB1dEhvbGRSCm91dHB1dEhvbGRKBAgDEAVSCXJlY29yZF9pZFIFZmllbG'
+    'Q=');
 
 @$core.Deprecated('Use testEvidenceDescriptor instead')
 const TestEvidence$json = {

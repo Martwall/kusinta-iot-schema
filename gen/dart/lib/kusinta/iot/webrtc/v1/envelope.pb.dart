@@ -2982,7 +2982,8 @@ class GatewayMessage extends $pb.GeneratedMessage {
   @$pb.TagNumber(25)
   $7.PromotionRequests ensurePromotionRequests() => $_ensure(22);
 
-  /// A commissioning test changed state: to every session whose user is given it
+  /// A commissioning test changed state, or an output hold's record changed after its end
+  /// (commissioning.v1 OUTPUT HOLDS): to every session whose user is given it
   /// (commissioning.v1), save its start to the session that started it.
   @$pb.TagNumber(26)
   $10.CommissioningTest get commissioningTest => $_getN(23);

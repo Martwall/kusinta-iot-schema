@@ -1503,6 +1503,33 @@ export enum NoticeKind {
    * @generated from enum value: NOTICE_KIND_PRICE_RULE_READY_ONCE_OWN_PRICE_FUNCTION_OFF = 7;
    */
   PRICE_RULE_READY_ONCE_OWN_PRICE_FUNCTION_OFF = 7,
+
+  /**
+   * An installer started an output hold on a home's own plant (commissioning.v1 OUTPUT HOLDS). To
+   * the home's residents, and never to anyone else. Not told of one a household admin started.
+   * NEVER HELD BACK.
+   *
+   * @generated from enum value: NOTICE_KIND_OUTPUT_HOLD_STARTED = 8;
+   */
+  OUTPUT_HOLD_STARTED = 8,
+
+  /**
+   * An output hold on a home's own plant, whoever started it, ended before its time by anything
+   * but a person. To the home's residents, and never to anyone else. NEVER HELD BACK.
+   *
+   * @generated from enum value: NOTICE_KIND_OUTPUT_HOLD_ENDED_EARLY = 9;
+   */
+  OUTPUT_HOLD_ENDED_EARLY = 9,
+
+  /**
+   * The output of an output hold was not seen back at rest
+   * (commissioning.v1.OutputHold.not_seen_at_rest). To whoever started it, while they are given the
+   * test, and to the residents of the home whose plant it is. NEVER HELD BACK. What is pushed says
+   * nothing of the home, nor whether anyone is in it.
+   *
+   * @generated from enum value: NOTICE_KIND_OUTPUT_HOLD_NOT_SEEN_AT_REST = 10;
+   */
+  OUTPUT_HOLD_NOT_SEEN_AT_REST = 10,
 }
 
 /**

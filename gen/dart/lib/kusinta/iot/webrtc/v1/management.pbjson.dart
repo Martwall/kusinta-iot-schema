@@ -2603,6 +2603,7 @@ const RunCommissioningTest$json = {
       '6': '.kusinta.iot.commissioning.v1.BindingRef',
       '10': 'binding'
     },
+    {'1': 'hold_minutes', '3': 5, '4': 1, '5': 13, '10': 'holdMinutes'},
   ],
   '9': [
     {'1': 2, '2': 4},
@@ -2614,8 +2615,8 @@ const RunCommissioningTest$json = {
 final $typed_data.Uint8List runCommissioningTestDescriptor = $convert.base64Decode(
     'ChRSdW5Db21taXNzaW9uaW5nVGVzdBI6CgRraW5kGAEgASgOMiYua3VzaW50YS5pb3QuY29tbW'
     'lzc2lvbmluZy52MS5UZXN0S2luZFIEa2luZBJCCgdiaW5kaW5nGAQgASgLMigua3VzaW50YS5p'
-    'b3QuY29tbWlzc2lvbmluZy52MS5CaW5kaW5nUmVmUgdiaW5kaW5nSgQIAhAEUglyZWNvcmRfaW'
-    'RSBWZpZWxk');
+    'b3QuY29tbWlzc2lvbmluZy52MS5CaW5kaW5nUmVmUgdiaW5kaW5nEiEKDGhvbGRfbWludXRlcx'
+    'gFIAEoDVILaG9sZE1pbnV0ZXNKBAgCEARSCXJlY29yZF9pZFIFZmllbGQ=');
 
 @$core.Deprecated('Use concludeCommissioningTestDescriptor instead')
 const ConcludeCommissioningTest$json = {

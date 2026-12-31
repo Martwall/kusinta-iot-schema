@@ -893,7 +893,8 @@ message HeatBlockRelease {
 // A plant's blocks as they stand now: what is blocked, by which rule and why, and the hold a
 // release set. Given as WHO SEES THEM says, in reply to webrtc.v1.ListHeatBlockStatus and
 // webrtc.v1.ReleaseHeatBlock, and pushed (webrtc.v1 GatewayMessage.heat_block_status) to the
-// sessions given it whenever a block starts or ends, or a hold begins, changes or ends. Apply as
+// sessions given it whenever a block starts or ends, output_holds changes, or a hold begins, changes
+// or ends. Apply as
 // an upsert keyed on plant_id.
 message HeatBlockStatus {
   string plant_id = 1;
@@ -916,6 +917,33 @@ message HeatBlockStatus {
   // The releases of one rule alone whose holds run now (HeatBlockRelease.rule), at most one per
   // rule, beside hold. Empty: none.
   repeated HeatBlockRelease rule_holds = 7;
+
+  // The output holds on the plant's inputs (commissioning.v1 OUTPUT HOLDS), each from its start
+  // until its output is seen back at rest, so that everyone given this status sees that one runs,
+  // can stop it, and sees that it let go. Empty: none. Not a hold as above, which keeps blocks from
+  // starting: this one keeps an input held.
+  repeated RunningOutputHold output_holds = 8;
+}
+
+// An output hold not yet over, as whoever is given the plant's blocks is told it: what is held and
+// until when, never who started it or what was recorded.
+message RunningOutputHold {
+  // What webrtc.v1.ConcludeCommissioningTest stops it by.
+  string test_id = 1;
+
+  // The input held: "add_on_heater_block" or "hot_water_block".
+  string field = 2;
+
+  google.protobuf.Timestamp started_at = 3;
+
+  // The latest it ends.
+  google.protobuf.Timestamp ends_at = 4;
+
+  // When it ended, its output not yet seen back at rest. Unset while it runs.
+  google.protobuf.Timestamp ended_at = 5;
+
+  // As commissioning.v1.OutputHold.not_seen_at_rest: the relay is to be checked on site.
+  bool not_seen_at_rest = 6;
 }
 
 // The answer to webrtc.v1.ListHeatBlockStatus.

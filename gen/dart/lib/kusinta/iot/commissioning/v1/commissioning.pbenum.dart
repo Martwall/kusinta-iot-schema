@@ -450,15 +450,24 @@ class TestKind extends $pb.ProtobufEnum {
   static const TestKind TEST_KIND_PUMP_ALL_ZONES_OFF =
       TestKind._(3, _omitEnumNames ? '' : 'TEST_KIND_PUMP_ALL_ZONES_OFF');
 
+  /// On one plant input, "add_on_heater_block" or "hot_water_block", with a current OUTPUT_LEASE
+  /// pass: held away from rest for the minutes asked for (webrtc.v1.RunCommissioningTest
+  /// .hold_minutes), renewed as it goes, and let go earlier by what the file comment names (OUTPUT
+  /// HOLDS). Always ends ABORTED. A client that does not know this kind shows a test, unnamed, and
+  /// whoever may stop a test may stop it there.
+  static const TestKind TEST_KIND_OUTPUT_HOLD =
+      TestKind._(4, _omitEnumNames ? '' : 'TEST_KIND_OUTPUT_HOLD');
+
   static const $core.List<TestKind> values = <TestKind>[
     TEST_KIND_UNSPECIFIED,
     TEST_KIND_OUTPUT_LEASE,
     TEST_KIND_ZONE_EFFECT,
     TEST_KIND_PUMP_ALL_ZONES_OFF,
+    TEST_KIND_OUTPUT_HOLD,
   ];
 
   static final $core.List<TestKind?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 3);
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
   static TestKind? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
@@ -476,7 +485,8 @@ class TestState extends $pb.ProtobufEnum {
       TestState._(3, _omitEnumNames ? '' : 'TEST_STATE_FAILED');
 
   /// Stopped by a caller; ended at ends_at; or, for a test an installer concludes
-  /// (PUMP_ALL_ZONES_OFF), ended at conclude_by without a verdict. Proves nothing.
+  /// (PUMP_ALL_ZONES_OFF), ended at conclude_by without a verdict; or an OUTPUT_HOLD, however it
+  /// ended, its chosen end included (OutputHold.end). Proves nothing.
   static const TestState TEST_STATE_ABORTED =
       TestState._(4, _omitEnumNames ? '' : 'TEST_STATE_ABORTED');
 
@@ -539,6 +549,95 @@ class TestFailure extends $pb.ProtobufEnum {
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
   const TestFailure._(super.value, super.name);
+}
+
+/// Why an output hold ended (OUTPUT HOLDS). A closed list that grows only by a release of this
+/// schema.
+class OutputHoldEnd extends $pb.ProtobufEnum {
+  /// Under way, or a cause this client's schema does not know: a client shows that it ended,
+  /// without a cause.
+  static const OutputHoldEnd OUTPUT_HOLD_END_UNSPECIFIED =
+      OutputHoldEnd._(0, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_UNSPECIFIED');
+
+  /// It ran for the time chosen.
+  static const OutputHoldEnd OUTPUT_HOLD_END_COMPLETED =
+      OutputHoldEnd._(1, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_COMPLETED');
+
+  /// Stopped by a person: webrtc.v1.ConcludeCommissioningTest, or a release of the plant's blocks
+  /// (webrtc.v1.ReleaseHeatBlock). Never says who; to an installer, of a hold in a home, only where
+  /// they stopped it themselves.
+  static const OutputHoldEnd OUTPUT_HOLD_END_STOPPED =
+      OutputHoldEnd._(2, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_STOPPED');
+
+  /// The heat source reported an alarm.
+  static const OutputHoldEnd OUTPUT_HOLD_END_ALARM =
+      OutputHoldEnd._(3, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_ALARM');
+
+  /// The tank came near its floor.
+  static const OutputHoldEnd OUTPUT_HOLD_END_TANK_LOW =
+      OutputHoldEnd._(4, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_TANK_LOW');
+
+  /// A room the plant heats came too far under its target (OutputHold.end_room_id).
+  static const OutputHoldEnd OUTPUT_HOLD_END_ROOM_COLD =
+      OutputHoldEnd._(5, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_ROOM_COLD');
+
+  /// The compressor was blocked, or stopped where the hold needs it running.
+  static const OutputHoldEnd OUTPUT_HOLD_END_COMPRESSOR =
+      OutputHoldEnd._(6, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_COMPRESSOR');
+
+  /// The heat source's periodic increase came near, or the tank was heated as by one.
+  static const OutputHoldEnd OUTPUT_HOLD_END_PERIODIC_INCREASE =
+      OutputHoldEnd._(
+          7, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_PERIODIC_INCREASE');
+
+  /// A reading or an answer that guards the hold was no longer there: the heat source silent, the
+  /// tank, every room or the compressor's state not heard, or the periodic increase's schedule no
+  /// longer known.
+  static const OutputHoldEnd OUTPUT_HOLD_END_READING_MISSING = OutputHoldEnd._(
+      8, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_READING_MISSING');
+
+  /// The output could no longer be held: a write refused or not taken, its binding or its pass
+  /// changed, or the output at rest unasked.
+  static const OutputHoldEnd OUTPUT_HOLD_END_OUTPUT =
+      OutputHoldEnd._(9, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_OUTPUT');
+
+  /// The commissioning grant it ran under ended.
+  static const OutputHoldEnd OUTPUT_HOLD_END_GRANT_ENDED =
+      OutputHoldEnd._(10, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_GRANT_ENDED');
+
+  /// The gateway restarted.
+  static const OutputHoldEnd OUTPUT_HOLD_END_GATEWAY_RESTARTED =
+      OutputHoldEnd._(
+          11, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_GATEWAY_RESTARTED');
+
+  /// Ended early for a cause not told to the recipient: to an installer, of a hold in a home, those
+  /// OUTPUT HOLDS names; and, for a plant outside homes that fewer than three homes share, an end
+  /// a room in a home caused.
+  static const OutputHoldEnd OUTPUT_HOLD_END_UNSTATED =
+      OutputHoldEnd._(12, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_UNSTATED');
+
+  static const $core.List<OutputHoldEnd> values = <OutputHoldEnd>[
+    OUTPUT_HOLD_END_UNSPECIFIED,
+    OUTPUT_HOLD_END_COMPLETED,
+    OUTPUT_HOLD_END_STOPPED,
+    OUTPUT_HOLD_END_ALARM,
+    OUTPUT_HOLD_END_TANK_LOW,
+    OUTPUT_HOLD_END_ROOM_COLD,
+    OUTPUT_HOLD_END_COMPRESSOR,
+    OUTPUT_HOLD_END_PERIODIC_INCREASE,
+    OUTPUT_HOLD_END_READING_MISSING,
+    OUTPUT_HOLD_END_OUTPUT,
+    OUTPUT_HOLD_END_GRANT_ENDED,
+    OUTPUT_HOLD_END_GATEWAY_RESTARTED,
+    OUTPUT_HOLD_END_UNSTATED,
+  ];
+
+  static final $core.List<OutputHoldEnd?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 12);
+  static OutputHoldEnd? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const OutputHoldEnd._(super.value, super.name);
 }
 
 /// How well a model predicts its room or zone.

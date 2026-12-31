@@ -1429,6 +1429,14 @@ const HeatBlockStatus$json = {
       '6': '.kusinta.iot.heating.v1.HeatBlockRelease',
       '10': 'ruleHolds'
     },
+    {
+      '1': 'output_holds',
+      '3': 8,
+      '4': 3,
+      '5': 11,
+      '6': '.kusinta.iot.heating.v1.RunningOutputHold',
+      '10': 'outputHolds'
+    },
   ],
 };
 
@@ -1441,7 +1449,50 @@ final $typed_data.Uint8List heatBlockStatusDescriptor = $convert.base64Decode(
     'aW90LmhlYXRpbmcudjEuSGVhdEJsb2NrUmVsZWFzZVIEaG9sZBJICgtwcmljZV9ydWxlcxgGIA'
     'MoCzInLmt1c2ludGEuaW90LmhlYXRpbmcudjEuUHJpY2VSdWxlQ2hhbmdlUgpwcmljZVJ1bGVz'
     'EkcKCnJ1bGVfaG9sZHMYByADKAsyKC5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkhlYXRCbG9ja1'
-    'JlbGVhc2VSCXJ1bGVIb2xkcw==');
+    'JlbGVhc2VSCXJ1bGVIb2xkcxJMCgxvdXRwdXRfaG9sZHMYCCADKAsyKS5rdXNpbnRhLmlvdC5o'
+    'ZWF0aW5nLnYxLlJ1bm5pbmdPdXRwdXRIb2xkUgtvdXRwdXRIb2xkcw==');
+
+@$core.Deprecated('Use runningOutputHoldDescriptor instead')
+const RunningOutputHold$json = {
+  '1': 'RunningOutputHold',
+  '2': [
+    {'1': 'test_id', '3': 1, '4': 1, '5': 9, '10': 'testId'},
+    {'1': 'field', '3': 2, '4': 1, '5': 9, '10': 'field'},
+    {
+      '1': 'started_at',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'startedAt'
+    },
+    {
+      '1': 'ends_at',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'endsAt'
+    },
+    {
+      '1': 'ended_at',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'endedAt'
+    },
+    {'1': 'not_seen_at_rest', '3': 6, '4': 1, '5': 8, '10': 'notSeenAtRest'},
+  ],
+};
+
+/// Descriptor for `RunningOutputHold`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List runningOutputHoldDescriptor = $convert.base64Decode(
+    'ChFSdW5uaW5nT3V0cHV0SG9sZBIXCgd0ZXN0X2lkGAEgASgJUgZ0ZXN0SWQSFAoFZmllbGQYAi'
+    'ABKAlSBWZpZWxkEjkKCnN0YXJ0ZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0'
+    'YW1wUglzdGFydGVkQXQSMwoHZW5kc19hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3'
+    'RhbXBSBmVuZHNBdBI1CghlbmRlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3Rh'
+    'bXBSB2VuZGVkQXQSJwoQbm90X3NlZW5fYXRfcmVzdBgGIAEoCFINbm90U2VlbkF0UmVzdA==');
 
 @$core.Deprecated('Use heatBlockStatusesDescriptor instead')
 const HeatBlockStatuses$json = {
