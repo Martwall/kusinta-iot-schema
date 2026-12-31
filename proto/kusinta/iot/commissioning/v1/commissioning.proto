@@ -631,9 +631,10 @@ option optimize_for = SPEED;
 // WHAT ENDS IT, besides its chosen end (OutputHoldEnd): an alarm of the heat source; the tank near
 // the floor ("hot_water.block_floor_centidegrees"); for the add-on heater, a room the plant heats
 // 1 °C under the target in force; on a heat source that has a compressor, its state blocked or not
-// known, or stopped where the hold needs it; the heat source's periodic increase coming near; a
-// write not taken, or the output at rest unasked; its grant's end; a person. A gateway that
-// restarts does not take it up again. The margins and times are the gateway's, and may change.
+// known, or stopped where the hold needs it; the heat source's periodic increase coming near, or a
+// tank hotter than a usual charge leaves it; a write not taken, or the output at rest unasked; its
+// grant's end; a person. A gateway that restarts does not take it up again. The margins and times
+// are the gateway's, and may change.
 //
 // ITS END IS SEEN, NOT ASSUMED. Whatever ends it, the gateway writes the output its lapse value at
 // once and the test is ABORTED; OutputHold.seen_at_rest_at is set when the output itself reports
@@ -1332,7 +1333,8 @@ enum OutputHoldEnd {
 
   // A reading or an answer that guards the hold was no longer there: the heat source silent, the
   // tank or every room not heard, the state of a compressor it has not heard, or the periodic
-  // increase's schedule no longer known.
+  // increase's schedule no longer known, or, while the day it runs on is not known, whether the
+  // tank is being charged or how hot a usual charge leaves it.
   OUTPUT_HOLD_END_READING_MISSING = 8;
 
   // The output could no longer be held: a write refused or not taken, its binding or its pass

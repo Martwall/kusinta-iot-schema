@@ -595,7 +595,8 @@ class OutputHoldEnd extends $pb.ProtobufEnum {
 
   /// A reading or an answer that guards the hold was no longer there: the heat source silent, the
   /// tank or every room not heard, the state of a compressor it has not heard, or the periodic
-  /// increase's schedule no longer known.
+  /// increase's schedule no longer known, or, while the day it runs on is not known, whether the
+  /// tank is being charged or how hot a usual charge leaves it.
   static const OutputHoldEnd OUTPUT_HOLD_END_READING_MISSING = OutputHoldEnd._(
       8, _omitEnumNames ? '' : 'OUTPUT_HOLD_END_READING_MISSING');
 
