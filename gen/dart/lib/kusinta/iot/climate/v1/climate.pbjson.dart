@@ -1109,11 +1109,20 @@ const RoomHistorySample$json = {
       '17': true
     },
     {
+      '1': 'floor_heating_known_seconds',
+      '3': 12,
+      '4': 1,
+      '5': 13,
+      '9': 6,
+      '10': 'floorHeatingKnownSeconds',
+      '17': true
+    },
+    {
       '1': 'valve_probe_centidegrees',
       '3': 8,
       '4': 1,
       '5': 17,
-      '9': 6,
+      '9': 7,
       '10': 'valveProbeCentidegrees',
       '17': true
     },
@@ -1149,6 +1158,7 @@ const RoomHistorySample$json = {
     {'1': '_valve_open_permille'},
     {'1': '_valve_open_seconds'},
     {'1': '_floor_heating_seconds'},
+    {'1': '_floor_heating_known_seconds'},
     {'1': '_valve_probe_centidegrees'},
   ],
 };
@@ -1162,16 +1172,18 @@ final $typed_data.Uint8List roomHistorySampleDescriptor = $convert.base64Decode(
     'Y3RpdmVUYXJnZXRDZW50aWRlZ3JlZXOIAQESMwoTdmFsdmVfb3Blbl9wZXJtaWxsZRgFIAEoDU'
     'gDUhF2YWx2ZU9wZW5QZXJtaWxsZYgBARIxChJ2YWx2ZV9vcGVuX3NlY29uZHMYBiABKA1IBFIQ'
     'dmFsdmVPcGVuU2Vjb25kc4gBARI3ChVmbG9vcl9oZWF0aW5nX3NlY29uZHMYByABKA1IBVITZm'
-    'xvb3JIZWF0aW5nU2Vjb25kc4gBARI9Chh2YWx2ZV9wcm9iZV9jZW50aWRlZ3JlZXMYCCABKBFI'
-    'BlIWdmFsdmVQcm9iZUNlbnRpZGVncmVlc4gBARJrChpkb21pbmFudF9mbG9vcl96b25lX3JlYX'
-    'NvbhgJIAEoDjIuLmt1c2ludGEuaW90LmNsaW1hdGUudjEuQ2xpbWF0ZUV4cGxhbmF0aW9uS2lu'
-    'ZFIXZG9taW5hbnRGbG9vclpvbmVSZWFzb24SYAoUZG9taW5hbnRfcm9vbV9yZWFzb24YCiABKA'
-    '4yLi5rdXNpbnRhLmlvdC5jbGltYXRlLnYxLkNsaW1hdGVFeHBsYW5hdGlvbktpbmRSEmRvbWlu'
-    'YW50Um9vbVJlYXNvbhI9CgdyZWFzb25zGAsgAygLMiMua3VzaW50YS5pb3QuY2xpbWF0ZS52MS'
-    '5SZWFzb25UYWxseVIHcmVhc29uc0IYChZfbWVhc3VyZWRfY2VudGlkZWdyZWVzQhYKFF90YXJn'
-    'ZXRfY2VudGlkZWdyZWVzQiAKHl9lZmZlY3RpdmVfdGFyZ2V0X2NlbnRpZGVncmVlc0IWChRfdm'
-    'FsdmVfb3Blbl9wZXJtaWxsZUIVChNfdmFsdmVfb3Blbl9zZWNvbmRzQhgKFl9mbG9vcl9oZWF0'
-    'aW5nX3NlY29uZHNCGwoZX3ZhbHZlX3Byb2JlX2NlbnRpZGVncmVlcw==');
+    'xvb3JIZWF0aW5nU2Vjb25kc4gBARJCChtmbG9vcl9oZWF0aW5nX2tub3duX3NlY29uZHMYDCAB'
+    'KA1IBlIYZmxvb3JIZWF0aW5nS25vd25TZWNvbmRziAEBEj0KGHZhbHZlX3Byb2JlX2NlbnRpZG'
+    'VncmVlcxgIIAEoEUgHUhZ2YWx2ZVByb2JlQ2VudGlkZWdyZWVziAEBEmsKGmRvbWluYW50X2Zs'
+    'b29yX3pvbmVfcmVhc29uGAkgASgOMi4ua3VzaW50YS5pb3QuY2xpbWF0ZS52MS5DbGltYXRlRX'
+    'hwbGFuYXRpb25LaW5kUhdkb21pbmFudEZsb29yWm9uZVJlYXNvbhJgChRkb21pbmFudF9yb29t'
+    'X3JlYXNvbhgKIAEoDjIuLmt1c2ludGEuaW90LmNsaW1hdGUudjEuQ2xpbWF0ZUV4cGxhbmF0aW'
+    '9uS2luZFISZG9taW5hbnRSb29tUmVhc29uEj0KB3JlYXNvbnMYCyADKAsyIy5rdXNpbnRhLmlv'
+    'dC5jbGltYXRlLnYxLlJlYXNvblRhbGx5UgdyZWFzb25zQhgKFl9tZWFzdXJlZF9jZW50aWRlZ3'
+    'JlZXNCFgoUX3RhcmdldF9jZW50aWRlZ3JlZXNCIAoeX2VmZmVjdGl2ZV90YXJnZXRfY2VudGlk'
+    'ZWdyZWVzQhYKFF92YWx2ZV9vcGVuX3Blcm1pbGxlQhUKE192YWx2ZV9vcGVuX3NlY29uZHNCGA'
+    'oWX2Zsb29yX2hlYXRpbmdfc2Vjb25kc0IeChxfZmxvb3JfaGVhdGluZ19rbm93bl9zZWNvbmRz'
+    'QhsKGV92YWx2ZV9wcm9iZV9jZW50aWRlZ3JlZXM=');
 
 @$core.Deprecated('Use reasonTallyDescriptor instead')
 const ReasonTally$json = {

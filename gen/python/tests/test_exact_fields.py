@@ -225,7 +225,7 @@ FIELDS = {
     climate_pb2.RoomHistorySample: (
         "at measured_centidegrees target_centidegrees effective_target_centidegrees "
         "valve_open_permille valve_open_seconds floor_heating_seconds valve_probe_centidegrees "
-        "dominant_floor_zone_reason dominant_room_reason reasons"
+        "dominant_floor_zone_reason dominant_room_reason reasons floor_heating_known_seconds"
     ),
     link_pb2.DeviceLink: (
         "link_id sender receiver function mode state created_at state_detail settings "

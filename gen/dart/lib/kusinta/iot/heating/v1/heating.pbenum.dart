@@ -105,12 +105,16 @@ class PriceRule extends $pb.ProtobufEnum {
   /// (commissioning.v1), and ended early where a room it heats falls below its comfort band or,
   /// where the plant reports it, its hot water runs low. A blocking rule. On a plant with a
   /// hot-water tank — one that binds hot_water_block, or whose heat source reports its tank
-  /// (device.v1.HeatSourceReadings: a hot-water temperature, or its periodic increase) — it keeps
+  /// (device.v1.HeatSourceReadings: a hot-water temperature, or its periodic increase), or that is
+  /// answered to heat the hot water (commissioning.v1 "hot_water.heated_by_heat_source") — it keeps
   /// clear of the heat source's periodic increase as PRICE_RULE_HOT_WATER does, since the add-on
   /// heater may be what lifts the tank to the step's temperature: no block starts in a quarter
   /// hour of a scheduled step, and one that would run into it is planned to end at its start
   /// (HEAT_BLOCK_END_PLANNED). On such a plant, LIVE, it drives nothing while the periodic
-  /// increase is not known, as PRICE_RULE_HOT_WATER says.
+  /// increase is not known, as PRICE_RULE_HOT_WATER says. So it does where it is not known whether
+  /// the plant has a hot-water tank (none reported or bound, and the question unanswered or answered
+  /// "Don't know"): a block could then run across a periodic increase nobody knows of. In SHADOW the
+  /// rule is scored there as on a plant without a tank.
   ///
   /// It holds nothing while the heat source may need its add-on, the compressor unable to run or
   /// not known to: from an alarm of the heat source (save one the gateway knows for its make to be
@@ -137,21 +141,21 @@ class PriceRule extends $pb.ProtobufEnum {
   /// "hot_water.rule_windows"). A blocking rule, whose inputs are hot_water_block and
   /// add_on_heater_block; SHADOW models them whether or not they are bound. Each hold of the hot
   /// water, and each of the add-on through a charge, is within "plant.max_block_minutes", the hot
-  /// water's within the rules of a block that stops the compressor
-  /// (commissioning.v1, BLOCKS ON A COMPRESSOR), ended early where the tank's top falls to
-  /// "hot_water.block_floor_centidegrees" (HEAT_BLOCK_END_HOT_WATER_LOW) or is not heard
-  /// (HEAT_BLOCK_END_INTERRUPTED), and never across the heat source's periodic increase, whose
-  /// quarter hours and the hour before them are released with the add-on not held. It holds
-  /// nothing where the plant does not report its tank's top, or that report is not heard: without
-  /// it the floor cannot be kept. LIVE, it drives nothing while the periodic increase is not known,
-  /// since it could not keep clear of a step it does not know the time of. The periodic increase
-  /// is known where "hot_water.periodic_increase" is false, or true with its interval and its
-  /// start known: each read from the heat source where its readings report it
-  /// (device.v1.HeatSourceReadings, periodic_increase_*), the reading standing over an answer, and
-  /// otherwise answered with a value (commissioning.v1). False, whether reported or answered, is
-  /// an answer: no periodic increase to keep clear of. It is put LIVE only while
-  /// "hot_water.block_floor_centidegrees" is answered; SHADOW runs on the gateway's value for an
-  /// unanswered floor, and says so (HotWaterScheduleScore.floor_answered).
+  /// water's within the rules of a block that stops the compressor (commissioning.v1, BLOCKS ON A
+  /// COMPRESSOR), ended early where the tank's top falls to "hot_water.block_floor_centidegrees"
+  /// (HEAT_BLOCK_END_HOT_WATER_LOW) or is not heard (HEAT_BLOCK_END_INTERRUPTED), and never across
+  /// the heat source's periodic increase, whose quarter hours and the hour before them are released
+  /// with the add-on not held. It holds nothing where the plant does not report its tank's top, or
+  /// that report is not heard: without it the floor cannot be kept. LIVE, it drives nothing while
+  /// the periodic increase is not known, since it could not keep clear of a step it does not know
+  /// the time of. The periodic increase is known where "hot_water.periodic_increase" is false, or
+  /// true with its interval and its start known: each read from the heat source where its readings
+  /// report it (device.v1.HeatSourceReadings, periodic_increase_*), the reading standing over an
+  /// answer, and otherwise answered with a value (commissioning.v1). False, whether reported or
+  /// answered, is an answer: no periodic increase to keep clear of. While it is not known whether
+  /// the plant has a hot-water tank, it is not known either, whatever is answered of it. It is put
+  /// LIVE only while "hot_water.block_floor_centidegrees" is answered; SHADOW runs on the gateway's
+  /// value for an unanswered floor, and says so (HotWaterScheduleScore.floor_answered).
   ///
   /// The add-on heater block is shared with PRICE_RULE_ADD_ON_HEATER_BLOCK: it is held while either
   /// rule, LIVE and not held off, holds it, and goes back to rest only once neither does. The add-on
@@ -241,19 +245,19 @@ class PriceRuleMode extends $pb.ProtobufEnum {
   /// The rule decides and drives. It drives only while the gateway may drive the input it steers:
   /// bound, under a current pass of its commissioning test, the plant's feature not blocked
   /// (commissioning.v1 FEATURE_PLANT), "plant.max_block_minutes" answered for a blocking rule, the
-  /// periodic increase known for HOT_WATER and for ADD_ON_HEATER_BLOCK on a plant with a
-  /// hot-water tank (PRICE_RULE_HOT_WATER, PRICE_RULE_ADD_ON_HEATER_BLOCK), the heat source's own
+  /// periodic increase known for HOT_WATER and for ADD_ON_HEATER_BLOCK on a plant not known to have
+  /// no hot-water tank (PRICE_RULE_HOT_WATER, PRICE_RULE_ADD_ON_HEATER_BLOCK), the heat source's own
   /// price function answered off for a rule steered by price ("plant.own_price_function" false,
   /// commissioning.v1; every rule but PRICE_RULE_FLOOR_TIME_SHARE), no hold running
   /// (HeatBlockRelease), and no output hold on the input nor its rest after one (commissioning.v1
-  /// OUTPUT HOLDS). Meanwhile it drives nothing and stays LIVE, and the plant's feature
-  /// status says why, or, for the heat source's own price function answered on, the rule's
-  /// readiness (commissioning.v1 PriceRuleReadiness.live_holds). A rule is put LIVE only while the input it steers is bound and holds a
-  /// current pass of its commissioning test, where it needs the periodic increase known, while it
-  /// is, and, steered by price, while the heat source's own price function is answered off
-  /// (webrtc.v1.SetPriceRuleMode); one whose pass stops being current, whose periodic increase
-  /// stops being known, or whose heat source's own price function stops being answered off, later
-  /// stays LIVE and drives nothing until all hold again.
+  /// OUTPUT HOLDS). Meanwhile it drives nothing and stays LIVE, and the plant's feature status says
+  /// why, or, for the heat source's own price function answered on, the rule's readiness
+  /// (commissioning.v1 PriceRuleReadiness.live_holds). A rule is put LIVE only while the input it
+  /// steers is bound and holds a current pass of its commissioning test, where it needs the periodic
+  /// increase known, while it is, and, steered by price, while the heat source's own price function
+  /// is answered off (webrtc.v1.SetPriceRuleMode); one whose pass stops being current, whose
+  /// periodic increase stops being known, or whose heat source's own price function stops being
+  /// answered off, later stays LIVE and drives nothing until all hold again.
   static const PriceRuleMode PRICE_RULE_MODE_LIVE =
       PriceRuleMode._(3, _omitEnumNames ? '' : 'PRICE_RULE_MODE_LIVE');
 
@@ -665,8 +669,8 @@ class HeatCurvePointConfidence extends $pb.ProtobufEnum {
 /// holds it, never while rooms are short: LOWER_CURVE_WAS_TOO_LOW, WAITING_FOR_SEASON_END or
 /// UPDATE_HELD (UPDATES); else RAISE_NOT_FIRM_YET; else CAUSE_NOT_GIVEN; else ROOM_NOT_HEARD, as a
 /// silent device is sooner mended than a sensor is fitted; else ROOM_WITHOUT_SENSOR; else
-/// NOTHING_FIRM_YET, TOO_LITTLE_SEEN, SHIFT_UNKNOWN, CURVE_UNKNOWN, CURVE_CLOSE or OWN_CURVE_CLOSE,
-/// OFFSET_AT_LIMIT.
+/// SET_BACK_TOO_OFTEN; else NOTHING_FIRM_YET, TOO_LITTLE_SEEN, SHIFT_UNKNOWN, CURVE_UNKNOWN,
+/// CURVE_CLOSE or OWN_CURVE_CLOSE, OFFSET_AT_LIMIT.
 ///
 /// WHAT A CALLER IS NOT GIVEN. For a plant outside homes, ROOMS_SHORT, LOWER_CURVE_WAS_TOO_LOW,
 /// ROOM_NOT_HEARD and ROOM_WITHOUT_SENSOR are judged on what may be told first: rooms outside homes,
@@ -874,6 +878,23 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
               ? ''
               : 'HEAT_CURVE_NO_SUGGESTION_REASON_CAUSE_NOT_GIVEN');
 
+  /// The rooms are set back so often, by times away, a night or a schedule, that they do not get
+  /// warm again in between, so they are never seen as they are lived in, and the curve cannot be
+  /// judged. Never for a plant outside homes. For a home's own plant, given to those of the home's
+  /// residents who are given the view's figures (WHO SEES IT), and of setbacks since the latest of
+  /// their current residency's start, the home's last Clear history and its wipe. It tells of the
+  /// household's days: anyone else is given the first reason after it that holds by itself,
+  /// TOO_LITTLE_SEEN among them, as if this value did not exist, and never UNSPECIFIED because of it.
+  /// It only explains: no suggestion, preview or figure is withheld or changed for it, so nothing
+  /// anyone else is given begins or ends with it.
+  static const HeatCurveNoSuggestionReason
+      HEAT_CURVE_NO_SUGGESTION_REASON_SET_BACK_TOO_OFTEN =
+      HeatCurveNoSuggestionReason._(
+          18,
+          _omitEnumNames
+              ? ''
+              : 'HEAT_CURVE_NO_SUGGESTION_REASON_SET_BACK_TOO_OFTEN');
+
   static const $core.List<HeatCurveNoSuggestionReason> values =
       <HeatCurveNoSuggestionReason>[
     HEAT_CURVE_NO_SUGGESTION_REASON_UNSPECIFIED,
@@ -894,10 +915,11 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
     HEAT_CURVE_NO_SUGGESTION_REASON_SLOPE_TOO_FLAT,
     HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_NOT_HEARD,
     HEAT_CURVE_NO_SUGGESTION_REASON_CAUSE_NOT_GIVEN,
+    HEAT_CURVE_NO_SUGGESTION_REASON_SET_BACK_TOO_OFTEN,
   ];
 
   static final $core.List<HeatCurveNoSuggestionReason?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 17);
+      $pb.ProtobufEnum.$_initByValueList(values, 18);
   static HeatCurveNoSuggestionReason? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

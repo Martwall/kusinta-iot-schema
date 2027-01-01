@@ -136,6 +136,7 @@ class HeatCurveNoSuggestionReason(int, metaclass=_enum_type_wrapper.EnumTypeWrap
     HEAT_CURVE_NO_SUGGESTION_REASON_SLOPE_TOO_FLAT: _ClassVar[HeatCurveNoSuggestionReason]
     HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_NOT_HEARD: _ClassVar[HeatCurveNoSuggestionReason]
     HEAT_CURVE_NO_SUGGESTION_REASON_CAUSE_NOT_GIVEN: _ClassVar[HeatCurveNoSuggestionReason]
+    HEAT_CURVE_NO_SUGGESTION_REASON_SET_BACK_TOO_OFTEN: _ClassVar[HeatCurveNoSuggestionReason]
 
 class HeatCurveRoomsShortCause(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -304,6 +305,7 @@ HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_WITHOUT_SENSOR: HeatCurveNoSuggestionReason
 HEAT_CURVE_NO_SUGGESTION_REASON_SLOPE_TOO_FLAT: HeatCurveNoSuggestionReason
 HEAT_CURVE_NO_SUGGESTION_REASON_ROOM_NOT_HEARD: HeatCurveNoSuggestionReason
 HEAT_CURVE_NO_SUGGESTION_REASON_CAUSE_NOT_GIVEN: HeatCurveNoSuggestionReason
+HEAT_CURVE_NO_SUGGESTION_REASON_SET_BACK_TOO_OFTEN: HeatCurveNoSuggestionReason
 HEAT_CURVE_ROOMS_SHORT_CAUSE_UNSPECIFIED: HeatCurveRoomsShortCause
 HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_BELOW_CURVE: HeatCurveRoomsShortCause
 HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_DID_NOT_HELP: HeatCurveRoomsShortCause

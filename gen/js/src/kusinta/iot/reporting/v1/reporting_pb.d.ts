@@ -1476,9 +1476,12 @@ export enum NoticeKind {
 
   /**
    * A price rule in SHADOW on a home's own plant became ready for LIVE (commissioning.v1
-   * READINESS): once for each stretch the rule is in SHADOW. Not while its hot-water floor holds it
-   * from LIVE (LIVE HOLDS, "rule_hot_water_floor_unanswered"): told once that floor is answered.
-   * To the home's household admins, and never to anyone else.
+   * READINESS): once for each stretch the rule is in SHADOW. Not while LIVE would be refused for
+   * want of an answer (LIVE HOLDS, "rule_hot_water_floor_unanswered" and
+   * "rule_periodic_increase_unknown"): told once it is answered. Until then the rule's readiness
+   * names the question (PriceRuleReadiness.live_holds). Where the heat source's own price function
+   * is not answered off, NOTICE_KIND_PRICE_RULE_READY_ONCE_OWN_PRICE_FUNCTION_OFF is told. To the
+   * home's household admins, and never to anyone else.
    *
    * @generated from enum value: NOTICE_KIND_PRICE_RULE_READY = 5;
    */
@@ -1487,7 +1490,9 @@ export enum NoticeKind {
   /**
    * A price rule LIVE on a home's own plant was seen to cost comfort
    * (commissioning.v1.PriceRuleReadiness.comfort_cost_seen_on): once for each stretch the rule is
-   * LIVE. To the home's household admins, and never to anyone else.
+   * LIVE. To the home's household admins, and never to anyone else. It warns of a rule the household
+   * turned on and suggests nothing, so a recipient's choice not to be sent heating suggestions does
+   * not apply to it.
    *
    * @generated from enum value: NOTICE_KIND_PRICE_RULE_COMFORT_COST = 6;
    */
@@ -1535,7 +1540,9 @@ export enum NoticeKind {
   /**
    * Rooms a home's own plant heats have been short of heat for long, and no curve can be suggested
    * that would mend it (heating.v1 HEAT CURVE, ROOMS SHORT OF HEAT). To the home's household admins,
-   * and never to anyone else.
+   * and never to anyone else. It tells of cold rooms and suggests nothing, so a recipient's choice
+   * not to be sent heating suggestions does not apply to it. It is not among the kinds NEVER HELD
+   * BACK: one sent soon after another may be held back.
    *
    * @generated from enum value: NOTICE_KIND_ROOMS_SHORT_IN_HOME = 11;
    */
@@ -1547,7 +1554,7 @@ export enum NoticeKind {
    * outside homes that is short is told in the view alone. To the owning organisation's
    * administrators (owner_organisation), and the property owner and the gateway's administrators who
    * reach the plant's space, each named by user id. What is pushed says neither how many homes, nor
-   * which, nor why.
+   * which, nor why. A recipient's choice not to be sent heating suggestions applies to it.
    *
    * @generated from enum value: NOTICE_KIND_ROOMS_SHORT_IN_BUILDING = 12;
    */

@@ -5013,8 +5013,9 @@ class HeatCurveView extends $pb.GeneratedMessage {
 
   /// Today's estimate, appliable by hand (PREVIEW). Unset where no optimised curve is worked out,
   /// where the curve in force is already as it would set it, while rooms are short of heat in
-  /// some band, for a plant outside homes while a cause holds that PREVIEW names, where the heat
-  /// source has no own curve to set, and where figures are withheld.
+  /// some band, beside a step back, declined or not (STEP DOWN), for a plant outside homes while a
+  /// cause holds that PREVIEW names, where the heat source has no own curve to set, and where
+  /// figures are withheld.
   @$pb.TagNumber(19)
   HeatCurvePreview get preview => $_getN(18);
   @$pb.TagNumber(19)
@@ -6563,7 +6564,9 @@ class HeatCurveSuggestion extends $pb.GeneratedMessage {
   @$pb.TagNumber(8)
   void clearSavingPermille() => $_clearField(8);
 
-  /// When the suggestion was first made with its present settings.
+  /// When the suggestion was first made with its present settings. For a home's own plant never from
+  /// before its household's start nor, to a resident, from before their current residency: the later
+  /// of those is given instead.
   @$pb.TagNumber(9)
   $3.Timestamp get suggestedAt => $_getN(8);
   @$pb.TagNumber(9)
@@ -6602,10 +6605,10 @@ class HeatCurveSuggestion extends $pb.GeneratedMessage {
   @$pb.TagNumber(11)
   HeatCurveHandOver ensureHandOver() => $_ensure(10);
 
-  /// Set on a suggestion that sets back an apply lowering the supply within the last 14 days, a
-  /// zone having been starved since (STEP DOWN): the curve before that apply, a SHIFT where the
-  /// apply set the shift alone and a CURVE otherwise. Made at once, outside the grouping
-  /// (UPDATES), and told as such.
+  /// Set on a suggestion that sets back an apply that lowered the supply, a zone having been starved
+  /// within 14 days after it (STEP DOWN, which also says how long the suggestion stands): the curve
+  /// before that apply, a SHIFT where the apply set the shift alone and a CURVE otherwise. Made at
+  /// once, outside the grouping (UPDATES), and told as such.
   @$pb.TagNumber(12)
   $core.bool get stepBack => $_getBF(11);
   @$pb.TagNumber(12)
