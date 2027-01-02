@@ -4955,11 +4955,13 @@ export enum HeatCurveNoSuggestionReason {
   OFFSET_AT_LIMIT = 8,
 
   /**
-   * More has to be measured before it is known whether the curve can be lowered: a lower curve is
-   * estimated, but no band of it is firm yet (LIVING CURVE), or a room has been short of heat for
-   * too little time to tell. A client says that more measurements are needed, and not that the
-   * curve can be lowered, nor that no room is cold. Where the preview is given, it shows the
-   * estimate, and each point how far it has got.
+   * The gateway needs more days of its own readings before it is known whether the curve can be
+   * lowered: a lower curve is estimated, but no band of it is firm yet (LIVING CURVE), or a room
+   * has been short of heat for too little time to tell. It can take a whole heating season. A client
+   * says that the gateway itself needs more days, and that nobody is asked to do anything: not that
+   * measurements are to be made, that it is soon done, that the curve can be lowered, nor that no
+   * room is cold. Where the preview is given, it shows the estimate, and each point how far it has
+   * got.
    *
    * @generated from enum value: HEAT_CURVE_NO_SUGGESTION_REASON_NOTHING_FIRM_YET = 9;
    */
