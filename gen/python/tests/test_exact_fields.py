@@ -271,7 +271,7 @@ FIELDS = {
         "last_applied automatic_savings room_target_suggestions history no_suggestion_reason "
         "compressor_wear preview update_mode season next_proposal_at outdoor_reading "
         "hot_water_add_on rooms_short_cause rooms_short_since_date rooms_without_sensor "
-        "rooms_not_heard"
+        "rooms_not_heard exceeded_max_supply_centidegrees max_supply_to_state_again_centidegrees"
     ),
     heating_pb2.HeatCurveLimit: (
         "reason opening_permille has_headroom room_id floor_zone_id home_withheld zone_kind "

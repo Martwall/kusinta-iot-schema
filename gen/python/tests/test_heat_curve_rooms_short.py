@@ -6,6 +6,8 @@ These assert the decisions the shape encodes:
     temperature; empty for every other suggestion
   * where rooms are short and no raise is suggested, the view says why, each cause with a number
     of its own and an unknown one unspecified, and since which local date
+  * that the heat source aims for more than the highest supply stated is told by the figure being
+    set, whether or not any room is short
   * the reasons nothing is suggested tell a lower curve that was too low, a slope too flat, a room
     with no sensor, a room not heard and a cause this caller is not given apart, and the rooms of
     the third and the fourth are named
@@ -67,6 +69,18 @@ def test_a_view_says_why_no_raise_is_suggested_and_since_when():
     )
 
     assert _round_trip(view) == view
+
+
+def test_a_view_with_no_room_short_says_that_the_highest_supply_stated_is_exceeded():
+    view = heating_pb2.HeatCurveView(plant_id="plant-1", exceeded_max_supply_centidegrees=4500)
+
+    assert _round_trip(view).exceeded_max_supply_centidegrees == 4500
+
+
+def test_a_view_without_the_figure_does_not_say_that_the_highest_supply_is_exceeded():
+    view = heating_pb2.HeatCurveView(plant_id="plant-1", max_supply_to_state_again_centidegrees=4500)
+
+    assert not _round_trip(view).HasField("exceeded_max_supply_centidegrees")
 
 
 def test_the_reasons_are_these_with_these_numbers():

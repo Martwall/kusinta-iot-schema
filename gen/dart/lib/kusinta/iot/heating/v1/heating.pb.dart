@@ -4655,6 +4655,8 @@ class HeatCurveView extends $pb.GeneratedMessage {
     $core.String? roomsShortSinceDate,
     $core.Iterable<$0.SpaceId>? roomsWithoutSensor,
     $core.Iterable<$0.SpaceId>? roomsNotHeard,
+    $core.int? exceededMaxSupplyCentidegrees,
+    $core.int? maxSupplyToStateAgainCentidegrees,
   }) {
     final result = create();
     if (plantId != null) result.plantId = plantId;
@@ -4690,6 +4692,11 @@ class HeatCurveView extends $pb.GeneratedMessage {
     if (roomsWithoutSensor != null)
       result.roomsWithoutSensor.addAll(roomsWithoutSensor);
     if (roomsNotHeard != null) result.roomsNotHeard.addAll(roomsNotHeard);
+    if (exceededMaxSupplyCentidegrees != null)
+      result.exceededMaxSupplyCentidegrees = exceededMaxSupplyCentidegrees;
+    if (maxSupplyToStateAgainCentidegrees != null)
+      result.maxSupplyToStateAgainCentidegrees =
+          maxSupplyToStateAgainCentidegrees;
     return result;
   }
 
@@ -4778,6 +4785,12 @@ class HeatCurveView extends $pb.GeneratedMessage {
     ..pc<$0.SpaceId>(
         28, _omitFieldNames ? '' : 'roomsNotHeard', $pb.PbFieldType.PM,
         subBuilder: $0.SpaceId.create)
+    ..a<$core.int>(29, _omitFieldNames ? '' : 'exceededMaxSupplyCentidegrees',
+        $pb.PbFieldType.OS3)
+    ..a<$core.int>(
+        30,
+        _omitFieldNames ? '' : 'maxSupplyToStateAgainCentidegrees',
+        $pb.PbFieldType.OS3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5133,6 +5146,39 @@ class HeatCurveView extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(28)
   $pb.PbList<$0.SpaceId> get roomsNotHeard => $_getList(27);
+
+  /// The highest supply stated, where the heat source has been read to aim for more since it was
+  /// stated (HeatCurveRoomsShortCause, THE HIGHEST SUPPLY): set means exceeded. Given for as long as
+  /// that stands, whether or not any room is short, and with any reason or suggestion, so that what
+  /// NOTICE_KIND_HIGHEST_SUPPLY_EXCEEDED (reporting.v1) told can be found again here. Always set with
+  /// rooms_short_cause HIGHEST_SUPPLY_EXCEEDED, whose figure it is: a client then says it once, as the
+  /// cause, and with no such cause in a line of its own, never as why nothing is suggested. It rests on
+  /// the heat source alone, so it is as of now for a plant told ON MONDAYS too. Unset once a highest
+  /// supply is stated again, the same figure too, once none is stated, where it cannot be judged, as
+  /// after the home's Clear history, and where figures are withheld: unset never says that the heat
+  /// source keeps to it.
+  @$pb.TagNumber(29)
+  $core.int get exceededMaxSupplyCentidegrees => $_getIZ(28);
+  @$pb.TagNumber(29)
+  set exceededMaxSupplyCentidegrees($core.int value) =>
+      $_setSignedInt32(28, value);
+  @$pb.TagNumber(29)
+  $core.bool hasExceededMaxSupplyCentidegrees() => $_has(28);
+  @$pb.TagNumber(29)
+  void clearExceededMaxSupplyCentidegrees() => $_clearField(29);
+
+  /// With rooms_short_cause HIGHEST_SUPPLY_TO_STATE_AGAIN: the highest supply stated, which counts for
+  /// nothing until it is stated again. Unset otherwise, so given to those alone who are given that
+  /// cause. Never set together with exceeded_max_supply_centidegrees.
+  @$pb.TagNumber(30)
+  $core.int get maxSupplyToStateAgainCentidegrees => $_getIZ(29);
+  @$pb.TagNumber(30)
+  set maxSupplyToStateAgainCentidegrees($core.int value) =>
+      $_setSignedInt32(29, value);
+  @$pb.TagNumber(30)
+  $core.bool hasMaxSupplyToStateAgainCentidegrees() => $_has(29);
+  @$pb.TagNumber(30)
+  void clearMaxSupplyToStateAgainCentidegrees() => $_clearField(30);
 }
 
 /// How hard a heat source's compressor works (COMPRESSOR WEAR).
