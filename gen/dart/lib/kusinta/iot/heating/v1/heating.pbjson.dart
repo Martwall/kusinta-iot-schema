@@ -320,6 +320,11 @@ const HeatCurveRoomsShortCause$json = {
     {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_NOT_POSSIBLE', '2': 4},
     {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_EMITTERS_AT_HIGHEST', '2': 5},
     {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_CURVE_NOT_READ', '2': 6},
+    {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_ONE_ROOM_SHORT', '2': 7},
+    {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_NOT_STATED', '2': 8},
+    {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_TO_STATE_AGAIN', '2': 9},
+    {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_EXCEEDED', '2': 10},
+    {'1': 'HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_AT_HIGHEST', '2': 11},
   ],
 };
 
@@ -332,7 +337,12 @@ final $typed_data.Uint8List heatCurveRoomsShortCauseDescriptor = $convert.base64
     'X1ZBTFZFX0JFTE9XX1NVUFBMWRADEjMKL0hFQVRfQ1VSVkVfUk9PTVNfU0hPUlRfQ0FVU0VfUk'
     'FJU0VfTk9UX1BPU1NJQkxFEAQSNAowSEVBVF9DVVJWRV9ST09NU19TSE9SVF9DQVVTRV9FTUlU'
     'VEVSU19BVF9ISUdIRVNUEAUSLworSEVBVF9DVVJWRV9ST09NU19TSE9SVF9DQVVTRV9DVVJWRV'
-    '9OT1RfUkVBRBAG');
+    '9OT1RfUkVBRBAGEi8KK0hFQVRfQ1VSVkVfUk9PTVNfU0hPUlRfQ0FVU0VfT05FX1JPT01fU0hP'
+    'UlQQBxI6CjZIRUFUX0NVUlZFX1JPT01TX1NIT1JUX0NBVVNFX0hJR0hFU1RfU1VQUExZX05PVF'
+    '9TVEFURUQQCBI+CjpIRUFUX0NVUlZFX1JPT01TX1NIT1JUX0NBVVNFX0hJR0hFU1RfU1VQUExZ'
+    'X1RPX1NUQVRFX0FHQUlOEAkSOAo0SEVBVF9DVVJWRV9ST09NU19TSE9SVF9DQVVTRV9ISUdIRV'
+    'NUX1NVUFBMWV9FWENFRURFRBAKEjcKM0hFQVRfQ1VSVkVfUk9PTVNfU0hPUlRfQ0FVU0VfSEVB'
+    'VF9TT1VSQ0VfQVRfSElHSEVTVBAL');
 
 @$core.Deprecated('Use heatCurveSuggestionKindDescriptor instead')
 const HeatCurveSuggestionKind$json = {
@@ -3112,11 +3122,21 @@ const HeatCurveSuggestion$json = {
       '5': 17,
       '10': 'shortRoomsOutdoorCentidegrees'
     },
+    {
+      '1': 'relies_on_max_supply_centidegrees',
+      '3': 15,
+      '4': 1,
+      '5': 17,
+      '9': 3,
+      '10': 'reliesOnMaxSupplyCentidegrees',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_saving_kwh_per_year'},
     {'1': '_saving_micro_eur_per_year'},
     {'1': '_saving_permille'},
+    {'1': '_relies_on_max_supply_centidegrees'},
   ],
 };
 
@@ -3135,9 +3155,11 @@ final $typed_data.Uint8List heatCurveSuggestionDescriptor = $convert.base64Decod
     'aW5lZBJGCgloYW5kX292ZXIYCyABKAsyKS5rdXNpbnRhLmlvdC5oZWF0aW5nLnYxLkhlYXRDdX'
     'J2ZUhhbmRPdmVyUghoYW5kT3ZlchIbCglzdGVwX2JhY2sYDCABKAhSCHN0ZXBCYWNrEh0KCnNl'
     'YXNvbl9lbmQYDSABKAhSCXNlYXNvbkVuZBJHCiBzaG9ydF9yb29tc19vdXRkb29yX2NlbnRpZG'
-    'VncmVlcxgOIAMoEVIdc2hvcnRSb29tc091dGRvb3JDZW50aWRlZ3JlZXNCFgoUX3NhdmluZ19r'
-    'd2hfcGVyX3llYXJCHAoaX3NhdmluZ19taWNyb19ldXJfcGVyX3llYXJCEgoQX3NhdmluZ19wZX'
-    'JtaWxsZQ==');
+    'VncmVlcxgOIAMoEVIdc2hvcnRSb29tc091dGRvb3JDZW50aWRlZ3JlZXMSTQohcmVsaWVzX29u'
+    'X21heF9zdXBwbHlfY2VudGlkZWdyZWVzGA8gASgRSANSHXJlbGllc09uTWF4U3VwcGx5Q2VudG'
+    'lkZWdyZWVziAEBQhYKFF9zYXZpbmdfa3doX3Blcl95ZWFyQhwKGl9zYXZpbmdfbWljcm9fZXVy'
+    'X3Blcl95ZWFyQhIKEF9zYXZpbmdfcGVybWlsbGVCJAoiX3JlbGllc19vbl9tYXhfc3VwcGx5X2'
+    'NlbnRpZGVncmVlcw==');
 
 @$core.Deprecated('Use heatCurveHandOverDescriptor instead')
 const HeatCurveHandOver$json = {

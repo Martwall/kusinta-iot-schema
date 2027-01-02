@@ -388,6 +388,18 @@ class NoticeKind extends $pb.ProtobufEnum {
   static const NoticeKind NOTICE_KIND_ROOMS_SHORT_IN_BUILDING = NoticeKind._(
       12, _omitEnumNames ? '' : 'NOTICE_KIND_ROOMS_SHORT_IN_BUILDING');
 
+  /// A heat source aims for a hotter supply than the highest stated for it (heating.v1
+  /// HeatCurveRoomsShortCause, THE HIGHEST SUPPLY), whether or not any room is short. To those who
+  /// may set the curve: a home's household admins for its own plant; for one outside homes the
+  /// owning organisation's administrators (owner_organisation), and the property owner and the
+  /// gateway's administrators who reach the plant's space, each named by user id. Sent at once,
+  /// again after a week while it lasts, and three times at most until the highest supply is stated
+  /// again. It asks for a setting to be checked and suggests no change, so a recipient's choice not
+  /// to be sent heating suggestions does not apply to it. It is not among the kinds NEVER HELD BACK.
+  /// What is pushed names the plant, and no temperature.
+  static const NoticeKind NOTICE_KIND_HIGHEST_SUPPLY_EXCEEDED = NoticeKind._(
+      13, _omitEnumNames ? '' : 'NOTICE_KIND_HIGHEST_SUPPLY_EXCEEDED');
+
   static const $core.List<NoticeKind> values = <NoticeKind>[
     NOTICE_KIND_UNSPECIFIED,
     NOTICE_KIND_HEAT_CURVE_SUGGESTION,
@@ -402,10 +414,11 @@ class NoticeKind extends $pb.ProtobufEnum {
     NOTICE_KIND_OUTPUT_HOLD_NOT_SEEN_AT_REST,
     NOTICE_KIND_ROOMS_SHORT_IN_HOME,
     NOTICE_KIND_ROOMS_SHORT_IN_BUILDING,
+    NOTICE_KIND_HIGHEST_SUPPLY_EXCEEDED,
   ];
 
   static final $core.List<NoticeKind?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 12);
+      $pb.ProtobufEnum.$_initByValueList(values, 13);
   static NoticeKind? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

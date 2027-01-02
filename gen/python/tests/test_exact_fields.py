@@ -472,7 +472,8 @@ FIELDS = {
     heating_pb2.HeatCurveSuggestion: (
         "suggestion_id kind settings writable newly_confirmed_outdoor_centidegrees "
         "saving_kwh_per_year saving_micro_eur_per_year saving_permille suggested_at declined "
-        "hand_over step_back season_end short_rooms_outdoor_centidegrees"
+        "hand_over step_back season_end short_rooms_outdoor_centidegrees "
+        "relies_on_max_supply_centidegrees"
     ),
     heating_pb2.HeatPumpControl: (
         "sg_ready_block sg_ready_boost add_on_heater_block hot_water_block curve_adjustment"

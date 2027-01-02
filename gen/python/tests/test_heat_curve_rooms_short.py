@@ -44,7 +44,18 @@ def test_the_causes_are_these_with_these_numbers():
         "RAISE_NOT_POSSIBLE": 4,
         "EMITTERS_AT_HIGHEST": 5,
         "CURVE_NOT_READ": 6,
+        "ONE_ROOM_SHORT": 7,
+        "HIGHEST_SUPPLY_NOT_STATED": 8,
+        "HIGHEST_SUPPLY_TO_STATE_AGAIN": 9,
+        "HIGHEST_SUPPLY_EXCEEDED": 10,
+        "HEAT_SOURCE_AT_HIGHEST": 11,
     }
+
+
+def test_a_raise_that_relies_on_no_stated_supply_says_so():
+    suggestion = heating_pb2.HeatCurveSuggestion(suggestion_id="raise-1")
+
+    assert not _round_trip(suggestion).HasField("relies_on_max_supply_centidegrees")
 
 
 def test_a_view_says_why_no_raise_is_suggested_and_since_when():

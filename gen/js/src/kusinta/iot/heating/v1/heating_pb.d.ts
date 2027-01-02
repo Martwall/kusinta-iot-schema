@@ -2306,24 +2306,29 @@ export declare type HeatCurveView = Message<"kusinta.iot.heating.v1.HeatCurveVie
 
   /**
    * With no_suggestion_reason ROOMS_SHORT: the building's local date since which rooms have been
-   * short of heat, as an ISO 8601 calendar date (YYYY-MM-DD); for a plant outside homes, since which
-   * rooms of two homes or more, or a room outside homes, have been. The time is broken by a day as
-   * cold as those they were short on, on which it was judged and was not so; never by a day that
-   * cannot be judged, nor by milder weather. Never, to an installer under a grant, a date from before
-   * it began; and for a home's plant never one from before its household's start or its last Clear
-   * history, nor, to a resident, from before their current residency: the latest of them is given
-   * instead. Empty where it is not known.
+   * short of heat, as an ISO 8601 calendar date (YYYY-MM-DD); for a plant outside homes, since
+   * which rooms of two homes or more, or a room outside homes, have been. The time is broken by a
+   * day as cold as those they were short on, on which it was judged and was not so; never by a day
+   * that cannot be judged, nor by milder weather. Never, to an installer under a grant, a date from
+   * before it began; and for a home's plant never one from before its household's start or its last
+   * Clear history, nor, to a resident, from before their current residency: the latest of them is
+   * given instead. For a plant told ON MONDAYS, the Monday of the week it falls in. Empty where it
+   * is not known.
    *
    * @generated from field: string rooms_short_since_date = 26;
    */
   roomsShortSinceDate: string;
 
   /**
-   * With no_suggestion_reason ROOM_WITHOUT_SENSOR or ROOM_NOT_HEARD, both lists, so that a client can
-   * name what the other would: the rooms with no sensor filed, and those with a sensor, a valve or a
-   * floor zone's relay not heard, that hold a lower curve back. A room in both is given in
-   * rooms_not_heard alone. For a home's plant, its rooms; for one outside homes, rooms outside homes
-   * alone. Empty otherwise, and where figures are withheld.
+   * The rooms with no sensor filed, and those with a sensor, a valve or a floor zone's relay not
+   * heard, that nothing else read says the need of. For a home's plant, its rooms, and only with
+   * no_suggestion_reason ROOM_WITHOUT_SENSOR or ROOM_NOT_HEARD, both lists with either, so that a
+   * client can name what the other would. For one outside homes, rooms outside homes alone, and
+   * with any reason, CAUSE_NOT_GIVEN and a suggestion given among them: by the room's own state and
+   * nothing else, so that neither that one is named nor that none is tells anything of a home. A
+   * client then asks for the device to be mended or a sensor to be fitted, and never says that the
+   * room is why nothing is suggested, save with those two reasons. A room in both is given in
+   * rooms_not_heard alone. Empty otherwise, and where figures are withheld.
    *
    * @generated from field: repeated kusinta.iot.identity.v1.SpaceId rooms_without_sensor = 27;
    */
@@ -2817,7 +2822,8 @@ export declare type HeatCurvePoint = Message<"kusinta.iot.heating.v1.HeatCurvePo
   /**
    * The local days its bands have been judged on since their evidence was last counted afresh
    * (LIVING CURVE): what a client shows beside a point not yet firm, such as "estimating, 6 days
-   * so far". 0 where none.
+   * so far". 0 where none. For a plant told ON MONDAYS, the days of the window the plant was in the
+   * band, as on how many the homes were judged would tell of one of them.
    *
    * @generated from field: uint32 days_judged = 5;
    */
@@ -2973,7 +2979,9 @@ export declare type HeatCurveSuggestion = Message<"kusinta.iot.heating.v1.HeatCu
    * Set on a suggestion that sets back an apply that lowered the supply, a zone having been starved
    * within 14 days after it (STEP DOWN, which also says how long the suggestion stands): the curve
    * before that apply, a SHIFT where the apply set the shift alone and a CURVE otherwise. Made at
-   * once, outside the grouping (UPDATES), and told as such.
+   * once, outside the grouping (UPDATES), and told as such. Unset for a plant outside homes where
+   * the starved zones are all in one home: the suggestion is then told as any other that raises the
+   * curve.
    *
    * @generated from field: bool step_back = 12;
    */
@@ -2997,6 +3005,17 @@ export declare type HeatCurveSuggestion = Message<"kusinta.iot.heating.v1.HeatCu
    * @generated from field: repeated sint32 short_rooms_outdoor_centidegrees = 14;
    */
   shortRoomsOutdoorCentidegrees: number[];
+
+  /**
+   * The highest supply stated for the heat source ("plant.max_supply_centidegrees") that the
+   * suggestion relies on, in centidegrees: set only on one that raises the curve and that would not
+   * be made had nothing been stated (HeatCurveRoomsShortCause, THE HIGHEST SUPPLY). Before it is
+   * applied, a client asks the person to check that the heat source is set to this figure. Unset
+   * otherwise.
+   *
+   * @generated from field: optional sint32 relies_on_max_supply_centidegrees = 15;
+   */
+  reliesOnMaxSupplyCentidegrees?: number | undefined;
 };
 
 /**
@@ -4570,8 +4589,8 @@ export declare const EnergyPriceAdderSourceSchema: GenEnum<EnergyPriceAdderSourc
  */
 export enum HeatCurveLimitReason {
   /**
-   * Not known, as with too few zones to compare, or a reason this client's schema does not know:
-   * a client shows the limit without a reason.
+   * Not known, as with too few zones to compare, not given, as to a home told ON MONDAYS, or a
+   * reason this client's schema does not know: a client shows the limit without a reason.
    *
    * @generated from enum value: HEAT_CURVE_LIMIT_REASON_UNSPECIFIED = 0;
    */
@@ -4768,7 +4787,8 @@ export enum HeatCurveAutomaticSavings {
   UNSPECIFIED = 0,
 
   /**
-   * The gateway applies what the heat source takes a write of. A plant's setting until set off.
+   * The gateway applies what lowers the curve, where the heat source takes a write of it
+   * (AUTOMATIC SAVINGS). A plant's setting until set off.
    *
    * @generated from enum value: HEAT_CURVE_AUTOMATIC_SAVINGS_ON = 1;
    */
@@ -4832,24 +4852,27 @@ export declare const HeatCurvePointConfidenceSchema: GenEnum<HeatCurvePointConfi
 
 /**
  * Why nothing is suggested for a plant (SUGGESTION): one reason, what stopped a suggestion.
- * Where several hold, the first of these: ROOMS_SHORT; else COLD_END_UNKNOWN where the
- * cold end alone stopped a curve; else SLOPE_TOO_FLAT; else, where a lower curve is found, what
- * holds it, never while rooms are short: LOWER_CURVE_WAS_TOO_LOW, WAITING_FOR_SEASON_END or
- * UPDATE_HELD (UPDATES); else RAISE_NOT_FIRM_YET; else CAUSE_NOT_GIVEN; else ROOM_NOT_HEARD, as a
- * silent device is sooner mended than a sensor is fitted; else ROOM_WITHOUT_SENSOR; else
+ * Where several hold, the first of these: CAUSE_NOT_GIVEN; else ROOMS_SHORT; else COLD_END_UNKNOWN
+ * where the cold end alone stopped a curve; else SLOPE_TOO_FLAT; else, where a lower curve is
+ * found, what holds it, never while rooms are short: LOWER_CURVE_WAS_TOO_LOW,
+ * WAITING_FOR_SEASON_END or UPDATE_HELD (UPDATES); else RAISE_NOT_FIRM_YET; else ROOM_NOT_HEARD,
+ * as a silent device is sooner mended than a sensor is fitted; else ROOM_WITHOUT_SENSOR; else
  * SET_BACK_TOO_OFTEN; else NOTHING_FIRM_YET, TOO_LITTLE_SEEN, SHIFT_UNKNOWN, CURVE_UNKNOWN,
  * CURVE_CLOSE or OWN_CURVE_CLOSE, OFFSET_AT_LIMIT.
  *
  * WHAT A CALLER IS NOT GIVEN. For a plant outside homes, ROOMS_SHORT, LOWER_CURVE_WAS_TOO_LOW,
- * ROOM_NOT_HEARD and ROOM_WITHOUT_SENSOR are judged on what may be told first: rooms outside homes,
- * and, for ROOMS_SHORT and LOWER_CURVE_WAS_TOO_LOW, rooms of two homes or more. Where one of the
- * four may be told, it is given in its own place, and CAUSE_NOT_GIVEN is not. Where none may, and
- * one of them holds all the same, the reason is CAUSE_NOT_GIVEN, always in the same place in the
- * order, whichever it stands for: neither it nor where it comes says which. A home's own plant has
- * no CAUSE_NOT_GIVEN: it could stand for one thing alone there. Where LOWER_CURVE_WAS_TOO_LOW holds
- * and may not be told, for a plant in a home or outside, the lower curve counts as not found, so
- * that neither WAITING_FOR_SEASON_END nor UPDATE_HELD is given: ended by the cause, they would tell
- * it.
+ * ROOM_NOT_HEARD and ROOM_WITHOUT_SENSOR are judged on what may be told first: rooms outside
+ * homes, and, for ROOMS_SHORT and LOWER_CURVE_WAS_TOO_LOW, rooms of two homes or more. Where one
+ * of the four may be told, it is given in its own place, and CAUSE_NOT_GIVEN is not. Where none
+ * may, and one of them holds all the same, the reason is CAUSE_NOT_GIVEN, before every other,
+ * whichever it stands for: neither it nor where it comes says which. Then whoever is given it is
+ * given no band's limit, no optimised curve and no preview, as what they leave out would tell. A
+ * home that shares the plant is not told so, and is given its limits all the same: gone, they
+ * would tell it that another home is short of heat or not heard. A home's own plant
+ * has no CAUSE_NOT_GIVEN: it could stand for one thing alone there. Where LOWER_CURVE_WAS_TOO_LOW
+ * holds and may not be told, for a plant in a home or outside, the lower curve counts as not
+ * found, so that neither WAITING_FOR_SEASON_END nor UPDATE_HELD is given: ended by the cause, they
+ * would tell it.
  *
  * A closed list that grows only by a release of this schema: a client that does not know a value
  * says that nothing is suggested, without a reason.
@@ -4932,9 +4955,11 @@ export enum HeatCurveNoSuggestionReason {
   OFFSET_AT_LIMIT = 8,
 
   /**
-   * A curve would save on what is seen, but no band of it is firm yet (LIVING CURVE), no step of
-   * the shift is called for, and no band's rooms are short of heat: the preview shows the
-   * estimate meanwhile, and each point how far it has got.
+   * More has to be measured before it is known whether the curve can be lowered: a lower curve is
+   * estimated, but no band of it is firm yet (LIVING CURVE), or a room has been short of heat for
+   * too little time to tell. A client says that more measurements are needed, and not that the
+   * curve can be lowered, nor that no room is cold. Where the preview is given, it shows the
+   * estimate, and each point how far it has got.
    *
    * @generated from enum value: HEAT_CURVE_NO_SUGGESTION_REASON_NOTHING_FIRM_YET = 9;
    */
@@ -5049,9 +5074,21 @@ export declare const HeatCurveNoSuggestionReasonSchema: GenEnum<HeatCurveNoSugge
 /**
  * Why no raise is suggested though rooms are short of heat (ROOMS SHORT OF HEAT). Where several
  * hold, the first of these that is known and given: HEAT_SOURCE_BELOW_CURVE,
- * MIXING_VALVE_BELOW_SUPPLY, RAISE_DID_NOT_HELP, EMITTERS_AT_HIGHEST, RAISE_NOT_POSSIBLE,
- * CURVE_NOT_READ. The first three say that a higher curve would not help; the others, that it
- * cannot be suggested. A closed list that grows only by a release of this schema.
+ * MIXING_VALVE_BELOW_SUPPLY, RAISE_DID_NOT_HELP, ONE_ROOM_SHORT, HEAT_SOURCE_AT_HIGHEST,
+ * HIGHEST_SUPPLY_EXCEEDED, HIGHEST_SUPPLY_TO_STATE_AGAIN, HIGHEST_SUPPLY_NOT_STATED,
+ * EMITTERS_AT_HIGHEST, RAISE_NOT_POSSIBLE, CURVE_NOT_READ. Down to HEAT_SOURCE_AT_HIGHEST they say
+ * that a higher curve would not help, or is not the first thing to do; the others, that it cannot
+ * be suggested. A closed list that grows only by a release of this schema: a client that does not
+ * know a value says that rooms are short of heat, without why.
+ *
+ * THE HIGHEST SUPPLY. A steeper curve asks for hotter water when it is colder, and a floor or a
+ * radiator may take harm. A raise that would ask for more than the emitters are taken to bear is
+ * suggested only where the heat source itself keeps the supply down: a highest supply is stated
+ * (commissioning.v1 "plant.max_supply_centidegrees"), and the heat source has not been read to aim
+ * for more since. It is judged on calculated_supply_centidegrees (device.v1.HeatSourceReadings),
+ * never while it makes hot water. HIGHEST_SUPPLY_NOT_STATED, _TO_STATE_AGAIN and _EXCEEDED are what
+ * a person can put right; where the heat source does not tell enough to judge it by, stating a
+ * figure frees nothing, and EMITTERS_AT_HIGHEST is given.
  *
  * @generated from enum kusinta.iot.heating.v1.HeatCurveRoomsShortCause
  */
@@ -5096,8 +5133,9 @@ export enum HeatCurveRoomsShortCause {
   RAISE_NOT_POSSIBLE = 4,
 
   /**
-   * The curve already gives the highest supply the plant's emitters take. A client never advises a
-   * higher curve then: it may harm a floor.
+   * A higher curve would in colder weather ask for more than the plant's emitters are taken to
+   * bear (THE HIGHEST SUPPLY), and none of the causes about a stated highest supply is given. A
+   * client never advises a higher curve then: it may harm a floor.
    *
    * @generated from enum value: HEAT_CURVE_ROOMS_SHORT_CAUSE_EMITTERS_AT_HIGHEST = 5;
    */
@@ -5109,6 +5147,51 @@ export enum HeatCurveRoomsShortCause {
    * @generated from enum value: HEAT_CURVE_ROOMS_SHORT_CAUSE_CURVE_NOT_READ = 6;
    */
   CURVE_NOT_READ = 6,
+
+  /**
+   * The curve was raised, and one room is still short while most of the others have heat to spare:
+   * a window ajar, a closed thermostat or a radiator that does not get warm is likelier than the
+   * curve, and balancing the system helps more than raising it again. A person may still raise it
+   * by hand. For a home's own plant alone, never for one outside homes. It names no room.
+   *
+   * @generated from enum value: HEAT_CURVE_ROOMS_SHORT_CAUSE_ONE_ROOM_SHORT = 7;
+   */
+  ONE_ROOM_SHORT = 7,
+
+  /**
+   * As EMITTERS_AT_HIGHEST, but a highest supply stated would free the raise, and none is: a client
+   * asks for it to be set at the heat source, no higher than the emitters take, and stated.
+   *
+   * @generated from enum value: HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_NOT_STATED = 8;
+   */
+  HIGHEST_SUPPLY_NOT_STATED = 8,
+
+  /**
+   * As HIGHEST_SUPPLY_NOT_STATED, but one is stated that counts for nothing until it is stated
+   * again, the same figure too. A client says that it has to be stated again, and never that none
+   * is. For a home's own plant, to its household admins alone; anyone else is given another cause.
+   *
+   * @generated from enum value: HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_TO_STATE_AGAIN = 9;
+   */
+  HIGHEST_SUPPLY_TO_STATE_AGAIN = 9,
+
+  /**
+   * A highest supply is stated, and the heat source has been read to aim for more since. The curve
+   * is held to what is stated until it is stated again. Given for as long as rooms are short and
+   * that holds the raise. A client speaks of what the heat source aims for, not of how hot the
+   * water was: one may tell its curve's value uncut and still limit the water after it.
+   *
+   * @generated from enum value: HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_EXCEEDED = 10;
+   */
+  HIGHEST_SUPPLY_EXCEEDED = 10,
+
+  /**
+   * Rooms are short only while the heat source gives the highest supply it is set to: a higher
+   * curve gives no more then, and too much in milder weather.
+   *
+   * @generated from enum value: HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_AT_HIGHEST = 11;
+   */
+  HEAT_SOURCE_AT_HIGHEST = 11,
 }
 
 /**

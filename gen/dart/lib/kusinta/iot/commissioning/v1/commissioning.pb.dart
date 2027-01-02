@@ -1259,11 +1259,18 @@ class PriceRuleReadiness extends $pb.GeneratedMessage {
   @$pb.TagNumber(8)
   $0.Timestamp ensureReadySince() => $_ensure(7);
 
-  /// Where the rule is not ready in the household's band only because its saving gate
-  /// (READINESS_GATE_KIND_SAVING_AFTER_COSTS) is not met, and a wider band the gateway scores
-  /// (heating.v1.ShadowBandSeries) would meet it and every other gate: the narrowest such band, as
-  /// the home's comfort preference that gives it, so that a client can offer it as it stands
-  /// (webrtc.v1.SetComfortPreference). Unset otherwise.
+  /// Where the rule is not ready in the household's band, and a wider band the gateway scores
+  /// (heating.v1.ShadowBandSeries) would meet every gate, both over the same days and over that
+  /// band's own latest window_days: the narrowest such band, as the home's comfort preference
+  /// that gives it, so that a client can offer it as it stands (webrtc.v1.SetComfortPreference).
+  /// Offered where the gates not met in the household's band are its blocks
+  /// (READINESS_GATE_KIND_MODELLED_BLOCKS), its saving (READINESS_GATE_KIND_SAVING_AFTER_COSTS)
+  /// or both; and where the household has chosen no preference for its home, whichever they are.
+  /// Never for a comfort cost (READINESS_GATE_KIND_NO_COMFORT_COST) in a band the household
+  /// chose. Several gates may so be not met beside it: a client says that the wider band meets
+  /// every gate, not that the saving alone is missing. A gateway may leave it out where only the
+  /// blocks are too few and waiting will bring them, and for a rule that no room's band changes.
+  /// Unset otherwise.
   @$pb.TagNumber(9)
   $3.ComfortPreference get widerComfort => $_getN(8);
   @$pb.TagNumber(9)
