@@ -1398,8 +1398,8 @@ message EnergyPriceAdder {
 // against what the other homes needed on the last Monday, so that its view tells nothing of next
 // door in the week either. It is given no reason for a limit (HeatCurveLimit.reason unset): what
 // the others run to beside it says that. Two homes that need about the same may both be told that
-// they limit the curve, or neither. After the home's Clear history, its wipe or a new household it is told nothing
-// that rests on the other homes until the next Monday.
+// they limit the curve, or neither. After a home's Clear history, its wipe or a new household that
+// home is told nothing that rests on the other homes until the next Monday.
 //
 // SHARING, reserved. A household may later choose to let the owner organisation know that its
 // home is the one that limits a shared plant's curve, and why. Until a release of this schema
