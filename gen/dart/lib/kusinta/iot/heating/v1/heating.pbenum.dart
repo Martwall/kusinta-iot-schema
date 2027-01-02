@@ -400,8 +400,8 @@ class EnergyPriceAdderSource extends $pb.ProtobufEnum {
 /// The kind of reason a zone limits a heat curve (HeatCurveLimit). A closed list that grows only
 /// by a release of this schema.
 class HeatCurveLimitReason extends $pb.ProtobufEnum {
-  /// Not known, as with too few zones to compare, or a reason this client's schema does not know:
-  /// a client shows the limit without a reason.
+  /// Not known, as with too few zones to compare, not given, as to a home told ON MONDAYS, or a
+  /// reason this client's schema does not know: a client shows the limit without a reason.
   static const HeatCurveLimitReason HEAT_CURVE_LIMIT_REASON_UNSPECIFIED =
       HeatCurveLimitReason._(
           0, _omitEnumNames ? '' : 'HEAT_CURVE_LIMIT_REASON_UNSPECIFIED');
@@ -597,7 +597,8 @@ class HeatCurveAutomaticSavings extends $pb.ProtobufEnum {
       HEAT_CURVE_AUTOMATIC_SAVINGS_UNSPECIFIED = HeatCurveAutomaticSavings._(
           0, _omitEnumNames ? '' : 'HEAT_CURVE_AUTOMATIC_SAVINGS_UNSPECIFIED');
 
-  /// The gateway applies what the heat source takes a write of. A plant's setting until set off.
+  /// The gateway applies what lowers the curve, where the heat source takes a write of it
+  /// (AUTOMATIC SAVINGS). A plant's setting until set off.
   static const HeatCurveAutomaticSavings HEAT_CURVE_AUTOMATIC_SAVINGS_ON =
       HeatCurveAutomaticSavings._(
           1, _omitEnumNames ? '' : 'HEAT_CURVE_AUTOMATIC_SAVINGS_ON');
@@ -664,24 +665,27 @@ class HeatCurvePointConfidence extends $pb.ProtobufEnum {
 }
 
 /// Why nothing is suggested for a plant (SUGGESTION): one reason, what stopped a suggestion.
-/// Where several hold, the first of these: ROOMS_SHORT; else COLD_END_UNKNOWN where the
-/// cold end alone stopped a curve; else SLOPE_TOO_FLAT; else, where a lower curve is found, what
-/// holds it, never while rooms are short: LOWER_CURVE_WAS_TOO_LOW, WAITING_FOR_SEASON_END or
-/// UPDATE_HELD (UPDATES); else RAISE_NOT_FIRM_YET; else CAUSE_NOT_GIVEN; else ROOM_NOT_HEARD, as a
-/// silent device is sooner mended than a sensor is fitted; else ROOM_WITHOUT_SENSOR; else
+/// Where several hold, the first of these: CAUSE_NOT_GIVEN; else ROOMS_SHORT; else COLD_END_UNKNOWN
+/// where the cold end alone stopped a curve; else SLOPE_TOO_FLAT; else, where a lower curve is
+/// found, what holds it, never while rooms are short: LOWER_CURVE_WAS_TOO_LOW,
+/// WAITING_FOR_SEASON_END or UPDATE_HELD (UPDATES); else RAISE_NOT_FIRM_YET; else ROOM_NOT_HEARD,
+/// as a silent device is sooner mended than a sensor is fitted; else ROOM_WITHOUT_SENSOR; else
 /// SET_BACK_TOO_OFTEN; else NOTHING_FIRM_YET, TOO_LITTLE_SEEN, SHIFT_UNKNOWN, CURVE_UNKNOWN,
 /// CURVE_CLOSE or OWN_CURVE_CLOSE, OFFSET_AT_LIMIT.
 ///
 /// WHAT A CALLER IS NOT GIVEN. For a plant outside homes, ROOMS_SHORT, LOWER_CURVE_WAS_TOO_LOW,
-/// ROOM_NOT_HEARD and ROOM_WITHOUT_SENSOR are judged on what may be told first: rooms outside homes,
-/// and, for ROOMS_SHORT and LOWER_CURVE_WAS_TOO_LOW, rooms of two homes or more. Where one of the
-/// four may be told, it is given in its own place, and CAUSE_NOT_GIVEN is not. Where none may, and
-/// one of them holds all the same, the reason is CAUSE_NOT_GIVEN, always in the same place in the
-/// order, whichever it stands for: neither it nor where it comes says which. A home's own plant has
-/// no CAUSE_NOT_GIVEN: it could stand for one thing alone there. Where LOWER_CURVE_WAS_TOO_LOW holds
-/// and may not be told, for a plant in a home or outside, the lower curve counts as not found, so
-/// that neither WAITING_FOR_SEASON_END nor UPDATE_HELD is given: ended by the cause, they would tell
-/// it.
+/// ROOM_NOT_HEARD and ROOM_WITHOUT_SENSOR are judged on what may be told first: rooms outside
+/// homes, and, for ROOMS_SHORT and LOWER_CURVE_WAS_TOO_LOW, rooms of two homes or more. Where one
+/// of the four may be told, it is given in its own place, and CAUSE_NOT_GIVEN is not. Where none
+/// may, and one of them holds all the same, the reason is CAUSE_NOT_GIVEN, before every other,
+/// whichever it stands for: neither it nor where it comes says which. Then whoever is given it is
+/// given no band's limit, no optimised curve and no preview, as what they leave out would tell. A
+/// home that shares the plant is not told so, and is given its limits all the same: gone, they
+/// would tell it that another home is short of heat or not heard. A home's own plant
+/// has no CAUSE_NOT_GIVEN: it could stand for one thing alone there. Where LOWER_CURVE_WAS_TOO_LOW
+/// holds and may not be told, for a plant in a home or outside, the lower curve counts as not
+/// found, so that neither WAITING_FOR_SEASON_END nor UPDATE_HELD is given: ended by the cause, they
+/// would tell it.
 ///
 /// A closed list that grows only by a release of this schema: a client that does not know a value
 /// says that nothing is suggested, without a reason.
@@ -769,9 +773,13 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
               ? ''
               : 'HEAT_CURVE_NO_SUGGESTION_REASON_OFFSET_AT_LIMIT');
 
-  /// A curve would save on what is seen, but no band of it is firm yet (LIVING CURVE), no step of
-  /// the shift is called for, and no band's rooms are short of heat: the preview shows the
-  /// estimate meanwhile, and each point how far it has got.
+  /// The gateway needs more days of its own readings before it is known whether the curve can be
+  /// lowered: a lower curve is estimated, but no band of it is firm yet (LIVING CURVE), or a room
+  /// has been short of heat for too little time to tell. It can take a whole heating season. A client
+  /// says that the gateway itself needs more days, and that nobody is asked to do anything: not that
+  /// measurements are to be made, that it is soon done, that the curve can be lowered, nor that no
+  /// room is cold. Where the preview is given, it shows the estimate, and each point how far it has
+  /// got.
   static const HeatCurveNoSuggestionReason
       HEAT_CURVE_NO_SUGGESTION_REASON_NOTHING_FIRM_YET =
       HeatCurveNoSuggestionReason._(
@@ -928,9 +936,21 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
 
 /// Why no raise is suggested though rooms are short of heat (ROOMS SHORT OF HEAT). Where several
 /// hold, the first of these that is known and given: HEAT_SOURCE_BELOW_CURVE,
-/// MIXING_VALVE_BELOW_SUPPLY, RAISE_DID_NOT_HELP, EMITTERS_AT_HIGHEST, RAISE_NOT_POSSIBLE,
-/// CURVE_NOT_READ. The first three say that a higher curve would not help; the others, that it
-/// cannot be suggested. A closed list that grows only by a release of this schema.
+/// MIXING_VALVE_BELOW_SUPPLY, RAISE_DID_NOT_HELP, ONE_ROOM_SHORT, HEAT_SOURCE_AT_HIGHEST,
+/// HIGHEST_SUPPLY_EXCEEDED, HIGHEST_SUPPLY_TO_STATE_AGAIN, HIGHEST_SUPPLY_NOT_STATED,
+/// EMITTERS_AT_HIGHEST, RAISE_NOT_POSSIBLE, CURVE_NOT_READ. Down to HEAT_SOURCE_AT_HIGHEST they say
+/// that a higher curve would not help, or is not the first thing to do; the others, that it cannot
+/// be suggested. A closed list that grows only by a release of this schema: a client that does not
+/// know a value says that rooms are short of heat, without why.
+///
+/// THE HIGHEST SUPPLY. A steeper curve asks for hotter water when it is colder, and a floor or a
+/// radiator may take harm. A raise that would ask for more than the emitters are taken to bear is
+/// suggested only where the heat source itself keeps the supply down: a highest supply is stated
+/// (commissioning.v1 "plant.max_supply_centidegrees"), and the heat source has not been read to aim
+/// for more since. It is judged on calculated_supply_centidegrees (device.v1.HeatSourceReadings),
+/// never while it makes hot water. HIGHEST_SUPPLY_NOT_STATED, _TO_STATE_AGAIN and _EXCEEDED are what
+/// a person can put right; where the heat source does not tell enough to judge it by, stating a
+/// figure frees nothing, and EMITTERS_AT_HIGHEST is given.
 class HeatCurveRoomsShortCause extends $pb.ProtobufEnum {
   /// Not known, not given, or a cause this client's schema does not know: a client says that rooms
   /// are short of heat, without why.
@@ -977,8 +997,9 @@ class HeatCurveRoomsShortCause extends $pb.ProtobufEnum {
               ? ''
               : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_NOT_POSSIBLE');
 
-  /// The curve already gives the highest supply the plant's emitters take. A client never advises a
-  /// higher curve then: it may harm a floor.
+  /// A higher curve would in colder weather ask for more than the plant's emitters are taken to
+  /// bear (THE HIGHEST SUPPLY), and none of the causes about a stated highest supply is given. A
+  /// client never advises a higher curve then: it may harm a floor.
   static const HeatCurveRoomsShortCause
       HEAT_CURVE_ROOMS_SHORT_CAUSE_EMITTERS_AT_HIGHEST =
       HeatCurveRoomsShortCause._(
@@ -993,6 +1014,58 @@ class HeatCurveRoomsShortCause extends $pb.ProtobufEnum {
           6,
           _omitEnumNames ? '' : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_CURVE_NOT_READ');
 
+  /// The curve was raised, and one room is still short while most of the others have heat to spare:
+  /// a window ajar, a closed thermostat or a radiator that does not get warm is likelier than the
+  /// curve, and balancing the system helps more than raising it again. A person may still raise it
+  /// by hand. For a home's own plant alone, never for one outside homes. It names no room.
+  static const HeatCurveRoomsShortCause
+      HEAT_CURVE_ROOMS_SHORT_CAUSE_ONE_ROOM_SHORT = HeatCurveRoomsShortCause._(
+          7,
+          _omitEnumNames ? '' : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_ONE_ROOM_SHORT');
+
+  /// As EMITTERS_AT_HIGHEST, but a highest supply stated would free the raise, and none is: a client
+  /// asks for it to be set at the heat source, no higher than the emitters take, and stated.
+  static const HeatCurveRoomsShortCause
+      HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_NOT_STATED =
+      HeatCurveRoomsShortCause._(
+          8,
+          _omitEnumNames
+              ? ''
+              : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_NOT_STATED');
+
+  /// As HIGHEST_SUPPLY_NOT_STATED, but one is stated that counts for nothing until it is stated
+  /// again, the same figure too. A client says that it has to be stated again, and never that none
+  /// is. For a home's own plant, to its household admins alone; anyone else is given another cause.
+  static const HeatCurveRoomsShortCause
+      HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_TO_STATE_AGAIN =
+      HeatCurveRoomsShortCause._(
+          9,
+          _omitEnumNames
+              ? ''
+              : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_TO_STATE_AGAIN');
+
+  /// A highest supply is stated, and the heat source has been read to aim for more since. The curve
+  /// is held to what is stated until it is stated again. Given for as long as rooms are short and
+  /// that holds the raise. A client speaks of what the heat source aims for, not of how hot the
+  /// water was: one may tell its curve's value uncut and still limit the water after it.
+  static const HeatCurveRoomsShortCause
+      HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_EXCEEDED =
+      HeatCurveRoomsShortCause._(
+          10,
+          _omitEnumNames
+              ? ''
+              : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_EXCEEDED');
+
+  /// Rooms are short only while the heat source gives the highest supply it is set to: a higher
+  /// curve gives no more then, and too much in milder weather.
+  static const HeatCurveRoomsShortCause
+      HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_AT_HIGHEST =
+      HeatCurveRoomsShortCause._(
+          11,
+          _omitEnumNames
+              ? ''
+              : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_AT_HIGHEST');
+
   static const $core.List<HeatCurveRoomsShortCause> values =
       <HeatCurveRoomsShortCause>[
     HEAT_CURVE_ROOMS_SHORT_CAUSE_UNSPECIFIED,
@@ -1002,10 +1075,15 @@ class HeatCurveRoomsShortCause extends $pb.ProtobufEnum {
     HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_NOT_POSSIBLE,
     HEAT_CURVE_ROOMS_SHORT_CAUSE_EMITTERS_AT_HIGHEST,
     HEAT_CURVE_ROOMS_SHORT_CAUSE_CURVE_NOT_READ,
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_ONE_ROOM_SHORT,
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_NOT_STATED,
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_TO_STATE_AGAIN,
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_EXCEEDED,
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_AT_HIGHEST,
   ];
 
   static final $core.List<HeatCurveRoomsShortCause?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 6);
+      $pb.ProtobufEnum.$_initByValueList(values, 11);
   static HeatCurveRoomsShortCause? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

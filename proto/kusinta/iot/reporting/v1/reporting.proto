@@ -874,6 +874,17 @@ enum NoticeKind {
   // reach the plant's space, each named by user id. What is pushed says neither how many homes, nor
   // which, nor why. A recipient's choice not to be sent heating suggestions applies to it.
   NOTICE_KIND_ROOMS_SHORT_IN_BUILDING = 12;
+
+  // A heat source aims for a hotter supply than the highest stated for it (heating.v1
+  // HeatCurveRoomsShortCause, THE HIGHEST SUPPLY), whether or not any room is short. To those who
+  // may set the curve: a home's household admins for its own plant; for one outside homes the
+  // owning organisation's administrators (owner_organisation), and the property owner and the
+  // gateway's administrators who reach the plant's space, each named by user id. Sent at once,
+  // again after a week while it lasts, and three times at most until the highest supply is stated
+  // again. It asks for a setting to be checked and suggests no change, so a recipient's choice not
+  // to be sent heating suggestions does not apply to it. It is not among the kinds NEVER HELD BACK.
+  // What is pushed names the plant, and no temperature.
+  NOTICE_KIND_HIGHEST_SUPPLY_EXCEEDED = 13;
 }
 
 // One notice to push (NOTICES).

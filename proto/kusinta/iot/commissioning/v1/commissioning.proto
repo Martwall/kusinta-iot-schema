@@ -185,10 +185,15 @@ option optimize_for = SPEED;
 //       (webrtc.v1 SetPriceRuleMode, "rule_hot_water_floor_unanswered"). HEAT_SOURCE; OPTIONAL,
 //       save FOR_FEATURE PLANT for a plant whose HOT_WATER rule is LIVE; STATED, INSPECTED.
 //   "plant.max_supply_centidegrees"  uint, 2500 to 8000, in whole degrees (a multiple of 100); a
-//       plant. The highest supply temperature its climate system is held at, as set at the
-//       heat source: what the optimised curve is held below (heating.v1 HEAT CURVE,
-//       HeatCurveOptimised.max_supply_centidegrees). Unknown: the curve is not held at the top.
-//       Refused as INVALID_REQUEST with metadata {"reason": "value"} at or below
+//       plant. The highest supply temperature its climate system is held at, as set at the heat
+//       source now, and not what the emitters take: where they take less, it is set lower at the
+//       heat source first. What the optimised curve is held below (heating.v1 HEAT CURVE,
+//       HeatCurveOptimised.max_supply_centidegrees). Where the heat source is read to keep to it, a
+//       curve may be suggested whose line would ask for more in colder weather, as the heat source
+//       then stops at it (heating.v1 HeatCurveRoomsShortCause, THE HIGHEST SUPPLY). Put again with
+//       the same value it is stated anew, and a client sends it so. Unknown: the curve is not held
+//       at the top, and no raise is suggested that asks for more than the emitters are taken to
+//       bear. Refused as INVALID_REQUEST with metadata {"reason": "value"} at or below
 //       "plant.min_supply_centidegrees" where that is answered. At or below a minimum the heat
 //       source reports, it is taken as unanswered, and asked again. A setting of the heat source,
 //       answered as "plant.max_block_minutes" is: for a home's own plant its household admins
@@ -1122,11 +1127,18 @@ message PriceRuleReadiness {
   // this is the start of the latest unbroken run.
   google.protobuf.Timestamp ready_since = 8;
 
-  // Where the rule is not ready in the household's band only because its saving gate
-  // (READINESS_GATE_KIND_SAVING_AFTER_COSTS) is not met, and a wider band the gateway scores
-  // (heating.v1.ShadowBandSeries) would meet it and every other gate: the narrowest such band, as
-  // the home's comfort preference that gives it, so that a client can offer it as it stands
-  // (webrtc.v1.SetComfortPreference). Unset otherwise.
+  // Where the rule is not ready in the household's band, and a wider band the gateway scores
+  // (heating.v1.ShadowBandSeries) would meet every gate, both over the same days and over that
+  // band's own latest window_days: the narrowest such band, as the home's comfort preference
+  // that gives it, so that a client can offer it as it stands (webrtc.v1.SetComfortPreference).
+  // Offered where the gates not met in the household's band are its blocks
+  // (READINESS_GATE_KIND_MODELLED_BLOCKS), its saving (READINESS_GATE_KIND_SAVING_AFTER_COSTS)
+  // or both; and where the household has chosen no preference for its home, whichever they are.
+  // Never for a comfort cost (READINESS_GATE_KIND_NO_COMFORT_COST) in a band the household
+  // chose. Several gates may so be not met beside it: a client says that the wider band meets
+  // every gate, not that the saving alone is missing. A gateway may leave it out where only the
+  // blocks are too few and waiting will bring them, and for a rule that no room's band changes.
+  // Unset otherwise.
   kusinta.iot.climate.v1.ComfortPreference wider_comfort = 9;
 
   // Whether the saving gate takes the grid's power peak charge into account. False: the saving is

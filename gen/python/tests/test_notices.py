@@ -68,6 +68,7 @@ def test_the_kinds_are_these_with_these_numbers():
         "OUTPUT_HOLD_NOT_SEEN_AT_REST": 10,
         "ROOMS_SHORT_IN_HOME": 11,
         "ROOMS_SHORT_IN_BUILDING": 12,
+        "HIGHEST_SUPPLY_EXCEEDED": 13,
     }
 
 

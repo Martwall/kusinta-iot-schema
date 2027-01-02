@@ -147,6 +147,11 @@ class HeatCurveRoomsShortCause(int, metaclass=_enum_type_wrapper.EnumTypeWrapper
     HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_NOT_POSSIBLE: _ClassVar[HeatCurveRoomsShortCause]
     HEAT_CURVE_ROOMS_SHORT_CAUSE_EMITTERS_AT_HIGHEST: _ClassVar[HeatCurveRoomsShortCause]
     HEAT_CURVE_ROOMS_SHORT_CAUSE_CURVE_NOT_READ: _ClassVar[HeatCurveRoomsShortCause]
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_ONE_ROOM_SHORT: _ClassVar[HeatCurveRoomsShortCause]
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_NOT_STATED: _ClassVar[HeatCurveRoomsShortCause]
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_TO_STATE_AGAIN: _ClassVar[HeatCurveRoomsShortCause]
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_EXCEEDED: _ClassVar[HeatCurveRoomsShortCause]
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_AT_HIGHEST: _ClassVar[HeatCurveRoomsShortCause]
 
 class HeatCurveSuggestionKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -313,6 +318,11 @@ HEAT_CURVE_ROOMS_SHORT_CAUSE_MIXING_VALVE_BELOW_SUPPLY: HeatCurveRoomsShortCause
 HEAT_CURVE_ROOMS_SHORT_CAUSE_RAISE_NOT_POSSIBLE: HeatCurveRoomsShortCause
 HEAT_CURVE_ROOMS_SHORT_CAUSE_EMITTERS_AT_HIGHEST: HeatCurveRoomsShortCause
 HEAT_CURVE_ROOMS_SHORT_CAUSE_CURVE_NOT_READ: HeatCurveRoomsShortCause
+HEAT_CURVE_ROOMS_SHORT_CAUSE_ONE_ROOM_SHORT: HeatCurveRoomsShortCause
+HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_NOT_STATED: HeatCurveRoomsShortCause
+HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_TO_STATE_AGAIN: HeatCurveRoomsShortCause
+HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_EXCEEDED: HeatCurveRoomsShortCause
+HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_AT_HIGHEST: HeatCurveRoomsShortCause
 HEAT_CURVE_SUGGESTION_KIND_UNSPECIFIED: HeatCurveSuggestionKind
 HEAT_CURVE_SUGGESTION_KIND_CURVE: HeatCurveSuggestionKind
 HEAT_CURVE_SUGGESTION_KIND_SHIFT: HeatCurveSuggestionKind
@@ -1075,7 +1085,7 @@ class HeatCurveOptimised(_message.Message):
     def __init__(self, points: _Optional[_Iterable[_Union[HeatCurvePoint, _Mapping]]] = ..., min_supply_centidegrees: _Optional[int] = ..., max_supply_centidegrees: _Optional[int] = ...) -> None: ...
 
 class HeatCurveSuggestion(_message.Message):
-    __slots__ = ("suggestion_id", "kind", "settings", "writable", "newly_confirmed_outdoor_centidegrees", "saving_kwh_per_year", "saving_micro_eur_per_year", "saving_permille", "suggested_at", "declined", "hand_over", "step_back", "season_end", "short_rooms_outdoor_centidegrees")
+    __slots__ = ("suggestion_id", "kind", "settings", "writable", "newly_confirmed_outdoor_centidegrees", "saving_kwh_per_year", "saving_micro_eur_per_year", "saving_permille", "suggested_at", "declined", "hand_over", "step_back", "season_end", "short_rooms_outdoor_centidegrees", "relies_on_max_supply_centidegrees")
     SUGGESTION_ID_FIELD_NUMBER: _ClassVar[int]
     KIND_FIELD_NUMBER: _ClassVar[int]
     SETTINGS_FIELD_NUMBER: _ClassVar[int]
@@ -1090,6 +1100,7 @@ class HeatCurveSuggestion(_message.Message):
     STEP_BACK_FIELD_NUMBER: _ClassVar[int]
     SEASON_END_FIELD_NUMBER: _ClassVar[int]
     SHORT_ROOMS_OUTDOOR_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
+    RELIES_ON_MAX_SUPPLY_CENTIDEGREES_FIELD_NUMBER: _ClassVar[int]
     suggestion_id: str
     kind: HeatCurveSuggestionKind
     settings: _device_pb2.HeatSourceReadings
@@ -1104,7 +1115,8 @@ class HeatCurveSuggestion(_message.Message):
     step_back: bool
     season_end: bool
     short_rooms_outdoor_centidegrees: _containers.RepeatedScalarFieldContainer[int]
-    def __init__(self, suggestion_id: _Optional[str] = ..., kind: _Optional[_Union[HeatCurveSuggestionKind, str]] = ..., settings: _Optional[_Union[_device_pb2.HeatSourceReadings, _Mapping]] = ..., writable: _Optional[bool] = ..., newly_confirmed_outdoor_centidegrees: _Optional[_Iterable[int]] = ..., saving_kwh_per_year: _Optional[int] = ..., saving_micro_eur_per_year: _Optional[int] = ..., saving_permille: _Optional[int] = ..., suggested_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., declined: _Optional[bool] = ..., hand_over: _Optional[_Union[HeatCurveHandOver, _Mapping]] = ..., step_back: _Optional[bool] = ..., season_end: _Optional[bool] = ..., short_rooms_outdoor_centidegrees: _Optional[_Iterable[int]] = ...) -> None: ...
+    relies_on_max_supply_centidegrees: int
+    def __init__(self, suggestion_id: _Optional[str] = ..., kind: _Optional[_Union[HeatCurveSuggestionKind, str]] = ..., settings: _Optional[_Union[_device_pb2.HeatSourceReadings, _Mapping]] = ..., writable: _Optional[bool] = ..., newly_confirmed_outdoor_centidegrees: _Optional[_Iterable[int]] = ..., saving_kwh_per_year: _Optional[int] = ..., saving_micro_eur_per_year: _Optional[int] = ..., saving_permille: _Optional[int] = ..., suggested_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., declined: _Optional[bool] = ..., hand_over: _Optional[_Union[HeatCurveHandOver, _Mapping]] = ..., step_back: _Optional[bool] = ..., season_end: _Optional[bool] = ..., short_rooms_outdoor_centidegrees: _Optional[_Iterable[int]] = ..., relies_on_max_supply_centidegrees: _Optional[int] = ...) -> None: ...
 
 class HeatCurveHandOver(_message.Message):
     __slots__ = ("technician", "since", "done_at")

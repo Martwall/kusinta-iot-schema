@@ -1123,7 +1123,10 @@ class HeatSourceReadings extends $pb.GeneratedMessage {
 
   /// The supply temperature the heat source's own control is aiming for on the line
   /// supply_centidegrees reads, as it has worked it out from its heating curve and the
-  /// outdoor temperature, with whatever offsets it applies. Its target, not a measurement.
+  /// outdoor temperature, with whatever offsets it applies. Its target, not a measurement, and for
+  /// heating alone: never what it aims for while it makes hot water. Whether it stops at the highest
+  /// supply set at the heat source, or tells the curve's value uncut, is the heat source's own: a
+  /// connector says in its documentation which its heat source does.
   @$pb.TagNumber(6)
   $core.int get calculatedSupplyCentidegrees => $_getIZ(5);
   @$pb.TagNumber(6)

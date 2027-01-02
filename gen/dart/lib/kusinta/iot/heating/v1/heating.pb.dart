@@ -5102,13 +5102,14 @@ class HeatCurveView extends $pb.GeneratedMessage {
   void clearRoomsShortCause() => $_clearField(25);
 
   /// With no_suggestion_reason ROOMS_SHORT: the building's local date since which rooms have been
-  /// short of heat, as an ISO 8601 calendar date (YYYY-MM-DD); for a plant outside homes, since which
-  /// rooms of two homes or more, or a room outside homes, have been. The time is broken by a day as
-  /// cold as those they were short on, on which it was judged and was not so; never by a day that
-  /// cannot be judged, nor by milder weather. Never, to an installer under a grant, a date from before
-  /// it began; and for a home's plant never one from before its household's start or its last Clear
-  /// history, nor, to a resident, from before their current residency: the latest of them is given
-  /// instead. Empty where it is not known.
+  /// short of heat, as an ISO 8601 calendar date (YYYY-MM-DD); for a plant outside homes, since
+  /// which rooms of two homes or more, or a room outside homes, have been. The time is broken by a
+  /// day as cold as those they were short on, on which it was judged and was not so; never by a day
+  /// that cannot be judged, nor by milder weather. Never, to an installer under a grant, a date from
+  /// before it began; and for a home's plant never one from before its household's start or its last
+  /// Clear history, nor, to a resident, from before their current residency: the latest of them is
+  /// given instead. For a plant told ON MONDAYS, the Monday of the week it falls in. Empty where it
+  /// is not known.
   @$pb.TagNumber(26)
   $core.String get roomsShortSinceDate => $_getSZ(25);
   @$pb.TagNumber(26)
@@ -5118,11 +5119,15 @@ class HeatCurveView extends $pb.GeneratedMessage {
   @$pb.TagNumber(26)
   void clearRoomsShortSinceDate() => $_clearField(26);
 
-  /// With no_suggestion_reason ROOM_WITHOUT_SENSOR or ROOM_NOT_HEARD, both lists, so that a client can
-  /// name what the other would: the rooms with no sensor filed, and those with a sensor, a valve or a
-  /// floor zone's relay not heard, that hold a lower curve back. A room in both is given in
-  /// rooms_not_heard alone. For a home's plant, its rooms; for one outside homes, rooms outside homes
-  /// alone. Empty otherwise, and where figures are withheld.
+  /// The rooms with no sensor filed, and those with a sensor, a valve or a floor zone's relay not
+  /// heard, that nothing else read says the need of. For a home's plant, its rooms, and only with
+  /// no_suggestion_reason ROOM_WITHOUT_SENSOR or ROOM_NOT_HEARD, both lists with either, so that a
+  /// client can name what the other would. For one outside homes, rooms outside homes alone, and
+  /// with any reason, CAUSE_NOT_GIVEN and a suggestion given among them: by the room's own state and
+  /// nothing else, so that neither that one is named nor that none is tells anything of a home. A
+  /// client then asks for the device to be mended or a sensor to be fitted, and never says that the
+  /// room is why nothing is suggested, save with those two reasons. A room in both is given in
+  /// rooms_not_heard alone. Empty otherwise, and where figures are withheld.
   @$pb.TagNumber(27)
   $pb.PbList<$0.SpaceId> get roomsWithoutSensor => $_getList(26);
 
@@ -6267,7 +6272,8 @@ class HeatCurvePoint extends $pb.GeneratedMessage {
 
   /// The local days its bands have been judged on since their evidence was last counted afresh
   /// (LIVING CURVE): what a client shows beside a point not yet firm, such as "estimating, 6 days
-  /// so far". 0 where none.
+  /// so far". 0 where none. For a plant told ON MONDAYS, the days of the window the plant was in the
+  /// band, as on how many the homes were judged would tell of one of them.
   @$pb.TagNumber(5)
   $core.int get daysJudged => $_getIZ(4);
   @$pb.TagNumber(5)
@@ -6383,6 +6389,7 @@ class HeatCurveSuggestion extends $pb.GeneratedMessage {
     $core.bool? stepBack,
     $core.bool? seasonEnd,
     $core.Iterable<$core.int>? shortRoomsOutdoorCentidegrees,
+    $core.int? reliesOnMaxSupplyCentidegrees,
   }) {
     final result = create();
     if (suggestionId != null) result.suggestionId = suggestionId;
@@ -6404,6 +6411,8 @@ class HeatCurveSuggestion extends $pb.GeneratedMessage {
     if (shortRoomsOutdoorCentidegrees != null)
       result.shortRoomsOutdoorCentidegrees
           .addAll(shortRoomsOutdoorCentidegrees);
+    if (reliesOnMaxSupplyCentidegrees != null)
+      result.reliesOnMaxSupplyCentidegrees = reliesOnMaxSupplyCentidegrees;
     return result;
   }
 
@@ -6451,6 +6460,8 @@ class HeatCurveSuggestion extends $pb.GeneratedMessage {
     ..aOB(13, _omitFieldNames ? '' : 'seasonEnd')
     ..p<$core.int>(14, _omitFieldNames ? '' : 'shortRoomsOutdoorCentidegrees',
         $pb.PbFieldType.KS3)
+    ..a<$core.int>(15, _omitFieldNames ? '' : 'reliesOnMaxSupplyCentidegrees',
+        $pb.PbFieldType.OS3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6608,7 +6619,9 @@ class HeatCurveSuggestion extends $pb.GeneratedMessage {
   /// Set on a suggestion that sets back an apply that lowered the supply, a zone having been starved
   /// within 14 days after it (STEP DOWN, which also says how long the suggestion stands): the curve
   /// before that apply, a SHIFT where the apply set the shift alone and a CURVE otherwise. Made at
-  /// once, outside the grouping (UPDATES), and told as such.
+  /// once, outside the grouping (UPDATES), and told as such. Unset for a plant outside homes where
+  /// the starved zones are all in one home: the suggestion is then told as any other that raises the
+  /// curve.
   @$pb.TagNumber(12)
   $core.bool get stepBack => $_getBF(11);
   @$pb.TagNumber(12)
@@ -6636,6 +6649,21 @@ class HeatCurveSuggestion extends $pb.GeneratedMessage {
   /// says nothing of cold rooms.
   @$pb.TagNumber(14)
   $pb.PbList<$core.int> get shortRoomsOutdoorCentidegrees => $_getList(13);
+
+  /// The highest supply stated for the heat source ("plant.max_supply_centidegrees") that the
+  /// suggestion relies on, in centidegrees: set only on one that raises the curve and that would not
+  /// be made had nothing been stated (HeatCurveRoomsShortCause, THE HIGHEST SUPPLY). Before it is
+  /// applied, a client asks the person to check that the heat source is set to this figure. Unset
+  /// otherwise.
+  @$pb.TagNumber(15)
+  $core.int get reliesOnMaxSupplyCentidegrees => $_getIZ(14);
+  @$pb.TagNumber(15)
+  set reliesOnMaxSupplyCentidegrees($core.int value) =>
+      $_setSignedInt32(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasReliesOnMaxSupplyCentidegrees() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearReliesOnMaxSupplyCentidegrees() => $_clearField(15);
 }
 
 /// A suggestion handed to a technician (HAND-OVER).
