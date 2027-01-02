@@ -152,6 +152,7 @@ class HeatCurveRoomsShortCause(int, metaclass=_enum_type_wrapper.EnumTypeWrapper
     HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_TO_STATE_AGAIN: _ClassVar[HeatCurveRoomsShortCause]
     HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_EXCEEDED: _ClassVar[HeatCurveRoomsShortCause]
     HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_AT_HIGHEST: _ClassVar[HeatCurveRoomsShortCause]
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_SOME_ROOMS_SHORT: _ClassVar[HeatCurveRoomsShortCause]
 
 class HeatCurveSuggestionKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -323,6 +324,7 @@ HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_NOT_STATED: HeatCurveRoomsShortCause
 HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_TO_STATE_AGAIN: HeatCurveRoomsShortCause
 HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_EXCEEDED: HeatCurveRoomsShortCause
 HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_AT_HIGHEST: HeatCurveRoomsShortCause
+HEAT_CURVE_ROOMS_SHORT_CAUSE_SOME_ROOMS_SHORT: HeatCurveRoomsShortCause
 HEAT_CURVE_SUGGESTION_KIND_UNSPECIFIED: HeatCurveSuggestionKind
 HEAT_CURVE_SUGGESTION_KIND_CURVE: HeatCurveSuggestionKind
 HEAT_CURVE_SUGGESTION_KIND_SHIFT: HeatCurveSuggestionKind

@@ -51,6 +51,7 @@ def test_the_causes_are_these_with_these_numbers():
         "HIGHEST_SUPPLY_TO_STATE_AGAIN": 9,
         "HIGHEST_SUPPLY_EXCEEDED": 10,
         "HEAT_SOURCE_AT_HIGHEST": 11,
+        "SOME_ROOMS_SHORT": 12,
     }
 
 
