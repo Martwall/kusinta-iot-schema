@@ -936,9 +936,9 @@ class HeatCurveNoSuggestionReason extends $pb.ProtobufEnum {
 
 /// Why no raise is suggested though rooms are short of heat (ROOMS SHORT OF HEAT). Where several
 /// hold, the first of these that is known and given: HEAT_SOURCE_BELOW_CURVE,
-/// MIXING_VALVE_BELOW_SUPPLY, RAISE_DID_NOT_HELP, ONE_ROOM_SHORT, HEAT_SOURCE_AT_HIGHEST,
-/// HIGHEST_SUPPLY_EXCEEDED, HIGHEST_SUPPLY_TO_STATE_AGAIN, HIGHEST_SUPPLY_NOT_STATED,
-/// EMITTERS_AT_HIGHEST, RAISE_NOT_POSSIBLE, CURVE_NOT_READ. Down to HEAT_SOURCE_AT_HIGHEST they say
+/// MIXING_VALVE_BELOW_SUPPLY, RAISE_DID_NOT_HELP, ONE_ROOM_SHORT, SOME_ROOMS_SHORT,
+/// HEAT_SOURCE_AT_HIGHEST, HIGHEST_SUPPLY_EXCEEDED, HIGHEST_SUPPLY_TO_STATE_AGAIN,
+/// HIGHEST_SUPPLY_NOT_STATED, EMITTERS_AT_HIGHEST, RAISE_NOT_POSSIBLE, CURVE_NOT_READ. Down to HEAT_SOURCE_AT_HIGHEST they say
 /// that a higher curve would not help, or is not the first thing to do; the others, that it cannot
 /// be suggested. A closed list that grows only by a release of this schema: a client that does not
 /// know a value says that rooms are short of heat, without why.
@@ -1068,6 +1068,20 @@ class HeatCurveRoomsShortCause extends $pb.ProtobufEnum {
               ? ''
               : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_AT_HIGHEST');
 
+  /// As ONE_ROOM_SHORT, but several rooms are still short, while at least half of the others have
+  /// heat to spare. The curve may have been raised a good deal by then, and each raise may have
+  /// warmed the rooms a little: that does not tell a curve too low from rooms with something wrong
+  /// in them. A client says to look in those rooms first, and that the curve can still be raised by
+  /// hand where nothing is found: no further raise is suggested while this stands. For a home's own
+  /// plant alone, never for one outside homes. It names no room, and does not say how many.
+  static const HeatCurveRoomsShortCause
+      HEAT_CURVE_ROOMS_SHORT_CAUSE_SOME_ROOMS_SHORT =
+      HeatCurveRoomsShortCause._(
+          12,
+          _omitEnumNames
+              ? ''
+              : 'HEAT_CURVE_ROOMS_SHORT_CAUSE_SOME_ROOMS_SHORT');
+
   static const $core.List<HeatCurveRoomsShortCause> values =
       <HeatCurveRoomsShortCause>[
     HEAT_CURVE_ROOMS_SHORT_CAUSE_UNSPECIFIED,
@@ -1082,10 +1096,11 @@ class HeatCurveRoomsShortCause extends $pb.ProtobufEnum {
     HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_TO_STATE_AGAIN,
     HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_EXCEEDED,
     HEAT_CURVE_ROOMS_SHORT_CAUSE_HEAT_SOURCE_AT_HIGHEST,
+    HEAT_CURVE_ROOMS_SHORT_CAUSE_SOME_ROOMS_SHORT,
   ];
 
   static final $core.List<HeatCurveRoomsShortCause?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 11);
+      $pb.ProtobufEnum.$_initByValueList(values, 12);
   static HeatCurveRoomsShortCause? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
