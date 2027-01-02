@@ -2338,6 +2338,31 @@ export declare type HeatCurveView = Message<"kusinta.iot.heating.v1.HeatCurveVie
    * @generated from field: repeated kusinta.iot.identity.v1.SpaceId rooms_not_heard = 28;
    */
   roomsNotHeard: SpaceId[];
+
+  /**
+   * The highest supply stated, where the heat source has been read to aim for more since it was
+   * stated (HeatCurveRoomsShortCause, THE HIGHEST SUPPLY): set means exceeded. Given for as long as
+   * that stands, whether or not any room is short, and with any reason or suggestion, so that what
+   * NOTICE_KIND_HIGHEST_SUPPLY_EXCEEDED (reporting.v1) told can be found again here. Always set with
+   * rooms_short_cause HIGHEST_SUPPLY_EXCEEDED, whose figure it is: a client then says it once, as the
+   * cause, and with no such cause in a line of its own, never as why nothing is suggested. It rests on
+   * the heat source alone, so it is as of now for a plant told ON MONDAYS too. Unset once a highest
+   * supply is stated again, the same figure too, once none is stated, where it cannot be judged, as
+   * after the home's Clear history, and where figures are withheld: unset never says that the heat
+   * source keeps to it.
+   *
+   * @generated from field: optional sint32 exceeded_max_supply_centidegrees = 29;
+   */
+  exceededMaxSupplyCentidegrees?: number | undefined;
+
+  /**
+   * With rooms_short_cause HIGHEST_SUPPLY_TO_STATE_AGAIN: the highest supply stated, which counts for
+   * nothing until it is stated again. Unset otherwise, so given to those alone who are given that
+   * cause. Never set together with exceeded_max_supply_centidegrees.
+   *
+   * @generated from field: optional sint32 max_supply_to_state_again_centidegrees = 30;
+   */
+  maxSupplyToStateAgainCentidegrees?: number | undefined;
 };
 
 /**
@@ -5172,6 +5197,7 @@ export enum HeatCurveRoomsShortCause {
    * As HIGHEST_SUPPLY_NOT_STATED, but one is stated that counts for nothing until it is stated
    * again, the same figure too. A client says that it has to be stated again, and never that none
    * is. For a home's own plant, to its household admins alone; anyone else is given another cause.
+   * The figure is HeatCurveView.max_supply_to_state_again_centidegrees.
    *
    * @generated from enum value: HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_TO_STATE_AGAIN = 9;
    */
@@ -5181,7 +5207,8 @@ export enum HeatCurveRoomsShortCause {
    * A highest supply is stated, and the heat source has been read to aim for more since. The curve
    * is held to what is stated until it is stated again. Given for as long as rooms are short and
    * that holds the raise. A client speaks of what the heat source aims for, not of how hot the
-   * water was: one may tell its curve's value uncut and still limit the water after it.
+   * water was: one may tell its curve's value uncut and still limit the water after it. The figure is
+   * HeatCurveView.exceeded_max_supply_centidegrees, which is set also while no room is short.
    *
    * @generated from enum value: HEAT_CURVE_ROOMS_SHORT_CAUSE_HIGHEST_SUPPLY_EXCEEDED = 10;
    */

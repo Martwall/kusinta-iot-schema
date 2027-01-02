@@ -2484,6 +2484,28 @@ const HeatCurveView$json = {
       '6': '.kusinta.iot.identity.v1.SpaceId',
       '10': 'roomsNotHeard'
     },
+    {
+      '1': 'exceeded_max_supply_centidegrees',
+      '3': 29,
+      '4': 1,
+      '5': 17,
+      '9': 0,
+      '10': 'exceededMaxSupplyCentidegrees',
+      '17': true
+    },
+    {
+      '1': 'max_supply_to_state_again_centidegrees',
+      '3': 30,
+      '4': 1,
+      '5': 17,
+      '9': 1,
+      '10': 'maxSupplyToStateAgainCentidegrees',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_exceeded_max_supply_centidegrees'},
+    {'1': '_max_supply_to_state_again_centidegrees'},
   ],
 };
 
@@ -2525,7 +2547,11 @@ final $typed_data.Uint8List heatCurveViewDescriptor = $convert.base64Decode(
     'EoCVITcm9vbXNTaG9ydFNpbmNlRGF0ZRJSChRyb29tc193aXRob3V0X3NlbnNvchgbIAMoCzIg'
     'Lmt1c2ludGEuaW90LmlkZW50aXR5LnYxLlNwYWNlSWRSEnJvb21zV2l0aG91dFNlbnNvchJICg'
     '9yb29tc19ub3RfaGVhcmQYHCADKAsyIC5rdXNpbnRhLmlvdC5pZGVudGl0eS52MS5TcGFjZUlk'
-    'Ug1yb29tc05vdEhlYXJk');
+    'Ug1yb29tc05vdEhlYXJkEkwKIGV4Y2VlZGVkX21heF9zdXBwbHlfY2VudGlkZWdyZWVzGB0gAS'
+    'gRSABSHWV4Y2VlZGVkTWF4U3VwcGx5Q2VudGlkZWdyZWVziAEBElYKJm1heF9zdXBwbHlfdG9f'
+    'c3RhdGVfYWdhaW5fY2VudGlkZWdyZWVzGB4gASgRSAFSIW1heFN1cHBseVRvU3RhdGVBZ2Fpbk'
+    'NlbnRpZGVncmVlc4gBAUIjCiFfZXhjZWVkZWRfbWF4X3N1cHBseV9jZW50aWRlZ3JlZXNCKQon'
+    'X21heF9zdXBwbHlfdG9fc3RhdGVfYWdhaW5fY2VudGlkZWdyZWVz');
 
 @$core.Deprecated('Use compressorWearDescriptor instead')
 const CompressorWear$json = {

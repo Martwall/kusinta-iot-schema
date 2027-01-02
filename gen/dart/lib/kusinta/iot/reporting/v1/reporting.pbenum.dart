@@ -396,7 +396,8 @@ class NoticeKind extends $pb.ProtobufEnum {
   /// again after a week while it lasts, and three times at most until the highest supply is stated
   /// again. It asks for a setting to be checked and suggests no change, so a recipient's choice not
   /// to be sent heating suggestions does not apply to it. It is not among the kinds NEVER HELD BACK.
-  /// What is pushed names the plant, and no temperature.
+  /// What is pushed names the plant, and no temperature. For as long as it lasts, the plant's view
+  /// tells it too (heating.v1 HeatCurveView.exceeded_max_supply_centidegrees).
   static const NoticeKind NOTICE_KIND_HIGHEST_SUPPLY_EXCEEDED = NoticeKind._(
       13, _omitEnumNames ? '' : 'NOTICE_KIND_HIGHEST_SUPPLY_EXCEEDED');
 
